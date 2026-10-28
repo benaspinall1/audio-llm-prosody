@@ -1,0 +1,10 @@
+# Credentials
+.env
+
+# Local environment
+.venv/
+
+# Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
