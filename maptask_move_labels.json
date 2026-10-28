@@ -1,0 +1,26 @@
+{
+  "source": "Data/moves/*.moves.xml (label attribute of <move>)",
+  "total_moves": 27084,
+  "labels": {
+    "instruct":    { "category": "initiating", "count": 4267, "description": "Tells the partner to do something, like draw part of the route" },
+    "explain":     { "category": "initiating", "count": 2160, "description": "States information the partner didn't ask for" },
+    "check":       { "category": "initiating", "count": 2137, "description": "Asks to confirm something the speaker thinks they already know" },
+    "align":       { "category": "initiating", "count": 1778, "description": "Checks that the partner is following or ready" },
+    "query_yn":    { "category": "initiating", "count": 1758, "description": "Yes/no question" },
+    "query_w":     { "category": "initiating", "count": 772,  "description": "Open question (where, what, etc.)" },
+    "acknowledge": { "category": "response",   "count": 5605, "description": "Shows the speaker heard and understood" },
+    "reply_y":     { "category": "response",   "count": 3230, "description": "Yes-type answer" },
+    "clarify":     { "category": "response",   "count": 1193, "description": "Answer that repeats or adds detail beyond what was asked" },
+    "reply_w":     { "category": "response",   "count": 916,  "description": "Answer to an open question" },
+    "reply_n":     { "category": "response",   "count": 884,  "description": "No-type answer" },
+    "ready":       { "category": "other",      "count": 2062, "description": "Marks the speaker as ready to start a new exchange" },
+    "uncodable":   { "category": "other",      "count": 322,  "description": "Couldn't be classified" }
+  },
+  "move_flags": {
+    "aban":   "Move was abandoned",
+    "interj": "Move was interjected",
+    "cont":   "Move continues an earlier one",
+    "meta":   "Talk about the task itself",
+    "rep":    "Repetition"
+  }
+}
