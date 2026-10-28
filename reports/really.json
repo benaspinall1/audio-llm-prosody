@@ -1,0 +1,993 @@
+{
+  "schema_version": 1,
+  "query": "really",
+  "normalized_word": "really",
+  "matching": {
+    "case_sensitive": false,
+    "normalization": "NFKC; curly apostrophe to ASCII",
+    "tokenization": "Unicode words with internal apostrophes/hyphens; no stemming or substring matches"
+  },
+  "scope": {
+    "conversations_scanned": 128,
+    "utterances_scanned": 27084,
+    "corpora_and_label_sets": [
+      {
+        "corpus": "hcrc",
+        "label_set": "hcrc-moves"
+      }
+    ],
+    "label_space": "native",
+    "excluded_labels": [],
+    "token_source_utterance_counts": {
+      "annotated_words": 27084
+    },
+    "label_mapping": null
+  },
+  "occurrence_count": 55,
+  "utterance_count": 52,
+  "conversation_count": 32,
+  "label_count": 8,
+  "multi_label_candidate": true,
+  "labels": [
+    {
+      "label": "instruct",
+      "description": "Tells the partner to do something, like draw part of the route",
+      "occurrence_count": 16,
+      "utterance_count": 14,
+      "conversation_ids": [
+        "q1nc2",
+        "q1nc4",
+        "q1nc5",
+        "q2nc3",
+        "q4ec3",
+        "q4ec5",
+        "q4nc6",
+        "q6nc2",
+        "q7ec8",
+        "q7nc4"
+      ],
+      "examples": [
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q1nc2",
+          "utterance_id": "q1nc2.g.move.191",
+          "speaker": "g",
+          "native_label": "instruct",
+          "label": "instruct",
+          "text": "that that line shouldn't have been that long really",
+          "start": 427.4135,
+          "end": 430.1918,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q1nc2g.1189",
+              "text": "really",
+              "start": 429.9199,
+              "end": 430.1918
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q1nc4",
+          "utterance_id": "q1nc4.g.move.27",
+          "speaker": "g",
+          "native_label": "instruct",
+          "label": "instruct",
+          "text": "you should really end up about four inches down from the the cross er you know in the same line like just beneath it in fact fo-- four inches down",
+          "start": 58.3367,
+          "end": 66.7738,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q1nc4g.236",
+              "text": "really",
+              "start": 58.5222,
+              "end": 58.7945
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q1nc4",
+          "utterance_id": "q1nc4.g.move.185",
+          "speaker": "g",
+          "native_label": "instruct",
+          "label": "instruct",
+          "text": "but not don't go down just go along don't go dow-- don't go down where it it really curves away there don't don't follow that",
+          "start": 325.743,
+          "end": 330.1824,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q1nc4g.1451",
+              "text": "really",
+              "start": 328.585,
+              "end": 328.8447
+            }
+          ]
+        }
+      ],
+      "conversation_count": 10,
+      "occurrence_fraction": 0.2909090909090909
+    },
+    {
+      "label": "explain",
+      "description": "States information the partner didn't ask for",
+      "occurrence_count": 15,
+      "utterance_count": 14,
+      "conversation_ids": [
+        "q1nc1",
+        "q1nc3",
+        "q1nc5",
+        "q2nc2",
+        "q3ec8",
+        "q4nc3",
+        "q5ec3",
+        "q6nc1",
+        "q6nc2",
+        "q7nc2",
+        "q8ec4",
+        "q8nc3"
+      ],
+      "examples": [
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q1nc1",
+          "utterance_id": "q1nc1.f.move.44",
+          "speaker": "f",
+          "native_label": "explain",
+          "label": "explain",
+          "text": "i you know i wouldn't have to really go down i could just i could just go you know down and to the right rather than go down and then turn right sort of thing",
+          "start": 95.8816,
+          "end": 101.4775,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q1nc1f.242",
+              "text": "really",
+              "start": 96.7296,
+              "end": 96.9596
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q1nc1",
+          "utterance_id": "q1nc1.f.move.264",
+          "speaker": "f",
+          "native_label": "explain",
+          "label": "explain",
+          "text": "i went over the mill the the picket fence er hasn't come into it right yet really",
+          "start": 438.5385,
+          "end": 441.6728,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q1nc1f.1236",
+              "text": "really",
+              "start": 441.4468,
+              "end": 441.6728
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q1nc1",
+          "utterance_id": "q1nc1.g.move.363",
+          "speaker": "g",
+          "native_label": "explain",
+          "label": "explain",
+          "text": "oh this is really hard",
+          "start": 619.2803,
+          "end": 619.8113,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q1nc1g.2281",
+              "text": "really",
+              "start": 619.5287,
+              "end": 619.6542
+            }
+          ]
+        }
+      ],
+      "conversation_count": 12,
+      "occurrence_fraction": 0.2727272727272727
+    },
+    {
+      "label": "reply_w",
+      "description": "Answer to an open question",
+      "occurrence_count": 9,
+      "utterance_count": 9,
+      "conversation_ids": [
+        "q1nc3",
+        "q4nc6",
+        "q5nc1",
+        "q7ec2",
+        "q7nc7",
+        "q8ec2",
+        "q8ec8"
+      ],
+      "examples": [
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q1nc3",
+          "utterance_id": "q1nc3.g.move.91",
+          "speaker": "g",
+          "native_label": "reply_w",
+          "label": "reply_w",
+          "text": "eh really just right in the middle of the two the fast flowing mine fast flowing river and the diamond mine",
+          "start": 117.9232,
+          "end": 122.9742,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q1nc3g.375",
+              "text": "really",
+              "start": 118.5448,
+              "end": 118.8323
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q4nc6",
+          "utterance_id": "q4nc6.g.move.156",
+          "speaker": "g",
+          "native_label": "reply_w",
+          "label": "reply_w",
+          "text": "go up just well y-- any way you want really",
+          "start": 224.431,
+          "end": 227.0208,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q4nc6g.1022",
+              "text": "really",
+              "start": 226.8064,
+              "end": 227.0208
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q5nc1",
+          "utterance_id": "q5nc1.g.move.177",
+          "speaker": "g",
+          "native_label": "reply_w",
+          "label": "reply_w",
+          "text": "ehm well you shouldn't be near the path really",
+          "start": 305.4282,
+          "end": 308.2674,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q5nc1g.865",
+              "text": "really",
+              "start": 307.9513,
+              "end": 308.2674
+            }
+          ]
+        }
+      ],
+      "conversation_count": 7,
+      "occurrence_fraction": 0.16363636363636364
+    },
+    {
+      "label": "clarify",
+      "description": "Answer that repeats or adds detail beyond what was asked",
+      "occurrence_count": 7,
+      "utterance_count": 7,
+      "conversation_ids": [
+        "q1nc3",
+        "q3nc2",
+        "q3nc8",
+        "q7ec6",
+        "q7ec8",
+        "q7nc4"
+      ],
+      "examples": [
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q1nc3",
+          "utterance_id": "q1nc3.g.move.272",
+          "speaker": "g",
+          "native_label": "clarify",
+          "label": "clarify",
+          "text": "just a very slight curve you know really just about vertically you're going down",
+          "start": 397.3199,
+          "end": 400.8413,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q1nc3g.1345",
+              "text": "really",
+              "start": 398.9692,
+              "end": 399.3626
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q3nc2",
+          "utterance_id": "q3nc2.g.move.64",
+          "speaker": "g",
+          "native_label": "clarify",
+          "label": "clarify",
+          "text": "it's not really towards the coast it's sort of what would it be northeastwards no it wouldn't be northeastwards if you were coming that way it would be northwestwards",
+          "start": 154.9302,
+          "end": 164.9435,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q3nc2g.588",
+              "text": "really",
+              "start": 155.1812,
+              "end": 155.4206
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q3nc8",
+          "utterance_id": "q3nc8.g.move.74",
+          "speaker": "g",
+          "native_label": "clarify",
+          "label": "clarify",
+          "text": "ehm not really you're underneath them",
+          "start": 135.2834,
+          "end": 137.0063,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q3nc8g.466",
+              "text": "really",
+              "start": 135.9691,
+              "end": 136.2184
+            }
+          ]
+        }
+      ],
+      "conversation_count": 6,
+      "occurrence_fraction": 0.12727272727272726
+    },
+    {
+      "label": "check",
+      "description": "Asks to confirm something the speaker thinks they already know",
+      "occurrence_count": 4,
+      "utterance_count": 4,
+      "conversation_ids": [
+        "q1nc7",
+        "q2ec8",
+        "q3ec1",
+        "q7nc2"
+      ],
+      "examples": [
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q1nc7",
+          "utterance_id": "q1nc7.f.move.303",
+          "speaker": "f",
+          "native_label": "check",
+          "label": "check",
+          "text": "so i'm like i'm really kind of doubling back on myself a bit",
+          "start": 394.3432,
+          "end": 396.4712,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q1nc7f.861",
+              "text": "really",
+              "start": 394.9406,
+              "end": 395.1256
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q2ec8",
+          "utterance_id": "q2ec8.f.move.153",
+          "speaker": "f",
+          "native_label": "check",
+          "label": "check",
+          "text": "i'm going i'm going away i'm really going back down towards the ruined monastery",
+          "start": 265.6658,
+          "end": 268.6074,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q2ec8f.362",
+              "text": "really",
+              "start": 266.5593,
+              "end": 266.8217
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q3ec1",
+          "utterance_id": "q3ec1.f.move.47",
+          "speaker": "f",
+          "native_label": "check",
+          "label": "check",
+          "text": "so i really shouldn't hit it then if i'm south of the diamond mine",
+          "start": 104.4227,
+          "end": 107.2725,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q3ec1f.185",
+              "text": "really",
+              "start": 105.0079,
+              "end": 105.2539
+            }
+          ]
+        }
+      ],
+      "conversation_count": 4,
+      "occurrence_fraction": 0.07272727272727272
+    },
+    {
+      "label": "query_yn",
+      "description": "Yes/no question",
+      "occurrence_count": 2,
+      "utterance_count": 2,
+      "conversation_ids": [
+        "q7ec6",
+        "q7ec8"
+      ],
+      "examples": [
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q7ec6",
+          "utterance_id": "q7ec6.g.move.113",
+          "speaker": "g",
+          "native_label": "query_yn",
+          "label": "query_yn",
+          "text": "how is the banana tree area really big it's a s--",
+          "start": 240.6915,
+          "end": 243.9994,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q7ec6g.782",
+              "text": "really",
+              "start": 242.0279,
+              "end": 242.2939
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q7ec8",
+          "utterance_id": "q7ec8.g.move.368",
+          "speaker": "g",
+          "native_label": "query_yn",
+          "label": "query_yn",
+          "text": "have you got vast meadow and attractive cliff really close",
+          "start": 672.2208,
+          "end": 674.8768,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q7ec8g.2341",
+              "text": "really",
+              "start": 674.2427,
+              "end": 674.5095
+            }
+          ]
+        }
+      ],
+      "conversation_count": 2,
+      "occurrence_fraction": 0.03636363636363636
+    },
+    {
+      "label": "acknowledge",
+      "description": "Shows the speaker heard and understood",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "conversation_ids": [
+        "q5nc4"
+      ],
+      "examples": [
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q5nc4",
+          "utterance_id": "q5nc4.g.move.62",
+          "speaker": "g",
+          "native_label": "acknowledge",
+          "label": "acknowledge",
+          "text": "really ehm",
+          "start": 98.0103,
+          "end": 99.995,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q5nc4g.320",
+              "text": "really",
+              "start": 98.0103,
+              "end": 98.3727
+            }
+          ]
+        }
+      ],
+      "conversation_count": 1,
+      "occurrence_fraction": 0.01818181818181818
+    },
+    {
+      "label": "align",
+      "description": "Checks that the partner is following or ready",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "conversation_ids": [
+        "q7nc2"
+      ],
+      "examples": [
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q7nc2",
+          "utterance_id": "q7nc2.f.move.321",
+          "speaker": "f",
+          "native_label": "align",
+          "label": "align",
+          "text": "see see the attractive cliffs and chestnut tree are sort of in a straight well not really a straight line but one under the other",
+          "start": 510.055,
+          "end": 514.9638,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q7nc2f.1254",
+              "text": "really",
+              "start": 513.2211,
+              "end": 513.4434
+            }
+          ]
+        }
+      ],
+      "conversation_count": 1,
+      "occurrence_fraction": 0.01818181818181818
+    }
+  ],
+  "conversations": [
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q1nc1",
+      "occurrence_count": 3,
+      "utterance_count": 3,
+      "label_count": 1,
+      "labels": {
+        "explain": 3
+      },
+      "utterances_by_label": {
+        "explain": 3
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q1nc2",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "instruct": 1
+      },
+      "utterances_by_label": {
+        "instruct": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q1nc3",
+      "occurrence_count": 3,
+      "utterance_count": 3,
+      "label_count": 3,
+      "labels": {
+        "clarify": 1,
+        "explain": 1,
+        "reply_w": 1
+      },
+      "utterances_by_label": {
+        "clarify": 1,
+        "explain": 1,
+        "reply_w": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q1nc4",
+      "occurrence_count": 2,
+      "utterance_count": 2,
+      "label_count": 1,
+      "labels": {
+        "instruct": 2
+      },
+      "utterances_by_label": {
+        "instruct": 2
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q1nc5",
+      "occurrence_count": 4,
+      "utterance_count": 4,
+      "label_count": 2,
+      "labels": {
+        "explain": 1,
+        "instruct": 3
+      },
+      "utterances_by_label": {
+        "explain": 1,
+        "instruct": 3
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q1nc7",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "check": 1
+      },
+      "utterances_by_label": {
+        "check": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q2ec8",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "check": 1
+      },
+      "utterances_by_label": {
+        "check": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q2nc2",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "explain": 1
+      },
+      "utterances_by_label": {
+        "explain": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q2nc3",
+      "occurrence_count": 2,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "instruct": 2
+      },
+      "utterances_by_label": {
+        "instruct": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q3ec1",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "check": 1
+      },
+      "utterances_by_label": {
+        "check": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q3ec8",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "explain": 1
+      },
+      "utterances_by_label": {
+        "explain": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q3nc2",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "clarify": 1
+      },
+      "utterances_by_label": {
+        "clarify": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q3nc8",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "clarify": 1
+      },
+      "utterances_by_label": {
+        "clarify": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q4ec3",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "instruct": 1
+      },
+      "utterances_by_label": {
+        "instruct": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q4ec5",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "instruct": 1
+      },
+      "utterances_by_label": {
+        "instruct": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q4nc3",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "explain": 1
+      },
+      "utterances_by_label": {
+        "explain": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q4nc6",
+      "occurrence_count": 3,
+      "utterance_count": 3,
+      "label_count": 2,
+      "labels": {
+        "instruct": 2,
+        "reply_w": 1
+      },
+      "utterances_by_label": {
+        "instruct": 2,
+        "reply_w": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q5ec3",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "explain": 1
+      },
+      "utterances_by_label": {
+        "explain": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q5nc1",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "reply_w": 1
+      },
+      "utterances_by_label": {
+        "reply_w": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q5nc4",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "acknowledge": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q6nc1",
+      "occurrence_count": 2,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "explain": 2
+      },
+      "utterances_by_label": {
+        "explain": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q6nc2",
+      "occurrence_count": 2,
+      "utterance_count": 2,
+      "label_count": 2,
+      "labels": {
+        "explain": 1,
+        "instruct": 1
+      },
+      "utterances_by_label": {
+        "explain": 1,
+        "instruct": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q7ec2",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "reply_w": 1
+      },
+      "utterances_by_label": {
+        "reply_w": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q7ec6",
+      "occurrence_count": 3,
+      "utterance_count": 3,
+      "label_count": 2,
+      "labels": {
+        "clarify": 2,
+        "query_yn": 1
+      },
+      "utterances_by_label": {
+        "clarify": 2,
+        "query_yn": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q7ec8",
+      "occurrence_count": 4,
+      "utterance_count": 3,
+      "label_count": 3,
+      "labels": {
+        "clarify": 1,
+        "instruct": 2,
+        "query_yn": 1
+      },
+      "utterances_by_label": {
+        "clarify": 1,
+        "instruct": 1,
+        "query_yn": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q7nc2",
+      "occurrence_count": 3,
+      "utterance_count": 3,
+      "label_count": 3,
+      "labels": {
+        "align": 1,
+        "check": 1,
+        "explain": 1
+      },
+      "utterances_by_label": {
+        "align": 1,
+        "check": 1,
+        "explain": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q7nc4",
+      "occurrence_count": 2,
+      "utterance_count": 2,
+      "label_count": 2,
+      "labels": {
+        "clarify": 1,
+        "instruct": 1
+      },
+      "utterances_by_label": {
+        "clarify": 1,
+        "instruct": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q7nc7",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "reply_w": 1
+      },
+      "utterances_by_label": {
+        "reply_w": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q8ec2",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "reply_w": 1
+      },
+      "utterances_by_label": {
+        "reply_w": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q8ec4",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "explain": 1
+      },
+      "utterances_by_label": {
+        "explain": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q8ec8",
+      "occurrence_count": 3,
+      "utterance_count": 3,
+      "label_count": 1,
+      "labels": {
+        "reply_w": 3
+      },
+      "utterances_by_label": {
+        "reply_w": 3
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q8nc3",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "explain": 1
+      },
+      "utterances_by_label": {
+        "explain": 1
+      }
+    }
+  ],
+  "interpretation": "Labels belong to containing utterances, not individual words. Multiple labels identify candidates for contextual review, not proof of pragmatic ambiguity. Common words can occur under many labels. Conversation counts across labels overlap."
+}

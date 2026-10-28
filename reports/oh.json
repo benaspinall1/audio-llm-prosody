@@ -1,0 +1,3253 @@
+{
+  "schema_version": 1,
+  "query": "oh",
+  "normalized_word": "oh",
+  "matching": {
+    "case_sensitive": false,
+    "normalization": "NFKC; curly apostrophe to ASCII",
+    "tokenization": "Unicode words with internal apostrophes/hyphens; no stemming or substring matches"
+  },
+  "scope": {
+    "conversations_scanned": 128,
+    "utterances_scanned": 27084,
+    "corpora_and_label_sets": [
+      {
+        "corpus": "hcrc",
+        "label_set": "hcrc-moves"
+      }
+    ],
+    "label_space": "native",
+    "excluded_labels": [],
+    "token_source_utterance_counts": {
+      "annotated_words": 27084
+    },
+    "label_mapping": null
+  },
+  "occurrence_count": 566,
+  "utterance_count": 551,
+  "conversation_count": 119,
+  "label_count": 13,
+  "multi_label_candidate": true,
+  "labels": [
+    {
+      "label": "acknowledge",
+      "description": "Shows the speaker heard and understood",
+      "occurrence_count": 264,
+      "utterance_count": 258,
+      "conversation_ids": [
+        "q1ec1",
+        "q1ec3",
+        "q1ec4",
+        "q1ec7",
+        "q1nc1",
+        "q1nc2",
+        "q1nc3",
+        "q1nc4",
+        "q1nc5",
+        "q1nc6",
+        "q1nc7",
+        "q1nc8",
+        "q2ec1",
+        "q2ec2",
+        "q2ec4",
+        "q2ec5",
+        "q2ec6",
+        "q2ec7",
+        "q2ec8",
+        "q2nc2",
+        "q2nc3",
+        "q2nc5",
+        "q2nc7",
+        "q2nc8",
+        "q3ec1",
+        "q3ec3",
+        "q3ec4",
+        "q3nc2",
+        "q3nc3",
+        "q3nc8",
+        "q4ec1",
+        "q4ec2",
+        "q4ec4",
+        "q4ec5",
+        "q4ec6",
+        "q4ec7",
+        "q4nc1",
+        "q4nc2",
+        "q4nc3",
+        "q4nc4",
+        "q4nc5",
+        "q4nc6",
+        "q4nc7",
+        "q4nc8",
+        "q5ec1",
+        "q5ec2",
+        "q5ec3",
+        "q5ec4",
+        "q5ec6",
+        "q5ec7",
+        "q5ec8",
+        "q5nc1",
+        "q5nc2",
+        "q5nc4",
+        "q5nc7",
+        "q6ec1",
+        "q6ec2",
+        "q6ec3",
+        "q6ec4",
+        "q6ec5",
+        "q6ec6",
+        "q6ec7",
+        "q6nc1",
+        "q6nc2",
+        "q6nc4",
+        "q6nc5",
+        "q6nc6",
+        "q6nc7",
+        "q6nc8",
+        "q7ec1",
+        "q7ec6",
+        "q7ec7",
+        "q7ec8",
+        "q7nc1",
+        "q7nc2",
+        "q7nc3",
+        "q7nc4",
+        "q7nc5",
+        "q7nc7",
+        "q8ec1",
+        "q8ec2",
+        "q8ec3",
+        "q8ec4",
+        "q8ec5",
+        "q8ec6",
+        "q8ec8",
+        "q8nc1",
+        "q8nc3",
+        "q8nc5",
+        "q8nc7",
+        "q8nc8"
+      ],
+      "examples": [
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q1ec1",
+          "utterance_id": "q1ec1.f.move.76",
+          "speaker": "f",
+          "native_label": "acknowledge",
+          "label": "acknowledge",
+          "text": "oh right okay",
+          "start": 256.4543,
+          "end": 257.2151,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q1ec1f.131",
+              "text": "oh",
+              "start": 256.4543,
+              "end": 256.6714
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q1ec3",
+          "utterance_id": "q1ec3.g.move.102",
+          "speaker": "g",
+          "native_label": "acknowledge",
+          "label": "acknowledge",
+          "text": "oh that's fair enough",
+          "start": 201.2739,
+          "end": 201.9039,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q1ec3g.620",
+              "text": "oh",
+              "start": 201.2739,
+              "end": 201.4335
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q1ec3",
+          "utterance_id": "q1ec3.g.move.148",
+          "speaker": "g",
+          "native_label": "acknowledge",
+          "label": "acknowledge",
+          "text": "oh you're at the walled city",
+          "start": 264.2851,
+          "end": 265.3007,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q1ec3g.847",
+              "text": "oh",
+              "start": 264.2851,
+              "end": 264.4131
+            }
+          ]
+        }
+      ],
+      "conversation_count": 91,
+      "occurrence_fraction": 0.4664310954063604
+    },
+    {
+      "label": "explain",
+      "description": "States information the partner didn't ask for",
+      "occurrence_count": 81,
+      "utterance_count": 80,
+      "conversation_ids": [
+        "q1ec3",
+        "q1nc1",
+        "q1nc3",
+        "q1nc4",
+        "q1nc7",
+        "q2ec1",
+        "q2ec2",
+        "q2ec3",
+        "q2ec5",
+        "q2ec6",
+        "q2ec8",
+        "q2nc2",
+        "q2nc4",
+        "q2nc8",
+        "q3ec1",
+        "q3ec3",
+        "q3nc4",
+        "q3nc5",
+        "q3nc7",
+        "q4ec1",
+        "q4ec3",
+        "q4ec5",
+        "q4nc2",
+        "q4nc3",
+        "q4nc4",
+        "q4nc5",
+        "q4nc6",
+        "q4nc7",
+        "q4nc8",
+        "q5ec2",
+        "q5ec5",
+        "q5ec6",
+        "q5ec8",
+        "q5nc1",
+        "q5nc4",
+        "q5nc5",
+        "q6ec2",
+        "q6ec8",
+        "q6nc1",
+        "q6nc2",
+        "q7ec1",
+        "q7ec6",
+        "q7nc1",
+        "q7nc2",
+        "q7nc4",
+        "q7nc7",
+        "q8ec2",
+        "q8ec3",
+        "q8ec4",
+        "q8ec6",
+        "q8ec8",
+        "q8nc4",
+        "q8nc5",
+        "q8nc6"
+      ],
+      "examples": [
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q1ec3",
+          "utterance_id": "q1ec3.f.move.12",
+          "speaker": "f",
+          "native_label": "explain",
+          "label": "explain",
+          "text": "oh hang on i don't have a graveyard",
+          "start": 28.8257,
+          "end": 30.5648,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q1ec3f.38",
+              "text": "oh",
+              "start": 28.8257,
+              "end": 28.999
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q1ec3",
+          "utterance_id": "q1ec3.g.move.163",
+          "speaker": "g",
+          "native_label": "explain",
+          "label": "explain",
+          "text": "oh well i don't have this on my map",
+          "start": 284.8387,
+          "end": 287.7608,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q1ec3g.895",
+              "text": "oh",
+              "start": 284.8387,
+              "end": 285.3007
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q1nc1",
+          "utterance_id": "q1nc1.g.move.363",
+          "speaker": "g",
+          "native_label": "explain",
+          "label": "explain",
+          "text": "oh this is really hard",
+          "start": 619.2803,
+          "end": 619.8113,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q1nc1g.2278",
+              "text": "oh",
+              "start": 619.2803,
+              "end": 619.4183
+            }
+          ]
+        }
+      ],
+      "conversation_count": 54,
+      "occurrence_fraction": 0.1431095406360424
+    },
+    {
+      "label": "check",
+      "description": "Asks to confirm something the speaker thinks they already know",
+      "occurrence_count": 46,
+      "utterance_count": 45,
+      "conversation_ids": [
+        "q1ec7",
+        "q1nc2",
+        "q1nc3",
+        "q1nc7",
+        "q2nc8",
+        "q3ec5",
+        "q3ec8",
+        "q4ec3",
+        "q4ec5",
+        "q4nc1",
+        "q4nc3",
+        "q4nc4",
+        "q4nc6",
+        "q4nc7",
+        "q5ec1",
+        "q5ec3",
+        "q5ec8",
+        "q5nc4",
+        "q6ec2",
+        "q6ec8",
+        "q6nc2",
+        "q6nc7",
+        "q7ec8",
+        "q7nc1",
+        "q7nc2",
+        "q7nc4",
+        "q7nc6",
+        "q7nc7",
+        "q8ec3",
+        "q8ec4",
+        "q8nc5"
+      ],
+      "examples": [
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q1ec7",
+          "utterance_id": "q1ec7.f.move.80",
+          "speaker": "f",
+          "native_label": "check",
+          "label": "check",
+          "text": "oh so i go b-- so i go below the forest then",
+          "start": 145.1977,
+          "end": 146.9302,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q1ec7f.254",
+              "text": "oh",
+              "start": 145.1977,
+              "end": 145.3689
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q1nc2",
+          "utterance_id": "q1nc2.f.move.89",
+          "speaker": "f",
+          "native_label": "check",
+          "label": "check",
+          "text": "oh just above that",
+          "start": 212.8032,
+          "end": 213.9403,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q1nc2f.286",
+              "text": "oh",
+              "start": 212.8032,
+              "end": 212.9544
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q1nc2",
+          "utterance_id": "q1nc2.f.move.360",
+          "speaker": "f",
+          "native_label": "check",
+          "label": "check",
+          "text": "oh it's nearly like a circle circling right round",
+          "start": 814.1888,
+          "end": 817.8488,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q1nc2f.1493",
+              "text": "oh",
+              "start": 814.1888,
+              "end": 814.4386
+            }
+          ]
+        }
+      ],
+      "conversation_count": 31,
+      "occurrence_fraction": 0.0812720848056537
+    },
+    {
+      "label": "instruct",
+      "description": "Tells the partner to do something, like draw part of the route",
+      "occurrence_count": 38,
+      "utterance_count": 37,
+      "conversation_ids": [
+        "q2ec1",
+        "q2ec8",
+        "q3ec6",
+        "q3nc2",
+        "q4nc1",
+        "q4nc3",
+        "q4nc4",
+        "q4nc5",
+        "q4nc6",
+        "q4nc7",
+        "q5ec7",
+        "q5nc4",
+        "q5nc6",
+        "q5nc8",
+        "q6ec6",
+        "q7ec2",
+        "q7ec8",
+        "q7nc3",
+        "q7nc4",
+        "q8ec2",
+        "q8ec8",
+        "q8nc4",
+        "q8nc5",
+        "q8nc7"
+      ],
+      "examples": [
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q2ec1",
+          "utterance_id": "q2ec1.g.move.42",
+          "speaker": "g",
+          "native_label": "instruct",
+          "label": "instruct",
+          "text": "then you go left follow y-- up to oh heck go round where where the river goes",
+          "start": 64.173,
+          "end": 73.8997,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q2ec1g.201",
+              "text": "oh",
+              "start": 68.8232,
+              "end": 69.0626
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q2ec8",
+          "utterance_id": "q2ec8.g.move.50",
+          "speaker": "g",
+          "native_label": "instruct",
+          "label": "instruct",
+          "text": "you want come across diagonally from the top left-hand corner the farmer's gate or bro-- broken gate whatever ehm to maybe two inches above the meadow in a slight di-- er just a very slight diagonal ehm oh to the right-hand side",
+          "start": 73.7853,
+          "end": 90.7429,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q2ec8g.332",
+              "text": "oh",
+              "start": 89.2544,
+              "end": 89.455
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q3ec6",
+          "utterance_id": "q3ec6.g.move.19",
+          "speaker": "g",
+          "native_label": "instruct",
+          "label": "instruct",
+          "text": "and so what you do is you come south immediately south at the edge of the footbridge oh for about for about an inch so that you're about an inch above the starting cross not actually above it you know but eh along and above it",
+          "start": 43.7622,
+          "end": 60.168,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q3ec6g.176",
+              "text": "oh",
+              "start": 48.8241,
+              "end": 49.081
+            }
+          ]
+        }
+      ],
+      "conversation_count": 24,
+      "occurrence_fraction": 0.06713780918727916
+    },
+    {
+      "label": "reply_y",
+      "description": "Yes-type answer",
+      "occurrence_count": 31,
+      "utterance_count": 31,
+      "conversation_ids": [
+        "q1nc3",
+        "q1nc4",
+        "q1nc7",
+        "q2ec3",
+        "q2ec4",
+        "q2ec6",
+        "q2ec7",
+        "q2ec8",
+        "q2nc1",
+        "q2nc2",
+        "q2nc5",
+        "q3ec3",
+        "q3ec4",
+        "q3nc2",
+        "q3nc8",
+        "q4ec2",
+        "q4nc3",
+        "q4nc4",
+        "q4nc7",
+        "q5ec2",
+        "q5ec4",
+        "q5ec6",
+        "q5nc1",
+        "q5nc8",
+        "q6ec1",
+        "q6ec4",
+        "q6ec5",
+        "q6nc4",
+        "q6nc5",
+        "q7ec2"
+      ],
+      "examples": [
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q1nc3",
+          "utterance_id": "q1nc3.g.move.160",
+          "speaker": "g",
+          "native_label": "reply_y",
+          "label": "reply_y",
+          "text": "oh uh-huh i've got an apache camp",
+          "start": 203.445,
+          "end": 205.567,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q1nc3g.701",
+              "text": "oh",
+              "start": 203.445,
+              "end": 203.5981
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q1nc4",
+          "utterance_id": "q1nc4.f.move.111",
+          "speaker": "f",
+          "native_label": "reply_y",
+          "label": "reply_y",
+          "text": "oh yeah uh-huh",
+          "start": 208.6123,
+          "end": 209.288,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q1nc4f.301",
+              "text": "oh",
+              "start": 208.6123,
+              "end": 208.8143
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q1nc7",
+          "utterance_id": "q1nc7.f.move.136",
+          "speaker": "f",
+          "native_label": "reply_y",
+          "label": "reply_y",
+          "text": "oh yes",
+          "start": 175.7444,
+          "end": 176.2747,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q1nc7f.405",
+              "text": "oh",
+              "start": 175.7444,
+              "end": 175.8531
+            }
+          ]
+        }
+      ],
+      "conversation_count": 30,
+      "occurrence_fraction": 0.054770318021201414
+    },
+    {
+      "label": "ready",
+      "description": "Marks the speaker as ready to start a new exchange",
+      "occurrence_count": 20,
+      "utterance_count": 19,
+      "conversation_ids": [
+        "q1nc1",
+        "q1nc2",
+        "q2nc8",
+        "q4nc2",
+        "q4nc4",
+        "q5nc5",
+        "q6ec2",
+        "q6ec4",
+        "q6nc2",
+        "q7nc1",
+        "q7nc4",
+        "q8ec4",
+        "q8ec7",
+        "q8ec8",
+        "q8nc5",
+        "q8nc6"
+      ],
+      "examples": [
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q1nc1",
+          "utterance_id": "q1nc1.g.move.252",
+          "speaker": "g",
+          "native_label": "ready",
+          "label": "ready",
+          "text": "oh right",
+          "start": 428.4242,
+          "end": 428.6935,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q1nc1g.1473",
+              "text": "oh",
+              "start": 428.4242,
+              "end": 428.5688
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q1nc1",
+          "utterance_id": "q1nc1.g.move.300",
+          "speaker": "g",
+          "native_label": "ready",
+          "label": "ready",
+          "text": "'til oh right so",
+          "start": 501.4877,
+          "end": 502.9257,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q1nc1g.1744",
+              "text": "oh",
+              "start": 502.3837,
+              "end": 502.5215
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q1nc2",
+          "utterance_id": "q1nc2.g.move.296",
+          "speaker": "g",
+          "native_label": "ready",
+          "label": "ready",
+          "text": "oh right okay well",
+          "start": 686.2946,
+          "end": 687.5206,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q1nc2g.1867",
+              "text": "oh",
+              "start": 686.2946,
+              "end": 686.5005
+            }
+          ]
+        }
+      ],
+      "conversation_count": 16,
+      "occurrence_fraction": 0.0353356890459364
+    },
+    {
+      "label": "reply_n",
+      "description": "No-type answer",
+      "occurrence_count": 18,
+      "utterance_count": 17,
+      "conversation_ids": [
+        "q1nc1",
+        "q1nc2",
+        "q2ec2",
+        "q2ec3",
+        "q2ec5",
+        "q2ec8",
+        "q3nc3",
+        "q3nc8",
+        "q4nc3",
+        "q4nc7",
+        "q5nc8",
+        "q6ec2",
+        "q6nc2",
+        "q7nc2",
+        "q7nc7",
+        "q8nc8"
+      ],
+      "examples": [
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q1nc1",
+          "utterance_id": "q1nc1.g.move.353",
+          "speaker": "g",
+          "native_label": "reply_n",
+          "label": "reply_n",
+          "text": "no oh",
+          "start": 596.4844,
+          "end": 598.7633,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q1nc1g.2191",
+              "text": "oh",
+              "start": 598.5888,
+              "end": 598.7633
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q1nc2",
+          "utterance_id": "q1nc2.f.move.145",
+          "speaker": "f",
+          "native_label": "reply_n",
+          "label": "reply_n",
+          "text": "oh uh-huh no",
+          "start": 337.4975,
+          "end": 340.0799,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q1nc2f.505",
+              "text": "oh",
+              "start": 337.4975,
+              "end": 337.6325
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q2ec2",
+          "utterance_id": "q2ec2.f.move.86",
+          "speaker": "f",
+          "native_label": "reply_n",
+          "label": "reply_n",
+          "text": "oh no",
+          "start": 174.8049,
+          "end": 175.0997,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q2ec2f.334",
+              "text": "oh",
+              "start": 174.8049,
+              "end": 174.8839
+            }
+          ]
+        }
+      ],
+      "conversation_count": 16,
+      "occurrence_fraction": 0.03180212014134275
+    },
+    {
+      "label": "reply_w",
+      "description": "Answer to an open question",
+      "occurrence_count": 16,
+      "utterance_count": 16,
+      "conversation_ids": [
+        "q1ec6",
+        "q1nc1",
+        "q1nc7",
+        "q1nc8",
+        "q2ec1",
+        "q4nc4",
+        "q6ec2",
+        "q6ec5",
+        "q6nc2",
+        "q7ec2",
+        "q7nc2",
+        "q7nc3",
+        "q8ec2",
+        "q8nc2"
+      ],
+      "examples": [
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q1ec6",
+          "utterance_id": "q1ec6.g.move.25",
+          "speaker": "g",
+          "native_label": "reply_w",
+          "label": "reply_w",
+          "text": "oh you go up past the pine pine's on your right",
+          "start": 37.8063,
+          "end": 40.5048,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q1ec6g.106",
+              "text": "oh",
+              "start": 37.8063,
+              "end": 38.027
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q1nc1",
+          "utterance_id": "q1nc1.g.move.539",
+          "speaker": "g",
+          "native_label": "reply_w",
+          "label": "reply_w",
+          "text": "oh east sorry",
+          "start": 864.7594,
+          "end": 865.6676,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q1nc1g.3159",
+              "text": "oh",
+              "start": 864.7594,
+              "end": 864.927
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q1nc1",
+          "utterance_id": "q1nc1.g.move.581",
+          "speaker": "g",
+          "native_label": "reply_w",
+          "label": "reply_w",
+          "text": "eh oh about an inch up from the monu-- just just curve sort of curve round a circle sort of",
+          "start": 914.3472,
+          "end": 918.2676,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q1nc1g.3402",
+              "text": "oh",
+              "start": 914.8192,
+              "end": 914.9472
+            }
+          ]
+        }
+      ],
+      "conversation_count": 14,
+      "occurrence_fraction": 0.028268551236749116
+    },
+    {
+      "label": "uncodable",
+      "description": "Couldn't be classified",
+      "occurrence_count": 16,
+      "utterance_count": 14,
+      "conversation_ids": [
+        "q1nc2",
+        "q2nc3",
+        "q3ec2",
+        "q3ec7",
+        "q3nc1",
+        "q4nc5",
+        "q5ec7",
+        "q5ec8",
+        "q5nc4",
+        "q6nc3",
+        "q8ec4",
+        "q8nc7"
+      ],
+      "examples": [
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q1nc2",
+          "utterance_id": "q1nc2.g.move.252",
+          "speaker": "g",
+          "native_label": "uncodable",
+          "label": "uncodable",
+          "text": "oh",
+          "start": 563.3249,
+          "end": 563.6345,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q1nc2g.1558",
+              "text": "oh",
+              "start": 563.3249,
+              "end": 563.6345
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q2nc3",
+          "utterance_id": "q2nc3.g.move.271",
+          "speaker": "g",
+          "native_label": "uncodable",
+          "label": "uncodable",
+          "text": "oh sorry",
+          "start": 518.2986,
+          "end": 518.8155,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q2nc3g.2083",
+              "text": "oh",
+              "start": 518.2986,
+              "end": 518.4299
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q3ec2",
+          "utterance_id": "q3ec2.g.move.37.2",
+          "speaker": "g",
+          "native_label": "uncodable",
+          "label": "uncodable",
+          "text": "oh",
+          "start": 190.315,
+          "end": 190.6979,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q3ec2g.304",
+              "text": "oh",
+              "start": 190.315,
+              "end": 190.6979
+            }
+          ]
+        }
+      ],
+      "conversation_count": 12,
+      "occurrence_fraction": 0.028268551236749116
+    },
+    {
+      "label": "query_yn",
+      "description": "Yes/no question",
+      "occurrence_count": 13,
+      "utterance_count": 13,
+      "conversation_ids": [
+        "q1nc1",
+        "q1nc2",
+        "q4ec3",
+        "q4ec5",
+        "q4nc2",
+        "q5ec4",
+        "q5nc3",
+        "q6nc4",
+        "q7ec5",
+        "q7nc2",
+        "q7nc4",
+        "q8ec1"
+      ],
+      "examples": [
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q1nc1",
+          "utterance_id": "q1nc1.g.move.464",
+          "speaker": "g",
+          "native_label": "query_yn",
+          "label": "query_yn",
+          "text": "oh sorry have you been going right up the other side",
+          "start": 762.2998,
+          "end": 764.2899,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q1nc1g.2756",
+              "text": "oh",
+              "start": 762.2998,
+              "end": 762.4859
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q1nc2",
+          "utterance_id": "q1nc2.g.move.286",
+          "speaker": "g",
+          "native_label": "query_yn",
+          "label": "query_yn",
+          "text": "oh is th-- is there a white mountain there",
+          "start": 678.1434,
+          "end": 679.4414,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q1nc2g.1835",
+              "text": "oh",
+              "start": 678.1434,
+              "end": 678.2014
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q4ec3",
+          "utterance_id": "q4ec3.g.move.124",
+          "speaker": "g",
+          "native_label": "query_yn",
+          "label": "query_yn",
+          "text": "oh do you not have another one to your right of the concealed hideout",
+          "start": 265.4762,
+          "end": 269.3851,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q4ec3g.845",
+              "text": "oh",
+              "start": 265.4762,
+              "end": 265.6981
+            }
+          ]
+        }
+      ],
+      "conversation_count": 12,
+      "occurrence_fraction": 0.022968197879858657
+    },
+    {
+      "label": "query_w",
+      "description": "Open question (where, what, etc.)",
+      "occurrence_count": 10,
+      "utterance_count": 9,
+      "conversation_ids": [
+        "q3nc2",
+        "q4nc3",
+        "q4nc4",
+        "q4nc6",
+        "q6ec1",
+        "q6ec3",
+        "q7nc5",
+        "q8ec1"
+      ],
+      "examples": [
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q3nc2",
+          "utterance_id": "q3nc2.f.move.27",
+          "speaker": "f",
+          "native_label": "query_w",
+          "label": "query_w",
+          "text": "if i oh when i'm by crane bay",
+          "start": 83.9129,
+          "end": 85.6599,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q3nc2f.104",
+              "text": "oh",
+              "start": 84.0775,
+              "end": 84.1972
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q4nc3",
+          "utterance_id": "q4nc3.g.move.495",
+          "speaker": "g",
+          "native_label": "query_w",
+          "label": "query_w",
+          "text": "where are you oh oh what l-- what side of the pebbled shore are you",
+          "start": 755.885,
+          "end": 760.5925,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q4nc3g.2383",
+              "text": "oh",
+              "start": 756.8675,
+              "end": 757.4774
+            },
+            {
+              "word_id": "q4nc3g.2386",
+              "text": "oh",
+              "start": 757.7201,
+              "end": 758.1606
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q4nc4",
+          "utterance_id": "q4nc4.g.move.367",
+          "speaker": "g",
+          "native_label": "query_w",
+          "label": "query_w",
+          "text": "you're at the bottom of \"x\" oh right are you up a bit",
+          "start": 489.4977,
+          "end": 491.9813,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q4nc4g.2246",
+              "text": "oh",
+              "start": 491.2212,
+              "end": 491.3479
+            }
+          ]
+        }
+      ],
+      "conversation_count": 8,
+      "occurrence_fraction": 0.0176678445229682
+    },
+    {
+      "label": "clarify",
+      "description": "Answer that repeats or adds detail beyond what was asked",
+      "occurrence_count": 7,
+      "utterance_count": 6,
+      "conversation_ids": [
+        "q1nc4",
+        "q2ec2",
+        "q2nc2",
+        "q3nc8",
+        "q4nc5",
+        "q6ec4"
+      ],
+      "examples": [
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q1nc4",
+          "utterance_id": "q1nc4.g.move.121",
+          "speaker": "g",
+          "native_label": "clarify",
+          "label": "clarify",
+          "text": "oh two or three inches down from the pine forest",
+          "start": 219.1138,
+          "end": 220.8854,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q1nc4g.899",
+              "text": "oh",
+              "start": 219.1138,
+              "end": 219.2751
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q2ec2",
+          "utterance_id": "q2ec2.g.move.119",
+          "speaker": "g",
+          "native_label": "clarify",
+          "label": "clarify",
+          "text": "oh oh it's on the right-hand side of my great viewpoint",
+          "start": 231.758,
+          "end": 234.0019,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q2ec2g.852",
+              "text": "oh",
+              "start": 231.758,
+              "end": 231.9092
+            },
+            {
+              "word_id": "q2ec2g.854",
+              "text": "oh",
+              "start": 231.9092,
+              "end": 232.0023
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q2nc2",
+          "utterance_id": "q2nc2.g.move.98",
+          "speaker": "g",
+          "native_label": "clarify",
+          "label": "clarify",
+          "text": "oh we're coming up you're coming up on the right-hand side",
+          "start": 192.9315,
+          "end": 195.2832,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q2nc2g.589",
+              "text": "oh",
+              "start": 192.9315,
+              "end": 193.0221
+            }
+          ]
+        }
+      ],
+      "conversation_count": 6,
+      "occurrence_fraction": 0.012367491166077738
+    },
+    {
+      "label": "align",
+      "description": "Checks that the partner is following or ready",
+      "occurrence_count": 6,
+      "utterance_count": 6,
+      "conversation_ids": [
+        "q1nc1",
+        "q2nc4",
+        "q3nc7",
+        "q5ec8",
+        "q7nc6",
+        "q8ec2"
+      ],
+      "examples": [
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q1nc1",
+          "utterance_id": "q1nc1.g.move.628",
+          "speaker": "g",
+          "native_label": "align",
+          "label": "align",
+          "text": "are you sure right that you've went up oh right and you've we-- you've gone up towards east lake and then turned then went to your right just followed the curve round east lake t--",
+          "start": 992.9528,
+          "end": 998.4619,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q1nc1g.3634",
+              "text": "oh",
+              "start": 994.411,
+              "end": 994.5629
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q2nc4",
+          "utterance_id": "q2nc4.g.move.149",
+          "speaker": "g",
+          "native_label": "align",
+          "label": "align",
+          "text": "oh where you are at the moment",
+          "start": 268.735,
+          "end": 269.8187,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q2nc4g.782",
+              "text": "oh",
+              "start": 268.735,
+              "end": 268.8421
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q3nc7",
+          "utterance_id": "q3nc7.g.move.60",
+          "speaker": "g",
+          "native_label": "align",
+          "label": "align",
+          "text": "oh so you're five inches below the gold mine",
+          "start": 134.6798,
+          "end": 137.8324,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q3nc7g.439",
+              "text": "oh",
+              "start": 134.6798,
+              "end": 134.9401
+            }
+          ]
+        }
+      ],
+      "conversation_count": 6,
+      "occurrence_fraction": 0.01060070671378092
+    }
+  ],
+  "conversations": [
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q1ec1",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "acknowledge": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q1ec3",
+      "occurrence_count": 4,
+      "utterance_count": 4,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 2,
+        "explain": 2
+      },
+      "utterances_by_label": {
+        "acknowledge": 2,
+        "explain": 2
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q1ec4",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "acknowledge": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q1ec6",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "reply_w": 1
+      },
+      "utterances_by_label": {
+        "reply_w": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q1ec7",
+      "occurrence_count": 3,
+      "utterance_count": 3,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 2,
+        "check": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 2,
+        "check": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q1nc1",
+      "occurrence_count": 11,
+      "utterance_count": 11,
+      "label_count": 7,
+      "labels": {
+        "acknowledge": 2,
+        "align": 1,
+        "explain": 2,
+        "query_yn": 1,
+        "ready": 2,
+        "reply_n": 1,
+        "reply_w": 2
+      },
+      "utterances_by_label": {
+        "acknowledge": 2,
+        "align": 1,
+        "explain": 2,
+        "query_yn": 1,
+        "ready": 2,
+        "reply_n": 1,
+        "reply_w": 2
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q1nc2",
+      "occurrence_count": 18,
+      "utterance_count": 18,
+      "label_count": 6,
+      "labels": {
+        "acknowledge": 12,
+        "check": 2,
+        "query_yn": 1,
+        "ready": 1,
+        "reply_n": 1,
+        "uncodable": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 12,
+        "check": 2,
+        "query_yn": 1,
+        "ready": 1,
+        "reply_n": 1,
+        "uncodable": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q1nc3",
+      "occurrence_count": 5,
+      "utterance_count": 5,
+      "label_count": 4,
+      "labels": {
+        "acknowledge": 1,
+        "check": 1,
+        "explain": 2,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 1,
+        "check": 1,
+        "explain": 2,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q1nc4",
+      "occurrence_count": 4,
+      "utterance_count": 4,
+      "label_count": 4,
+      "labels": {
+        "acknowledge": 1,
+        "clarify": 1,
+        "explain": 1,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 1,
+        "clarify": 1,
+        "explain": 1,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q1nc5",
+      "occurrence_count": 2,
+      "utterance_count": 2,
+      "label_count": 1,
+      "labels": {
+        "acknowledge": 2
+      },
+      "utterances_by_label": {
+        "acknowledge": 2
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q1nc6",
+      "occurrence_count": 2,
+      "utterance_count": 2,
+      "label_count": 1,
+      "labels": {
+        "acknowledge": 2
+      },
+      "utterances_by_label": {
+        "acknowledge": 2
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q1nc7",
+      "occurrence_count": 7,
+      "utterance_count": 7,
+      "label_count": 5,
+      "labels": {
+        "acknowledge": 2,
+        "check": 1,
+        "explain": 1,
+        "reply_w": 2,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 2,
+        "check": 1,
+        "explain": 1,
+        "reply_w": 2,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q1nc8",
+      "occurrence_count": 2,
+      "utterance_count": 2,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 1,
+        "reply_w": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 1,
+        "reply_w": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q2ec1",
+      "occurrence_count": 7,
+      "utterance_count": 7,
+      "label_count": 4,
+      "labels": {
+        "acknowledge": 4,
+        "explain": 1,
+        "instruct": 1,
+        "reply_w": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 4,
+        "explain": 1,
+        "instruct": 1,
+        "reply_w": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q2ec2",
+      "occurrence_count": 6,
+      "utterance_count": 5,
+      "label_count": 4,
+      "labels": {
+        "acknowledge": 2,
+        "clarify": 2,
+        "explain": 1,
+        "reply_n": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 2,
+        "clarify": 1,
+        "explain": 1,
+        "reply_n": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q2ec3",
+      "occurrence_count": 3,
+      "utterance_count": 3,
+      "label_count": 3,
+      "labels": {
+        "explain": 1,
+        "reply_n": 1,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "explain": 1,
+        "reply_n": 1,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q2ec4",
+      "occurrence_count": 4,
+      "utterance_count": 4,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 3,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 3,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q2ec5",
+      "occurrence_count": 5,
+      "utterance_count": 5,
+      "label_count": 3,
+      "labels": {
+        "acknowledge": 3,
+        "explain": 1,
+        "reply_n": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 3,
+        "explain": 1,
+        "reply_n": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q2ec6",
+      "occurrence_count": 5,
+      "utterance_count": 5,
+      "label_count": 3,
+      "labels": {
+        "acknowledge": 2,
+        "explain": 2,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 2,
+        "explain": 2,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q2ec7",
+      "occurrence_count": 2,
+      "utterance_count": 2,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 1,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 1,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q2ec8",
+      "occurrence_count": 7,
+      "utterance_count": 7,
+      "label_count": 5,
+      "labels": {
+        "acknowledge": 3,
+        "explain": 1,
+        "instruct": 1,
+        "reply_n": 1,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 3,
+        "explain": 1,
+        "instruct": 1,
+        "reply_n": 1,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q2nc1",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q2nc2",
+      "occurrence_count": 5,
+      "utterance_count": 5,
+      "label_count": 4,
+      "labels": {
+        "acknowledge": 2,
+        "clarify": 1,
+        "explain": 1,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 2,
+        "clarify": 1,
+        "explain": 1,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q2nc3",
+      "occurrence_count": 2,
+      "utterance_count": 2,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 1,
+        "uncodable": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 1,
+        "uncodable": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q2nc4",
+      "occurrence_count": 2,
+      "utterance_count": 2,
+      "label_count": 2,
+      "labels": {
+        "align": 1,
+        "explain": 1
+      },
+      "utterances_by_label": {
+        "align": 1,
+        "explain": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q2nc5",
+      "occurrence_count": 4,
+      "utterance_count": 4,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 3,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 3,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q2nc7",
+      "occurrence_count": 4,
+      "utterance_count": 4,
+      "label_count": 1,
+      "labels": {
+        "acknowledge": 4
+      },
+      "utterances_by_label": {
+        "acknowledge": 4
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q2nc8",
+      "occurrence_count": 4,
+      "utterance_count": 4,
+      "label_count": 4,
+      "labels": {
+        "acknowledge": 1,
+        "check": 1,
+        "explain": 1,
+        "ready": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 1,
+        "check": 1,
+        "explain": 1,
+        "ready": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q3ec1",
+      "occurrence_count": 2,
+      "utterance_count": 2,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 1,
+        "explain": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 1,
+        "explain": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q3ec2",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "uncodable": 1
+      },
+      "utterances_by_label": {
+        "uncodable": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q3ec3",
+      "occurrence_count": 4,
+      "utterance_count": 4,
+      "label_count": 3,
+      "labels": {
+        "acknowledge": 2,
+        "explain": 1,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 2,
+        "explain": 1,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q3ec4",
+      "occurrence_count": 2,
+      "utterance_count": 2,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 1,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 1,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q3ec5",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "check": 1
+      },
+      "utterances_by_label": {
+        "check": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q3ec6",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "instruct": 1
+      },
+      "utterances_by_label": {
+        "instruct": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q3ec7",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "uncodable": 1
+      },
+      "utterances_by_label": {
+        "uncodable": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q3ec8",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "check": 1
+      },
+      "utterances_by_label": {
+        "check": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q3nc1",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "uncodable": 1
+      },
+      "utterances_by_label": {
+        "uncodable": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q3nc2",
+      "occurrence_count": 5,
+      "utterance_count": 5,
+      "label_count": 4,
+      "labels": {
+        "acknowledge": 2,
+        "instruct": 1,
+        "query_w": 1,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 2,
+        "instruct": 1,
+        "query_w": 1,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q3nc3",
+      "occurrence_count": 2,
+      "utterance_count": 2,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 1,
+        "reply_n": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 1,
+        "reply_n": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q3nc4",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "explain": 1
+      },
+      "utterances_by_label": {
+        "explain": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q3nc5",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "explain": 1
+      },
+      "utterances_by_label": {
+        "explain": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q3nc7",
+      "occurrence_count": 2,
+      "utterance_count": 2,
+      "label_count": 2,
+      "labels": {
+        "align": 1,
+        "explain": 1
+      },
+      "utterances_by_label": {
+        "align": 1,
+        "explain": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q3nc8",
+      "occurrence_count": 6,
+      "utterance_count": 5,
+      "label_count": 4,
+      "labels": {
+        "acknowledge": 2,
+        "clarify": 1,
+        "reply_n": 2,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 2,
+        "clarify": 1,
+        "reply_n": 1,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q4ec1",
+      "occurrence_count": 3,
+      "utterance_count": 3,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 2,
+        "explain": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 2,
+        "explain": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q4ec2",
+      "occurrence_count": 3,
+      "utterance_count": 3,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 2,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 2,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q4ec3",
+      "occurrence_count": 3,
+      "utterance_count": 3,
+      "label_count": 3,
+      "labels": {
+        "check": 1,
+        "explain": 1,
+        "query_yn": 1
+      },
+      "utterances_by_label": {
+        "check": 1,
+        "explain": 1,
+        "query_yn": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q4ec4",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "acknowledge": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q4ec5",
+      "occurrence_count": 4,
+      "utterance_count": 4,
+      "label_count": 4,
+      "labels": {
+        "acknowledge": 1,
+        "check": 1,
+        "explain": 1,
+        "query_yn": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 1,
+        "check": 1,
+        "explain": 1,
+        "query_yn": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q4ec6",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "acknowledge": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q4ec7",
+      "occurrence_count": 4,
+      "utterance_count": 4,
+      "label_count": 1,
+      "labels": {
+        "acknowledge": 4
+      },
+      "utterances_by_label": {
+        "acknowledge": 4
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q4nc1",
+      "occurrence_count": 5,
+      "utterance_count": 4,
+      "label_count": 3,
+      "labels": {
+        "acknowledge": 3,
+        "check": 1,
+        "instruct": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 2,
+        "check": 1,
+        "instruct": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q4nc2",
+      "occurrence_count": 11,
+      "utterance_count": 10,
+      "label_count": 4,
+      "labels": {
+        "acknowledge": 8,
+        "explain": 1,
+        "query_yn": 1,
+        "ready": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 7,
+        "explain": 1,
+        "query_yn": 1,
+        "ready": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q4nc3",
+      "occurrence_count": 35,
+      "utterance_count": 33,
+      "label_count": 7,
+      "labels": {
+        "acknowledge": 16,
+        "check": 8,
+        "explain": 5,
+        "instruct": 2,
+        "query_w": 2,
+        "reply_n": 1,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 15,
+        "check": 8,
+        "explain": 5,
+        "instruct": 2,
+        "query_w": 1,
+        "reply_n": 1,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q4nc4",
+      "occurrence_count": 12,
+      "utterance_count": 12,
+      "label_count": 8,
+      "labels": {
+        "acknowledge": 5,
+        "check": 1,
+        "explain": 1,
+        "instruct": 1,
+        "query_w": 1,
+        "ready": 1,
+        "reply_w": 1,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 5,
+        "check": 1,
+        "explain": 1,
+        "instruct": 1,
+        "query_w": 1,
+        "ready": 1,
+        "reply_w": 1,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q4nc5",
+      "occurrence_count": 14,
+      "utterance_count": 14,
+      "label_count": 5,
+      "labels": {
+        "acknowledge": 8,
+        "clarify": 1,
+        "explain": 1,
+        "instruct": 2,
+        "uncodable": 2
+      },
+      "utterances_by_label": {
+        "acknowledge": 8,
+        "clarify": 1,
+        "explain": 1,
+        "instruct": 2,
+        "uncodable": 2
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q4nc6",
+      "occurrence_count": 13,
+      "utterance_count": 12,
+      "label_count": 5,
+      "labels": {
+        "acknowledge": 5,
+        "check": 2,
+        "explain": 1,
+        "instruct": 4,
+        "query_w": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 5,
+        "check": 2,
+        "explain": 1,
+        "instruct": 3,
+        "query_w": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q4nc7",
+      "occurrence_count": 19,
+      "utterance_count": 18,
+      "label_count": 6,
+      "labels": {
+        "acknowledge": 11,
+        "check": 2,
+        "explain": 2,
+        "instruct": 1,
+        "reply_n": 1,
+        "reply_y": 2
+      },
+      "utterances_by_label": {
+        "acknowledge": 10,
+        "check": 2,
+        "explain": 2,
+        "instruct": 1,
+        "reply_n": 1,
+        "reply_y": 2
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q4nc8",
+      "occurrence_count": 4,
+      "utterance_count": 4,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 1,
+        "explain": 3
+      },
+      "utterances_by_label": {
+        "acknowledge": 1,
+        "explain": 3
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q5ec1",
+      "occurrence_count": 3,
+      "utterance_count": 3,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 2,
+        "check": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 2,
+        "check": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q5ec2",
+      "occurrence_count": 6,
+      "utterance_count": 6,
+      "label_count": 3,
+      "labels": {
+        "acknowledge": 3,
+        "explain": 2,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 3,
+        "explain": 2,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q5ec3",
+      "occurrence_count": 2,
+      "utterance_count": 2,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 1,
+        "check": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 1,
+        "check": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q5ec4",
+      "occurrence_count": 5,
+      "utterance_count": 5,
+      "label_count": 3,
+      "labels": {
+        "acknowledge": 3,
+        "query_yn": 1,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 3,
+        "query_yn": 1,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q5ec5",
+      "occurrence_count": 2,
+      "utterance_count": 2,
+      "label_count": 1,
+      "labels": {
+        "explain": 2
+      },
+      "utterances_by_label": {
+        "explain": 2
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q5ec6",
+      "occurrence_count": 7,
+      "utterance_count": 7,
+      "label_count": 3,
+      "labels": {
+        "acknowledge": 5,
+        "explain": 1,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 5,
+        "explain": 1,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q5ec7",
+      "occurrence_count": 4,
+      "utterance_count": 4,
+      "label_count": 3,
+      "labels": {
+        "acknowledge": 2,
+        "instruct": 1,
+        "uncodable": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 2,
+        "instruct": 1,
+        "uncodable": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q5ec8",
+      "occurrence_count": 5,
+      "utterance_count": 5,
+      "label_count": 5,
+      "labels": {
+        "acknowledge": 1,
+        "align": 1,
+        "check": 1,
+        "explain": 1,
+        "uncodable": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 1,
+        "align": 1,
+        "check": 1,
+        "explain": 1,
+        "uncodable": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q5nc1",
+      "occurrence_count": 10,
+      "utterance_count": 10,
+      "label_count": 3,
+      "labels": {
+        "acknowledge": 7,
+        "explain": 2,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 7,
+        "explain": 2,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q5nc2",
+      "occurrence_count": 2,
+      "utterance_count": 2,
+      "label_count": 1,
+      "labels": {
+        "acknowledge": 2
+      },
+      "utterances_by_label": {
+        "acknowledge": 2
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q5nc3",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "query_yn": 1
+      },
+      "utterances_by_label": {
+        "query_yn": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q5nc4",
+      "occurrence_count": 10,
+      "utterance_count": 9,
+      "label_count": 5,
+      "labels": {
+        "acknowledge": 3,
+        "check": 1,
+        "explain": 2,
+        "instruct": 1,
+        "uncodable": 3
+      },
+      "utterances_by_label": {
+        "acknowledge": 3,
+        "check": 1,
+        "explain": 2,
+        "instruct": 1,
+        "uncodable": 2
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q5nc5",
+      "occurrence_count": 2,
+      "utterance_count": 2,
+      "label_count": 2,
+      "labels": {
+        "explain": 1,
+        "ready": 1
+      },
+      "utterances_by_label": {
+        "explain": 1,
+        "ready": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q5nc6",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "instruct": 1
+      },
+      "utterances_by_label": {
+        "instruct": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q5nc7",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "acknowledge": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q5nc8",
+      "occurrence_count": 3,
+      "utterance_count": 3,
+      "label_count": 3,
+      "labels": {
+        "instruct": 1,
+        "reply_n": 1,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "instruct": 1,
+        "reply_n": 1,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q6ec1",
+      "occurrence_count": 3,
+      "utterance_count": 3,
+      "label_count": 3,
+      "labels": {
+        "acknowledge": 1,
+        "query_w": 1,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 1,
+        "query_w": 1,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q6ec2",
+      "occurrence_count": 20,
+      "utterance_count": 19,
+      "label_count": 6,
+      "labels": {
+        "acknowledge": 8,
+        "check": 1,
+        "explain": 6,
+        "ready": 3,
+        "reply_n": 1,
+        "reply_w": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 8,
+        "check": 1,
+        "explain": 6,
+        "ready": 2,
+        "reply_n": 1,
+        "reply_w": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q6ec3",
+      "occurrence_count": 2,
+      "utterance_count": 2,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 1,
+        "query_w": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 1,
+        "query_w": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q6ec4",
+      "occurrence_count": 4,
+      "utterance_count": 4,
+      "label_count": 4,
+      "labels": {
+        "acknowledge": 1,
+        "clarify": 1,
+        "ready": 1,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 1,
+        "clarify": 1,
+        "ready": 1,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q6ec5",
+      "occurrence_count": 5,
+      "utterance_count": 5,
+      "label_count": 3,
+      "labels": {
+        "acknowledge": 3,
+        "reply_w": 1,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 3,
+        "reply_w": 1,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q6ec6",
+      "occurrence_count": 3,
+      "utterance_count": 3,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 1,
+        "instruct": 2
+      },
+      "utterances_by_label": {
+        "acknowledge": 1,
+        "instruct": 2
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q6ec7",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "acknowledge": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q6ec8",
+      "occurrence_count": 2,
+      "utterance_count": 2,
+      "label_count": 2,
+      "labels": {
+        "check": 1,
+        "explain": 1
+      },
+      "utterances_by_label": {
+        "check": 1,
+        "explain": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q6nc1",
+      "occurrence_count": 2,
+      "utterance_count": 2,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 1,
+        "explain": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 1,
+        "explain": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q6nc2",
+      "occurrence_count": 18,
+      "utterance_count": 18,
+      "label_count": 6,
+      "labels": {
+        "acknowledge": 8,
+        "check": 2,
+        "explain": 4,
+        "ready": 2,
+        "reply_n": 1,
+        "reply_w": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 8,
+        "check": 2,
+        "explain": 4,
+        "ready": 2,
+        "reply_n": 1,
+        "reply_w": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q6nc3",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "uncodable": 1
+      },
+      "utterances_by_label": {
+        "uncodable": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q6nc4",
+      "occurrence_count": 7,
+      "utterance_count": 7,
+      "label_count": 3,
+      "labels": {
+        "acknowledge": 5,
+        "query_yn": 1,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 5,
+        "query_yn": 1,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q6nc5",
+      "occurrence_count": 2,
+      "utterance_count": 2,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 1,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 1,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q6nc6",
+      "occurrence_count": 2,
+      "utterance_count": 2,
+      "label_count": 1,
+      "labels": {
+        "acknowledge": 2
+      },
+      "utterances_by_label": {
+        "acknowledge": 2
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q6nc7",
+      "occurrence_count": 8,
+      "utterance_count": 7,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 7,
+        "check": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 6,
+        "check": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q6nc8",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "acknowledge": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q7ec1",
+      "occurrence_count": 4,
+      "utterance_count": 4,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 3,
+        "explain": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 3,
+        "explain": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q7ec2",
+      "occurrence_count": 7,
+      "utterance_count": 7,
+      "label_count": 3,
+      "labels": {
+        "instruct": 5,
+        "reply_w": 1,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "instruct": 5,
+        "reply_w": 1,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q7ec5",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "query_yn": 1
+      },
+      "utterances_by_label": {
+        "query_yn": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q7ec6",
+      "occurrence_count": 4,
+      "utterance_count": 4,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 3,
+        "explain": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 3,
+        "explain": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q7ec7",
+      "occurrence_count": 2,
+      "utterance_count": 2,
+      "label_count": 1,
+      "labels": {
+        "acknowledge": 2
+      },
+      "utterances_by_label": {
+        "acknowledge": 2
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q7ec8",
+      "occurrence_count": 6,
+      "utterance_count": 6,
+      "label_count": 3,
+      "labels": {
+        "acknowledge": 3,
+        "check": 2,
+        "instruct": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 3,
+        "check": 2,
+        "instruct": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q7nc1",
+      "occurrence_count": 10,
+      "utterance_count": 9,
+      "label_count": 4,
+      "labels": {
+        "acknowledge": 5,
+        "check": 2,
+        "explain": 2,
+        "ready": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 4,
+        "check": 2,
+        "explain": 2,
+        "ready": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q7nc2",
+      "occurrence_count": 9,
+      "utterance_count": 9,
+      "label_count": 6,
+      "labels": {
+        "acknowledge": 3,
+        "check": 1,
+        "explain": 1,
+        "query_yn": 1,
+        "reply_n": 2,
+        "reply_w": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 3,
+        "check": 1,
+        "explain": 1,
+        "query_yn": 1,
+        "reply_n": 2,
+        "reply_w": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q7nc3",
+      "occurrence_count": 7,
+      "utterance_count": 7,
+      "label_count": 3,
+      "labels": {
+        "acknowledge": 4,
+        "instruct": 2,
+        "reply_w": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 4,
+        "instruct": 2,
+        "reply_w": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q7nc4",
+      "occurrence_count": 6,
+      "utterance_count": 6,
+      "label_count": 6,
+      "labels": {
+        "acknowledge": 1,
+        "check": 1,
+        "explain": 1,
+        "instruct": 1,
+        "query_yn": 1,
+        "ready": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 1,
+        "check": 1,
+        "explain": 1,
+        "instruct": 1,
+        "query_yn": 1,
+        "ready": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q7nc5",
+      "occurrence_count": 5,
+      "utterance_count": 5,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 4,
+        "query_w": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 4,
+        "query_w": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q7nc6",
+      "occurrence_count": 2,
+      "utterance_count": 2,
+      "label_count": 2,
+      "labels": {
+        "align": 1,
+        "check": 1
+      },
+      "utterances_by_label": {
+        "align": 1,
+        "check": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q7nc7",
+      "occurrence_count": 6,
+      "utterance_count": 6,
+      "label_count": 4,
+      "labels": {
+        "acknowledge": 2,
+        "check": 1,
+        "explain": 2,
+        "reply_n": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 2,
+        "check": 1,
+        "explain": 2,
+        "reply_n": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q8ec1",
+      "occurrence_count": 6,
+      "utterance_count": 6,
+      "label_count": 3,
+      "labels": {
+        "acknowledge": 2,
+        "query_w": 2,
+        "query_yn": 2
+      },
+      "utterances_by_label": {
+        "acknowledge": 2,
+        "query_w": 2,
+        "query_yn": 2
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q8ec2",
+      "occurrence_count": 10,
+      "utterance_count": 10,
+      "label_count": 5,
+      "labels": {
+        "acknowledge": 3,
+        "align": 1,
+        "explain": 1,
+        "instruct": 4,
+        "reply_w": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 3,
+        "align": 1,
+        "explain": 1,
+        "instruct": 4,
+        "reply_w": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q8ec3",
+      "occurrence_count": 5,
+      "utterance_count": 5,
+      "label_count": 3,
+      "labels": {
+        "acknowledge": 2,
+        "check": 1,
+        "explain": 2
+      },
+      "utterances_by_label": {
+        "acknowledge": 2,
+        "check": 1,
+        "explain": 2
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q8ec4",
+      "occurrence_count": 10,
+      "utterance_count": 8,
+      "label_count": 5,
+      "labels": {
+        "acknowledge": 4,
+        "check": 2,
+        "explain": 2,
+        "ready": 1,
+        "uncodable": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 4,
+        "check": 1,
+        "explain": 1,
+        "ready": 1,
+        "uncodable": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q8ec5",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "acknowledge": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q8ec6",
+      "occurrence_count": 2,
+      "utterance_count": 2,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 1,
+        "explain": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 1,
+        "explain": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q8ec7",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "ready": 1
+      },
+      "utterances_by_label": {
+        "ready": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q8ec8",
+      "occurrence_count": 4,
+      "utterance_count": 4,
+      "label_count": 4,
+      "labels": {
+        "acknowledge": 1,
+        "explain": 1,
+        "instruct": 1,
+        "ready": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 1,
+        "explain": 1,
+        "instruct": 1,
+        "ready": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q8nc1",
+      "occurrence_count": 5,
+      "utterance_count": 5,
+      "label_count": 1,
+      "labels": {
+        "acknowledge": 5
+      },
+      "utterances_by_label": {
+        "acknowledge": 5
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q8nc2",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "reply_w": 1
+      },
+      "utterances_by_label": {
+        "reply_w": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q8nc3",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "acknowledge": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q8nc4",
+      "occurrence_count": 2,
+      "utterance_count": 2,
+      "label_count": 2,
+      "labels": {
+        "explain": 1,
+        "instruct": 1
+      },
+      "utterances_by_label": {
+        "explain": 1,
+        "instruct": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q8nc5",
+      "occurrence_count": 6,
+      "utterance_count": 6,
+      "label_count": 5,
+      "labels": {
+        "acknowledge": 1,
+        "check": 2,
+        "explain": 1,
+        "instruct": 1,
+        "ready": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 1,
+        "check": 2,
+        "explain": 1,
+        "instruct": 1,
+        "ready": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q8nc6",
+      "occurrence_count": 2,
+      "utterance_count": 2,
+      "label_count": 2,
+      "labels": {
+        "explain": 1,
+        "ready": 1
+      },
+      "utterances_by_label": {
+        "explain": 1,
+        "ready": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q8nc7",
+      "occurrence_count": 4,
+      "utterance_count": 3,
+      "label_count": 3,
+      "labels": {
+        "acknowledge": 1,
+        "instruct": 1,
+        "uncodable": 2
+      },
+      "utterances_by_label": {
+        "acknowledge": 1,
+        "instruct": 1,
+        "uncodable": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q8nc8",
+      "occurrence_count": 7,
+      "utterance_count": 7,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 6,
+        "reply_n": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 6,
+        "reply_n": 1
+      }
+    }
+  ],
+  "interpretation": "Labels belong to containing utterances, not individual words. Multiple labels identify candidates for contextual review, not proof of pragmatic ambiguity. Common words can occur under many labels. Conversation counts across labels overlap."
+}

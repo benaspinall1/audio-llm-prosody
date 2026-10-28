@@ -1,0 +1,2121 @@
+{
+  "schema_version": 1,
+  "query": "mmhmm",
+  "normalized_word": "mmhmm",
+  "matching": {
+    "case_sensitive": false,
+    "normalization": "NFKC; curly apostrophe to ASCII",
+    "tokenization": "Unicode words with internal apostrophes/hyphens; no stemming or substring matches"
+  },
+  "scope": {
+    "conversations_scanned": 128,
+    "utterances_scanned": 27084,
+    "corpora_and_label_sets": [
+      {
+        "corpus": "hcrc",
+        "label_set": "hcrc-moves"
+      }
+    ],
+    "label_space": "native",
+    "excluded_labels": [],
+    "token_source_utterance_counts": {
+      "annotated_words": 27084
+    },
+    "label_mapping": null
+  },
+  "occurrence_count": 903,
+  "utterance_count": 897,
+  "conversation_count": 107,
+  "label_count": 6,
+  "multi_label_candidate": true,
+  "labels": [
+    {
+      "label": "acknowledge",
+      "description": "Shows the speaker heard and understood",
+      "occurrence_count": 525,
+      "utterance_count": 522,
+      "conversation_ids": [
+        "q1ec1",
+        "q1ec2",
+        "q1ec3",
+        "q1ec4",
+        "q1ec5",
+        "q1ec6",
+        "q1ec7",
+        "q1ec8",
+        "q1nc1",
+        "q1nc2",
+        "q1nc3",
+        "q1nc4",
+        "q1nc5",
+        "q1nc6",
+        "q1nc8",
+        "q2ec5",
+        "q2ec6",
+        "q2nc2",
+        "q2nc3",
+        "q2nc4",
+        "q2nc5",
+        "q2nc6",
+        "q2nc7",
+        "q2nc8",
+        "q3ec1",
+        "q3ec2",
+        "q3ec3",
+        "q3ec4",
+        "q3ec6",
+        "q3ec7",
+        "q3ec8",
+        "q3nc2",
+        "q3nc3",
+        "q3nc4",
+        "q3nc5",
+        "q3nc6",
+        "q3nc7",
+        "q4ec2",
+        "q4ec3",
+        "q4ec5",
+        "q4ec6",
+        "q4ec7",
+        "q4nc2",
+        "q4nc3",
+        "q4nc5",
+        "q4nc7",
+        "q4nc8",
+        "q5ec1",
+        "q5ec3",
+        "q5ec6",
+        "q5ec8",
+        "q5nc1",
+        "q5nc2",
+        "q5nc4",
+        "q5nc5",
+        "q5nc7",
+        "q5nc8",
+        "q6ec1",
+        "q6ec2",
+        "q6ec3",
+        "q6ec4",
+        "q6ec5",
+        "q6ec7",
+        "q6ec8",
+        "q6nc1",
+        "q6nc4",
+        "q6nc8",
+        "q7ec1",
+        "q7ec2",
+        "q7ec3",
+        "q7ec4",
+        "q7ec5",
+        "q7ec6",
+        "q7ec7",
+        "q7ec8",
+        "q7nc1",
+        "q7nc3",
+        "q7nc5",
+        "q7nc8",
+        "q8ec1",
+        "q8ec2",
+        "q8ec3",
+        "q8ec6",
+        "q8nc1",
+        "q8nc2",
+        "q8nc3",
+        "q8nc4",
+        "q8nc5",
+        "q8nc6",
+        "q8nc7",
+        "q8nc8"
+      ],
+      "examples": [
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q1ec1",
+          "utterance_id": "q1ec1.f.move.3",
+          "speaker": "f",
+          "native_label": "acknowledge",
+          "label": "acknowledge",
+          "text": "mmhmm",
+          "start": 4.1238,
+          "end": 4.4697,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q1ec1f.2",
+              "text": "mmhmm",
+              "start": 4.1238,
+              "end": 4.4697
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q1ec1",
+          "utterance_id": "q1ec1.f.move.11",
+          "speaker": "f",
+          "native_label": "acknowledge",
+          "label": "acknowledge",
+          "text": "mmhmm",
+          "start": 38.9147,
+          "end": 39.3031,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q1ec1f.25",
+              "text": "mmhmm",
+              "start": 38.9147,
+              "end": 39.3031
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q1ec1",
+          "utterance_id": "q1ec1.f.move.18",
+          "speaker": "f",
+          "native_label": "acknowledge",
+          "label": "acknowledge",
+          "text": "mmhmm",
+          "start": 64.7437,
+          "end": 65.1843,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q1ec1f.37",
+              "text": "mmhmm",
+              "start": 64.7437,
+              "end": 65.1843
+            }
+          ]
+        }
+      ],
+      "conversation_count": 91,
+      "occurrence_fraction": 0.5813953488372093
+    },
+    {
+      "label": "reply_y",
+      "description": "Yes-type answer",
+      "occurrence_count": 371,
+      "utterance_count": 368,
+      "conversation_ids": [
+        "q1ec1",
+        "q1ec2",
+        "q1ec4",
+        "q1ec5",
+        "q1ec6",
+        "q1ec7",
+        "q1ec8",
+        "q1nc1",
+        "q1nc2",
+        "q1nc3",
+        "q1nc4",
+        "q1nc5",
+        "q1nc6",
+        "q1nc7",
+        "q1nc8",
+        "q2ec1",
+        "q2ec2",
+        "q2ec4",
+        "q2ec5",
+        "q2ec6",
+        "q2nc2",
+        "q2nc3",
+        "q2nc4",
+        "q2nc5",
+        "q2nc7",
+        "q2nc8",
+        "q3ec1",
+        "q3ec2",
+        "q3ec3",
+        "q3ec4",
+        "q3ec5",
+        "q3ec6",
+        "q3ec7",
+        "q3ec8",
+        "q3nc2",
+        "q3nc3",
+        "q3nc4",
+        "q3nc5",
+        "q3nc7",
+        "q4ec1",
+        "q4ec3",
+        "q4ec5",
+        "q4ec6",
+        "q4ec7",
+        "q4nc2",
+        "q4nc3",
+        "q4nc5",
+        "q4nc7",
+        "q5ec1",
+        "q5ec5",
+        "q5nc1",
+        "q5nc2",
+        "q5nc4",
+        "q5nc5",
+        "q5nc6",
+        "q5nc8",
+        "q6ec1",
+        "q6ec2",
+        "q6ec3",
+        "q6ec4",
+        "q6ec5",
+        "q6ec6",
+        "q6ec7",
+        "q6ec8",
+        "q6nc1",
+        "q6nc2",
+        "q6nc5",
+        "q6nc8",
+        "q7ec1",
+        "q7ec2",
+        "q7ec4",
+        "q7ec5",
+        "q7ec6",
+        "q7ec7",
+        "q7ec8",
+        "q7nc2",
+        "q7nc3",
+        "q7nc5",
+        "q8ec1",
+        "q8ec2",
+        "q8ec3",
+        "q8ec4",
+        "q8ec5",
+        "q8ec6",
+        "q8ec7",
+        "q8ec8",
+        "q8nc1",
+        "q8nc2",
+        "q8nc3",
+        "q8nc4",
+        "q8nc5",
+        "q8nc6",
+        "q8nc7",
+        "q8nc8"
+      ],
+      "examples": [
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q1ec1",
+          "utterance_id": "q1ec1.f.move.23",
+          "speaker": "f",
+          "native_label": "reply_y",
+          "label": "reply_y",
+          "text": "mmhmm",
+          "start": 79.4729,
+          "end": 79.8416,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q1ec1f.50",
+              "text": "mmhmm",
+              "start": 79.4729,
+              "end": 79.8416
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q1ec2",
+          "utterance_id": "q1ec2.g.move.9",
+          "speaker": "g",
+          "native_label": "reply_y",
+          "label": "reply_y",
+          "text": "mmhmm",
+          "start": 25.8263,
+          "end": 26.1681,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q1ec2g.85",
+              "text": "mmhmm",
+              "start": 25.8263,
+              "end": 26.1681
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q1ec2",
+          "utterance_id": "q1ec2.g.move.11",
+          "speaker": "g",
+          "native_label": "reply_y",
+          "label": "reply_y",
+          "text": "mmhmm",
+          "start": 27.5548,
+          "end": 27.868,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q1ec2g.88",
+              "text": "mmhmm",
+              "start": 27.5548,
+              "end": 27.868
+            }
+          ]
+        }
+      ],
+      "conversation_count": 94,
+      "occurrence_fraction": 0.4108527131782946
+    },
+    {
+      "label": "align",
+      "description": "Checks that the partner is following or ready",
+      "occurrence_count": 2,
+      "utterance_count": 2,
+      "conversation_ids": [
+        "q1ec3",
+        "q5ec5"
+      ],
+      "examples": [
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q1ec3",
+          "utterance_id": "q1ec3.g.move.267",
+          "speaker": "g",
+          "native_label": "align",
+          "label": "align",
+          "text": "mmhmm over the cattle ranch right",
+          "start": 444.5059,
+          "end": 446.5089,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q1ec3g.1428",
+              "text": "mmhmm",
+              "start": 444.5059,
+              "end": 444.7469
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q5ec5",
+          "utterance_id": "q5ec5.g.move.10",
+          "speaker": "g",
+          "native_label": "align",
+          "label": "align",
+          "text": "mmhmm",
+          "start": 20.4033,
+          "end": 20.6576,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q5ec5g.83",
+              "text": "mmhmm",
+              "start": 20.4033,
+              "end": 20.6576
+            }
+          ]
+        }
+      ],
+      "conversation_count": 2,
+      "occurrence_fraction": 0.0022148394241417496
+    },
+    {
+      "label": "instruct",
+      "description": "Tells the partner to do something, like draw part of the route",
+      "occurrence_count": 2,
+      "utterance_count": 2,
+      "conversation_ids": [
+        "q1nc7",
+        "q3ec4"
+      ],
+      "examples": [
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q1nc7",
+          "utterance_id": "q1nc7.g.move.284",
+          "speaker": "g",
+          "native_label": "instruct",
+          "label": "instruct",
+          "text": "mmhmm follow the curve of the west lake",
+          "start": 372.0796,
+          "end": 374.7351,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q1nc7g.1706",
+              "text": "mmhmm",
+              "start": 372.0796,
+              "end": 372.3023
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q3ec4",
+          "utterance_id": "q3ec4.g.move.4",
+          "speaker": "g",
+          "native_label": "instruct",
+          "label": "instruct",
+          "text": "right ehm go just beyond the crest falls to to y-- well it's my left anyway mmhmm i think it",
+          "start": 10.5104,
+          "end": 19.2982,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q3ec4g.58",
+              "text": "mmhmm",
+              "start": 18.4722,
+              "end": 18.7722
+            }
+          ]
+        }
+      ],
+      "conversation_count": 2,
+      "occurrence_fraction": 0.0022148394241417496
+    },
+    {
+      "label": "ready",
+      "description": "Marks the speaker as ready to start a new exchange",
+      "occurrence_count": 2,
+      "utterance_count": 2,
+      "conversation_ids": [
+        "q3ec8",
+        "q3nc7"
+      ],
+      "examples": [
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q3ec8",
+          "utterance_id": "q3ec8.f.move.69",
+          "speaker": "f",
+          "native_label": "ready",
+          "label": "ready",
+          "text": "mmhmm right",
+          "start": 133.1339,
+          "end": 133.9764,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q3ec8f.156",
+              "text": "mmhmm",
+              "start": 133.1339,
+              "end": 133.6224
+            }
+          ]
+        },
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q3nc7",
+          "utterance_id": "q3nc7.f.move.82",
+          "speaker": "f",
+          "native_label": "ready",
+          "label": "ready",
+          "text": "mmhmm",
+          "start": 170.0564,
+          "end": 170.3115,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q3nc7f.228",
+              "text": "mmhmm",
+              "start": 170.0564,
+              "end": 170.3115
+            }
+          ]
+        }
+      ],
+      "conversation_count": 2,
+      "occurrence_fraction": 0.0022148394241417496
+    },
+    {
+      "label": "explain",
+      "description": "States information the partner didn't ask for",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "conversation_ids": [
+        "q1ec1"
+      ],
+      "examples": [
+        {
+          "corpus": "hcrc",
+          "conversation_id": "q1ec1",
+          "utterance_id": "q1ec1.g.move.35",
+          "speaker": "g",
+          "native_label": "explain",
+          "label": "explain",
+          "text": "and on the sort of mmhmm top erm left of that again below it there's a fenced meadow",
+          "start": 108.825,
+          "end": 118.6734,
+          "token_source": "annotated_words",
+          "matches": [
+            {
+              "word_id": "q1ec1g.343",
+              "text": "mmhmm",
+              "start": 112.3361,
+              "end": 112.705
+            }
+          ]
+        }
+      ],
+      "conversation_count": 1,
+      "occurrence_fraction": 0.0011074197120708748
+    }
+  ],
+  "conversations": [
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q1ec1",
+      "occurrence_count": 15,
+      "utterance_count": 15,
+      "label_count": 3,
+      "labels": {
+        "acknowledge": 13,
+        "explain": 1,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 13,
+        "explain": 1,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q1ec2",
+      "occurrence_count": 10,
+      "utterance_count": 10,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 6,
+        "reply_y": 4
+      },
+      "utterances_by_label": {
+        "acknowledge": 6,
+        "reply_y": 4
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q1ec3",
+      "occurrence_count": 4,
+      "utterance_count": 4,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 3,
+        "align": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 3,
+        "align": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q1ec4",
+      "occurrence_count": 8,
+      "utterance_count": 8,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 6,
+        "reply_y": 2
+      },
+      "utterances_by_label": {
+        "acknowledge": 6,
+        "reply_y": 2
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q1ec5",
+      "occurrence_count": 8,
+      "utterance_count": 8,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 4,
+        "reply_y": 4
+      },
+      "utterances_by_label": {
+        "acknowledge": 4,
+        "reply_y": 4
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q1ec6",
+      "occurrence_count": 3,
+      "utterance_count": 3,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 2,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 2,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q1ec7",
+      "occurrence_count": 13,
+      "utterance_count": 13,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 8,
+        "reply_y": 5
+      },
+      "utterances_by_label": {
+        "acknowledge": 8,
+        "reply_y": 5
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q1ec8",
+      "occurrence_count": 20,
+      "utterance_count": 20,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 12,
+        "reply_y": 8
+      },
+      "utterances_by_label": {
+        "acknowledge": 12,
+        "reply_y": 8
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q1nc1",
+      "occurrence_count": 41,
+      "utterance_count": 38,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 13,
+        "reply_y": 28
+      },
+      "utterances_by_label": {
+        "acknowledge": 13,
+        "reply_y": 25
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q1nc2",
+      "occurrence_count": 10,
+      "utterance_count": 10,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 6,
+        "reply_y": 4
+      },
+      "utterances_by_label": {
+        "acknowledge": 6,
+        "reply_y": 4
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q1nc3",
+      "occurrence_count": 31,
+      "utterance_count": 31,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 13,
+        "reply_y": 18
+      },
+      "utterances_by_label": {
+        "acknowledge": 13,
+        "reply_y": 18
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q1nc4",
+      "occurrence_count": 9,
+      "utterance_count": 9,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 6,
+        "reply_y": 3
+      },
+      "utterances_by_label": {
+        "acknowledge": 6,
+        "reply_y": 3
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q1nc5",
+      "occurrence_count": 8,
+      "utterance_count": 8,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 4,
+        "reply_y": 4
+      },
+      "utterances_by_label": {
+        "acknowledge": 4,
+        "reply_y": 4
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q1nc6",
+      "occurrence_count": 20,
+      "utterance_count": 20,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 16,
+        "reply_y": 4
+      },
+      "utterances_by_label": {
+        "acknowledge": 16,
+        "reply_y": 4
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q1nc7",
+      "occurrence_count": 22,
+      "utterance_count": 22,
+      "label_count": 2,
+      "labels": {
+        "instruct": 1,
+        "reply_y": 21
+      },
+      "utterances_by_label": {
+        "instruct": 1,
+        "reply_y": 21
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q1nc8",
+      "occurrence_count": 24,
+      "utterance_count": 24,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 19,
+        "reply_y": 5
+      },
+      "utterances_by_label": {
+        "acknowledge": 19,
+        "reply_y": 5
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q2ec1",
+      "occurrence_count": 3,
+      "utterance_count": 3,
+      "label_count": 1,
+      "labels": {
+        "reply_y": 3
+      },
+      "utterances_by_label": {
+        "reply_y": 3
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q2ec2",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q2ec4",
+      "occurrence_count": 5,
+      "utterance_count": 5,
+      "label_count": 1,
+      "labels": {
+        "reply_y": 5
+      },
+      "utterances_by_label": {
+        "reply_y": 5
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q2ec5",
+      "occurrence_count": 5,
+      "utterance_count": 5,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 4,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 4,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q2ec6",
+      "occurrence_count": 3,
+      "utterance_count": 3,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 1,
+        "reply_y": 2
+      },
+      "utterances_by_label": {
+        "acknowledge": 1,
+        "reply_y": 2
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q2nc2",
+      "occurrence_count": 17,
+      "utterance_count": 17,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 12,
+        "reply_y": 5
+      },
+      "utterances_by_label": {
+        "acknowledge": 12,
+        "reply_y": 5
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q2nc3",
+      "occurrence_count": 4,
+      "utterance_count": 4,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 1,
+        "reply_y": 3
+      },
+      "utterances_by_label": {
+        "acknowledge": 1,
+        "reply_y": 3
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q2nc4",
+      "occurrence_count": 9,
+      "utterance_count": 9,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 7,
+        "reply_y": 2
+      },
+      "utterances_by_label": {
+        "acknowledge": 7,
+        "reply_y": 2
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q2nc5",
+      "occurrence_count": 15,
+      "utterance_count": 15,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 13,
+        "reply_y": 2
+      },
+      "utterances_by_label": {
+        "acknowledge": 13,
+        "reply_y": 2
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q2nc6",
+      "occurrence_count": 2,
+      "utterance_count": 2,
+      "label_count": 1,
+      "labels": {
+        "acknowledge": 2
+      },
+      "utterances_by_label": {
+        "acknowledge": 2
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q2nc7",
+      "occurrence_count": 7,
+      "utterance_count": 7,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 5,
+        "reply_y": 2
+      },
+      "utterances_by_label": {
+        "acknowledge": 5,
+        "reply_y": 2
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q2nc8",
+      "occurrence_count": 2,
+      "utterance_count": 2,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 1,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 1,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q3ec1",
+      "occurrence_count": 4,
+      "utterance_count": 4,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 2,
+        "reply_y": 2
+      },
+      "utterances_by_label": {
+        "acknowledge": 2,
+        "reply_y": 2
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q3ec2",
+      "occurrence_count": 3,
+      "utterance_count": 3,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 1,
+        "reply_y": 2
+      },
+      "utterances_by_label": {
+        "acknowledge": 1,
+        "reply_y": 2
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q3ec3",
+      "occurrence_count": 5,
+      "utterance_count": 5,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 1,
+        "reply_y": 4
+      },
+      "utterances_by_label": {
+        "acknowledge": 1,
+        "reply_y": 4
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q3ec4",
+      "occurrence_count": 3,
+      "utterance_count": 3,
+      "label_count": 3,
+      "labels": {
+        "acknowledge": 1,
+        "instruct": 1,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 1,
+        "instruct": 1,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q3ec5",
+      "occurrence_count": 2,
+      "utterance_count": 2,
+      "label_count": 1,
+      "labels": {
+        "reply_y": 2
+      },
+      "utterances_by_label": {
+        "reply_y": 2
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q3ec6",
+      "occurrence_count": 14,
+      "utterance_count": 13,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 12,
+        "reply_y": 2
+      },
+      "utterances_by_label": {
+        "acknowledge": 11,
+        "reply_y": 2
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q3ec7",
+      "occurrence_count": 14,
+      "utterance_count": 14,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 12,
+        "reply_y": 2
+      },
+      "utterances_by_label": {
+        "acknowledge": 12,
+        "reply_y": 2
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q3ec8",
+      "occurrence_count": 3,
+      "utterance_count": 3,
+      "label_count": 3,
+      "labels": {
+        "acknowledge": 1,
+        "ready": 1,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 1,
+        "ready": 1,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q3nc2",
+      "occurrence_count": 13,
+      "utterance_count": 13,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 12,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 12,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q3nc3",
+      "occurrence_count": 13,
+      "utterance_count": 13,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 10,
+        "reply_y": 3
+      },
+      "utterances_by_label": {
+        "acknowledge": 10,
+        "reply_y": 3
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q3nc4",
+      "occurrence_count": 2,
+      "utterance_count": 2,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 1,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 1,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q3nc5",
+      "occurrence_count": 9,
+      "utterance_count": 9,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 7,
+        "reply_y": 2
+      },
+      "utterances_by_label": {
+        "acknowledge": 7,
+        "reply_y": 2
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q3nc6",
+      "occurrence_count": 2,
+      "utterance_count": 2,
+      "label_count": 1,
+      "labels": {
+        "acknowledge": 2
+      },
+      "utterances_by_label": {
+        "acknowledge": 2
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q3nc7",
+      "occurrence_count": 11,
+      "utterance_count": 11,
+      "label_count": 3,
+      "labels": {
+        "acknowledge": 4,
+        "ready": 1,
+        "reply_y": 6
+      },
+      "utterances_by_label": {
+        "acknowledge": 4,
+        "ready": 1,
+        "reply_y": 6
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q4ec1",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q4ec2",
+      "occurrence_count": 4,
+      "utterance_count": 4,
+      "label_count": 1,
+      "labels": {
+        "acknowledge": 4
+      },
+      "utterances_by_label": {
+        "acknowledge": 4
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q4ec3",
+      "occurrence_count": 21,
+      "utterance_count": 21,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 7,
+        "reply_y": 14
+      },
+      "utterances_by_label": {
+        "acknowledge": 7,
+        "reply_y": 14
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q4ec5",
+      "occurrence_count": 4,
+      "utterance_count": 4,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 2,
+        "reply_y": 2
+      },
+      "utterances_by_label": {
+        "acknowledge": 2,
+        "reply_y": 2
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q4ec6",
+      "occurrence_count": 9,
+      "utterance_count": 9,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 7,
+        "reply_y": 2
+      },
+      "utterances_by_label": {
+        "acknowledge": 7,
+        "reply_y": 2
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q4ec7",
+      "occurrence_count": 12,
+      "utterance_count": 12,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 9,
+        "reply_y": 3
+      },
+      "utterances_by_label": {
+        "acknowledge": 9,
+        "reply_y": 3
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q4nc2",
+      "occurrence_count": 10,
+      "utterance_count": 10,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 7,
+        "reply_y": 3
+      },
+      "utterances_by_label": {
+        "acknowledge": 7,
+        "reply_y": 3
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q4nc3",
+      "occurrence_count": 11,
+      "utterance_count": 11,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 4,
+        "reply_y": 7
+      },
+      "utterances_by_label": {
+        "acknowledge": 4,
+        "reply_y": 7
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q4nc5",
+      "occurrence_count": 4,
+      "utterance_count": 4,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 3,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 3,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q4nc7",
+      "occurrence_count": 16,
+      "utterance_count": 16,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 9,
+        "reply_y": 7
+      },
+      "utterances_by_label": {
+        "acknowledge": 9,
+        "reply_y": 7
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q4nc8",
+      "occurrence_count": 3,
+      "utterance_count": 3,
+      "label_count": 1,
+      "labels": {
+        "acknowledge": 3
+      },
+      "utterances_by_label": {
+        "acknowledge": 3
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q5ec1",
+      "occurrence_count": 2,
+      "utterance_count": 2,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 1,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 1,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q5ec3",
+      "occurrence_count": 3,
+      "utterance_count": 3,
+      "label_count": 1,
+      "labels": {
+        "acknowledge": 3
+      },
+      "utterances_by_label": {
+        "acknowledge": 3
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q5ec5",
+      "occurrence_count": 3,
+      "utterance_count": 3,
+      "label_count": 2,
+      "labels": {
+        "align": 1,
+        "reply_y": 2
+      },
+      "utterances_by_label": {
+        "align": 1,
+        "reply_y": 2
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q5ec6",
+      "occurrence_count": 5,
+      "utterance_count": 5,
+      "label_count": 1,
+      "labels": {
+        "acknowledge": 5
+      },
+      "utterances_by_label": {
+        "acknowledge": 5
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q5ec8",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "acknowledge": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q5nc1",
+      "occurrence_count": 5,
+      "utterance_count": 5,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 3,
+        "reply_y": 2
+      },
+      "utterances_by_label": {
+        "acknowledge": 3,
+        "reply_y": 2
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q5nc2",
+      "occurrence_count": 8,
+      "utterance_count": 8,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 6,
+        "reply_y": 2
+      },
+      "utterances_by_label": {
+        "acknowledge": 6,
+        "reply_y": 2
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q5nc4",
+      "occurrence_count": 10,
+      "utterance_count": 10,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 9,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 9,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q5nc5",
+      "occurrence_count": 6,
+      "utterance_count": 6,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 3,
+        "reply_y": 3
+      },
+      "utterances_by_label": {
+        "acknowledge": 3,
+        "reply_y": 3
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q5nc6",
+      "occurrence_count": 4,
+      "utterance_count": 4,
+      "label_count": 1,
+      "labels": {
+        "reply_y": 4
+      },
+      "utterances_by_label": {
+        "reply_y": 4
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q5nc7",
+      "occurrence_count": 9,
+      "utterance_count": 9,
+      "label_count": 1,
+      "labels": {
+        "acknowledge": 9
+      },
+      "utterances_by_label": {
+        "acknowledge": 9
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q5nc8",
+      "occurrence_count": 4,
+      "utterance_count": 4,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 1,
+        "reply_y": 3
+      },
+      "utterances_by_label": {
+        "acknowledge": 1,
+        "reply_y": 3
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q6ec1",
+      "occurrence_count": 10,
+      "utterance_count": 10,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 3,
+        "reply_y": 7
+      },
+      "utterances_by_label": {
+        "acknowledge": 3,
+        "reply_y": 7
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q6ec2",
+      "occurrence_count": 17,
+      "utterance_count": 16,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 12,
+        "reply_y": 5
+      },
+      "utterances_by_label": {
+        "acknowledge": 11,
+        "reply_y": 5
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q6ec3",
+      "occurrence_count": 3,
+      "utterance_count": 3,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 2,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 2,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q6ec4",
+      "occurrence_count": 5,
+      "utterance_count": 5,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 2,
+        "reply_y": 3
+      },
+      "utterances_by_label": {
+        "acknowledge": 2,
+        "reply_y": 3
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q6ec5",
+      "occurrence_count": 9,
+      "utterance_count": 9,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 5,
+        "reply_y": 4
+      },
+      "utterances_by_label": {
+        "acknowledge": 5,
+        "reply_y": 4
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q6ec6",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q6ec7",
+      "occurrence_count": 16,
+      "utterance_count": 16,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 5,
+        "reply_y": 11
+      },
+      "utterances_by_label": {
+        "acknowledge": 5,
+        "reply_y": 11
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q6ec8",
+      "occurrence_count": 6,
+      "utterance_count": 6,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 5,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 5,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q6nc1",
+      "occurrence_count": 9,
+      "utterance_count": 9,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 4,
+        "reply_y": 5
+      },
+      "utterances_by_label": {
+        "acknowledge": 4,
+        "reply_y": 5
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q6nc2",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q6nc4",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "acknowledge": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q6nc5",
+      "occurrence_count": 5,
+      "utterance_count": 5,
+      "label_count": 1,
+      "labels": {
+        "reply_y": 5
+      },
+      "utterances_by_label": {
+        "reply_y": 5
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q6nc8",
+      "occurrence_count": 18,
+      "utterance_count": 18,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 14,
+        "reply_y": 4
+      },
+      "utterances_by_label": {
+        "acknowledge": 14,
+        "reply_y": 4
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q7ec1",
+      "occurrence_count": 6,
+      "utterance_count": 6,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 5,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 5,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q7ec2",
+      "occurrence_count": 11,
+      "utterance_count": 11,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 9,
+        "reply_y": 2
+      },
+      "utterances_by_label": {
+        "acknowledge": 9,
+        "reply_y": 2
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q7ec3",
+      "occurrence_count": 4,
+      "utterance_count": 4,
+      "label_count": 1,
+      "labels": {
+        "acknowledge": 4
+      },
+      "utterances_by_label": {
+        "acknowledge": 4
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q7ec4",
+      "occurrence_count": 17,
+      "utterance_count": 17,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 14,
+        "reply_y": 3
+      },
+      "utterances_by_label": {
+        "acknowledge": 14,
+        "reply_y": 3
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q7ec5",
+      "occurrence_count": 9,
+      "utterance_count": 9,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 5,
+        "reply_y": 4
+      },
+      "utterances_by_label": {
+        "acknowledge": 5,
+        "reply_y": 4
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q7ec6",
+      "occurrence_count": 13,
+      "utterance_count": 13,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 12,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 12,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q7ec7",
+      "occurrence_count": 4,
+      "utterance_count": 4,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 2,
+        "reply_y": 2
+      },
+      "utterances_by_label": {
+        "acknowledge": 2,
+        "reply_y": 2
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q7ec8",
+      "occurrence_count": 13,
+      "utterance_count": 13,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 6,
+        "reply_y": 7
+      },
+      "utterances_by_label": {
+        "acknowledge": 6,
+        "reply_y": 7
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q7nc1",
+      "occurrence_count": 2,
+      "utterance_count": 2,
+      "label_count": 1,
+      "labels": {
+        "acknowledge": 2
+      },
+      "utterances_by_label": {
+        "acknowledge": 2
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q7nc2",
+      "occurrence_count": 2,
+      "utterance_count": 2,
+      "label_count": 1,
+      "labels": {
+        "reply_y": 2
+      },
+      "utterances_by_label": {
+        "reply_y": 2
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q7nc3",
+      "occurrence_count": 5,
+      "utterance_count": 4,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 4,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 3,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q7nc5",
+      "occurrence_count": 4,
+      "utterance_count": 4,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 1,
+        "reply_y": 3
+      },
+      "utterances_by_label": {
+        "acknowledge": 1,
+        "reply_y": 3
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q7nc8",
+      "occurrence_count": 6,
+      "utterance_count": 6,
+      "label_count": 1,
+      "labels": {
+        "acknowledge": 6
+      },
+      "utterances_by_label": {
+        "acknowledge": 6
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q8ec1",
+      "occurrence_count": 3,
+      "utterance_count": 3,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 2,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 2,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q8ec2",
+      "occurrence_count": 7,
+      "utterance_count": 7,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 1,
+        "reply_y": 6
+      },
+      "utterances_by_label": {
+        "acknowledge": 1,
+        "reply_y": 6
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q8ec3",
+      "occurrence_count": 7,
+      "utterance_count": 7,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 3,
+        "reply_y": 4
+      },
+      "utterances_by_label": {
+        "acknowledge": 3,
+        "reply_y": 4
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q8ec4",
+      "occurrence_count": 2,
+      "utterance_count": 2,
+      "label_count": 1,
+      "labels": {
+        "reply_y": 2
+      },
+      "utterances_by_label": {
+        "reply_y": 2
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q8ec5",
+      "occurrence_count": 1,
+      "utterance_count": 1,
+      "label_count": 1,
+      "labels": {
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q8ec6",
+      "occurrence_count": 12,
+      "utterance_count": 12,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 3,
+        "reply_y": 9
+      },
+      "utterances_by_label": {
+        "acknowledge": 3,
+        "reply_y": 9
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q8ec7",
+      "occurrence_count": 7,
+      "utterance_count": 7,
+      "label_count": 1,
+      "labels": {
+        "reply_y": 7
+      },
+      "utterances_by_label": {
+        "reply_y": 7
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q8ec8",
+      "occurrence_count": 7,
+      "utterance_count": 7,
+      "label_count": 1,
+      "labels": {
+        "reply_y": 7
+      },
+      "utterances_by_label": {
+        "reply_y": 7
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q8nc1",
+      "occurrence_count": 9,
+      "utterance_count": 9,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 4,
+        "reply_y": 5
+      },
+      "utterances_by_label": {
+        "acknowledge": 4,
+        "reply_y": 5
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q8nc2",
+      "occurrence_count": 7,
+      "utterance_count": 7,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 6,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 6,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q8nc3",
+      "occurrence_count": 16,
+      "utterance_count": 16,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 13,
+        "reply_y": 3
+      },
+      "utterances_by_label": {
+        "acknowledge": 13,
+        "reply_y": 3
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q8nc4",
+      "occurrence_count": 6,
+      "utterance_count": 6,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 4,
+        "reply_y": 2
+      },
+      "utterances_by_label": {
+        "acknowledge": 4,
+        "reply_y": 2
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q8nc5",
+      "occurrence_count": 25,
+      "utterance_count": 25,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 12,
+        "reply_y": 13
+      },
+      "utterances_by_label": {
+        "acknowledge": 12,
+        "reply_y": 13
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q8nc6",
+      "occurrence_count": 13,
+      "utterance_count": 13,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 7,
+        "reply_y": 6
+      },
+      "utterances_by_label": {
+        "acknowledge": 7,
+        "reply_y": 6
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q8nc7",
+      "occurrence_count": 2,
+      "utterance_count": 2,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 1,
+        "reply_y": 1
+      },
+      "utterances_by_label": {
+        "acknowledge": 1,
+        "reply_y": 1
+      }
+    },
+    {
+      "corpus": "hcrc",
+      "conversation_id": "q8nc8",
+      "occurrence_count": 10,
+      "utterance_count": 10,
+      "label_count": 2,
+      "labels": {
+        "acknowledge": 7,
+        "reply_y": 3
+      },
+      "utterances_by_label": {
+        "acknowledge": 7,
+        "reply_y": 3
+      }
+    }
+  ],
+  "interpretation": "Labels belong to containing utterances, not individual words. Multiple labels identify candidates for contextual review, not proof of pragmatic ambiguity. Common words can occur under many labels. Conversation counts across labels overlap."
+}
