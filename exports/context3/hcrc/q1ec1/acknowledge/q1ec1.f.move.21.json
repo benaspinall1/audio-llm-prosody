@@ -1,0 +1,325 @@
+{
+  "schema_version": 1,
+  "corpus": "hcrc",
+  "conversation_id": "q1ec1",
+  "target_id": "q1ec1.f.move.21",
+  "context_ids": [
+    "q1ec1.f.move.18",
+    "q1ec1.g.move.19",
+    "q1ec1.g.move.20"
+  ],
+  "selection": {
+    "unit": "utterance",
+    "before": 3,
+    "after": 0,
+    "label_space": "native",
+    "audio_scope": "context",
+    "selected_ids": [
+      "q1ec1.f.move.18",
+      "q1ec1.g.move.19",
+      "q1ec1.g.move.20",
+      "q1ec1.f.move.21"
+    ]
+  },
+  "target_start": 76.0753,
+  "target_end": 76.5257,
+  "clip_start": 64.7437,
+  "clip_end": 76.5257,
+  "audio_source": "main",
+  "word_ids": [],
+  "anchor_word_ids": [],
+  "target_word": null,
+  "provenance": {
+    "label_mapping": null
+  },
+  "id": "q1ec1.f.move.21",
+  "dialogue": "q1ec1",
+  "speaker": "f",
+  "role": "follower",
+  "start": 76.0753,
+  "end": 76.5257,
+  "text": "okay",
+  "label": "acknowledge",
+  "native_label": "acknowledge",
+  "label_set": "hcrc-moves",
+  "label_space": "native",
+  "label_descriptions": {
+    "instruct": "Tells the partner to do something, like draw part of the route",
+    "explain": "States information the partner didn't ask for",
+    "check": "Asks to confirm something the speaker thinks they already know",
+    "align": "Checks that the partner is following or ready",
+    "query_yn": "Yes/no question",
+    "query_w": "Open question (where, what, etc.)",
+    "acknowledge": "Shows the speaker heard and understood",
+    "reply_y": "Yes-type answer",
+    "clarify": "Answer that repeats or adds detail beyond what was asked",
+    "reply_w": "Answer to an open question",
+    "reply_n": "No-type answer",
+    "ready": "Marks the speaker as ready to start a new exchange",
+    "uncodable": "Couldn't be classified"
+  },
+  "corpus_description": "HCRC Map Task: an instruction giver describes a route on a map to an instruction follower, who cannot see the giver's map.",
+  "speakers": {
+    "g": "giver",
+    "f": "follower"
+  },
+  "target": {
+    "dialogue": "q1ec1",
+    "speaker": "f",
+    "id": "q1ec1.f.move.21",
+    "label": "acknowledge",
+    "start": 76.0753,
+    "end": 76.5257,
+    "text": "okay",
+    "words": [
+      {
+        "id": "q1ec1f.47",
+        "text": "okay",
+        "start": 76.0753,
+        "end": 76.5257
+      }
+    ],
+    "speaker_role": "follower",
+    "source_index": 13,
+    "audio_source": "main",
+    "mapped_label": null,
+    "metadata": {
+      "cont": "false_cont",
+      "interj": "false_interj",
+      "rep": "none",
+      "aban": "false_aban",
+      "meta": "false_meta"
+    }
+  },
+  "context": [
+    {
+      "dialogue": "q1ec1",
+      "speaker": "f",
+      "id": "q1ec1.f.move.18",
+      "label": "acknowledge",
+      "start": 64.7437,
+      "end": 65.1843,
+      "text": "mmhmm",
+      "words": [
+        {
+          "id": "q1ec1f.37",
+          "text": "mmhmm",
+          "start": 64.7437,
+          "end": 65.1843
+        }
+      ],
+      "speaker_role": "follower",
+      "source_index": 11,
+      "audio_source": "main",
+      "mapped_label": null,
+      "metadata": {
+        "cont": "false_cont",
+        "interj": "false_interj",
+        "rep": "none",
+        "aban": "false_aban",
+        "meta": "false_meta"
+      }
+    },
+    {
+      "dialogue": "q1ec1",
+      "speaker": "g",
+      "id": "q1ec1.g.move.19",
+      "label": "explain",
+      "start": 65.8959,
+      "end": 71.8775,
+      "text": "and immediat-- well a distance below that turning point there's a fenced meadow",
+      "words": [
+        {
+          "id": "q1ec1g.201",
+          "text": "and",
+          "start": 65.8959,
+          "end": 66.6601
+        },
+        {
+          "id": "q1ec1g.203",
+          "text": "immediat--",
+          "start": 68.4519,
+          "end": 68.8716
+        },
+        {
+          "id": "q1ec1g.204",
+          "text": "well",
+          "start": 68.8716,
+          "end": 69.3626
+        },
+        {
+          "id": "q1ec1g.205",
+          "text": "a",
+          "start": 69.3626,
+          "end": 69.4927
+        },
+        {
+          "id": "q1ec1g.206",
+          "text": "distance",
+          "start": 69.4928,
+          "end": 69.9144
+        },
+        {
+          "id": "q1ec1g.207",
+          "text": "below",
+          "start": 69.9144,
+          "end": 70.1977
+        },
+        {
+          "id": "q1ec1g.208",
+          "text": "that",
+          "start": 70.1977,
+          "end": 70.415
+        },
+        {
+          "id": "q1ec1g.209",
+          "text": "turning",
+          "start": 70.415,
+          "end": 70.7576
+        },
+        {
+          "id": "q1ec1g.210",
+          "text": "point",
+          "start": 70.7576,
+          "end": 70.9552
+        },
+        {
+          "id": "q1ec1g.211",
+          "text": "there's",
+          "start": 70.9552,
+          "end": 71.1265
+        },
+        {
+          "id": "q1ec1g.213",
+          "text": "a",
+          "start": 71.1265,
+          "end": 71.1858
+        },
+        {
+          "id": "q1ec1g.214",
+          "text": "fenced",
+          "start": 71.1858,
+          "end": 71.5156
+        },
+        {
+          "id": "q1ec1g.215",
+          "text": "meadow",
+          "start": 71.5156,
+          "end": 71.8775
+        }
+      ],
+      "speaker_role": "giver",
+      "source_index": 21,
+      "audio_source": "main",
+      "mapped_label": null,
+      "metadata": {
+        "cont": "false_cont",
+        "interj": "false_interj",
+        "rep": "none",
+        "aban": "false_aban",
+        "meta": "false_meta"
+      }
+    },
+    {
+      "dialogue": "q1ec1",
+      "speaker": "g",
+      "id": "q1ec1.g.move.20",
+      "label": "instruct",
+      "start": 72.4506,
+      "end": 75.4974,
+      "text": "but you should be avoiding that by quite a distance",
+      "words": [
+        {
+          "id": "q1ec1g.220",
+          "text": "but",
+          "start": 72.4506,
+          "end": 72.5401
+        },
+        {
+          "id": "q1ec1g.221",
+          "text": "you",
+          "start": 72.5401,
+          "end": 72.6218
+        },
+        {
+          "id": "q1ec1g.222",
+          "text": "should",
+          "start": 72.6219,
+          "end": 72.8064
+        },
+        {
+          "id": "q1ec1g.223",
+          "text": "be",
+          "start": 72.8064,
+          "end": 72.9037
+        },
+        {
+          "id": "q1ec1g.224",
+          "text": "avoiding",
+          "start": 72.9037,
+          "end": 73.3664
+        },
+        {
+          "id": "q1ec1g.225",
+          "text": "that",
+          "start": 73.3664,
+          "end": 73.5442
+        },
+        {
+          "id": "q1ec1g.226",
+          "text": "by",
+          "start": 73.5442,
+          "end": 73.7818
+        },
+        {
+          "id": "q1ec1g.229",
+          "text": "quite",
+          "start": 74.8122,
+          "end": 74.9571
+        },
+        {
+          "id": "q1ec1g.230",
+          "text": "a",
+          "start": 74.9572,
+          "end": 75.0099
+        },
+        {
+          "id": "q1ec1g.231",
+          "text": "distance",
+          "start": 75.0099,
+          "end": 75.4974
+        }
+      ],
+      "speaker_role": "giver",
+      "source_index": 23,
+      "audio_source": "main",
+      "mapped_label": null,
+      "metadata": {
+        "interj": "false_interj",
+        "rep": "none",
+        "aban": "false_aban",
+        "meta": "false_meta",
+        "cont": "true_cont"
+      }
+    }
+  ],
+  "source_audio": "/home/aspraxis/code/college/cse576-nlp/project/qwen2-eval/hcrcmaptask.nxtformatv2-1/maptaskv2-1/Data/signals/q1ec1.mix.wav",
+  "audio_available": true,
+  "source_timeline_offset": 0.0,
+  "source_speaker_channels": {},
+  "audio": "q1ec1.f.move.21.wav",
+  "audio_extraction": {
+    "start": 64.7437,
+    "end": 76.5257,
+    "sample_rate": 20000,
+    "channels": 2,
+    "source_sample_rate": 20000,
+    "source_channels": 2,
+    "channel": null,
+    "padding": 0.0,
+    "mono": false,
+    "requested_rate": null,
+    "resampler": null
+  },
+  "transcript": "q1ec1.f.move.21.txt"
+}

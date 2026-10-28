@@ -1,0 +1,319 @@
+{
+  "schema_version": 1,
+  "corpus": "hcrc",
+  "conversation_id": "q1ec1",
+  "target_id": "q1ec1.f.move.34",
+  "context_ids": [
+    "q1ec1.f.move.31",
+    "q1ec1.g.move.32",
+    "q1ec1.g.move.33"
+  ],
+  "selection": {
+    "unit": "utterance",
+    "before": 3,
+    "after": 0,
+    "label_space": "native",
+    "audio_scope": "context",
+    "selected_ids": [
+      "q1ec1.f.move.31",
+      "q1ec1.g.move.32",
+      "q1ec1.g.move.33",
+      "q1ec1.f.move.34"
+    ]
+  },
+  "target_start": 107.717,
+  "target_end": 108.0563,
+  "clip_start": 98.5655,
+  "clip_end": 108.0563,
+  "audio_source": "main",
+  "word_ids": [],
+  "anchor_word_ids": [],
+  "target_word": null,
+  "provenance": {
+    "label_mapping": null
+  },
+  "id": "q1ec1.f.move.34",
+  "dialogue": "q1ec1",
+  "speaker": "f",
+  "role": "follower",
+  "start": 107.717,
+  "end": 108.0563,
+  "text": "mmhmm",
+  "label": "acknowledge",
+  "native_label": "acknowledge",
+  "label_set": "hcrc-moves",
+  "label_space": "native",
+  "label_descriptions": {
+    "instruct": "Tells the partner to do something, like draw part of the route",
+    "explain": "States information the partner didn't ask for",
+    "check": "Asks to confirm something the speaker thinks they already know",
+    "align": "Checks that the partner is following or ready",
+    "query_yn": "Yes/no question",
+    "query_w": "Open question (where, what, etc.)",
+    "acknowledge": "Shows the speaker heard and understood",
+    "reply_y": "Yes-type answer",
+    "clarify": "Answer that repeats or adds detail beyond what was asked",
+    "reply_w": "Answer to an open question",
+    "reply_n": "No-type answer",
+    "ready": "Marks the speaker as ready to start a new exchange",
+    "uncodable": "Couldn't be classified"
+  },
+  "corpus_description": "HCRC Map Task: an instruction giver describes a route on a map to an instruction follower, who cannot see the giver's map.",
+  "speakers": {
+    "g": "giver",
+    "f": "follower"
+  },
+  "target": {
+    "dialogue": "q1ec1",
+    "speaker": "f",
+    "id": "q1ec1.f.move.34",
+    "label": "acknowledge",
+    "start": 107.717,
+    "end": 108.0563,
+    "text": "mmhmm",
+    "words": [
+      {
+        "id": "q1ec1f.67",
+        "text": "mmhmm",
+        "start": 107.717,
+        "end": 108.0563
+      }
+    ],
+    "speaker_role": "follower",
+    "source_index": 25,
+    "audio_source": "main",
+    "mapped_label": null,
+    "metadata": {
+      "cont": "false_cont",
+      "interj": "false_interj",
+      "rep": "none",
+      "aban": "false_aban",
+      "meta": "false_meta"
+    }
+  },
+  "context": [
+    {
+      "dialogue": "q1ec1",
+      "speaker": "f",
+      "id": "q1ec1.f.move.31",
+      "label": "acknowledge",
+      "start": 98.5655,
+      "end": 99.055,
+      "text": "okay",
+      "words": [
+        {
+          "id": "q1ec1f.64",
+          "text": "okay",
+          "start": 98.5655,
+          "end": 99.055
+        }
+      ],
+      "speaker_role": "follower",
+      "source_index": 23,
+      "audio_source": "main",
+      "mapped_label": null,
+      "metadata": {
+        "cont": "false_cont",
+        "interj": "false_interj",
+        "rep": "none",
+        "aban": "false_aban",
+        "meta": "false_meta"
+      }
+    },
+    {
+      "dialogue": "q1ec1",
+      "speaker": "g",
+      "id": "q1ec1.g.move.32",
+      "label": "instruct",
+      "start": 98.5704,
+      "end": 100.3623,
+      "text": "and we're passing above the top of that",
+      "words": [
+        {
+          "id": "q1ec1g.304",
+          "text": "and",
+          "start": 98.5704,
+          "end": 98.7944
+        },
+        {
+          "id": "q1ec1g.305",
+          "text": "we're",
+          "start": 98.7944,
+          "end": 98.9591
+        },
+        {
+          "id": "q1ec1g.307",
+          "text": "passing",
+          "start": 98.9591,
+          "end": 99.3201
+        },
+        {
+          "id": "q1ec1g.308",
+          "text": "above",
+          "start": 99.3201,
+          "end": 99.6245
+        },
+        {
+          "id": "q1ec1g.309",
+          "text": "the",
+          "start": 99.6245,
+          "end": 99.809
+        },
+        {
+          "id": "q1ec1g.310",
+          "text": "top",
+          "start": 99.809,
+          "end": 100.0395
+        },
+        {
+          "id": "q1ec1g.311",
+          "text": "of",
+          "start": 100.0395,
+          "end": 100.1383
+        },
+        {
+          "id": "q1ec1g.312",
+          "text": "that",
+          "start": 100.1383,
+          "end": 100.3623
+        }
+      ],
+      "speaker_role": "giver",
+      "source_index": 33,
+      "audio_source": "main",
+      "mapped_label": null,
+      "metadata": {
+        "interj": "false_interj",
+        "rep": "none",
+        "aban": "false_aban",
+        "meta": "false_meta",
+        "cont": "true_cont"
+      }
+    },
+    {
+      "dialogue": "q1ec1",
+      "speaker": "g",
+      "id": "q1ec1.g.move.33",
+      "label": "instruct",
+      "start": 102.4045,
+      "end": 107.3451,
+      "text": "we're going to continue in that sort of \"s\" shape a big wide \"s\"",
+      "words": [
+        {
+          "id": "q1ec1g.316",
+          "text": "we're",
+          "start": 102.4045,
+          "end": 102.5691
+        },
+        {
+          "id": "q1ec1g.318",
+          "text": "going",
+          "start": 102.5691,
+          "end": 102.8326
+        },
+        {
+          "id": "q1ec1g.319",
+          "text": "to",
+          "start": 102.8326,
+          "end": 103.1356
+        },
+        {
+          "id": "q1ec1g.320",
+          "text": "continue",
+          "start": 103.1357,
+          "end": 103.8142
+        },
+        {
+          "id": "q1ec1g.322",
+          "text": "in",
+          "start": 104.0382,
+          "end": 104.1765
+        },
+        {
+          "id": "q1ec1g.323",
+          "text": "that",
+          "start": 104.1765,
+          "end": 104.3214
+        },
+        {
+          "id": "q1ec1g.324",
+          "text": "sort",
+          "start": 104.3214,
+          "end": 104.5124
+        },
+        {
+          "id": "q1ec1g.324.1",
+          "text": "of",
+          "start": 104.5125,
+          "end": 104.7233
+        },
+        {
+          "id": "q1ec1g.326",
+          "text": "\"s\"",
+          "start": 105.0724,
+          "end": 105.382
+        },
+        {
+          "id": "q1ec1g.327",
+          "text": "shape",
+          "start": 105.382,
+          "end": 105.7839
+        },
+        {
+          "id": "q1ec1g.330",
+          "text": "a",
+          "start": 105.9486,
+          "end": 106.0276
+        },
+        {
+          "id": "q1ec1g.331",
+          "text": "big",
+          "start": 106.0276,
+          "end": 106.3899
+        },
+        {
+          "id": "q1ec1g.332",
+          "text": "wide",
+          "start": 106.39,
+          "end": 106.9302
+        },
+        {
+          "id": "q1ec1g.333",
+          "text": "\"s\"",
+          "start": 106.9302,
+          "end": 107.3451
+        }
+      ],
+      "speaker_role": "giver",
+      "source_index": 35,
+      "audio_source": "main",
+      "mapped_label": null,
+      "metadata": {
+        "cont": "false_cont",
+        "interj": "false_interj",
+        "rep": "none",
+        "aban": "false_aban",
+        "meta": "false_meta"
+      }
+    }
+  ],
+  "source_audio": "/home/aspraxis/code/college/cse576-nlp/project/qwen2-eval/hcrcmaptask.nxtformatv2-1/maptaskv2-1/Data/signals/q1ec1.mix.wav",
+  "audio_available": true,
+  "source_timeline_offset": 0.0,
+  "source_speaker_channels": {},
+  "audio": "q1ec1.f.move.34.wav",
+  "audio_extraction": {
+    "start": 98.5655,
+    "end": 108.0563,
+    "sample_rate": 20000,
+    "channels": 2,
+    "source_sample_rate": 20000,
+    "source_channels": 2,
+    "channel": null,
+    "padding": 0.0,
+    "mono": false,
+    "requested_rate": null,
+    "resampler": null
+  },
+  "transcript": "q1ec1.f.move.34.txt"
+}

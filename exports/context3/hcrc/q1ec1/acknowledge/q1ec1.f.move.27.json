@@ -1,0 +1,301 @@
+{
+  "schema_version": 1,
+  "corpus": "hcrc",
+  "conversation_id": "q1ec1",
+  "target_id": "q1ec1.f.move.27",
+  "context_ids": [
+    "q1ec1.g.move.24",
+    "q1ec1.f.move.25",
+    "q1ec1.g.move.26"
+  ],
+  "selection": {
+    "unit": "utterance",
+    "before": 3,
+    "after": 0,
+    "label_space": "native",
+    "audio_scope": "context",
+    "selected_ids": [
+      "q1ec1.g.move.24",
+      "q1ec1.f.move.25",
+      "q1ec1.g.move.26",
+      "q1ec1.f.move.27"
+    ]
+  },
+  "target_start": 86.4542,
+  "target_end": 86.8071,
+  "clip_start": 79.8678,
+  "clip_end": 89.1831,
+  "audio_source": "main",
+  "word_ids": [],
+  "anchor_word_ids": [],
+  "target_word": null,
+  "provenance": {
+    "label_mapping": null
+  },
+  "id": "q1ec1.f.move.27",
+  "dialogue": "q1ec1",
+  "speaker": "f",
+  "role": "follower",
+  "start": 86.4542,
+  "end": 86.8071,
+  "text": "okay",
+  "label": "acknowledge",
+  "native_label": "acknowledge",
+  "label_set": "hcrc-moves",
+  "label_space": "native",
+  "label_descriptions": {
+    "instruct": "Tells the partner to do something, like draw part of the route",
+    "explain": "States information the partner didn't ask for",
+    "check": "Asks to confirm something the speaker thinks they already know",
+    "align": "Checks that the partner is following or ready",
+    "query_yn": "Yes/no question",
+    "query_w": "Open question (where, what, etc.)",
+    "acknowledge": "Shows the speaker heard and understood",
+    "reply_y": "Yes-type answer",
+    "clarify": "Answer that repeats or adds detail beyond what was asked",
+    "reply_w": "Answer to an open question",
+    "reply_n": "No-type answer",
+    "ready": "Marks the speaker as ready to start a new exchange",
+    "uncodable": "Couldn't be classified"
+  },
+  "corpus_description": "HCRC Map Task: an instruction giver describes a route on a map to an instruction follower, who cannot see the giver's map.",
+  "speakers": {
+    "g": "giver",
+    "f": "follower"
+  },
+  "target": {
+    "dialogue": "q1ec1",
+    "speaker": "f",
+    "id": "q1ec1.f.move.27",
+    "label": "acknowledge",
+    "start": 86.4542,
+    "end": 86.8071,
+    "text": "okay",
+    "words": [
+      {
+        "id": "q1ec1f.58",
+        "text": "okay",
+        "start": 86.4542,
+        "end": 86.8071
+      }
+    ],
+    "speaker_role": "follower",
+    "source_index": 19,
+    "audio_source": "main",
+    "mapped_label": null,
+    "metadata": {
+      "cont": "false_cont",
+      "interj": "false_interj",
+      "rep": "none",
+      "aban": "false_aban",
+      "meta": "false_meta"
+    }
+  },
+  "context": [
+    {
+      "dialogue": "q1ec1",
+      "speaker": "g",
+      "id": "q1ec1.g.move.24",
+      "label": "instruct",
+      "start": 79.8678,
+      "end": 81.4427,
+      "text": "continue straight up north",
+      "words": [
+        {
+          "id": "q1ec1g.252",
+          "text": "continue",
+          "start": 79.8678,
+          "end": 80.3919
+        },
+        {
+          "id": "q1ec1g.253",
+          "text": "straight",
+          "start": 80.3919,
+          "end": 80.7035
+        },
+        {
+          "id": "q1ec1g.254",
+          "text": "up",
+          "start": 80.7035,
+          "end": 80.8168
+        },
+        {
+          "id": "q1ec1g.256",
+          "text": "north",
+          "start": 80.9207,
+          "end": 81.4427
+        }
+      ],
+      "speaker_role": "giver",
+      "source_index": 27,
+      "audio_source": "main",
+      "mapped_label": null,
+      "metadata": {
+        "cont": "false_cont",
+        "interj": "false_interj",
+        "rep": "none",
+        "aban": "false_aban",
+        "meta": "false_meta"
+      }
+    },
+    {
+      "dialogue": "q1ec1",
+      "speaker": "f",
+      "id": "q1ec1.f.move.25",
+      "label": "acknowledge",
+      "start": 82.3843,
+      "end": 82.7659,
+      "text": "mmhmm",
+      "words": [
+        {
+          "id": "q1ec1f.55",
+          "text": "mmhmm",
+          "start": 82.3843,
+          "end": 82.7659
+        }
+      ],
+      "speaker_role": "follower",
+      "source_index": 17,
+      "audio_source": "main",
+      "mapped_label": null,
+      "metadata": {
+        "cont": "false_cont",
+        "interj": "false_interj",
+        "rep": "none",
+        "aban": "false_aban",
+        "meta": "false_meta"
+      }
+    },
+    {
+      "dialogue": "q1ec1",
+      "speaker": "g",
+      "id": "q1ec1.g.move.26",
+      "label": "instruct",
+      "start": 82.8228,
+      "end": 89.1831,
+      "text": "and then we're going to turn to the west on a curvature right sort of",
+      "words": [
+        {
+          "id": "q1ec1g.259",
+          "text": "and",
+          "start": 82.8228,
+          "end": 82.9314
+        },
+        {
+          "id": "q1ec1g.260",
+          "text": "then",
+          "start": 82.9315,
+          "end": 83.1423
+        },
+        {
+          "id": "q1ec1g.261",
+          "text": "we're",
+          "start": 83.1423,
+          "end": 83.3136
+        },
+        {
+          "id": "q1ec1g.263",
+          "text": "going",
+          "start": 83.3136,
+          "end": 83.6002
+        },
+        {
+          "id": "q1ec1g.264",
+          "text": "to",
+          "start": 83.6002,
+          "end": 83.7615
+        },
+        {
+          "id": "q1ec1g.265",
+          "text": "turn",
+          "start": 83.7615,
+          "end": 84.3148
+        },
+        {
+          "id": "q1ec1g.269",
+          "text": "to",
+          "start": 85.1086,
+          "end": 85.2644
+        },
+        {
+          "id": "q1ec1g.270",
+          "text": "the",
+          "start": 85.2644,
+          "end": 85.3541
+        },
+        {
+          "id": "q1ec1g.271",
+          "text": "west",
+          "start": 85.3541,
+          "end": 86.0606
+        },
+        {
+          "id": "q1ec1g.273",
+          "text": "on",
+          "start": 86.4921,
+          "end": 86.6107
+        },
+        {
+          "id": "q1ec1g.274",
+          "text": "a",
+          "start": 86.6107,
+          "end": 86.6865
+        },
+        {
+          "id": "q1ec1g.275",
+          "text": "curvature",
+          "start": 86.6865,
+          "end": 87.5296
+        },
+        {
+          "id": "q1ec1g.278",
+          "text": "right",
+          "start": 88.3926,
+          "end": 88.7351
+        },
+        {
+          "id": "q1ec1g.280",
+          "text": "sort",
+          "start": 88.7351,
+          "end": 88.9228
+        },
+        {
+          "id": "q1ec1g.280.1",
+          "text": "of",
+          "start": 88.9229,
+          "end": 89.1831
+        }
+      ],
+      "speaker_role": "giver",
+      "source_index": 29,
+      "audio_source": "main",
+      "mapped_label": null,
+      "metadata": {
+        "cont": "false_cont",
+        "interj": "false_interj",
+        "rep": "none",
+        "aban": "false_aban",
+        "meta": "false_meta"
+      }
+    }
+  ],
+  "source_audio": "/home/aspraxis/code/college/cse576-nlp/project/qwen2-eval/hcrcmaptask.nxtformatv2-1/maptaskv2-1/Data/signals/q1ec1.mix.wav",
+  "audio_available": true,
+  "source_timeline_offset": 0.0,
+  "source_speaker_channels": {},
+  "audio": "q1ec1.f.move.27.wav",
+  "audio_extraction": {
+    "start": 79.8678,
+    "end": 89.1831,
+    "sample_rate": 20000,
+    "channels": 2,
+    "source_sample_rate": 20000,
+    "source_channels": 2,
+    "channel": null,
+    "padding": 0.0,
+    "mono": false,
+    "requested_rate": null,
+    "resampler": null
+  },
+  "transcript": "q1ec1.f.move.27.txt"
+}

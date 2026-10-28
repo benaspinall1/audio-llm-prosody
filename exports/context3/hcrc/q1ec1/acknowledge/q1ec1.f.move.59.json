@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "corpus": "hcrc",
+  "conversation_id": "q1ec1",
+  "target_id": "q1ec1.f.move.59",
+  "context_ids": [
+    "q1ec1.g.move.55",
+    "q1ec1.f.move.56",
+    "q1ec1.g.move.58"
+  ],
+  "selection": {
+    "unit": "utterance",
+    "before": 3,
+    "after": 0,
+    "label_space": "native",
+    "audio_scope": "context",
+    "selected_ids": [
+      "q1ec1.g.move.55",
+      "q1ec1.f.move.56",
+      "q1ec1.g.move.58",
+      "q1ec1.f.move.59"
+    ]
+  },
+  "target_start": 165.9308,
+  "target_end": 166.3029,
+  "clip_start": 161.348,
+  "clip_end": 166.3029,
+  "audio_source": "main",
+  "word_ids": [],
+  "anchor_word_ids": [],
+  "target_word": null,
+  "provenance": {
+    "label_mapping": null
+  },
+  "id": "q1ec1.f.move.59",
+  "dialogue": "q1ec1",
+  "speaker": "f",
+  "role": "follower",
+  "start": 165.9308,
+  "end": 166.3029,
+  "text": "mmhmm",
+  "label": "acknowledge",
+  "native_label": "acknowledge",
+  "label_set": "hcrc-moves",
+  "label_space": "native",
+  "label_descriptions": {
+    "instruct": "Tells the partner to do something, like draw part of the route",
+    "explain": "States information the partner didn't ask for",
+    "check": "Asks to confirm something the speaker thinks they already know",
+    "align": "Checks that the partner is following or ready",
+    "query_yn": "Yes/no question",
+    "query_w": "Open question (where, what, etc.)",
+    "acknowledge": "Shows the speaker heard and understood",
+    "reply_y": "Yes-type answer",
+    "clarify": "Answer that repeats or adds detail beyond what was asked",
+    "reply_w": "Answer to an open question",
+    "reply_n": "No-type answer",
+    "ready": "Marks the speaker as ready to start a new exchange",
+    "uncodable": "Couldn't be classified"
+  },
+  "corpus_description": "HCRC Map Task: an instruction giver describes a route on a map to an instruction follower, who cannot see the giver's map.",
+  "speakers": {
+    "g": "giver",
+    "f": "follower"
+  },
+  "target": {
+    "dialogue": "q1ec1",
+    "speaker": "f",
+    "id": "q1ec1.f.move.59",
+    "label": "acknowledge",
+    "start": 165.9308,
+    "end": 166.3029,
+    "text": "mmhmm",
+    "words": [
+      {
+        "id": "q1ec1f.104",
+        "text": "mmhmm",
+        "start": 165.9308,
+        "end": 166.3029
+      }
+    ],
+    "speaker_role": "follower",
+    "source_index": 41,
+    "audio_source": "main",
+    "mapped_label": null,
+    "metadata": {
+      "cont": "false_cont",
+      "interj": "false_interj",
+      "rep": "none",
+      "aban": "false_aban",
+      "meta": "false_meta"
+    }
+  },
+  "context": [
+    {
+      "dialogue": "q1ec1",
+      "speaker": "g",
+      "id": "q1ec1.g.move.55",
+      "label": "reply_y",
+      "start": 161.348,
+      "end": 162.6194,
+      "text": "yeah the southeast",
+      "words": [
+        {
+          "id": "q1ec1g.494",
+          "text": "yeah",
+          "start": 161.348,
+          "end": 161.6115
+        },
+        {
+          "id": "q1ec1g.496",
+          "text": "the",
+          "start": 161.8289,
+          "end": 161.9606
+        },
+        {
+          "id": "q1ec1g.497",
+          "text": "southeast",
+          "start": 161.9606,
+          "end": 162.6194
+        }
+      ],
+      "speaker_role": "giver",
+      "source_index": 62,
+      "audio_source": "main",
+      "mapped_label": null,
+      "metadata": {
+        "cont": "false_cont",
+        "interj": "false_interj",
+        "rep": "none",
+        "aban": "false_aban",
+        "meta": "false_meta"
+      }
+    },
+    {
+      "dialogue": "q1ec1",
+      "speaker": "f",
+      "id": "q1ec1.f.move.56",
+      "label": "acknowledge",
+      "start": 161.8479,
+      "end": 162.4158,
+      "text": "right okay",
+      "words": [
+        {
+          "id": "q1ec1f.98",
+          "text": "right",
+          "start": 161.8479,
+          "end": 162.0796
+        },
+        {
+          "id": "q1ec1f.100",
+          "text": "okay",
+          "start": 162.0796,
+          "end": 162.4158
+        }
+      ],
+      "speaker_role": "follower",
+      "source_index": 39,
+      "audio_source": "main",
+      "mapped_label": null,
+      "metadata": {
+        "cont": "false_cont",
+        "interj": "false_interj",
+        "rep": "none",
+        "aban": "false_aban",
+        "meta": "false_meta"
+      }
+    },
+    {
+      "dialogue": "q1ec1",
+      "speaker": "g",
+      "id": "q1ec1.g.move.58",
+      "label": "instruct",
+      "start": 163.344,
+      "end": 165.6234,
+      "text": "and continue up north slightly",
+      "words": [
+        {
+          "id": "q1ec1g.501",
+          "text": "and",
+          "start": 163.344,
+          "end": 163.7583
+        },
+        {
+          "id": "q1ec1g.503",
+          "text": "continue",
+          "start": 164.2597,
+          "end": 164.7208
+        },
+        {
+          "id": "q1ec1g.504",
+          "text": "up",
+          "start": 164.7208,
+          "end": 164.8196
+        },
+        {
+          "id": "q1ec1g.505",
+          "text": "north",
+          "start": 164.8197,
+          "end": 165.1293
+        },
+        {
+          "id": "q1ec1g.506",
+          "text": "slightly",
+          "start": 165.1293,
+          "end": 165.6234
+        }
+      ],
+      "speaker_role": "giver",
+      "source_index": 64,
+      "audio_source": "main",
+      "mapped_label": null,
+      "metadata": {
+        "cont": "false_cont",
+        "interj": "false_interj",
+        "rep": "none",
+        "aban": "false_aban",
+        "meta": "false_meta"
+      }
+    }
+  ],
+  "source_audio": "/home/aspraxis/code/college/cse576-nlp/project/qwen2-eval/hcrcmaptask.nxtformatv2-1/maptaskv2-1/Data/signals/q1ec1.mix.wav",
+  "audio_available": true,
+  "source_timeline_offset": 0.0,
+  "source_speaker_channels": {},
+  "audio": "q1ec1.f.move.59.wav",
+  "audio_extraction": {
+    "start": 161.348,
+    "end": 166.3029,
+    "sample_rate": 20000,
+    "channels": 2,
+    "source_sample_rate": 20000,
+    "source_channels": 2,
+    "channel": null,
+    "padding": 0.0,
+    "mono": false,
+    "requested_rate": null,
+    "resampler": null
+  },
+  "transcript": "q1ec1.f.move.59.txt"
+}

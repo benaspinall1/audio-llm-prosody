@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "corpus": "hcrc",
+  "conversation_id": "q1ec1",
+  "target_id": "q1ec1.f.move.11",
+  "context_ids": [
+    "q1ec1.f.move.8",
+    "q1ec1.g.move.9",
+    "q1ec1.g.move.10"
+  ],
+  "selection": {
+    "unit": "utterance",
+    "before": 3,
+    "after": 0,
+    "label_space": "native",
+    "audio_scope": "context",
+    "selected_ids": [
+      "q1ec1.f.move.8",
+      "q1ec1.g.move.9",
+      "q1ec1.g.move.10",
+      "q1ec1.f.move.11"
+    ]
+  },
+  "target_start": 38.9147,
+  "target_end": 39.3031,
+  "clip_start": 32.6288,
+  "clip_end": 39.3031,
+  "audio_source": "main",
+  "word_ids": [],
+  "anchor_word_ids": [],
+  "target_word": null,
+  "provenance": {
+    "label_mapping": null
+  },
+  "id": "q1ec1.f.move.11",
+  "dialogue": "q1ec1",
+  "speaker": "f",
+  "role": "follower",
+  "start": 38.9147,
+  "end": 39.3031,
+  "text": "mmhmm",
+  "label": "acknowledge",
+  "native_label": "acknowledge",
+  "label_set": "hcrc-moves",
+  "label_space": "native",
+  "label_descriptions": {
+    "instruct": "Tells the partner to do something, like draw part of the route",
+    "explain": "States information the partner didn't ask for",
+    "check": "Asks to confirm something the speaker thinks they already know",
+    "align": "Checks that the partner is following or ready",
+    "query_yn": "Yes/no question",
+    "query_w": "Open question (where, what, etc.)",
+    "acknowledge": "Shows the speaker heard and understood",
+    "reply_y": "Yes-type answer",
+    "clarify": "Answer that repeats or adds detail beyond what was asked",
+    "reply_w": "Answer to an open question",
+    "reply_n": "No-type answer",
+    "ready": "Marks the speaker as ready to start a new exchange",
+    "uncodable": "Couldn't be classified"
+  },
+  "corpus_description": "HCRC Map Task: an instruction giver describes a route on a map to an instruction follower, who cannot see the giver's map.",
+  "speakers": {
+    "g": "giver",
+    "f": "follower"
+  },
+  "target": {
+    "dialogue": "q1ec1",
+    "speaker": "f",
+    "id": "q1ec1.f.move.11",
+    "label": "acknowledge",
+    "start": 38.9147,
+    "end": 39.3031,
+    "text": "mmhmm",
+    "words": [
+      {
+        "id": "q1ec1f.25",
+        "text": "mmhmm",
+        "start": 38.9147,
+        "end": 39.3031
+      }
+    ],
+    "speaker_role": "follower",
+    "source_index": 7,
+    "audio_source": "main",
+    "mapped_label": null,
+    "metadata": {
+      "cont": "false_cont",
+      "interj": "false_interj",
+      "rep": "none",
+      "aban": "false_aban",
+      "meta": "false_meta"
+    }
+  },
+  "context": [
+    {
+      "dialogue": "q1ec1",
+      "speaker": "f",
+      "id": "q1ec1.f.move.8",
+      "label": "acknowledge",
+      "start": 32.6288,
+      "end": 33.3109,
+      "text": "right okay",
+      "words": [
+        {
+          "id": "q1ec1f.17",
+          "text": "right",
+          "start": 32.6288,
+          "end": 32.8939
+        },
+        {
+          "id": "q1ec1f.19",
+          "text": "okay",
+          "start": 32.8939,
+          "end": 33.3109
+        }
+      ],
+      "speaker_role": "follower",
+      "source_index": 5,
+      "audio_source": "main",
+      "mapped_label": null,
+      "metadata": {
+        "cont": "false_cont",
+        "interj": "false_interj",
+        "rep": "none",
+        "aban": "false_aban",
+        "meta": "false_meta"
+      }
+    },
+    {
+      "dialogue": "q1ec1",
+      "speaker": "g",
+      "id": "q1ec1.g.move.9",
+      "label": "align",
+      "start": 33.0633,
+      "end": 33.5046,
+      "text": "okay",
+      "words": [
+        {
+          "id": "q1ec1g.98",
+          "text": "okay",
+          "start": 33.0633,
+          "end": 33.5046
+        }
+      ],
+      "speaker_role": "giver",
+      "source_index": 9,
+      "audio_source": "main",
+      "mapped_label": null,
+      "metadata": {
+        "cont": "false_cont",
+        "interj": "false_interj",
+        "rep": "none",
+        "aban": "false_aban",
+        "meta": "false_meta"
+      }
+    },
+    {
+      "dialogue": "q1ec1",
+      "speaker": "g",
+      "id": "q1ec1.g.move.10",
+      "label": "instruct",
+      "start": 33.8801,
+      "end": 37.2793,
+      "text": "and then we're going to turn east",
+      "words": [
+        {
+          "id": "q1ec1g.101",
+          "text": "and",
+          "start": 33.8801,
+          "end": 34.0975
+        },
+        {
+          "id": "q1ec1g.102",
+          "text": "then",
+          "start": 34.0975,
+          "end": 34.4071
+        },
+        {
+          "id": "q1ec1g.103",
+          "text": "we're",
+          "start": 34.4071,
+          "end": 34.5718
+        },
+        {
+          "id": "q1ec1g.105",
+          "text": "going",
+          "start": 34.5718,
+          "end": 34.9341
+        },
+        {
+          "id": "q1ec1g.106",
+          "text": "to",
+          "start": 34.9341,
+          "end": 35.1054
+        },
+        {
+          "id": "q1ec1g.107",
+          "text": "turn",
+          "start": 35.1054,
+          "end": 35.6917
+        },
+        {
+          "id": "q1ec1g.110",
+          "text": "east",
+          "start": 36.6761,
+          "end": 37.2793
+        }
+      ],
+      "speaker_role": "giver",
+      "source_index": 11,
+      "audio_source": "main",
+      "mapped_label": null,
+      "metadata": {
+        "cont": "false_cont",
+        "interj": "false_interj",
+        "rep": "none",
+        "aban": "false_aban",
+        "meta": "false_meta"
+      }
+    }
+  ],
+  "source_audio": "/home/aspraxis/code/college/cse576-nlp/project/qwen2-eval/hcrcmaptask.nxtformatv2-1/maptaskv2-1/Data/signals/q1ec1.mix.wav",
+  "audio_available": true,
+  "source_timeline_offset": 0.0,
+  "source_speaker_channels": {},
+  "audio": "q1ec1.f.move.11.wav",
+  "audio_extraction": {
+    "start": 32.6288,
+    "end": 39.3031,
+    "sample_rate": 20000,
+    "channels": 2,
+    "source_sample_rate": 20000,
+    "source_channels": 2,
+    "channel": null,
+    "padding": 0.0,
+    "mono": false,
+    "requested_rate": null,
+    "resampler": null
+  },
+  "transcript": "q1ec1.f.move.11.txt"
+}

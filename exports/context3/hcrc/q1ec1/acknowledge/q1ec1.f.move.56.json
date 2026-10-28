@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "corpus": "hcrc",
+  "conversation_id": "q1ec1",
+  "target_id": "q1ec1.f.move.56",
+  "context_ids": [
+    "q1ec1.f.move.52",
+    "q1ec1.g.move.53",
+    "q1ec1.g.move.55"
+  ],
+  "selection": {
+    "unit": "utterance",
+    "before": 3,
+    "after": 0,
+    "label_space": "native",
+    "audio_scope": "context",
+    "selected_ids": [
+      "q1ec1.f.move.52",
+      "q1ec1.g.move.53",
+      "q1ec1.g.move.55",
+      "q1ec1.f.move.56"
+    ]
+  },
+  "target_start": 161.8479,
+  "target_end": 162.4158,
+  "clip_start": 159.0605,
+  "clip_end": 162.6194,
+  "audio_source": "main",
+  "word_ids": [],
+  "anchor_word_ids": [],
+  "target_word": null,
+  "provenance": {
+    "label_mapping": null
+  },
+  "id": "q1ec1.f.move.56",
+  "dialogue": "q1ec1",
+  "speaker": "f",
+  "role": "follower",
+  "start": 161.8479,
+  "end": 162.4158,
+  "text": "right okay",
+  "label": "acknowledge",
+  "native_label": "acknowledge",
+  "label_set": "hcrc-moves",
+  "label_space": "native",
+  "label_descriptions": {
+    "instruct": "Tells the partner to do something, like draw part of the route",
+    "explain": "States information the partner didn't ask for",
+    "check": "Asks to confirm something the speaker thinks they already know",
+    "align": "Checks that the partner is following or ready",
+    "query_yn": "Yes/no question",
+    "query_w": "Open question (where, what, etc.)",
+    "acknowledge": "Shows the speaker heard and understood",
+    "reply_y": "Yes-type answer",
+    "clarify": "Answer that repeats or adds detail beyond what was asked",
+    "reply_w": "Answer to an open question",
+    "reply_n": "No-type answer",
+    "ready": "Marks the speaker as ready to start a new exchange",
+    "uncodable": "Couldn't be classified"
+  },
+  "corpus_description": "HCRC Map Task: an instruction giver describes a route on a map to an instruction follower, who cannot see the giver's map.",
+  "speakers": {
+    "g": "giver",
+    "f": "follower"
+  },
+  "target": {
+    "dialogue": "q1ec1",
+    "speaker": "f",
+    "id": "q1ec1.f.move.56",
+    "label": "acknowledge",
+    "start": 161.8479,
+    "end": 162.4158,
+    "text": "right okay",
+    "words": [
+      {
+        "id": "q1ec1f.98",
+        "text": "right",
+        "start": 161.8479,
+        "end": 162.0796
+      },
+      {
+        "id": "q1ec1f.100",
+        "text": "okay",
+        "start": 162.0796,
+        "end": 162.4158
+      }
+    ],
+    "speaker_role": "follower",
+    "source_index": 39,
+    "audio_source": "main",
+    "mapped_label": null,
+    "metadata": {
+      "cont": "false_cont",
+      "interj": "false_interj",
+      "rep": "none",
+      "aban": "false_aban",
+      "meta": "false_meta"
+    }
+  },
+  "context": [
+    {
+      "dialogue": "q1ec1",
+      "speaker": "f",
+      "id": "q1ec1.f.move.52",
+      "label": "check",
+      "start": 159.0605,
+      "end": 160.8753,
+      "text": "half \"u\" shape to the southeast",
+      "words": [
+        {
+          "id": "q1ec1f.90",
+          "text": "half",
+          "start": 159.0605,
+          "end": 159.3968
+        },
+        {
+          "id": "q1ec1f.91",
+          "text": "\"u\"",
+          "start": 159.3969,
+          "end": 159.5039
+        },
+        {
+          "id": "q1ec1f.92",
+          "text": "shape",
+          "start": 159.5039,
+          "end": 159.9314
+        },
+        {
+          "id": "q1ec1f.93",
+          "text": "to",
+          "start": 159.9314,
+          "end": 160.0897
+        },
+        {
+          "id": "q1ec1f.94",
+          "text": "the",
+          "start": 160.0897,
+          "end": 160.1638
+        },
+        {
+          "id": "q1ec1f.95",
+          "text": "southeast",
+          "start": 160.1638,
+          "end": 160.8753
+        }
+      ],
+      "speaker_role": "follower",
+      "source_index": 37,
+      "audio_source": "main",
+      "mapped_label": null,
+      "metadata": {
+        "cont": "false_cont",
+        "interj": "false_interj",
+        "rep": "none",
+        "aban": "false_aban",
+        "meta": "false_meta"
+      }
+    },
+    {
+      "dialogue": "q1ec1",
+      "speaker": "g",
+      "id": "q1ec1.g.move.53",
+      "label": "reply_y",
+      "start": 159.8987,
+      "end": 160.1416,
+      "text": "yeah",
+      "words": [
+        {
+          "id": "q1ec1g.491",
+          "text": "yeah",
+          "start": 159.8987,
+          "end": 160.1416
+        }
+      ],
+      "speaker_role": "giver",
+      "source_index": 60,
+      "audio_source": "main",
+      "mapped_label": null,
+      "metadata": {
+        "cont": "false_cont",
+        "interj": "false_interj",
+        "rep": "none",
+        "aban": "false_aban",
+        "meta": "false_meta"
+      }
+    },
+    {
+      "dialogue": "q1ec1",
+      "speaker": "g",
+      "id": "q1ec1.g.move.55",
+      "label": "reply_y",
+      "start": 161.348,
+      "end": 162.6194,
+      "text": "yeah the southeast",
+      "words": [
+        {
+          "id": "q1ec1g.494",
+          "text": "yeah",
+          "start": 161.348,
+          "end": 161.6115
+        },
+        {
+          "id": "q1ec1g.496",
+          "text": "the",
+          "start": 161.8289,
+          "end": 161.9606
+        },
+        {
+          "id": "q1ec1g.497",
+          "text": "southeast",
+          "start": 161.9606,
+          "end": 162.6194
+        }
+      ],
+      "speaker_role": "giver",
+      "source_index": 62,
+      "audio_source": "main",
+      "mapped_label": null,
+      "metadata": {
+        "cont": "false_cont",
+        "interj": "false_interj",
+        "rep": "none",
+        "aban": "false_aban",
+        "meta": "false_meta"
+      }
+    }
+  ],
+  "source_audio": "/home/aspraxis/code/college/cse576-nlp/project/qwen2-eval/hcrcmaptask.nxtformatv2-1/maptaskv2-1/Data/signals/q1ec1.mix.wav",
+  "audio_available": true,
+  "source_timeline_offset": 0.0,
+  "source_speaker_channels": {},
+  "audio": "q1ec1.f.move.56.wav",
+  "audio_extraction": {
+    "start": 159.0605,
+    "end": 162.6194,
+    "sample_rate": 20000,
+    "channels": 2,
+    "source_sample_rate": 20000,
+    "source_channels": 2,
+    "channel": null,
+    "padding": 0.0,
+    "mono": false,
+    "requested_rate": null,
+    "resampler": null
+  },
+  "transcript": "q1ec1.f.move.56.txt"
+}

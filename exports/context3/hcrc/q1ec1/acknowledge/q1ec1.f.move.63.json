@@ -1,0 +1,415 @@
+{
+  "schema_version": 1,
+  "corpus": "hcrc",
+  "conversation_id": "q1ec1",
+  "target_id": "q1ec1.f.move.63",
+  "context_ids": [
+    "q1ec1.g.move.60",
+    "q1ec1.f.move.61",
+    "q1ec1.g.move.62"
+  ],
+  "selection": {
+    "unit": "utterance",
+    "before": 3,
+    "after": 0,
+    "label_space": "native",
+    "audio_scope": "context",
+    "selected_ids": [
+      "q1ec1.g.move.60",
+      "q1ec1.f.move.61",
+      "q1ec1.g.move.62",
+      "q1ec1.f.move.63"
+    ]
+  },
+  "target_start": 187.9934,
+  "target_end": 188.6733,
+  "clip_start": 166.7611,
+  "clip_end": 188.6733,
+  "audio_source": "main",
+  "word_ids": [],
+  "anchor_word_ids": [],
+  "target_word": null,
+  "provenance": {
+    "label_mapping": null
+  },
+  "id": "q1ec1.f.move.63",
+  "dialogue": "q1ec1",
+  "speaker": "f",
+  "role": "follower",
+  "start": 187.9934,
+  "end": 188.6733,
+  "text": "right",
+  "label": "acknowledge",
+  "native_label": "acknowledge",
+  "label_set": "hcrc-moves",
+  "label_space": "native",
+  "label_descriptions": {
+    "instruct": "Tells the partner to do something, like draw part of the route",
+    "explain": "States information the partner didn't ask for",
+    "check": "Asks to confirm something the speaker thinks they already know",
+    "align": "Checks that the partner is following or ready",
+    "query_yn": "Yes/no question",
+    "query_w": "Open question (where, what, etc.)",
+    "acknowledge": "Shows the speaker heard and understood",
+    "reply_y": "Yes-type answer",
+    "clarify": "Answer that repeats or adds detail beyond what was asked",
+    "reply_w": "Answer to an open question",
+    "reply_n": "No-type answer",
+    "ready": "Marks the speaker as ready to start a new exchange",
+    "uncodable": "Couldn't be classified"
+  },
+  "corpus_description": "HCRC Map Task: an instruction giver describes a route on a map to an instruction follower, who cannot see the giver's map.",
+  "speakers": {
+    "g": "giver",
+    "f": "follower"
+  },
+  "target": {
+    "dialogue": "q1ec1",
+    "speaker": "f",
+    "id": "q1ec1.f.move.63",
+    "label": "acknowledge",
+    "start": 187.9934,
+    "end": 188.6733,
+    "text": "right",
+    "words": [
+      {
+        "id": "q1ec1f.110",
+        "text": "right",
+        "start": 187.9934,
+        "end": 188.6733
+      }
+    ],
+    "speaker_role": "follower",
+    "source_index": 45,
+    "audio_source": "main",
+    "mapped_label": null,
+    "metadata": {
+      "cont": "false_cont",
+      "interj": "false_interj",
+      "rep": "none",
+      "aban": "false_aban",
+      "meta": "false_meta"
+    }
+  },
+  "context": [
+    {
+      "dialogue": "q1ec1",
+      "speaker": "g",
+      "id": "q1ec1.g.move.60",
+      "label": "instruct",
+      "start": 166.7611,
+      "end": 169.5891,
+      "text": "but not quite to the tip of that lake",
+      "words": [
+        {
+          "id": "q1ec1g.510",
+          "text": "but",
+          "start": 166.7611,
+          "end": 167.1319
+        },
+        {
+          "id": "q1ec1g.512",
+          "text": "not",
+          "start": 167.6523,
+          "end": 167.899
+        },
+        {
+          "id": "q1ec1g.514",
+          "text": "quite",
+          "start": 168.1859,
+          "end": 168.4626
+        },
+        {
+          "id": "q1ec1g.515",
+          "text": "to",
+          "start": 168.4626,
+          "end": 168.6355
+        },
+        {
+          "id": "q1ec1g.516",
+          "text": "the",
+          "start": 168.6355,
+          "end": 168.7261
+        },
+        {
+          "id": "q1ec1g.517",
+          "text": "tip",
+          "start": 168.7261,
+          "end": 168.9567
+        },
+        {
+          "id": "q1ec1g.518",
+          "text": "of",
+          "start": 168.9567,
+          "end": 169.0028
+        },
+        {
+          "id": "q1ec1g.519",
+          "text": "that",
+          "start": 169.0028,
+          "end": 169.1938
+        },
+        {
+          "id": "q1ec1g.520",
+          "text": "lake",
+          "start": 169.1938,
+          "end": 169.5891
+        }
+      ],
+      "speaker_role": "giver",
+      "source_index": 66,
+      "audio_source": "main",
+      "mapped_label": null,
+      "metadata": {
+        "interj": "false_interj",
+        "rep": "none",
+        "aban": "false_aban",
+        "meta": "false_meta",
+        "cont": "true_cont"
+      }
+    },
+    {
+      "dialogue": "q1ec1",
+      "speaker": "f",
+      "id": "q1ec1.f.move.61",
+      "label": "acknowledge",
+      "start": 170.7742,
+      "end": 171.107,
+      "text": "mmhmm",
+      "words": [
+        {
+          "id": "q1ec1f.107",
+          "text": "mmhmm",
+          "start": 170.7742,
+          "end": 171.107
+        }
+      ],
+      "speaker_role": "follower",
+      "source_index": 43,
+      "audio_source": "main",
+      "mapped_label": null,
+      "metadata": {
+        "cont": "false_cont",
+        "interj": "false_interj",
+        "rep": "none",
+        "aban": "false_aban",
+        "meta": "false_meta"
+      }
+    },
+    {
+      "dialogue": "q1ec1",
+      "speaker": "g",
+      "id": "q1ec1.g.move.62",
+      "label": "instruct",
+      "start": 170.8144,
+      "end": 186.6352,
+      "text": "and then we're going to turn down ove-- above a trig point and we're going to turn immediately to your right and straight down at an angle of forty-five",
+      "words": [
+        {
+          "id": "q1ec1g.523",
+          "text": "and",
+          "start": 170.8144,
+          "end": 170.9527
+        },
+        {
+          "id": "q1ec1g.524",
+          "text": "then",
+          "start": 170.9527,
+          "end": 171.1108
+        },
+        {
+          "id": "q1ec1g.525",
+          "text": "we're",
+          "start": 171.1108,
+          "end": 171.2623
+        },
+        {
+          "id": "q1ec1g.527",
+          "text": "going",
+          "start": 171.2623,
+          "end": 171.4995
+        },
+        {
+          "id": "q1ec1g.528",
+          "text": "to",
+          "start": 171.4995,
+          "end": 171.6049
+        },
+        {
+          "id": "q1ec1g.529",
+          "text": "turn",
+          "start": 171.6049,
+          "end": 172.1715
+        },
+        {
+          "id": "q1ec1g.531",
+          "text": "down",
+          "start": 172.6346,
+          "end": 173.2787
+        },
+        {
+          "id": "q1ec1g.535",
+          "text": "ove--",
+          "start": 175.1086,
+          "end": 175.3447
+        },
+        {
+          "id": "q1ec1g.537",
+          "text": "above",
+          "start": 176.322,
+          "end": 176.8177
+        },
+        {
+          "id": "q1ec1g.539",
+          "text": "a",
+          "start": 176.9326,
+          "end": 177.0238
+        },
+        {
+          "id": "q1ec1g.540",
+          "text": "trig",
+          "start": 177.0238,
+          "end": 177.3533
+        },
+        {
+          "id": "q1ec1g.541",
+          "text": "point",
+          "start": 177.3533,
+          "end": 177.7823
+        },
+        {
+          "id": "q1ec1g.544",
+          "text": "and",
+          "start": 178.5127,
+          "end": 178.5917
+        },
+        {
+          "id": "q1ec1g.545",
+          "text": "we're",
+          "start": 178.5917,
+          "end": 178.7176
+        },
+        {
+          "id": "q1ec1g.547",
+          "text": "going",
+          "start": 178.7176,
+          "end": 178.9053
+        },
+        {
+          "id": "q1ec1g.548",
+          "text": "to",
+          "start": 178.9053,
+          "end": 179.0232
+        },
+        {
+          "id": "q1ec1g.549",
+          "text": "turn",
+          "start": 179.0232,
+          "end": 179.4053
+        },
+        {
+          "id": "q1ec1g.555",
+          "text": "immediately",
+          "start": 181.0104,
+          "end": 181.6681
+        },
+        {
+          "id": "q1ec1g.556",
+          "text": "to",
+          "start": 181.6681,
+          "end": 182.0739
+        },
+        {
+          "id": "q1ec1g.557",
+          "text": "your",
+          "start": 182.0739,
+          "end": 182.3696
+        },
+        {
+          "id": "q1ec1g.558",
+          "text": "right",
+          "start": 182.3697,
+          "end": 182.8093
+        },
+        {
+          "id": "q1ec1g.560",
+          "text": "and",
+          "start": 183.404,
+          "end": 183.5061
+        },
+        {
+          "id": "q1ec1g.561",
+          "text": "straight",
+          "start": 183.5061,
+          "end": 183.9424
+        },
+        {
+          "id": "q1ec1g.562",
+          "text": "down",
+          "start": 183.9424,
+          "end": 184.2537
+        },
+        {
+          "id": "q1ec1g.564",
+          "text": "at",
+          "start": 184.5634,
+          "end": 184.7643
+        },
+        {
+          "id": "q1ec1g.565",
+          "text": "an",
+          "start": 184.7643,
+          "end": 184.8678
+        },
+        {
+          "id": "q1ec1g.566",
+          "text": "angle",
+          "start": 184.8678,
+          "end": 185.2129
+        },
+        {
+          "id": "q1ec1g.567",
+          "text": "of",
+          "start": 185.2129,
+          "end": 185.6773
+        },
+        {
+          "id": "q1ec1g.568",
+          "text": "forty-five",
+          "start": 185.6774,
+          "end": 186.6352
+        }
+      ],
+      "speaker_role": "giver",
+      "source_index": 68,
+      "audio_source": "main",
+      "mapped_label": null,
+      "metadata": {
+        "cont": "false_cont",
+        "interj": "false_interj",
+        "rep": "none",
+        "aban": "false_aban",
+        "meta": "false_meta"
+      }
+    }
+  ],
+  "source_audio": "/home/aspraxis/code/college/cse576-nlp/project/qwen2-eval/hcrcmaptask.nxtformatv2-1/maptaskv2-1/Data/signals/q1ec1.mix.wav",
+  "audio_available": true,
+  "source_timeline_offset": 0.0,
+  "source_speaker_channels": {},
+  "audio": "q1ec1.f.move.63.wav",
+  "audio_extraction": {
+    "start": 166.7611,
+    "end": 188.6733,
+    "sample_rate": 20000,
+    "channels": 2,
+    "source_sample_rate": 20000,
+    "source_channels": 2,
+    "channel": null,
+    "padding": 0.0,
+    "mono": false,
+    "requested_rate": null,
+    "resampler": null
+  },
+  "transcript": "q1ec1.f.move.63.txt"
+}

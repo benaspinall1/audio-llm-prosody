@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "corpus": "hcrc",
+  "conversation_id": "q1ec1",
+  "target_id": "q1ec1.f.move.3",
+  "context_ids": [
+    "q1ec1.g.move.1",
+    "q1ec1.g.move.2"
+  ],
+  "selection": {
+    "unit": "utterance",
+    "before": 3,
+    "after": 0,
+    "label_space": "native",
+    "audio_scope": "context",
+    "selected_ids": [
+      "q1ec1.g.move.1",
+      "q1ec1.g.move.2",
+      "q1ec1.f.move.3"
+    ]
+  },
+  "target_start": 4.1238,
+  "target_end": 4.4697,
+  "clip_start": 0.0,
+  "clip_end": 4.4697,
+  "audio_source": "main",
+  "word_ids": [],
+  "anchor_word_ids": [],
+  "target_word": null,
+  "provenance": {
+    "label_mapping": null
+  },
+  "id": "q1ec1.f.move.3",
+  "dialogue": "q1ec1",
+  "speaker": "f",
+  "role": "follower",
+  "start": 4.1238,
+  "end": 4.4697,
+  "text": "mmhmm",
+  "label": "acknowledge",
+  "native_label": "acknowledge",
+  "label_set": "hcrc-moves",
+  "label_space": "native",
+  "label_descriptions": {
+    "instruct": "Tells the partner to do something, like draw part of the route",
+    "explain": "States information the partner didn't ask for",
+    "check": "Asks to confirm something the speaker thinks they already know",
+    "align": "Checks that the partner is following or ready",
+    "query_yn": "Yes/no question",
+    "query_w": "Open question (where, what, etc.)",
+    "acknowledge": "Shows the speaker heard and understood",
+    "reply_y": "Yes-type answer",
+    "clarify": "Answer that repeats or adds detail beyond what was asked",
+    "reply_w": "Answer to an open question",
+    "reply_n": "No-type answer",
+    "ready": "Marks the speaker as ready to start a new exchange",
+    "uncodable": "Couldn't be classified"
+  },
+  "corpus_description": "HCRC Map Task: an instruction giver describes a route on a map to an instruction follower, who cannot see the giver's map.",
+  "speakers": {
+    "g": "giver",
+    "f": "follower"
+  },
+  "target": {
+    "dialogue": "q1ec1",
+    "speaker": "f",
+    "id": "q1ec1.f.move.3",
+    "label": "acknowledge",
+    "start": 4.1238,
+    "end": 4.4697,
+    "text": "mmhmm",
+    "words": [
+      {
+        "id": "q1ec1f.2",
+        "text": "mmhmm",
+        "start": 4.1238,
+        "end": 4.4697
+      }
+    ],
+    "speaker_role": "follower",
+    "source_index": 1,
+    "audio_source": "main",
+    "mapped_label": null,
+    "metadata": {
+      "cont": "false_cont",
+      "interj": "false_interj",
+      "rep": "none",
+      "aban": "false_aban",
+      "meta": "false_meta"
+    }
+  },
+  "context": [
+    {
+      "dialogue": "q1ec1",
+      "speaker": "g",
+      "id": "q1ec1.g.move.1",
+      "label": "ready",
+      "start": 0.0,
+      "end": 0.3294,
+      "text": "okay",
+      "words": [
+        {
+          "id": "q1ec1g.1",
+          "text": "okay",
+          "start": 0.0,
+          "end": 0.3294
+        }
+      ],
+      "speaker_role": "giver",
+      "source_index": 0,
+      "audio_source": "main",
+      "mapped_label": null,
+      "metadata": {
+        "cont": "false_cont",
+        "interj": "false_interj",
+        "rep": "none",
+        "aban": "false_aban",
+        "meta": "false_meta"
+      }
+    },
+    {
+      "dialogue": "q1ec1",
+      "speaker": "g",
+      "id": "q1ec1.g.move.2",
+      "label": "instruct",
+      "start": 0.3294,
+      "end": 3.9394,
+      "text": "starting off we are above a caravan park",
+      "words": [
+        {
+          "id": "q1ec1g.4",
+          "text": "starting",
+          "start": 0.3294,
+          "end": 0.8432
+        },
+        {
+          "id": "q1ec1g.5",
+          "text": "off",
+          "start": 0.8432,
+          "end": 1.3702
+        },
+        {
+          "id": "q1ec1g.7",
+          "text": "we",
+          "start": 1.5777,
+          "end": 1.8413
+        },
+        {
+          "id": "q1ec1g.8",
+          "text": "are",
+          "start": 1.8414,
+          "end": 2.2201
+        },
+        {
+          "id": "q1ec1g.10",
+          "text": "above",
+          "start": 2.3518,
+          "end": 2.8722
+        },
+        {
+          "id": "q1ec1g.12",
+          "text": "a",
+          "start": 2.9644,
+          "end": 3.0369
+        },
+        {
+          "id": "q1ec1g.13",
+          "text": "caravan",
+          "start": 3.0369,
+          "end": 3.5244
+        },
+        {
+          "id": "q1ec1g.14",
+          "text": "park",
+          "start": 3.5244,
+          "end": 3.9394
+        }
+      ],
+      "speaker_role": "giver",
+      "source_index": 1,
+      "audio_source": "main",
+      "mapped_label": null,
+      "metadata": {
+        "cont": "false_cont",
+        "interj": "false_interj",
+        "rep": "none",
+        "aban": "false_aban",
+        "meta": "false_meta"
+      }
+    }
+  ],
+  "source_audio": "/home/aspraxis/code/college/cse576-nlp/project/qwen2-eval/hcrcmaptask.nxtformatv2-1/maptaskv2-1/Data/signals/q1ec1.mix.wav",
+  "audio_available": true,
+  "source_timeline_offset": 0.0,
+  "source_speaker_channels": {},
+  "audio": "q1ec1.f.move.3.wav",
+  "audio_extraction": {
+    "start": 0.0,
+    "end": 4.46965,
+    "sample_rate": 20000,
+    "channels": 2,
+    "source_sample_rate": 20000,
+    "source_channels": 2,
+    "channel": null,
+    "padding": 0.0,
+    "mono": false,
+    "requested_rate": null,
+    "resampler": null
+  },
+  "transcript": "q1ec1.f.move.3.txt"
+}
