@@ -5,10 +5,10 @@ Reads every clips/<dialogue>/<label>/manifest.jsonl, pools moves by label, and
 plots the distribution of sentence length (words) and duration (seconds).
 
 Examples:
-    python analyze_move_lengths.py                      # all dialogues -> plots/move_lengths.png
-    python analyze_move_lengths.py -d q1ec1             # one dialogue -> clips/q1ec1/move_lengths.png
-    python analyze_move_lengths.py -d q1ec1 q1ec2       # only these dialogues -> plots/move_lengths.png
-    python analyze_move_lengths.py -o plots/lengths.png --show
+    python -m scripts.analyze_move_lengths                      # all dialogues -> plots/move_lengths.png
+    python -m scripts.analyze_move_lengths -d q1ec1             # one dialogue -> clips/q1ec1/move_lengths.png
+    python -m scripts.analyze_move_lengths -d q1ec1 q1ec2       # only these dialogues -> plots/move_lengths.png
+    python -m scripts.analyze_move_lengths -o plots/lengths.png --show
 """
 
 import argparse
@@ -17,8 +17,9 @@ import statistics
 from collections import defaultdict
 from pathlib import Path
 
-CLIPS_DIR = Path(__file__).parent / "clips"
-DEFAULT_OUT = Path(__file__).parent / "plots" / "move_lengths.png"
+ROOT = Path(__file__).resolve().parents[1]
+CLIPS_DIR = ROOT / "clips"
+DEFAULT_OUT = ROOT / "plots" / "move_lengths.png"
 
 
 def iter_moves(clips_dir, dialogues=None):

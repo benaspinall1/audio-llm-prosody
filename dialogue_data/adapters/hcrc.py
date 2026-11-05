@@ -9,7 +9,7 @@ from ..models import AudioSource, Conversation, Utterance, Word
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = ROOT / "hcrcmaptask.nxtformatv2-1/maptaskv2-1/Data"
-LABELS_FILE = ROOT / "maptask_move_labels.json"
+LABELS_FILE = ROOT / "hcrc" / "maptask_move_labels.json"
 SPEAKERS = {"g": "giver", "f": "follower"}
 HREF_RE = re.compile(r"#id\(([^)]+)\)(?:\.\.id\(([^)]+)\))?")
 DESCRIPTION = ("HCRC Map Task: an instruction giver describes a route on a map to an "
@@ -95,7 +95,7 @@ class HCRCAdapter:
     def ensure_audio(self, conversation_id, download=False):
         source = self.audio_source(conversation_id)
         if not source.available and download:
-            from download_maptask import download as fetch
+            from hcrc.download_maptask import download as fetch
             source.path.parent.mkdir(parents=True, exist_ok=True)
             fetch(source.path.name, source.path.parent, overwrite=False)
         return source.available

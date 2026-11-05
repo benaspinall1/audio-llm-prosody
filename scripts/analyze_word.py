@@ -1,10 +1,10 @@
 """Find a word's conversations and dialogue-act labels without needing audio.
 
 Examples:
-    python analyze_word.py right
-    python analyze_word.py right --json
-    python analyze_word.py right --output reports/right.json --plot plots/right.png
-    python analyze_word.py okay -c 'q1*' --exclude-label uncodable
+    python -m scripts.analyze_word right
+    python -m scripts.analyze_word right --json
+    python -m scripts.analyze_word right --output reports/right.json --plot plots/right.png
+    python -m scripts.analyze_word okay -c 'q1*' --exclude-label uncodable
 """
 
 import argparse

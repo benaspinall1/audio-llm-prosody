@@ -7,7 +7,7 @@ dialogue-move annotations (moves) that point at ranges of those words. This modu
 joins them into time-stamped segments and cuts matching audio clips.
 
 Library use:
-    from maptask_align import load_dialogue, select, extract_clip, clip_to_base64
+    from hcrc.maptask_align import load_dialogue, select, extract_clip, clip_to_base64
 
     moves = load_dialogue("q1ec1")                      # every move, both speakers, time-ordered
     subset = select(moves, start=20, end=60)            # moves inside 20s..60s
@@ -15,32 +15,32 @@ Library use:
     audio_b64 = clip_to_base64(wav_bytes)               # ready for an input_audio message
 
 CLI examples:
-    python maptask_align.py q1ec1 --limit 10                     # first 10 moves
+    python -m hcrc.maptask_align q1ec1 --limit 10                     # first 10 moves
                                     # -> also saved as clips/q1ec1/q1ec1.n10.wav and .txt
-    python maptask_align.py q1ec1 --start 20 --end 60            # moves in a time window
-    python maptask_align.py q1ec1 --moves 5-12 --out clip.wav    # moves 5..12, audio to clip.wav
-    python maptask_align.py q1ec1 --label instruct --json        # filter by label, JSON output
-    python maptask_align.py q1ec1 --limit 10 --no-save           # print only, write nothing
-    python maptask_align.py --move q1ec1.g.move.24 --context 3   # one move plus the 3 moves before it
-    python maptask_align.py --move q1ec1.g.move.24 --context 3 --out ctx.wav   # ...and the audio covering them
-    python maptask_align.py --move q1ec1.g.move.24 --context 3 --save-audio --save-text
+    python -m hcrc.maptask_align q1ec1 --start 20 --end 60            # moves in a time window
+    python -m hcrc.maptask_align q1ec1 --moves 5-12 --out clip.wav    # moves 5..12, audio to clip.wav
+    python -m hcrc.maptask_align q1ec1 --label instruct --json        # filter by label, JSON output
+    python -m hcrc.maptask_align q1ec1 --limit 10 --no-save           # print only, write nothing
+    python -m hcrc.maptask_align --move q1ec1.g.move.24 --context 3   # one move plus the 3 moves before it
+    python -m hcrc.maptask_align --move q1ec1.g.move.24 --context 3 --out ctx.wav   # ...and the audio covering them
+    python -m hcrc.maptask_align --move q1ec1.g.move.24 --context 3 --save-audio --save-text
                                     # -> clips/q1ec1/instruct/context/q1ec1.g.move.24.ctx3.wav and .txt
 
 Word-level windows (extra words can come from other moves and either speaker):
-    python maptask_align.py --move q1ec1.g.move.24 --word 1                  # just the 2nd word ("straight")
-    python maptask_align.py --move q1ec1.g.move.24 --word 1 --before 5 --after 2
-    python maptask_align.py --move q1ec1.g.move.24 --before 8                # whole move plus 8 words before it
-    python maptask_align.py --move q1ec1.g.move.24 --word 0 --before 5 --save-audio --save-text
+    python -m hcrc.maptask_align --move q1ec1.g.move.24 --word 1                  # just the 2nd word ("straight")
+    python -m hcrc.maptask_align --move q1ec1.g.move.24 --word 1 --before 5 --after 2
+    python -m hcrc.maptask_align --move q1ec1.g.move.24 --before 8                # whole move plus 8 words before it
+    python -m hcrc.maptask_align --move q1ec1.g.move.24 --word 0 --before 5 --save-audio --save-text
                                     # -> clips/q1ec1/instruct/context/q1ec1.g.move.24.w0.b5.wav and .txt
 
 Exporting every segment of a label to clips/<dialogue>/<label>/manifest.jsonl:
-    python maptask_align.py --make-dirs                          # create clips/<dialogue>/<label>/ for all dialogues
-    python maptask_align.py --export instruct                    # all dialogues whose audio is already downloaded
-    python maptask_align.py --export instruct -c q1ec1           # only one conversation
-    python maptask_align.py --export instruct -c q1ec1 -c "q2*"  # several (glob patterns allowed)
-    python maptask_align.py --export instruct --download         # fetch missing audio first
-    python maptask_align.py --export instruct -c q1ec1 --context 3   # add the 3 preceding moves to each line
-    python maptask_align.py --export all --save-audio --save-text --mono --rate 16000
+    python -m hcrc.maptask_align --make-dirs                          # create clips/<dialogue>/<label>/ for all dialogues
+    python -m hcrc.maptask_align --export instruct                    # all dialogues whose audio is already downloaded
+    python -m hcrc.maptask_align --export instruct -c q1ec1           # only one conversation
+    python -m hcrc.maptask_align --export instruct -c q1ec1 -c "q2*"  # several (glob patterns allowed)
+    python -m hcrc.maptask_align --export instruct --download         # fetch missing audio first
+    python -m hcrc.maptask_align --export instruct -c q1ec1 --context 3   # add the 3 preceding moves to each line
+    python -m hcrc.maptask_align --export all --save-audio --save-text --mono --rate 16000
                                                                  # also write per-move .wav / .txt files
 """
 
@@ -58,7 +58,8 @@ from dialogue_data.models import Word
 from dialogue_data.selection import (format_transcript, format_word_window, select,
                                      with_context, word_window)
 
-CLIPS_DIR = Path(__file__).parent / "clips"
+ROOT = Path(__file__).resolve().parents[1]
+CLIPS_DIR = ROOT / "clips"
 LABELS = list(load_label_descriptions(LABELS_FILE, excluded={"uncodable"}))
 
 
@@ -147,7 +148,7 @@ def export_label(label, dialogues=None, clips_dir=CLIPS_DIR, speaker=None, downl
             row = {
                 "id": m.id, "dialogue": dialogue, "label": m.label, "speaker": m.speaker, "role": m.role,
                 "start": m.start, "end": m.end, "text": m.text,
-                "source_audio": str(audio_path(dialogue).relative_to(Path(__file__).parent)),
+                "source_audio": str(audio_path(dialogue).relative_to(ROOT)),
             }
             if context:
                 before = with_context(all_moves, m.id, context)[:-1]

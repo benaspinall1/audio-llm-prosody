@@ -8,7 +8,7 @@ from unittest.mock import MagicMock
 
 from dialogue_data.export import example_record
 from dialogue_data.selection import word_example
-from test_audio import build_prompt, evaluate_clip, load_metadata, target_instruction
+from scripts.test_audio import build_prompt, evaluate_clip, load_metadata, target_instruction
 from tests.helpers import conversation, write_wav
 
 
@@ -68,7 +68,7 @@ class AudioEvaluationTests(unittest.TestCase):
                      "optional TypeSafe SDK and dotenv required")
 class ContextSelectionTests(unittest.TestCase):
     def test_generic_context_selection_with_fake_jev(self):
-        from context_select import save_selection, select_window
+        from scripts.context_select import save_selection, select_window
         conv = conversation()
         captured = {}
 

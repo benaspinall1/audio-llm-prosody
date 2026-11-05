@@ -12,8 +12,8 @@ Jev's Choice is the selected window. The Nouls are kept alongside it, and `short
 code-side alternative: the shortest window per direction whose Noul reaches SUFFICIENT_MIN.
 
 Library use:
-    from maptask_align import load_dialogue
-    from context_select import select_window
+    from hcrc.maptask_align import load_dialogue
+    from scripts.context_select import select_window
 
     moves = load_dialogue("q1ec1")
     sel = select_window(moves, "q1ec1.g.move.24", word=1, max_len=8)
@@ -21,11 +21,11 @@ Library use:
     sel.best.before, sel.best.after     # the window Jev chose, as word_window arguments
 
 CLI examples:
-    python context_select.py --move q1ec1.g.move.24 --word 1
-    python context_select.py --move q1ec1.g.move.24 --word 1 --max-len 12 --json
-    python context_select.py --move q1ec1.g.move.24 --word 1 --mono --rate 16000
+    python -m scripts.context_select --move q1ec1.g.move.24 --word 1
+    python -m scripts.context_select --move q1ec1.g.move.24 --word 1 --max-len 12 --json
+    python -m scripts.context_select --move q1ec1.g.move.24 --word 1 --mono --rate 16000
         # -> clips/q1ec1/instruct/context/q1ec1.g.move.24.w1.jev.b<N>.a<M>.{wav,txt,json}
-        #    (the .wav/.txt pair can be passed straight to test_audio.py; the .json holds the best window
+        #    (the .wav/.txt pair can be passed straight to python -m scripts.test_audio; the .json holds the best window
         #    and the top 3 windows before and after the word)
 
 Needs TYPESAFE_API_KEY (read from the environment or qwen2-eval/.env).
@@ -46,7 +46,8 @@ from dialogue_data.labels import load_label_descriptions
 from dialogue_data.models import Conversation
 from dialogue_data.selection import format_word_window, word_example, word_window
 
-CLIPS_DIR = Path(__file__).parent / "clips"
+ROOT = Path(__file__).resolve().parents[1]
+CLIPS_DIR = ROOT / "clips"
 LABELS = load_label_descriptions(LABELS_FILE, excluded={"uncodable"})
 SUFFICIENT_MIN = 0.5  # shortest_sufficient(): a window counts as enough once its Noul reaches this
 
@@ -231,7 +232,7 @@ def select_window(moves, move_id, word, max_len=8, client=None, model=None, *,
         raise ValueError(f"target label {label!r} has no active label description")
 
     if client is None:
-        load_dotenv(Path(__file__).parent / ".env")
+        load_dotenv(ROOT / ".env")
         client = TypeSafeClient(timeout=120.0)
     resp = client.system_one(
         state=build_state(target, word, label, windows, labels, description),

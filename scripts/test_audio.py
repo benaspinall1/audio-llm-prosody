@@ -1,6 +1,6 @@
 """Manually evaluate a WAV, preferring its corpus-neutral JSON sidecar.
 
-Usage: python test_audio.py clip.wav [--metadata example.json] [--dry-run]
+Usage: python -m scripts.test_audio clip.wav [--metadata example.json] [--dry-run]
 Legacy HCRC WAV/TXT pairs remain supported. Importing this module makes no API call.
 """
 
@@ -10,8 +10,8 @@ import json
 import re
 from pathlib import Path
 
-DEFAULT_CLIP = (Path(__file__).parent
-                / "clips/q1ec1/instruct/context/q1ec1.g.move.24.w1.b5.a6.wav")
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_CLIP = ROOT / "clips/q1ec1/instruct/context/q1ec1.g.move.24.w1.b5.a6.wav"
 
 
 def load_metadata(clip, metadata_path=None):
@@ -125,7 +125,7 @@ def main(argv=None):
     from dotenv import load_dotenv
     from openai import APIError, OpenAI
 
-    load_dotenv(Path(__file__).parent / ".env")
+    load_dotenv(ROOT / ".env")
     model = args.model or os.environ.get("AUDIO_MODEL", "gpt-audio")
     print(f"Model: {model}\nClip: {args.clip}")
     try:

@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from analyze_move_lengths import load_moves, print_summary
+from scripts.analyze_move_lengths import load_moves, print_summary
 from dialogue_data.export import example_record, export_conversation, safe_name, write_example
 from dialogue_data.labels import LabelMapping
 from dialogue_data.selection import select, select_examples, with_context, word_example, word_window

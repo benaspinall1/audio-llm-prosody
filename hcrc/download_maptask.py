@@ -2,11 +2,11 @@
 """Download HCRC Map Task audio from https://groups.inf.ed.ac.uk/maptask/signals/dialogues/
 
 Examples:
-    python download_maptask.py --list                # show all 128 dialogue files on the page
-    python download_maptask.py q1ec3 q2nc1           # download specific dialogues by ID
-    python download_maptask.py "q3ec*"               # download everything matching a pattern
-    python download_maptask.py --all                 # download every file (several GB)
-    python download_maptask.py q1ec3 -o /some/dir    # save somewhere else
+    python -m hcrc.download_maptask --list             # show all 128 dialogue files on the page
+    python -m hcrc.download_maptask q1ec3 q2nc1        # download specific dialogues by ID
+    python -m hcrc.download_maptask "q3ec*"            # download everything matching a pattern
+    python -m hcrc.download_maptask --all              # download every file (several GB)
+    python -m hcrc.download_maptask q1ec3 -o /some/dir # save somewhere else
 """
 
 import argparse
@@ -17,7 +17,8 @@ import urllib.request
 from pathlib import Path
 
 BASE_URL = "https://groups.inf.ed.ac.uk/maptask/signals/dialogues/"
-DEFAULT_OUT = Path(__file__).parent / "hcrcmaptask.nxtformatv2-1/maptaskv2-1/Data/signals"
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_OUT = ROOT / "hcrcmaptask.nxtformatv2-1/maptaskv2-1/Data/signals"
 
 
 def list_remote_files():

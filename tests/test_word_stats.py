@@ -7,7 +7,7 @@ from contextlib import redirect_stdout, redirect_stderr
 from pathlib import Path
 from unittest.mock import patch
 
-from analyze_word import main, plot_report
+from scripts.analyze_word import main, plot_report
 from dialogue_data.labels import LabelMapping
 from dialogue_data.models import Conversation, Utterance, Word
 from dialogue_data.word_stats import analyze_word
@@ -123,7 +123,7 @@ class WordStatsTests(unittest.TestCase):
             analyze_word(self.adapter, "right", label_space="mapped")
 
     def test_json_cli_and_output_file(self):
-        with tempfile.TemporaryDirectory() as tmp, patch("analyze_word.HCRCAdapter", return_value=self.adapter):
+        with tempfile.TemporaryDirectory() as tmp, patch("scripts.analyze_word.HCRCAdapter", return_value=self.adapter):
             path = Path(tmp) / "word.json"
             stdout, stderr = io.StringIO(), io.StringIO()
             with redirect_stdout(stdout), redirect_stderr(stderr):

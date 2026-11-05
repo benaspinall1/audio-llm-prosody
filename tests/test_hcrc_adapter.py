@@ -3,7 +3,7 @@ import unittest
 from dataclasses import asdict
 from pathlib import Path
 
-import maptask_align
+import hcrc.maptask_align as maptask_align
 from dialogue_data.adapters.hcrc import HCRCAdapter
 
 
