@@ -1,0 +1,475 @@
+"""Load exported samples and rank words by dialogue-act diversity.
+
+No command-line interface. From the repository root::
+
+    from data_loader import Familiarity, SampleQuery, ambiguous_words, label_diverse_words, load_sample, load_samples
+
+    sample = load_sample(
+        "exports/acknowledge/conversations/no_eye_contact/familiar/q1nc3/sample_1")
+    samples = load_samples(SampleQuery(eye_contact=True, familiar=Familiarity.YES, word="right"))
+    diverse = label_diverse_words(SampleQuery(eye_contact=False, familiar="familiar"))
+    diverse[0].word, diverse[0].label_count, diverse[0].labels
+    print(ambiguous_words("right"))
+    print(ambiguous_words(move_id="q1nc3.f.move.9"))
+    print(ambiguous_words())
+"""
+
+import enum
+import json
+import re
+import xml.etree.ElementTree as ET
+from collections import Counter
+from dataclasses import dataclass
+from functools import lru_cache
+from pathlib import Path
+from urllib.parse import unquote
+
+from dialogue_data.adapters.hcrc import DATA_DIR, HCRCAdapter
+from dialogue_data.export import CONTEXT_DIRECTIONS, CONTEXT_WIDTHS
+from dialogue_data.word_stats import tokens
+
+# exports/acknowledge/conversations/<eye_contact|no_eye_contact>/<familiar|unfamiliar>/<conversation>/sample_N/
+EXPORT_ROOT = Path(__file__).resolve().parent / "exports" / "acknowledge"
+CORPUS_INDEX = DATA_DIR / "corpus-resources" / "maptask-corpus.xml"
+# Checked against every conversation in the corpus index: e is eye contact, n is not.
+_DIALOGUE_ID = re.compile(r"^q(?P<quad>[1-8])(?P<eye>[en])c(?P<number>[1-8])$")
+_EYE_LETTER = {"e": "yes", "n": "no"}
+_FAMILIAR_FLAGS = {
+    "yes": "yes", "familiar": "yes",
+    "no": "no", "unfamiliar": "no",
+}
+
+
+class Familiarity(enum.Enum):
+    """Whether the participants know each other. This is not a letter in the ID."""
+
+    YES = "yes"
+    NO = "no"
+
+
+@dataclass(frozen=True)
+class SampleQuery:
+    """Filters combined with AND. Leave a field unset to ignore it.
+
+    ``eye_contact=True`` keeps conversations whose ID contains ``e`` (they can
+    see each other). ``eye_contact=False`` keeps ``n``. Leave it unset to
+    ignore eye contact.
+    ``familiar`` accepts ``Familiarity``, ``"yes"``, ``"no"``, ``"familiar"``,
+    or ``"unfamiliar"``. ``"yes"`` keeps conversations whose participants know
+    each other.
+    ``word`` is one whole word in the target utterance, not a substring.
+    """
+
+    eye_contact: bool | None = None
+    familiar: Familiarity | str | None = None
+    word: str | None = None
+
+
+@dataclass(frozen=True)
+class Sample:
+    """One exported move and its 1-through-6 word windows.
+
+    The on-disk record is ``sample_id`` (``corpus:conversation:utterance``),
+    ``audio``, ``start``, ``end``, ``text``, and ``context_words``.
+    ``context`` maps each direction to those widths.
+    """
+
+    sample_id: str
+    audio_path: Path | None
+    text: str
+    start: float | None
+    end: float | None
+    context_words: int
+    context: dict
+
+
+@dataclass(frozen=True)
+class WordLabels:
+    """One word and the dialogue-act labels of the utterances that contain it."""
+
+    word: str
+    label_count: int
+    labels: dict
+
+
+def load_sample(sample, export_root=EXPORT_ROOT):
+    """Return one exported sample.
+
+    ``sample`` is a sample directory (``.../sample_1``), its ``sample_1.json``,
+    or a ``sample_N`` folder name that occurs once under ``export_root``.
+    ``context`` maps ``before``, ``after``, and ``surrounding`` to widths 1..6.
+    Each window has the same five fields, and its ``text`` is the word window.
+    """
+    export_root = Path(export_root)
+    candidate = Path(sample)
+    if not candidate.is_absolute() and not candidate.exists():
+        rooted = export_root / sample
+        if rooted.exists():
+            candidate = rooted
+    if candidate.is_file() and candidate.suffix == ".json":
+        if candidate.parent.name in CONTEXT_DIRECTIONS:
+            raise ValueError("pass the main sample JSON, not a context file")
+        row = json.loads(candidate.read_text())
+        if not isinstance(row, dict):
+            raise ValueError(f"{candidate} is not a sample record")
+        return _materialize(candidate.parent, row)
+    if candidate.is_dir():
+        json_path = candidate / f"{candidate.name}.json"
+        if not json_path.is_file():
+            raise FileNotFoundError(json_path)
+        return _materialize(candidate, json.loads(json_path.read_text()))
+    if not export_root.is_dir():
+        raise FileNotFoundError(f"export directory does not exist: {export_root}")
+    name = Path(sample).name
+    matches = [
+        path for path in export_root.rglob(name)
+        if path.is_dir() and (path / f"{path.name}.json").is_file()
+        and path.parent.name not in CONTEXT_DIRECTIONS
+    ]
+    if not matches:
+        raise KeyError(f"no exported sample {sample!r} under {export_root}")
+    if len(matches) > 1:
+        places = ", ".join(str(path) for path in matches)
+        raise ValueError(f"{sample!r} matches more than one sample: {places}")
+    directory = matches[0]
+    return _materialize(directory, json.loads((directory / f"{directory.name}.json").read_text()))
+
+
+def export_conversation_clips(conversation, output_dir, **options):
+    """Cut one conversation's clips and delete a full mix downloaded for that cut.
+
+    A missing ``*.mix.wav`` is downloaded, the clips are extracted, and the mix
+    is removed before this returns, including when extraction fails. A recording
+    that was already on disk is left in place.
+    """
+    from dialogue_data.export import export_conversation
+
+    options = {**options, "save_audio": True}
+    source = next(iter(conversation.audio_sources.values()), None)
+    downloaded = None
+    try:
+        if source is not None and source.path is not None and not source.available and source.path.name.endswith(".mix.wav"):
+            downloaded = source.path
+            source.path.parent.mkdir(parents=True, exist_ok=True)
+            from hcrc.download_maptask import download
+            download(source.path.name, source.path.parent, overwrite=False)
+            if not source.available:
+                raise FileNotFoundError(f"audio unavailable for {conversation.id!r}: {source.path}")
+        return export_conversation(conversation, output_dir, **options)
+    finally:
+        if downloaded is not None:
+            _release_mix(downloaded)
+
+
+def _release_mix(path):
+    for candidate in (path, Path(str(path) + ".part")):
+        if candidate.is_file():
+            candidate.unlink()
+
+
+def load_samples(query=None, *, eye_contact=None, familiar=None, word=None,
+                 export_root=EXPORT_ROOT, index=None):
+    """Return exported samples matching every filter that is set.
+
+    The result is a list of the same ``Sample`` objects ``load_sample`` returns.
+    Eye contact and familiarity come from the HCRC corpus index. A word filter
+    keeps target utterances that contain that whole word.
+    """
+    eye, familiar_flag, normalized = _resolve_query(query, eye_contact, familiar, word)
+    export_root = Path(export_root)
+    if not export_root.is_dir():
+        raise FileNotFoundError(f"export directory does not exist: {export_root}")
+    if index is None and (eye or familiar_flag):
+        index = load_conversation_index()
+    samples = []
+    seen = set()
+    manifests = sorted(export_root.rglob("manifest.jsonl"), key=_manifest_rank)
+    for manifest in manifests:
+        for line in manifest.read_text().splitlines():
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            audio = row.get("audio")
+            key = str(manifest.parent / audio) if audio else f"{manifest}:{len(seen)}"
+            if key in seen:
+                continue
+            conversation_id = unquote(manifest.parent.name)
+            if index is not None and not _design_matches(conversation_id, eye, familiar_flag, index):
+                continue
+            if normalized and normalized not in tokens(row.get("text") or ""):
+                continue
+            samples.append(_materialize(manifest.parent, row))
+            seen.add(key)
+    return samples
+
+
+def label_diverse_words(query=None, *, eye_contact=None, familiar=None, word=None,
+                        adapter=None, index=None, limit=None):
+    """Rank words by how many distinct dialogue-act labels they occur under.
+
+    The most label-diverse word is first. ``labels`` maps each label to the
+    number of utterances that contain the word. A repeated word inside one
+    utterance counts once. The same eye-contact, familiarity, and word filters
+    as ``load_samples`` choose which conversations and which word are counted.
+    This reads the annotations, not the acknowledge export, so labels other
+    than acknowledge are included.
+    """
+    if limit is not None and limit < 1:
+        raise ValueError("limit must be positive")
+    eye, familiar_flag, normalized = _resolve_query(query, eye_contact, familiar, word)
+    adapter = HCRCAdapter() if adapter is None else adapter
+    if index is None and (eye or familiar_flag):
+        index = load_conversation_index()
+    counts = {}
+    for conversation_id in adapter.list_conversations():
+        if index is not None and not _design_matches(conversation_id, eye, familiar_flag, index):
+            continue
+        conversation = adapter.load_conversation(conversation_id)
+        for utterance in conversation.utterances:
+            if not utterance.label:
+                continue
+            seen_tokens = set(_utterance_tokens(utterance))
+            if normalized:
+                seen_tokens &= {normalized}
+            for token in seen_tokens:
+                counts.setdefault(token, Counter())[utterance.label] += 1
+    ranked = [
+        WordLabels(token, len(labels), dict(labels.most_common()))
+        for token, labels in counts.items()
+    ]
+    ranked.sort(key=lambda row: (-row.label_count, -sum(row.labels.values()), row.word))
+    return ranked[:limit] if limit is not None else ranked
+
+
+def ambiguous_words(word=None, move_id=None, query=None, *, eye_contact=None, familiar=None,
+                    adapter=None, index=None, limit=20):
+    """Printable summary of words that vary in dialogue act across conversations.
+
+    A word is ambiguous when it occurs in at least two conversations and under
+    at least two dialogue-act labels. Pass a word or a move ID for that word's
+    label distribution. Pass nothing for the most label-diverse ambiguous words.
+    Eye-contact and familiarity filters use the same flags as ``load_samples``.
+    """
+    if word is not None and move_id is not None:
+        raise ValueError("pass a word or a move ID, not both")
+    if limit is not None and limit < 1:
+        raise ValueError("limit must be positive")
+    eye, familiar_flag, _normalized = _resolve_query(query, eye_contact, familiar, None)
+    adapter = HCRCAdapter() if adapter is None else adapter
+    if index is None and (eye or familiar_flag):
+        index = load_conversation_index()
+    utterance = _find_move(move_id, adapter) if move_id else None
+    found = _labels_by_conversation(adapter, index, eye, familiar_flag)
+    if utterance is not None:
+        words = list(dict.fromkeys(_utterance_tokens(utterance)))
+        header = f"{utterance.id}: {utterance.text or '(no words)'}"
+        if not words:
+            return header
+        return "\n\n".join([header, *(_format_word(token, found.get(token, {})) for token in words)])
+    if word is not None:
+        return _format_word(_one_word(word), found.get(_one_word(word), {}))
+    ranked = []
+    for token, labels in found.items():
+        conversations = set().union(*labels.values()) if labels else set()
+        if len(labels) >= 2 and len(conversations) >= 2:
+            ranked.append((token, labels, conversations))
+    ranked.sort(key=lambda item: (-len(item[1]), -len(item[2]), item[0]))
+    lines = ["Ambiguous words: at least two conversations and two dialogue-act labels."]
+    if not ranked:
+        lines.append("None.")
+    for token, labels, conversations in ranked[:limit]:
+        lines.append(f"{token}: {len(labels)} labels, {_count(len(conversations), 'conversation')}")
+    return "\n".join(lines)
+
+
+@lru_cache(maxsize=1)
+def load_conversation_index(path=None):
+    """Read eye contact and familiarity from the HCRC corpus index.
+
+    The ``e``/``n`` letter in ``q1ec1``-style IDs must agree with the
+    ``eyecontact`` attribute. Familiarity is only the ``familiar`` attribute.
+    """
+    path = Path(path) if path is not None else CORPUS_INDEX
+    if not path.is_file():
+        raise FileNotFoundError(path)
+    index = {}
+    for element in ET.parse(path).getroot().iter("conv"):
+        conversation_id = element.get("id")
+        match = _DIALOGUE_ID.match(conversation_id or "")
+        eye = element.get("eyecontact")
+        familiar = element.get("familiar")
+        if match is None or eye not in {"yes", "no"} or familiar not in {"yes", "no"}:
+            raise ValueError(f"unrecognized conversation design for {conversation_id!r}")
+        letter = _EYE_LETTER[match.group("eye")]
+        if letter != eye:
+            raise ValueError(
+                f"{conversation_id} letter {match.group('eye')!r} does not match eyecontact={eye!r}"
+            )
+        index[conversation_id] = {"eye_contact": eye, "familiar": familiar}
+    if not index:
+        raise ValueError(f"no conversations in {path}")
+    return index
+
+
+def _resolve_query(query, eye_contact, familiar, word):
+    if query is not None:
+        eye_contact = query.eye_contact if eye_contact is None else eye_contact
+        familiar = query.familiar if familiar is None else familiar
+        word = query.word if word is None else word
+    return _eye_contact(eye_contact), _flag(familiar, _FAMILIAR_FLAGS, "familiar"), _one_word(word)
+
+
+def _eye_contact(value):
+    if value is None:
+        return None
+    if value is True:
+        return "yes"
+    if value is False:
+        return "no"
+    raise ValueError("eye_contact must be True or False")
+
+
+def _flag(value, table, name):
+    if value is None:
+        return None
+    if isinstance(value, enum.Enum):
+        value = value.value
+    key = str(value).strip().casefold()
+    if key not in table:
+        choices = ", ".join(sorted(set(table)))
+        raise ValueError(f"{name} must be one of: {choices}")
+    return table[key]
+
+
+def _one_word(word):
+    if word is None:
+        return None
+    found = tokens(str(word))
+    if len(found) != 1:
+        raise ValueError("word filter must be exactly one word")
+    return found[0]
+
+
+def _design_matches(conversation_id, eye, familiar, index):
+    design = index.get(conversation_id)
+    if design is None:
+        raise KeyError(f"no corpus design metadata for {conversation_id}")
+    if eye and design["eye_contact"] != eye:
+        return False
+    if familiar and design["familiar"] != familiar:
+        return False
+    return True
+
+
+def _labels_by_conversation(adapter, index, eye, familiar):
+    found = {}
+    for conversation_id in adapter.list_conversations():
+        if index is not None and not _design_matches(conversation_id, eye, familiar, index):
+            continue
+        conversation = adapter.load_conversation(conversation_id)
+        for utterance in conversation.utterances:
+            if not utterance.label:
+                continue
+            for token in set(_utterance_tokens(utterance)):
+                found.setdefault(token, {}).setdefault(utterance.label, set()).add(conversation_id)
+    return found
+
+
+def _find_move(move_id, adapter):
+    utterance_id = move_id
+    if move_id.count(":") >= 2:
+        _corpus, conversation_id, utterance_id = move_id.split(":", 2)
+        candidates = [conversation_id]
+    else:
+        prefix = move_id.split(".", 1)[0]
+        known = set(adapter.list_conversations())
+        candidates = [prefix] if prefix in known else list(known)
+    for conversation_id in candidates:
+        conversation = adapter.load_conversation(conversation_id)
+        for utterance in conversation.utterances:
+            if utterance.id == utterance_id:
+                return utterance
+    raise KeyError(f"no move {move_id!r}")
+
+
+def _format_word(word, labels):
+    conversations = set().union(*labels.values()) if labels else set()
+    if not labels:
+        return f"{word}: not in the selected conversations"
+    lines = [f"{word}: {len(labels)} labels, {_count(len(conversations), 'conversation')}"]
+    ordered = sorted(labels.items(), key=lambda item: (-len(item[1]), item[0]))
+    for label, ids in ordered:
+        lines.append(f"  {label}: {_count(len(ids), 'conversation')}")
+    if len(labels) < 2:
+        lines.append("  not ambiguous (one label)")
+    elif len(conversations) < 2:
+        lines.append("  not ambiguous (one conversation)")
+    return "\n".join(lines)
+
+
+def _count(number, noun):
+    return f"{number} {noun}" if number == 1 else f"{number} {noun}s"
+
+
+def _utterance_tokens(utterance):
+    if utterance.words:
+        return [token for word in utterance.words for token in tokens(word.text)]
+    return tokens(utterance.text)
+
+
+def _manifest_rank(path):
+    return (0 if "conversations" in path.parts else 1, str(path))
+
+
+def _sample_dir(directory, row):
+    audio = row.get("audio")
+    if audio and Path(audio).parent != Path("."):
+        return directory / Path(audio).parent
+    return directory
+
+
+def _materialize(directory, row):
+    sample_dir = _sample_dir(directory, row)
+    audio = row.get("audio")
+    audio_path = (directory / audio).resolve() if audio else None
+    if audio_path is not None and not audio_path.is_file():
+        raise FileNotFoundError(audio_path)
+    identity = row.get("sample_id")
+    if not identity or identity.count(":") < 2:
+        raise ValueError(f"{sample_dir} is missing a corpus:conversation:utterance sample_id")
+    return Sample(
+        sample_id=identity,
+        audio_path=audio_path,
+        text=row.get("text") or "",
+        start=row.get("start"),
+        end=row.get("end"),
+        context_words=row.get("context_words", 0),
+        context=_load_context(sample_dir),
+    )
+
+
+def _load_context(sample_dir):
+    context = {}
+    filename = sample_dir.name + ".json"
+    for direction in CONTEXT_DIRECTIONS:
+        path = sample_dir / direction / filename
+        if not path.is_file():
+            raise FileNotFoundError(
+                f"missing {direction} context for {sample_dir.name}: {path}"
+            )
+        rows = json.loads(path.read_text())
+        if not isinstance(rows, list):
+            raise ValueError(f"{path} must be a JSON list of context windows")
+        for row in rows:
+            speakers = row.get("speakers")
+            if (not isinstance(speakers, dict) or not speakers
+                    or any(not isinstance(name, str) or not name
+                           or not isinstance(words, str) or not words
+                           for name, words in speakers.items())):
+                raise ValueError(f"{path} width {row.get('context_words')} must split text by speaker")
+        by_width = {row["context_words"]: row for row in rows}
+        missing = [width for width in CONTEXT_WIDTHS if width not in by_width]
+        if missing or len(rows) != len(CONTEXT_WIDTHS):
+            raise ValueError(f"{path} must contain context widths 1 through 6")
+        context[direction] = by_width
+    return context

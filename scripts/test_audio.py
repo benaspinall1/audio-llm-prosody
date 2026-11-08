@@ -14,13 +14,19 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CLIP = ROOT / "clips/q1ec1/instruct/context/q1ec1.g.move.24.w1.b5.a6.wav"
 
 
+def _label_descriptions():
+    from dialogue_data.adapters.hcrc import LABELS_FILE
+    from dialogue_data.labels import load_label_descriptions
+    return load_label_descriptions(LABELS_FILE, excluded={"uncodable"})
+
+
 def load_metadata(clip, metadata_path=None):
     clip = Path(clip)
     sidecar = Path(metadata_path) if metadata_path else clip.with_suffix(".json")
     if sidecar.exists():
         metadata = json.loads(sidecar.read_text())
-        if "schema_version" in metadata or "sample_id" not in metadata:
-            raise ValueError("example metadata must include sample_id and no schema version")
+        if "schema_version" in metadata or not ({"sample_id", "text"} & metadata.keys()):
+            raise ValueError("example metadata must include text or sample_id, and no schema version")
         return metadata
     elif metadata_path:
         raise FileNotFoundError(sidecar)
@@ -69,9 +75,9 @@ def target_instruction(metadata):
 
 
 def build_prompt(metadata):
-    labels = metadata.get("label_descriptions", {})
+    labels = metadata.get("label_descriptions") or _label_descriptions()
     if not labels:
-        raise ValueError("example metadata must provide active label descriptions")
+        raise ValueError("no label descriptions in hcrc/maptask_move_labels.json")
     label_lines = "\n".join(f"- {name}: {description}" for name, description in labels.items())
     speakers = metadata.get("speakers", {})
     speaker_options = list(dict.fromkeys(role or sid for sid, role in speakers.items()))

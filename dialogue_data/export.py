@@ -1,12 +1,56 @@
 """Examples with explicit targets, context, and audio provenance."""
 
 import json
-from dataclasses import asdict
+import os
 from pathlib import Path
 from urllib.parse import quote
 
 from .audio import extract_audio
-from .selection import format_transcript, format_word_window, select_examples
+from .selection import format_transcript, format_word_window, select_examples, word_window
+
+CONTEXT_DIRECTIONS = ("before", "after", "surrounding")
+CONTEXT_WIDTHS = (1, 2, 3, 4, 5, 6)
+
+SIGNALS_ENV = "HCRC_SIGNALS_DIR"
+
+
+def signals_dir():
+    """Directory of HCRC mix recordings. There is no default."""
+    value = os.environ.get(SIGNALS_ENV)
+    if not value:
+        raise ValueError(
+            "HCRC_SIGNALS_DIR is not set. Set it to the directory that contains "
+            "the HCRC *.mix.wav recordings."
+        )
+    return Path(value)
+
+
+def source_audio_reference(path):
+    """Portable source path for an example record.
+
+    HCRC mix files are stored as ``$HCRC_SIGNALS_DIR/<filename>``. Writing that
+    reference requires the variable to be set.
+    """
+    if path is None:
+        return None
+    path = Path(path)
+    if path.name.endswith(".mix.wav"):
+        signals_dir()
+        return f"${SIGNALS_ENV}/{path.name}"
+    return str(path.resolve())
+
+
+def resolve_source_audio(stored):
+    """Turn a stored source path into a filesystem path.
+
+    A ``$HCRC_SIGNALS_DIR`` reference fails if the variable is unset.
+    """
+    if not stored:
+        return None
+    prefix = f"${SIGNALS_ENV}/"
+    if stored.startswith(prefix):
+        return signals_dir() / stored[len(prefix):]
+    return Path(stored)
 
 def sample_id(corpus, conversation_id, utterance_id):
     """Stable utterance key, ``corpus:conversation:utterance``.
@@ -21,6 +65,32 @@ def sample_id(corpus, conversation_id, utterance_id):
     return f"{corpus}:{conversation_id}:{utterance_id}"
 
 
+def conversation_directory(output_dir, conversation_id):
+    """Directory for one conversation's samples.
+
+    HCRC dialogues go in
+    ``conversations/<eye_contact|no_eye_contact>/<familiar|unfamiliar>/<id>``.
+    The ``e``/``n`` letter is eye contact. Familiarity comes from the corpus
+    index: in quads 1–4, conversations 3, 4, 7, and 8 are familiar, and quads
+    5–8 flip that. Any other id stays at ``conversations/<id>``.
+    """
+    directory = Path(output_dir) / "conversations"
+    group = _conversation_group(conversation_id)
+    if group:
+        directory = directory.joinpath(*group)
+    return directory / safe_name(conversation_id)
+
+
+def _conversation_group(conversation_id):
+    from data_loader import load_conversation_index
+    info = load_conversation_index().get(str(conversation_id))
+    if info is None:
+        return ()
+    eye = "eye_contact" if info["eye_contact"] == "yes" else "no_eye_contact"
+    familiar = "familiar" if info["familiar"] == "yes" else "unfamiliar"
+    return (eye, familiar)
+
+
 def safe_name(identifier):
     name = quote(str(identifier), safe="._-")
     if name in {"", ".", ".."}:
@@ -29,30 +99,101 @@ def safe_name(identifier):
 
 
 def example_record(conversation, example):
+    """The only sample record written to disk.
+
+    ``audio`` is the cut clip, filled in when audio is saved. ``start`` and
+    ``end`` are that clip's bounds. ``text`` is the target utterance.
+    ``context_words`` is 0 for the target and 1..6 for a context window.
+    ``sample_id`` is ``corpus:conversation:utterance`` for the target move.
+    """
     if (example.corpus, example.conversation_id) != (conversation.corpus, conversation.id):
         raise ValueError("example belongs to a different conversation")
-    by_id = {u.id: u for u in conversation.utterances}
-    target = by_id[example.target_id]
-    source = conversation.audio_sources.get(example.audio_source)
-    label = target.mapped_label if example.selection["label_space"] == "mapped" else target.label
+    target = next(utterance for utterance in conversation.utterances if utterance.id == example.target_id)
     return {
         "sample_id": sample_id(conversation.corpus, conversation.id, target.id),
-        **asdict(example),
-        # Retain familiar fields for existing manifest consumers.
-        "id": target.id, "dialogue": conversation.id, "speaker": target.speaker, "role": target.role,
-        "start": target.start, "end": target.end, "text": target.text,
-        "label": label, "native_label": target.label, "label_set": conversation.label_set,
-        "label_space": example.selection["label_space"],
-        "label_descriptions": (conversation.metadata.get("mapped_label_descriptions", {})
-                               if example.selection["label_space"] == "mapped"
-                               else conversation.label_descriptions),
-        "corpus_description": conversation.description, "speakers": conversation.speakers,
-        "target": asdict(target), "context": [asdict(by_id[uid]) for uid in example.context_ids],
-        "source_audio": str(source.path.resolve()) if source and source.path else None,
-        "audio_available": bool(source and source.available),
-        "source_timeline_offset": source.timeline_offset if source else None,
-        "source_speaker_channels": dict(source.speaker_channels) if source else {},
+        "audio": None,
+        "start": example.clip_start,
+        "end": example.clip_end,
+        "text": target.text,
+        "context_words": 0,
     }
+
+
+def window_speakers(window):
+    """Words each speaker says inside the window, in time order.
+
+    Keys are the annotation speaker ids. HCRC uses ``g`` and ``f``.
+    """
+    spoken = {}
+    for word, move in window:
+        spoken.setdefault(move.speaker, []).append(word.text)
+    return {speaker: " ".join(words) for speaker, words in spoken.items()}
+
+
+def window_bounds(window):
+    """Start of the earliest word and end of the latest word in ``window``."""
+    words = [word for word, _move in window]
+    if not words or any(word.start is None or word.end is None for word in words):
+        return None, None
+    return min(word.start for word in words), max(word.end for word in words)
+
+
+def context_records(conversation, target_id):
+    """Six windows per side. ``text`` is the words in that window.
+
+    ``start`` and ``end`` cover every word in that window. ``context_words`` is
+    the requested width. ``speakers`` splits that same text by speaker. A
+    conversation edge stops the text from growing further.
+    """
+    variants = {}
+    identity = sample_id(conversation.corpus, conversation.id, target_id)
+    for direction in CONTEXT_DIRECTIONS:
+        rows = []
+        for width in CONTEXT_WIDTHS:
+            before, after = {
+                "before": (width, 0),
+                "after": (0, width),
+                "surrounding": (width, width),
+            }[direction]
+            window, _anchors = word_window(conversation.utterances, target_id, None, before, after)
+            start, end = window_bounds(window)
+            rows.append({
+                "sample_id": identity,
+                "audio": None,
+                "start": start,
+                "end": end,
+                "text": " ".join(word.text for word, _utterance in window),
+                "context_words": width,
+                "speakers": window_speakers(window),
+            })
+        variants[direction] = rows
+    return variants
+
+
+def write_context_variants(conversation, target_id, sample_dir, source=None,
+                           padding=0.0, mono=False, rate=None, channel=None):
+    """Write ``before``, ``after``, and ``surrounding`` lists under ``sample_dir``.
+
+    Each file is a JSON list of six objects, widths 1 through 6, with 2-space
+    indentation. When ``source`` is set, each window also gets ``<width>.wav``
+    cut to that window's word span, and the stored times are the cut bounds.
+    """
+    sample_dir = Path(sample_dir)
+    filename = sample_dir.name + ".json"
+    for direction, rows in context_records(conversation, target_id).items():
+        directory = sample_dir / direction
+        directory.mkdir(parents=True, exist_ok=True)
+        if source is not None:
+            for row in rows:
+                clip = extract_audio(source, row["start"], row["end"],
+                                     padding=padding, mono=mono, rate=rate, channel=channel)
+                wav_name = f"{row['context_words']}.wav"
+                (directory / wav_name).write_bytes(clip.data)
+                row["audio"] = wav_name
+                row["start"] = clip.start
+                row["end"] = clip.end
+        (directory / filename).write_text(json.dumps(rows, indent=2) + "\n")
+    return sample_dir
 
 
 def example_transcript(conversation, example):
@@ -94,14 +235,9 @@ def write_example(conversation, example, base, save_audio=False, save_text=True,
         clip = extract_audio(source, example.clip_start, example.clip_end,
                              padding=padding, mono=mono, rate=rate, channel=channel)
         record["audio"] = paths["wav"].name
-        record["audio_extraction"] = {
-            **clip.metadata(), "padding": padding, "mono": mono,
-            "requested_rate": rate,
-            "resampler": "linear" if rate and rate != clip.source_sample_rate else None,
-        }
+        record["start"] = clip.start
+        record["end"] = clip.end
     transcript = example_transcript(conversation, example) if save_text else None
-    if save_text:
-        record["transcript"] = paths["txt"].name
     serialized = json.dumps(record, indent=2) + "\n"
     base.parent.mkdir(parents=True, exist_ok=True)
     if clip:
@@ -112,30 +248,106 @@ def write_example(conversation, example, base, save_audio=False, save_text=True,
     return record
 
 
-def export_conversation(conversation, output_dir, labels=None, before=0, after=0,
-                        label_space="native", audio_scope="context", **write_options):
-    """Export one conversation to <root>/<corpus>/<conversation>/<label>/.
+def load_report(path):
+    """Read a select_short report and group its utterances by conversation.
 
-    Use a distinct output root per experiment. No acquisition or model calls occur.
+    Uses the top-level ``utterances`` list. Each row must carry ``sample_id``,
+    ``corpus``, ``conversation_id``, and ``utterance_id``, and the sample ID
+    must be ``corpus:conversation:utterance``. Returns ``(corpus, grouped)``
+    where ``grouped`` maps ``(corpus, conversation_id)`` to utterance IDs in
+    report order.
+    """
+    report = json.loads(Path(path).read_text())
+    rows = report.get("utterances") if isinstance(report, dict) else None
+    if not isinstance(rows, list) or not rows:
+        raise ValueError("report must contain a non-empty utterances list")
+    grouped = {}
+    seen = set()
+    for row in rows:
+        if not isinstance(row, dict):
+            raise ValueError("each report utterance needs sample_id, corpus, conversation_id, and utterance_id")
+        try:
+            corpus, conversation_id, utterance_id = (
+                row["corpus"], row["conversation_id"], row["utterance_id"])
+            reported = row["sample_id"]
+        except KeyError:
+            raise ValueError("each report utterance needs sample_id, corpus, conversation_id, and utterance_id") from None
+        expected = sample_id(corpus, conversation_id, utterance_id)
+        if reported != expected:
+            raise ValueError(f"sample_id {reported!r} does not match {expected}")
+        key = (corpus, conversation_id, utterance_id)
+        if key in seen:
+            continue
+        seen.add(key)
+        grouped.setdefault((corpus, conversation_id), []).append(utterance_id)
+    corpora = {corpus for corpus, _ in grouped}
+    if len(corpora) != 1:
+        raise ValueError("report utterances must belong to one corpus")
+    return next(iter(corpora)), grouped
+
+
+def export_conversation(conversation, output_dir, labels=None, before=0, after=0,
+                        label_space="native", audio_scope="context", utterance_ids=None,
+                        **write_options):
+    """Export one conversation under ``conversations/<eye>/<familiar>/<conversation>/``.
+
+    ``output`` is the dialogue-act directory, such as ``exports/acknowledge``.
+    Each move's JSON, transcript, and WAV go in ``sample_N/``, numbered in
+    manifest order. That folder also gets ``before``, ``after``, and
+    ``surrounding`` word-window files. The move ID stays in the record.
+    ``utterance_ids`` limits the export to those targets. Use a distinct output
+    root per experiment.
+    No acquisition or model calls occur.
     """
     groups = {}
     examples = list(select_examples(conversation, labels, before, after, label_space, audio_scope))
+    if utterance_ids is not None:
+        wanted = set(utterance_ids)
+        examples = [example for example in examples if example.target_id in wanted]
+        missing = [uid for uid in dict.fromkeys(utterance_ids) if uid not in {e.target_id for e in examples}]
+        if missing:
+            raise ValueError(f"utterances not in {conversation.id}: {', '.join(missing)}")
     # Preflight all outputs before writing any of this conversation.
     planned = []
+    sample_numbers = {}
     for example in examples:
-        label = example_record(conversation, example)["label"]
-        directory = Path(output_dir) / safe_name(conversation.corpus) / safe_name(conversation.id) / safe_name(label)
-        base = directory / safe_name(example.target_id)
+        directory = conversation_directory(output_dir, conversation.id)
+        sample_numbers[directory] = sample_numbers.get(directory, 0) + 1
+        move_name = f"sample_{sample_numbers[directory]}"
+        base = directory / move_name / move_name
         planned.append((example, directory, base))
         if not write_options.get("overwrite", False):
             for suffix in (".json", ".txt", ".wav"):
                 path = base.with_name(base.name + suffix)
                 if path.exists():
                     raise FileExistsError(path)
+            for direction in CONTEXT_DIRECTIONS:
+                path = base.parent / direction / (base.name + ".json")
+                if path.exists():
+                    raise FileExistsError(path)
+                if write_options.get("save_audio"):
+                    for width in CONTEXT_WIDTHS:
+                        wav = base.parent / direction / f"{width}.wav"
+                        if wav.exists():
+                            raise FileExistsError(wav)
             if (directory / "manifest.jsonl").exists():
                 raise FileExistsError(directory / "manifest.jsonl")
     for example, directory, base in planned:
         row = write_example(conversation, example, base, **write_options)
+        source = None
+        if write_options.get("save_audio"):
+            source = conversation.audio_sources.get(example.audio_source)
+            if source is None:
+                raise ValueError("audio requires one known source for the selected interval")
+        write_context_variants(
+            conversation, example.target_id, base.parent, source=source,
+            padding=write_options.get("padding", 0.0),
+            mono=write_options.get("mono", False),
+            rate=write_options.get("rate"),
+            channel=write_options.get("channel"))
+        move_name = base.parent.name
+        if row.get("audio"):
+            row["audio"] = f"{move_name}/{row['audio']}"
         groups.setdefault(directory, []).append(row)
     for directory, rows in groups.items():
         (directory / "manifest.jsonl").write_text("".join(json.dumps(row) + "\n" for row in rows))

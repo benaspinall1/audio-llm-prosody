@@ -12,6 +12,14 @@ tests use the standard library. Optional scripts require `matplotlib` for plots,
 `python-dotenv` and `openai` for audio evaluation, and `python-dotenv` and
 `typesafe-sdk` for Jev context selection. Model credentials belong in the
 environment or local `.env`: `OPENAI_API_KEY` and `TYPESAFE_API_KEY`.
+HCRC recordings use `HCRC_SIGNALS_DIR`, the directory that contains the
+`*.mix.wav` files. Example records store source audio as
+`$HCRC_SIGNALS_DIR/<filename>`. The export fails if that variable is unset.
+There is no default path.
+
+```bash
+export HCRC_SIGNALS_DIR=/path/to/signals
+```
 
 Corpus-specific commands live in `hcrc/`. Commands shared by every adapter live in
 `scripts/`. Run both from the repository root with `python -m`.
@@ -47,12 +55,48 @@ Without `--save-audio`, exports work even when recordings are absent. No audio i
 downloaded automatically. Selecting all native labels includes `uncodable`;
 use explicit `--label` filters or a mapping to define your experiment's targets.
 
-Outputs live under `<output>/<corpus>/<conversation>/<label>/`:
+The output directory is the dialogue-act folder, for example `exports/acknowledge`.
+HCRC samples live under
+`<output>/conversations/<eye_contact|no_eye_contact>/<familiar|unfamiliar>/<conversation>/`.
+The `e` or `n` in the conversation ID is eye contact. Familiarity comes from the
+corpus index, not from the ID: in quads 1–4, conversations 3, 4, 7, and 8 are
+familiar and 1, 2, 5, and 6 are strangers; quads 5–8 flip that.
 
 - `manifest.jsonl`: one record per target, each with a required `sample_id`;
-- `<target>.json`: the same example metadata as a sidecar;
-- `<target>.txt`: selected transcript, marking the target;
-- `<target>.wav`: optional continuous audio interval.
+- `sample_N/sample_N.json`: the same example metadata as a sidecar;
+- `sample_N/sample_N.txt`: selected transcript, marking the target;
+- `sample_N/sample_N.wav`: optional continuous audio interval;
+- `sample_N/before/sample_N.json`, `sample_N/after/sample_N.json`, and
+  `sample_N/surrounding/sample_N.json`: a JSON list of six objects, one per
+  window from 1 word through 6. Sample JSON and these lists use 2-space
+  indentation. `text` is the words in that window, `start` and `end` cover
+  those words, and `speakers` gives each speaker's words. `<width>.wav` is that
+  window's clip.
+
+```python
+from data_loader import Familiarity, SampleQuery, label_diverse_words, load_sample, load_samples
+
+sample = load_sample(
+    "exports/acknowledge/conversations/no_eye_contact/familiar/q1nc3/sample_1")
+sample.audio_path, sample.text
+sample.context["before"][1]["text"]  # target plus one word before it
+
+# eye_contact=True is E in the conversation ID. False is N. Familiarity is the
+# corpus index attribute, not a letter. Filters combine with AND.
+familiar_eye = load_samples(SampleQuery(
+    eye_contact=True, familiar=Familiarity.YES, word="right"))
+diverse = label_diverse_words(eye_contact=False, familiar="familiar")
+diverse[0].word, diverse[0].label_count, diverse[0].labels
+```
+
+`label_diverse_words` reads the annotations, so a word can count under every
+dialogue act, not only acknowledge. Words with the most distinct labels come
+first. `labels` maps each label to the number of utterances containing the word.
+`ambiguous_words()` prints words that occur in at least two conversations and
+under at least two labels. Pass a word or a move ID for that distribution.
+
+Export records do not include label descriptions. Those descriptions stay in
+`hcrc/maptask_move_labels.json`, outside `exports/`.
 
 Opaque IDs are escaped for filenames and preserved in metadata. Use a separate
 output root for each experiment; existing files require `--overwrite`.
@@ -134,6 +178,8 @@ and `--familiar` accept `yes`, `no`, or `all`; `--quad`, `--group` (`a` or `b`),
 `--map`, and `--number` are repeatable. Omitting a filter includes every value.
 `-c` still accepts conversation IDs and globs.
 An utterance is short when it contains one, two, or three lexical tokens.
+A phrase is kept only when it appears in at least 10 conversations
+(`--min-conversations`).
 Punctuation-only utterances are omitted. The lexical form is the whole utterance
 after the same normalization used for word lookup, so `Yeah!` and `yeah` share
 `yeah`, while `rightly` and `oh right` stay distinct. Annotated words are
@@ -147,7 +193,7 @@ the requested tag. Native labels, including `uncodable`, can be that tag;
 apply a label mapping. The scan, form grouping, and split functions in
 `dialogue_data/short_utterances.py` are stubs to implement.
 
-Conversations that contain at least one short utterance are divided into train,
+Conversations that contain at least one kept short utterance are divided into train,
 validation, and test. The split is by conversation, uses seed 576, and assigns
 80/10/10 with the largest-remainder method. Equal fractional parts prefer train,
 then validation, then test. Conversations with only longer utterances are left
