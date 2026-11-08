@@ -1,8 +1,9 @@
 """List short utterances of one dialogue-act tag and split their conversations.
 
 An utterance is short when it has one to three lexical tokens. The report keeps
-only the native tag passed with --label, matched exactly. Conversations that
-contain one of those utterances are split 80/10/10 by conversation with seed 576.
+only the native tag passed with --label, matched exactly, and only phrases that
+appear in at least --min-conversations conversations (default 10). Conversations
+that contain one of those utterances are split 80/10/10 by conversation with seed 576.
 
 Examples:
     python -m scripts.select_short --label acknowledge
@@ -33,7 +34,9 @@ def print_summary(report):
     definition = report["definition"]
     print(f"Dialogue-act tag: {report['scope']['label']}")
     print(f"Short utterances: {report['utterance_count']} "
-          f"(1–{definition['max_tokens']} tokens) in {report['conversation_count']} conversations, "
+          f"(1–{definition['max_tokens']} tokens, phrase in at least "
+          f"{definition['min_conversations']} conversations) "
+          f"in {report['conversation_count']} conversations, "
           f"{report['form_count']} lexical forms "
           f"({report['multi_label_form_count']} under more than one native label).")
     print(f"{report['scope']['conversations_scanned']} conversations searched, "
@@ -64,6 +67,8 @@ def main(argv=None):
     parser.add_argument("-c", "--conversation", action="append", help="conversation ID or quoted glob; repeatable")
     parser.add_argument("--exclude-label", action="append", default=[], help="native label to exclude; repeatable")
     parser.add_argument("--max-tokens", type=positive, default=3, help="maximum lexical tokens in a short utterance")
+    parser.add_argument("--min-conversations", type=positive, default=10,
+                        help="keep a phrase only when it appears in at least this many conversations")
     parser.add_argument("--examples", type=int, default=3, help="example utterances per label within each form; 0 disables")
     parser.add_argument("--json", action="store_true", help="print JSON instead of a human-readable summary")
     parser.add_argument("--output", type=Path, help="also save the complete JSON report")
@@ -84,7 +89,8 @@ def main(argv=None):
                     parser.error(f"no conversations match {pattern!r}")
                 selected.extend(matches)
         report = summarize_short(adapter, selected, label=args.label, max_tokens=args.max_tokens,
-                                 exclude_labels=args.exclude_label, examples_per_label=args.examples)
+                                 exclude_labels=args.exclude_label, examples_per_label=args.examples,
+                                 min_conversations=args.min_conversations)
         serialized = json.dumps(report, indent=2, ensure_ascii=False) + "\n"
         if args.output:
             args.output.parent.mkdir(parents=True, exist_ok=True)

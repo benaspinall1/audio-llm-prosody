@@ -67,6 +67,7 @@ class ShortUtteranceTests(unittest.TestCase):
         self.core = ["first", "second", "long-only"]
 
     def report(self, conversations=None, label="acknowledge", **kwargs):
+        kwargs.setdefault("min_conversations", 1)
         return summarize_short(
             self.adapter, self.core if conversations is None else conversations, label=label, **kwargs)
 
@@ -90,6 +91,10 @@ class ShortUtteranceTests(unittest.TestCase):
         self.assertEqual(yeah["token_count"], 1)
         self.assertEqual(yeah["utterance_count"], 2)
         self.assertEqual(yeah["conversation_ids"], ["first"])
+        self.assertEqual(
+            [(item["utterance_id"], item["sample_id"]) for item in yeah["occurrences"]],
+            [("y1", "example:first:y1"), ("y3", "example:first:y3")],
+        )
         self.assertEqual([item["label"] for item in yeah["labels"]], ["acknowledge"])
         self.assertEqual(yeah["labels"][0]["description"], "Heard")
         self.assertFalse(yeah["multi_label"])
@@ -130,22 +135,33 @@ class ShortUtteranceTests(unittest.TestCase):
         self.assertEqual(empty["forms"][0]["labels"][0]["examples"], [])
         json.dumps(report, allow_nan=False)
 
-    def test_splits_cover_short_conversations_only(self):
+    def test_splits_cover_conversations_for_repeated_forms(self):
         report = summarize_short(self.adapter, label="reply_y")
         split_ids = self.split_ids(report)
         utterance_ids = {row["conversation_id"] for row in report["utterances"]}
         self.assertEqual(split_ids, utterance_ids)
+        self.assertEqual({row["form"] for row in report["utterances"]}, {"yes"})
+        yes = next(form for form in report["forms"] if form["form"] == "yes")
+        self.assertEqual(
+            [item["utterance_id"] for item in yes["occurrences"]],
+            [row["utterance_id"] for row in report["utterances"]],
+        )
+        self.assertTrue(all(item["sample_id"] == row["sample_id"]
+                            for item, row in zip(yes["occurrences"], report["utterances"])))
+        self.assertNotIn("first", split_ids)
+        self.assertNotIn("second", split_ids)
         self.assertNotIn("long-only", split_ids)
         self.assertNotIn("excluded-only", split_ids)
-        self.assertIn("first", split_ids)
         self.assertIn("c00", split_ids)
+        self.assertEqual(report["definition"]["min_conversations"], 10)
         groups = [set(report["splits"][name]) for name in ("train", "validation", "test")]
         self.assertEqual(len(set.union(*groups)), sum(len(group) for group in groups))
         again = summarize_short(self.adapter, label="reply_y")
         self.assertEqual(report["splits"], again["splits"])
         self.assertEqual(report["splits"]["seed"], 576)
         self.assertEqual(report["splits"]["ratios"], {"train": 0.8, "validation": 0.1, "test": 0.1})
-        self.assertEqual(report["splits"]["population"], "conversations with at least one short utterance")
+        self.assertEqual(report["splits"]["population"],
+                         "conversations with a short form in at least 10 conversations")
 
     def test_assign_splits_is_deterministic_and_exhaustive(self):
         ids = [f"c{index:02d}" for index in range(10)]
@@ -170,7 +186,8 @@ class ShortUtteranceTests(unittest.TestCase):
             summarize_short(self.adapter, ["first"])
         with self.assertRaisesRegex(ValueError, "unknown conversation"):
             summarize_short(self.adapter, ["missing"], label="acknowledge")
-        for kwargs in ({"max_tokens": 0}, {"max_tokens": True}, {"examples_per_label": -1}):
+        for kwargs in ({"max_tokens": 0}, {"max_tokens": True}, {"examples_per_label": -1},
+                       {"min_conversations": 0}, {"min_conversations": True}):
             with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
                 summarize_short(self.adapter, ["first"], label="acknowledge", **kwargs)
         with self.assertRaisesRegex(ValueError, "ratios"):
@@ -199,7 +216,7 @@ class ShortUtteranceTests(unittest.TestCase):
             "scope": {"conversations_scanned": 1, "utterances_scanned": 1, "label": "Acknowledge"},
             "utterance_count": 0, "conversation_count": 0, "form_count": 0,
             "multi_label_form_count": 0, "forms": [], "utterances": [],
-            "splits": {"seed": 576, "population": "conversations with at least one short utterance",
+            "splits": {"seed": 576, "population": "conversations with a short form in at least 10 conversations",
                        "train": [], "validation": [], "test": []},
         }
         with tempfile.TemporaryDirectory() as tmp, \
@@ -210,6 +227,7 @@ class ShortUtteranceTests(unittest.TestCase):
             with redirect_stdout(stdout), redirect_stderr(stderr):
                 main(["--label", "Acknowledge", "-c", "first", "--json", "--output", str(path)])
             self.assertEqual(summarize.call_args.kwargs["label"], "Acknowledge")
+            self.assertEqual(summarize.call_args.kwargs["min_conversations"], 10)
             self.assertEqual(json.loads(stdout.getvalue())["scope"]["label"], "Acknowledge")
             self.assertEqual(json.loads(path.read_text())["scope"]["label"], "Acknowledge")
             self.assertIn("Saved JSON", stderr.getvalue())

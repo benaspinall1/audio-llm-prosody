@@ -2,13 +2,16 @@
 
 A short utterance has one to three lexical tokens. Its form is that whole
 token sequence. The report keeps only the native dialogue-act tag passed in
-``label``. The same functions serve any adapter that implements the corpus protocol.
+``label``. A form is kept only when its utterances occur in at least
+``min_conversations`` conversations. The same functions serve any adapter
+that implements the corpus protocol.
 """
 
 import random
 from fractions import Fraction
 
 from .adapters.base import CorpusAdapter
+from .export import sample_id
 from .word_stats import tokens
 
 DEFAULT_SEED = 576
@@ -56,7 +59,7 @@ def assign_splits(conversation_ids, *, ratios=DEFAULT_RATIOS, seed=DEFAULT_SEED)
 
 def summarize_short(adapter: CorpusAdapter, conversation_ids=None, *, label,
                     max_tokens=3, exclude_labels=(), examples_per_label=3,
-                    seed=DEFAULT_SEED):
+                    min_conversations=10, seed=DEFAULT_SEED):
     """Scan annotations and return a JSON-serializable inventory for one tag.
 
     ``label`` is the native dialogue-act tag to keep. Compare it to
@@ -64,8 +67,9 @@ def summarize_short(adapter: CorpusAdapter, conversation_ids=None, *, label,
     do not fall back to the most common one. Also drop labels listed in
     ``exclude_labels``. Keep remaining utterances that have 1 to ``max_tokens``
     lexical tokens, using ``lexical_tokens``. Group those rows with
-    ``_form_rows``. Split only conversations that contain a kept utterance,
-    using ``assign_splits`` and ``seed``.
+    ``_form_rows``, then drop forms that occur in fewer than
+    ``min_conversations`` conversations. Split only conversations that contain
+    a kept utterance, using ``assign_splits`` and ``seed``.
 
     Record the requested tag on ``scope["label"]`` and
     ``definition["label"]``. Every returned utterance and form label is that
@@ -75,6 +79,8 @@ def summarize_short(adapter: CorpusAdapter, conversation_ids=None, *, label,
         raise ValueError("max_tokens must be a positive integer")
     if isinstance(examples_per_label, bool) or not isinstance(examples_per_label, int) or examples_per_label < 0:
         raise ValueError("examples_per_label must be a nonnegative integer")
+    if isinstance(min_conversations, bool) or not isinstance(min_conversations, int) or min_conversations < 1:
+        raise ValueError("min_conversations must be a positive integer")
     available = list(dict.fromkeys(adapter.list_conversations()))
     selected = available if conversation_ids is None else list(dict.fromkeys(conversation_ids))
     unknown = set(selected) - set(available)
@@ -101,6 +107,7 @@ def summarize_short(adapter: CorpusAdapter, conversation_ids=None, *, label,
             if not 1 <= len(lexical) <= max_tokens:
                 continue
             short_rows.append({
+                "sample_id": sample_id(conversation.corpus, conversation.id, utterance.id),
                 "corpus": conversation.corpus,
                 "conversation_id": conversation.id,
                 "utterance_id": utterance.id,
@@ -115,7 +122,10 @@ def summarize_short(adapter: CorpusAdapter, conversation_ids=None, *, label,
                 "form": " ".join(lexical),
             })
 
-    forms = _form_rows(short_rows, descriptions, examples_per_label)
+    forms = [form for form in _form_rows(short_rows, descriptions, examples_per_label)
+             if form["conversation_count"] >= min_conversations]
+    kept_forms = {form["form"] for form in forms}
+    short_rows = [row for row in short_rows if row["form"] in kept_forms]
     kept_ids = list(dict.fromkeys(row["conversation_id"] for row in short_rows))
     split_groups = assign_splits(kept_ids, seed=seed)
     return {
@@ -124,6 +134,7 @@ def summarize_short(adapter: CorpusAdapter, conversation_ids=None, *, label,
             "label": label,
             "max_tokens": max_tokens,
             "min_tokens": 1,
+            "min_conversations": min_conversations,
             "tokenization": TOKENIZATION,
         },
         "scope": {
@@ -145,7 +156,7 @@ def summarize_short(adapter: CorpusAdapter, conversation_ids=None, *, label,
         "splits": {
             "seed": seed,
             "ratios": dict(zip(SPLIT_NAMES, DEFAULT_RATIOS)),
-            "population": "conversations with at least one short utterance",
+            "population": f"conversations with a short form in at least {min_conversations} conversations",
             **split_groups,
         },
     }
@@ -192,11 +203,13 @@ def _form_rows(short_rows, descriptions, examples_per_label):
     """Group short utterances that share a full lexical form.
 
     The group key is ``row["form"]``, the space-joined token sequence of the
-    whole utterance. Utterances with the same key belong to one form. Under
-    that form, collect each distinct ``native_label``. Set ``multi_label``
-    when more than one native label is present. Keep up to
-    ``examples_per_label`` examples per label, in scan order. Sort forms with
-    multi-label forms first, then by utterance count, then by the form string.
+    whole utterance. Utterances with the same key belong to one form. Each form
+    lists every occurrence with its ``sample_id``, corpus, conversation, and
+    utterance ID, in scan order. Under that form, collect each distinct
+    ``native_label``. Set ``multi_label`` when more than one native label is
+    present. Keep up to ``examples_per_label`` examples per label, in scan
+    order. Sort forms with multi-label forms first, then by utterance count,
+    then by the form string.
     """
     grouped = {}
     for row in short_rows:
@@ -205,10 +218,17 @@ def _form_rows(short_rows, descriptions, examples_per_label):
             "token_count": row["token_count"],
             "utterance_count": 0,
             "conversation_ids": set(),
+            "occurrences": [],
             "labels": {},
         })
         form["utterance_count"] += 1
         form["conversation_ids"].add(row["conversation_id"])
+        form["occurrences"].append({
+            "sample_id": row["sample_id"],
+            "corpus": row["corpus"],
+            "conversation_id": row["conversation_id"],
+            "utterance_id": row["utterance_id"],
+        })
         bucket = form["labels"].setdefault(row["native_label"], {
             "label": row["native_label"],
             "description": descriptions.get(row["native_label"], ""),
