@@ -86,6 +86,14 @@ class Sample:
 
 
 @dataclass(frozen=True)
+class WordInstance:
+    """One exported target whose whole text is a word, and the folder it lives in."""
+
+    sample_id: str
+    directory: Path
+    move: str
+
+@dataclass(frozen=True)
 class WordLabels:
     """One word and the dialogue-act labels of the utterances that contain it."""
 
@@ -205,6 +213,37 @@ def download_instances(word, dialogue_act, export_root=None, min_conversations=1
             utterance_ids=[utterance.id for utterance in matches],
         )
     return exported
+
+
+def find_instances(word, export_root=None):
+    """Return every exported target whose whole text is ``word``.
+
+    Scans ``export_root``, or all of ``exports`` when it is omitted. Each hit
+    is a ``WordInstance`` with the ``tag/move/direction/width`` sample id and
+    the sample directory ``load_sample`` accepts. Context windows are not
+    separate hits; they live in that directory.
+    """
+    normalized = " ".join(tokens(str(word)))
+    if not normalized:
+        raise ValueError("word is required")
+    root = Path(export_root) if export_root is not None else EXPORT_ROOT.parent
+    if not root.is_dir():
+        raise FileNotFoundError(f"export directory does not exist: {root}")
+    found = []
+    for path in sorted(root.rglob("*.json")):
+        if path.parent.name in CONTEXT_DIRECTIONS:
+            continue
+        row = json.loads(path.read_text())
+        if not isinstance(row, dict) or row.get("context_words", 0) != 0:
+            continue
+        if " ".join(tokens(row.get("text") or "")) != normalized:
+            continue
+        sample_id = row.get("sample_id")
+        move = row.get("move")
+        if not sample_id or sample_id.count("/") < 3 or not move:
+            continue
+        found.append(WordInstance(sample_id, path.parent, move))
+    return found
 
 
 def _short_form(utterance):
