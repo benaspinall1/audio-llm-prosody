@@ -27,7 +27,7 @@ from urllib.parse import unquote
 from dialogue_data.adapters.hcrc import DATA_DIR, HCRCAdapter, LABELS_FILE
 from dialogue_data.labels import load_label_descriptions
 from dialogue_data.export import CONTEXT_DIRECTIONS, CONTEXT_WIDTHS
-from dialogue_data.short_utterances import lexical_tokens, summarize_short
+from dialogue_data.short_utterances import assign_splits, lexical_tokens, summarize_short
 from dialogue_data.word_stats import tokens
 
 # exports/acknowledge/conversations/<eye_contact|no_eye_contact>/<familiar|unfamiliar>/<conversation>/sample_N/
@@ -244,6 +244,44 @@ def find_instances(word, export_root=None):
             continue
         found.append(WordInstance(sample_id, path.parent, move))
     return found
+
+
+_SPLIT_FILES = {"train": "train.json", "validation": "eval.json", "test": "test.json"}
+
+
+def write_instance_splits(top_n=10, output_dir=None):
+    """Write a train/eval/test split of the top short phrases already on disk.
+
+    Download the instances first. This takes the phrases from
+    ``top_short_phrases``, looks each one up with ``find_instances``, and
+    assigns their conversations with ``assign_splits`` (80/10/10, seed 576).
+    Every instance from a conversation goes to that conversation's file:
+    ``train.json``, ``eval.json``, or ``test.json``.
+    """
+    ranked = top_short_phrases(top_n)
+    rows = []
+    for word, _count in ranked:
+        for item in find_instances(word):
+            rows.append({
+                "word": word,
+                "sample_id": item.sample_id,
+                "move": item.move,
+                "directory": str(item.directory),
+            })
+    if not rows:
+        raise ValueError("no exported instances for the top short phrases; download them first")
+    conversations = {row["move"].split(".", 1)[0] for row in rows}
+    splits = assign_splits(conversations)
+    directory = Path(output_dir) if output_dir is not None else EXPORT_ROOT.parent / "splits"
+    directory.mkdir(parents=True, exist_ok=True)
+    written = {}
+    for name, filename in _SPLIT_FILES.items():
+        chosen = [row for row in rows if row["move"].split(".", 1)[0] in set(splits[name])]
+        chosen.sort(key=lambda row: row["sample_id"])
+        path = directory / filename
+        path.write_text(json.dumps(chosen, indent=2) + "\n")
+        written[name] = {"path": path, "count": len(chosen)}
+    return written
 
 
 def _short_form(utterance):
