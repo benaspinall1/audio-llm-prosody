@@ -69,8 +69,8 @@ class SampleQuery:
 class Sample:
     """One exported move and its 1-through-6 word windows.
 
-    The on-disk record is ``sample_id`` (``corpus:conversation:utterance``),
-    ``audio``, ``start``, ``end``, ``text``, and ``context_words``.
+    The on-disk record is ``sample_id`` (``tag/move/direction/width``),
+    ``move``, ``audio``, ``start``, ``end``, ``text``, and ``context_words``.
     ``context`` maps each direction to those widths.
     """
 
@@ -435,8 +435,8 @@ def _materialize(directory, row):
     if audio_path is not None and not audio_path.is_file():
         raise FileNotFoundError(audio_path)
     identity = row.get("sample_id")
-    if not identity or identity.count(":") < 2:
-        raise ValueError(f"{sample_dir} is missing a corpus:conversation:utterance sample_id")
+    if not identity or not row.get("move") or identity.count("/") < 3:
+        raise ValueError(f"{sample_dir} is missing a tag/move/direction/width sample_id")
     return Sample(
         sample_id=identity,
         audio_path=audio_path,

@@ -56,13 +56,104 @@ def sample_id(corpus, conversation_id, utterance_id):
     """Stable utterance key, ``corpus:conversation:utterance``.
 
     Split on the first two colons. Corpus and conversation IDs cannot contain
-    a colon; the utterance ID is the remainder and may.
+    a colon; the utterance ID is the remainder and may. This names the move.
+    A clip uses ``clip_sample_id``, which adds the tag, direction, and width.
     """
     if any(part is None or str(part) == "" for part in (corpus, conversation_id, utterance_id)):
         raise ValueError("sample_id requires corpus, conversation, and utterance")
     if ":" in str(corpus) or ":" in str(conversation_id):
         raise ValueError("corpus and conversation IDs cannot contain ':'")
     return f"{corpus}:{conversation_id}:{utterance_id}"
+
+
+def clip_sample_id(tag, move, direction, width):
+    """Unique clip id, ``tag/move/direction/width``.
+
+    ``move`` is the full move path, such as ``q1ec3.f.move.10``. ``direction``
+    is ``target``, ``before``, ``after``, or ``surrounding``. ``width`` is 0
+    for the target and 1 through 6 for a context window. The move is quoted so
+    a slash inside it cannot collide with the separators. The raw move is also
+    stored on the record as ``move``.
+    """
+    if direction not in {"target", *CONTEXT_DIRECTIONS}:
+        raise ValueError("direction must be target, before, after, or surrounding")
+    if isinstance(width, bool) or not isinstance(width, int):
+        raise ValueError("width must be an integer")
+    if direction == "target" and width != 0:
+        raise ValueError("the target clip has width 0")
+    if direction != "target" and width not in CONTEXT_WIDTHS:
+        raise ValueError("a context clip has width 1 through 6")
+    if tag is None or move is None or str(tag) == "" or str(move) == "":
+        raise ValueError("clip id requires a tag and a move")
+    return f"{quote(str(tag), safe='._-')}/{quote(str(move), safe='._-')}/{direction}/{width}"
+
+
+def migrate_clip_ids(export_root):
+    """Rewrite exported records to ``tag/move/direction/width`` and store ``move``.
+
+    ``tag`` is the dialogue-act directory under ``export_root``. Direction comes
+    from a ``before``, ``after``, or ``surrounding`` folder; otherwise the
+    record is the target. Records that already use the new id are left in place.
+    """
+    export_root = Path(export_root)
+    changed = 0
+    for path in sorted(export_root.rglob("*")):
+        if path.suffix == ".jsonl":
+            changed += _migrate_jsonl(path, export_root)
+        elif path.suffix == ".json":
+            changed += _migrate_json(path, export_root)
+    return changed
+
+
+def _migrate_json(path, export_root):
+    data = json.loads(path.read_text())
+    direction = path.parent.name if path.parent.name in CONTEXT_DIRECTIONS else "target"
+    if isinstance(data, list):
+        rows = [_migrate_row(row, path, export_root, direction) for row in data]
+        updated = rows != data
+        payload = rows
+    elif isinstance(data, dict) and "sample_id" in data:
+        payload = _migrate_row(data, path, export_root, direction)
+        updated = payload != data
+    else:
+        return 0
+    if not updated:
+        return 0
+    path.write_text(json.dumps(payload, indent=2) + "\n")
+    return 1
+
+
+def _migrate_jsonl(path, export_root):
+    lines = []
+    updated = False
+    for line in path.read_text().splitlines():
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        migrated = _migrate_row(row, path, export_root, "target")
+        updated = updated or migrated != row
+        lines.append(json.dumps(migrated))
+    if not updated:
+        return 0
+    path.write_text("".join(line + "\n" for line in lines))
+    return 1
+
+
+def _migrate_row(row, path, export_root, direction):
+    if not isinstance(row, dict) or "sample_id" not in row:
+        return row
+    tag = Path(path).resolve().relative_to(Path(export_root).resolve()).parts[0]
+    width = row.get("context_words", 0)
+    if row.get("move") and row["sample_id"] == clip_sample_id(tag, row["move"], direction, width):
+        return row
+    legacy = str(row["sample_id"]).split(":", 2)
+    if len(legacy) < 3:
+        raise ValueError(f"{path} has no corpus:conversation:utterance sample_id")
+    move = legacy[2]
+    migrated = dict(row)
+    migrated["move"] = move
+    migrated["sample_id"] = clip_sample_id(tag, move, direction, width)
+    return migrated
 
 
 def conversation_directory(output_dir, conversation_id):
@@ -104,13 +195,16 @@ def example_record(conversation, example):
     ``audio`` is the cut clip, filled in when audio is saved. ``start`` and
     ``end`` are that clip's bounds. ``text`` is the target utterance.
     ``context_words`` is 0 for the target and 1..6 for a context window.
-    ``sample_id`` is ``corpus:conversation:utterance`` for the target move.
+    ``sample_id`` is ``tag/move/direction/width``. ``move`` is the full move path.
     """
     if (example.corpus, example.conversation_id) != (conversation.corpus, conversation.id):
         raise ValueError("example belongs to a different conversation")
     target = next(utterance for utterance in conversation.utterances if utterance.id == example.target_id)
+    if not target.label:
+        raise ValueError(f"{target.id} has no dialogue-act tag")
     return {
-        "sample_id": sample_id(conversation.corpus, conversation.id, target.id),
+        "sample_id": clip_sample_id(target.label, target.id, "target", 0),
+        "move": target.id,
         "audio": None,
         "start": example.clip_start,
         "end": example.clip_end,
@@ -145,8 +239,10 @@ def context_records(conversation, target_id):
     the requested width. ``speakers`` splits that same text by speaker. A
     conversation edge stops the text from growing further.
     """
+    target = next(utterance for utterance in conversation.utterances if utterance.id == target_id)
+    if not target.label:
+        raise ValueError(f"{target_id} has no dialogue-act tag")
     variants = {}
-    identity = sample_id(conversation.corpus, conversation.id, target_id)
     for direction in CONTEXT_DIRECTIONS:
         rows = []
         for width in CONTEXT_WIDTHS:
@@ -158,7 +254,8 @@ def context_records(conversation, target_id):
             window, _anchors = word_window(conversation.utterances, target_id, None, before, after)
             start, end = window_bounds(window)
             rows.append({
-                "sample_id": identity,
+                "sample_id": clip_sample_id(target.label, target.id, direction, width),
+                "move": target.id,
                 "audio": None,
                 "start": start,
                 "end": end,

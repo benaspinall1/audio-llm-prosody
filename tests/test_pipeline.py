@@ -58,7 +58,7 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(mapped.utterances[1].label, "answer")
         self.assertEqual(mapped.metadata["label_mapping"]["version"], "1")
         self.assertEqual(set(example_record(mapped, example)),
-                         {"sample_id", "audio", "start", "end", "text", "context_words"})
+                         {"sample_id", "move", "audio", "start", "end", "text", "context_words"})
 
     def test_unknown_labels_require_an_explicit_policy(self):
         with self.assertRaisesRegex(ValueError, "unmapped label"):
@@ -106,7 +106,7 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(row["text"], "yes")
             self.assertEqual(row["context_words"], 0)
             self.assertIsNone(row["audio"])
-            self.assertEqual(set(row), {"sample_id", "audio", "start", "end", "text", "context_words"})
+            self.assertEqual(set(row), {"sample_id", "move", "audio", "start", "end", "text", "context_words"})
             sidecar_path = path.parent / "sample_1" / "sample_1.json"
             sidecar = json.loads(sidecar_path.read_text())
             self.assertEqual(sidecar["text"], "yes")
@@ -114,11 +114,13 @@ class PipelineTests(unittest.TestCase):
             before = json.loads(before_path.read_text())
             self.assertTrue(before_path.read_text().startswith("[\n  {"))
             self.assertEqual([item["context_words"] for item in before], [1, 2, 3, 4, 5, 6])
-            identity = "synthetic:conversation / arbitrary:target/yes"
+            identity = "answer/target%2Fyes/target/0"
+            self.assertEqual(row["move"], "target/yes")
             self.assertEqual(row["sample_id"], identity)
             self.assertEqual(set(before[0]),
-                             {"sample_id", "audio", "start", "end", "text", "context_words", "speakers"})
-            self.assertEqual(before[0]["sample_id"], identity)
+                             {"sample_id", "move", "audio", "start", "end", "text", "context_words", "speakers"})
+            self.assertEqual(before[0]["move"], "target/yes")
+            self.assertEqual(before[0]["sample_id"], "answer/target%2Fyes/before/1")
             self.assertEqual(before[0]["text"], "you yes")
             self.assertEqual((before[0]["start"], before[0]["end"]), (0.5, 2.0))
             self.assertIsNone(before[0]["audio"])
@@ -215,7 +217,9 @@ class PipelineTests(unittest.TestCase):
             row = json.loads(manifest.read_text())
             self.assertEqual(row["text"], "yes")
             self.assertEqual(row["audio"], "sample_1/sample_1.wav")
-            self.assertEqual(set(row), {"sample_id", "audio", "start", "end", "text", "context_words"})
+            self.assertEqual(set(row), {"sample_id", "move", "audio", "start", "end", "text", "context_words"})
+            self.assertEqual(row["move"], "target/yes")
+            self.assertEqual(row["sample_id"], "answer/target%2Fyes/target/0")
             self.assertTrue((manifest.parent / row["audio"]).is_file())
             self.assertFalse((manifest.parent / "prior%3F").exists())
             loaded = load_sample(manifest.parent / "sample_1")
@@ -223,7 +227,7 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(loaded.text, "yes")
             self.assertEqual(loaded.context_words, 0)
             self.assertEqual(loaded.context["before"][2]["text"], "are you yes")
-            self.assertEqual(loaded.sample_id, sample)
+            self.assertEqual(loaded.sample_id, "answer/target%2Fyes/target/0")
             self.assertEqual(loaded.context["after"][1]["text"], "yes sure")
             self.assertEqual(loaded.context["after"][1]["speakers"], {"B": "yes", "A": "sure"})
             self.assertEqual((loaded.context["after"][1]["start"], loaded.context["after"][1]["end"]), (1.0, 3.0))
@@ -358,7 +362,8 @@ class PipelineTests(unittest.TestCase):
             row = write_example(self.conversation, example, Path(tmp) / "context", save_audio=True,
                                 padding=1, mono=True, rate=20)
             self.assertEqual((row["start"], row["end"]), (0, 4))
-            self.assertEqual(set(row), {"sample_id", "audio", "start", "end", "text", "context_words"})
+            self.assertEqual(set(row), {"sample_id", "move", "audio", "start", "end", "text", "context_words"})
+            self.assertEqual(row["move"], "target/yes")
             import wave
             with wave.open(str(Path(tmp) / "context.wav"), "rb") as audio:
                 self.assertEqual(audio.getnchannels(), 1)
