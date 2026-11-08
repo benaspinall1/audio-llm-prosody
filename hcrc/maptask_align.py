@@ -33,7 +33,7 @@ Word-level windows (extra words can come from other moves and either speaker):
     python -m hcrc.maptask_align --move q1ec1.g.move.24 --word 0 --before 5 --save-audio --save-text
                                     # -> clips/q1ec1/instruct/context/q1ec1.g.move.24.w0.b5.wav and .txt
 
-Exporting every segment of a label to clips/<dialogue>/<label>/manifest.jsonl:
+Exporting every segment of a label to clips/<dialogue>/<label>/l:
     python -m hcrc.maptask_align --make-dirs                          # create clips/<dialogue>/<label>/ for all dialogues
     python -m hcrc.maptask_align --export instruct                    # all dialogues whose audio is already downloaded
     python -m hcrc.maptask_align --export instruct -c q1ec1           # only one conversation
@@ -126,7 +126,7 @@ def ensure_audio(dialogue, download=False, data_dir=DATA_DIR):
 
 def export_label(label, dialogues=None, clips_dir=CLIPS_DIR, speaker=None, download=False, context=0,
                  save_audio=False, save_text=False, padding=0.0, mono=False, rate=None, overwrite=False):
-    """Write clips/<dialogue>/<label>/manifest.jsonl listing every move with `label`.
+    """Write clips/<dialogue>/<label>/l listing every move with `label`.
 
     Each manifest line has the move's speaker, times, text, and the source wav it comes from, so the
     audio can be cut later with extract_clip(). With context > 0, each line also lists up to that many

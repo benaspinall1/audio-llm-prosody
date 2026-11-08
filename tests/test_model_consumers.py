@@ -59,7 +59,7 @@ class AudioEvaluationTests(unittest.TestCase):
     def test_explicit_metadata_is_never_silently_replaced(self):
         with tempfile.TemporaryDirectory() as tmp:
             sidecar = Path(tmp) / "example.json"
-            sidecar.write_text('{"schema_version": 999}')
+            sidecar.write_text('{"id": "stale"}')
             with self.assertRaises(ValueError):
                 load_metadata(Path(tmp) / "clip.wav", sidecar)
 
@@ -91,7 +91,8 @@ class ContextSelectionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp) / "selected"
             record = save_selection(conv, result, base)
-            self.assertEqual(record["schema_version"], 1)
+            self.assertEqual(record["sample_id"], "synthetic:conversation / arbitrary:target/yes")
+            self.assertNotIn("schema_version", record)
             self.assertEqual(record["best"]["id"], "B00")
             self.assertEqual(record["label_descriptions"], {"answer": "Answers a question"})
             self.assertEqual(record["provenance"]["strategy"], "jev-text-gold-label")

@@ -1,4 +1,4 @@
-"""Versioned examples with explicit targets, context, and audio provenance."""
+"""Examples with explicit targets, context, and audio provenance."""
 
 import json
 from dataclasses import asdict
@@ -8,7 +8,17 @@ from urllib.parse import quote
 from .audio import extract_audio
 from .selection import format_transcript, format_word_window, select_examples
 
-SCHEMA_VERSION = 1
+def sample_id(corpus, conversation_id, utterance_id):
+    """Stable utterance key, ``corpus:conversation:utterance``.
+
+    Split on the first two colons. Corpus and conversation IDs cannot contain
+    a colon; the utterance ID is the remainder and may.
+    """
+    if any(part is None or str(part) == "" for part in (corpus, conversation_id, utterance_id)):
+        raise ValueError("sample_id requires corpus, conversation, and utterance")
+    if ":" in str(corpus) or ":" in str(conversation_id):
+        raise ValueError("corpus and conversation IDs cannot contain ':'")
+    return f"{corpus}:{conversation_id}:{utterance_id}"
 
 
 def safe_name(identifier):
@@ -26,7 +36,8 @@ def example_record(conversation, example):
     source = conversation.audio_sources.get(example.audio_source)
     label = target.mapped_label if example.selection["label_space"] == "mapped" else target.label
     return {
-        "schema_version": SCHEMA_VERSION, **asdict(example),
+        "sample_id": sample_id(conversation.corpus, conversation.id, target.id),
+        **asdict(example),
         # Retain familiar fields for existing manifest consumers.
         "id": target.id, "dialogue": conversation.id, "speaker": target.speaker, "role": target.role,
         "start": target.start, "end": target.end, "text": target.text,

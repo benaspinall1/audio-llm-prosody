@@ -19,12 +19,9 @@ def load_metadata(clip, metadata_path=None):
     sidecar = Path(metadata_path) if metadata_path else clip.with_suffix(".json")
     if sidecar.exists():
         metadata = json.loads(sidecar.read_text())
-        if "schema_version" in metadata:
-            if metadata["schema_version"] != 1:
-                raise ValueError("unsupported example schema version")
-            return metadata
-        if metadata_path:
-            raise ValueError("explicit metadata must be a versioned example sidecar")
+        if "schema_version" in metadata or "sample_id" not in metadata:
+            raise ValueError("example metadata must include sample_id and no schema version")
+        return metadata
     elif metadata_path:
         raise FileNotFoundError(sidecar)
 

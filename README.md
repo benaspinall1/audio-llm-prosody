@@ -49,7 +49,7 @@ use explicit `--label` filters or a mapping to define your experiment's targets.
 
 Outputs live under `<output>/<corpus>/<conversation>/<label>/`:
 
-- `manifest.jsonl`: one versioned record per target;
+- `manifest.jsonl`: one record per target, each with a required `sample_id`;
 - `<target>.json`: the same example metadata as a sidecar;
 - `<target>.txt`: selected transcript, marking the target;
 - `<target>.wav`: optional continuous audio interval.
@@ -191,7 +191,7 @@ parses an ID to discover its conversation or speaker.
 
 `models.py` contains records; `selection.py` handles filtering and windows;
 `labels.py` handles mappings; `audio.py` handles recordings; `export.py` handles
-versioned metadata and artifacts. Model-specific selection stays in
+example metadata and artifacts. Model-specific selection stays in
 `scripts/context_select.py`, outside corpus loading.
 
 ## Labels and experimental provenance
