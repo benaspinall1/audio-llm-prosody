@@ -24,8 +24,10 @@ from functools import lru_cache
 from pathlib import Path
 from urllib.parse import unquote
 
-from dialogue_data.adapters.hcrc import DATA_DIR, HCRCAdapter
+from dialogue_data.adapters.hcrc import DATA_DIR, HCRCAdapter, LABELS_FILE
+from dialogue_data.labels import load_label_descriptions
 from dialogue_data.export import CONTEXT_DIRECTIONS, CONTEXT_WIDTHS
+from dialogue_data.short_utterances import lexical_tokens, summarize_short
 from dialogue_data.word_stats import tokens
 
 # exports/acknowledge/conversations/<eye_contact|no_eye_contact>/<familiar|unfamiliar>/<conversation>/sample_N/
@@ -161,6 +163,54 @@ def export_conversation_clips(conversation, output_dir, **options):
             _release_mix(downloaded)
 
 
+def download_instances(word, dialogue_act, export_root=None, min_conversations=10):
+    """Export one short form under one dialogue-act tag.
+
+    ``word`` is a form returned by ``SelectShort`` for ``dialogue_act``, such as
+    ``"mmhmm"`` with ``"reply_y"``. ``min_conversations`` is how many
+    conversations that whole form must appear in before it counts. Only
+    utterances of that whole form and tag are written. Each one is the word
+    clip plus ``before``, ``after``, and ``surrounding`` context, in
+    ``exports/<dialogue_act>/conversations/eye_contact`` or
+    ``no_eye_contact``, then familiarity and the conversation id. A missing mix
+    is downloaded for the cut and then removed. Returns how many clips were written.
+    """
+    if dialogue_act is None or not str(dialogue_act).strip():
+        raise ValueError("dialogue_act is required")
+    normalized = " ".join(tokens(str(word)))
+    if not normalized:
+        raise ValueError("word is required")
+    forms = SelectShort()(dialogue_act, min_conversations=min_conversations)
+    if normalized not in forms:
+        raise ValueError(f"{normalized!r} is not a short form for {dialogue_act}")
+    output_dir = Path(export_root) if export_root is not None else EXPORT_ROOT.parent / str(dialogue_act)
+    adapter = HCRCAdapter()
+    exported = 0
+    for conversation_id in adapter.list_conversations():
+        conversation = adapter.load_conversation(conversation_id)
+        matches = [
+            utterance for utterance in conversation.utterances
+            if utterance.label == dialogue_act and _short_form(utterance) == normalized
+        ]
+        if not matches:
+            continue
+        for utterance in matches:
+            print(
+                "downloading context and audio, downloading audio file context and transcripts "
+                f"for {normalized} across all {dialogue_act} conversations, "
+                f"annotated as {utterance.label}."
+            )
+        exported += export_conversation_clips(
+            conversation, output_dir, labels=[dialogue_act],
+            utterance_ids=[utterance.id for utterance in matches],
+        )
+    return exported
+
+
+def _short_form(utterance):
+    return " ".join(lexical_tokens(utterance)[0])
+
+
 def _release_mix(path):
     for candidate in (path, Path(str(path) + ".part")):
         if candidate.is_file():
@@ -280,6 +330,96 @@ def ambiguous_words(word=None, move_id=None, query=None, *, eye_contact=None, fa
     for token, labels, conversations in ranked[:limit]:
         lines.append(f"{token}: {len(labels)} labels, {_count(len(conversations), 'conversation')}")
     return "\n".join(lines)
+
+
+
+
+class SelectShort:
+    """Callable form of ``scripts.select_short``.
+
+    Call it with a native dialogue-act tag. It runs ``summarize_short`` on the
+    whole corpus and returns the short forms that tag keeps. Each form is the
+    whole utterance, one to three tokens, occurring in at least ten conversations.
+    """
+
+    def __call__(self, dialogue_act, *, max_tokens=2, min_conversations=10, exclude_labels=()):
+        report = summarize_short(
+            HCRCAdapter(),
+            label=dialogue_act,
+            max_tokens=max_tokens,
+            min_conversations=min_conversations,
+            exclude_labels=exclude_labels,
+        )
+        self.utterance_counts = {row["form"]: row["utterance_count"] for row in report["forms"]}
+        return [row["form"] for row in report["forms"]]
+
+
+def top_short_phrases(top_n=10):
+    """Print the most common short forms, pooled across every dialogue-act tag.
+
+    Runs ``SelectShort`` once per native tag and adds each form's utterance
+    counts. ``top_n`` is how many forms to keep. The default, 10, prints
+    ``top 10 across all dialogue act tags``.
+    """
+    if isinstance(top_n, bool) or not isinstance(top_n, int) or top_n < 1:
+        raise ValueError("top_n must be a positive integer")
+    tags = sorted(load_label_descriptions(LABELS_FILE))
+    selector = SelectShort()
+    totals = Counter()
+    for tag in tags:
+        for form in selector(tag):
+            totals[form] += selector.utterance_counts[form]
+    ranked = totals.most_common(top_n)
+    print(f"top {top_n} across all dialogue act tags")
+    print(f"tags scanned: {len(tags)}")
+    for form, count in ranked:
+        print(f"{form}: {count}")
+    return ranked
+
+
+def show_ambiguous_terms(sample, dialogue_act):
+    """Print ambiguous words in sample and their select_short row for dialogue_act.
+
+    dialogue_act is a native tag such as "acknowledge" or "reply_y". A word is
+    ambiguous when it occurs under at least two dialogue acts in at least two
+    conversations. select_short keeps the word only when that whole short
+    utterance occurs in at least 10 conversations under the tag you pass.
+    """
+    print()
+    print("dialogue act:", dialogue_act)
+    print("sample:", sample.sample_id)
+    print("text:", sample.text)
+
+    ambiguous = []
+    for word in dict.fromkeys(tokens(sample.text)):
+        summary = ambiguous_words(word)
+        print(summary)
+        if "not ambiguous" in summary or "not in the selected conversations" in summary:
+            continue
+        ambiguous.append(word)
+
+    print()
+    print("select_short label:", dialogue_act)
+    if not ambiguous:
+        print("no ambiguous terms in this sample")
+        return
+
+    report = summarize_short(HCRCAdapter(), label=dialogue_act)
+    by_form = {row["form"]: row for row in report["forms"]}
+    for word in ambiguous:
+        row = by_form.get(word)
+        if row is None:
+            print(word + ": not a short form kept for this dialogue act")
+            continue
+        labels = ", ".join(
+            f"{item['label']} ({item['utterance_count']})" for item in row["labels"]
+        )
+        print("form:", row["form"])
+        print("tokens:", row["token_count"])
+        print("utterances:", row["utterance_count"])
+        print("conversations:", row["conversation_count"])
+        print("labels:", labels)
+
 
 
 @lru_cache(maxsize=1)
