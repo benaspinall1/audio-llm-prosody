@@ -73,28 +73,27 @@ def main(argv=None):
     try:
         adapter = HCRCAdapter(args.data_dir)
         available = adapter.list_conversations()
-        print(available)
-        # if not available:
-        #     parser.error(f"no annotated conversations found under {args.data_dir}")
-        # selected = None
-        # if args.conversation:
-        #     selected = []
-        #     for pattern in args.conversation:
-        #         matches = fnmatch.filter(available, pattern)
-        #         if not matches:
-        #             parser.error(f"no conversations match {pattern!r}")
-        #         selected.extend(matches)
-        # report = summarize_short(adapter, selected, label=args.label, max_tokens=args.max_tokens,
-        #                          exclude_labels=args.exclude_label, examples_per_label=args.examples)
-        # serialized = json.dumps(report, indent=2, ensure_ascii=False) + "\n"
-        # if args.output:
-        #     args.output.parent.mkdir(parents=True, exist_ok=True)
-        #     args.output.write_text(serialized, encoding="utf-8")
-        #     print(f"Saved JSON to {args.output}", file=sys.stderr)
-        # if args.json:
-        #     print(serialized, end="")
-        # else:
-        #     print_summary(report)
+        if not available:
+            parser.error(f"no annotated conversations found under {args.data_dir}")
+        selected = None
+        if args.conversation:
+            selected = []
+            for pattern in args.conversation:
+                matches = fnmatch.filter(available, pattern)
+                if not matches:
+                    parser.error(f"no conversations match {pattern!r}")
+                selected.extend(matches)
+        report = summarize_short(adapter, selected, label=args.label, max_tokens=args.max_tokens,
+                                 exclude_labels=args.exclude_label, examples_per_label=args.examples)
+        serialized = json.dumps(report, indent=2, ensure_ascii=False) + "\n"
+        if args.output:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(serialized, encoding="utf-8")
+            print(f"Saved JSON to {args.output}", file=sys.stderr)
+        if args.json:
+            print(serialized, end="")
+        else:
+            print_summary(report)
     except (OSError, ValueError, TypeError) as error:
         parser.exit(1, f"{error}\n")
 

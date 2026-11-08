@@ -13,9 +13,12 @@ tests use the standard library. Optional scripts require `matplotlib` for plots,
 `typesafe-sdk` for Jev context selection. Model credentials belong in the
 environment or local `.env`: `OPENAI_API_KEY` and `TYPESAFE_API_KEY`.
 
+Corpus-specific commands live in `hcrc/`. Commands shared by every adapter live in
+`scripts/`. Run both from the repository root with `python -m`.
+
 ```bash
 python -m unittest discover -s tests -v
-python maptask_align.py q1ec1 --limit 10 --no-save
+python -m hcrc.maptask_align q1ec1 --limit 10 --no-save
 ```
 
 The tests use synthetic XML, WAV recordings, a second adapter, and injected model
@@ -29,7 +32,7 @@ The default annotation root is
 Audio acquisition remains a separate, explicit operation:
 
 ```bash
-python download_maptask.py q1ec1
+python -m hcrc.download_maptask q1ec1
 python -m dialogue_data q1ec1 --label acknowledge --before 3 \
   --output exports/hcrc-context3 --save-audio
 ```
@@ -56,9 +59,9 @@ output root for each experiment; existing files require `--overwrite`.
 Metadata-only overwrites cannot silently reuse an older WAV with new annotations.
 
 ```bash
-python analyze_move_lengths.py --clips-dir exports/hcrc-context3 --summary-only
-python test_audio.py path/to/example.wav --dry-run
-python test_audio.py path/to/example.wav
+python -m scripts.analyze_move_lengths --clips-dir exports/hcrc-context3 --summary-only
+python -m scripts.test_audio path/to/example.wav --dry-run
+python -m scripts.test_audio path/to/example.wav
 ```
 
 The last command sends audio to the configured model and may incur API charges.
@@ -69,10 +72,10 @@ are retained for scoring and are not included as answers in the prompt.
 ## Look up words across dialogue acts
 
 ```bash
-python analyze_word.py right
-python analyze_word.py right --json
-python analyze_word.py right --output reports/right.json --plot plots/right.png
-python analyze_word.py okay -c 'q1*' --exclude-label uncodable
+python -m scripts.analyze_word right
+python -m scripts.analyze_word right --json
+python -m scripts.analyze_word right --output reports/right.json --plot plots/right.png
+python -m scripts.analyze_word okay -c 'q1*' --exclude-label uncodable
 ```
 
 The command searches **all annotated conversations**, including conversations
@@ -112,6 +115,51 @@ from dialogue_data.word_stats import analyze_word
 report = analyze_word(adapter, "right", exclude_labels={"uncodable"})
 ```
 
+## Identify short utterances and split conversations
+
+```bash
+python -m scripts.select_short --label acknowledge
+python -m scripts.select_short --label acknowledge --json
+python -m scripts.select_short --label acknowledge --output reports/short.json
+python -m scripts.select_short --label acknowledge -c 'q1*' --exclude-label uncodable
+python -m scripts.select_short --label acknowledge --eye-contact no --familiar yes --quad 1
+python -m scripts.select_short --label acknowledge --group a --number 3
+```
+
+`--label` is required. The report includes only utterances whose native
+dialogue-act tag is exactly that string. There is no default tag.
+The command scans annotated conversations and does not read audio or call a model.
+Design filters come from the HCRC corpus index and combine with AND: `--eye-contact`
+and `--familiar` accept `yes`, `no`, or `all`; `--quad`, `--group` (`a` or `b`),
+`--map`, and `--number` are repeatable. Omitting a filter includes every value.
+`-c` still accepts conversation IDs and globs.
+An utterance is short when it contains one, two, or three lexical tokens.
+Punctuation-only utterances are omitted. The lexical form is the whole utterance
+after the same normalization used for word lookup, so `Yeah!` and `yeah` share
+`yeah`, while `rightly` and `oh right` stay distinct. Annotated words are
+preferred; a transcript is tokenized only when word records are absent. No word
+timestamps are invented.
+
+`multi_label` is true when that full form occurs under more than one native
+dialogue-act label. With `--label`, the listed utterances and labels are only
+the requested tag. Native labels, including `uncodable`, can be that tag;
+`--exclude-label` still omits a tag when you name it. This report does not
+apply a label mapping. The scan, form grouping, and split functions in
+`dialogue_data/short_utterances.py` are stubs to implement.
+
+Conversations that contain at least one short utterance are divided into train,
+validation, and test. The split is by conversation, uses seed 576, and assigns
+80/10/10 with the largest-remainder method. Equal fractional parts prefer train,
+then validation, then test. Conversations with only longer utterances are left
+out. The same conversation is never placed in two splits, and repeating the
+command yields the same assignment.
+
+```python
+from dialogue_data.short_utterances import summarize_short
+
+report = summarize_short(adapter, label="acknowledge", exclude_labels={"uncodable"})
+```
+
 ## Shared API and adapter boundary
 
 ```python
@@ -144,7 +192,7 @@ parses an ID to discover its conversation or speaker.
 `models.py` contains records; `selection.py` handles filtering and windows;
 `labels.py` handles mappings; `audio.py` handles recordings; `export.py` handles
 versioned metadata and artifacts. Model-specific selection stays in
-`context_select.py`, outside corpus loading.
+`scripts/context_select.py`, outside corpus loading.
 
 ## Labels and experimental provenance
 
@@ -166,7 +214,7 @@ Pass `--mapping mapping.json --label-space mapped` to use it, or call
 `mapping.apply(conversation)` in Python. There is deliberately no assumed
 HCRC-to-SwDA equivalence table.
 
-`context_select.select_window(conversation, target_id, word=0)` accepts shared
+`scripts.context_select.select_window(conversation, target_id, word=0)` accepts shared
 conversations and keeps the existing Jev scoring algorithm. Use `save_selection`
 to save its chosen example and scores. Its provenance records
 `strategy=jev-text-gold-label`: it sees text and the correct label. Treat this as
@@ -188,10 +236,10 @@ order; partially timed word streams fail explicitly. Audio extraction requires
 alignment and an available recording. Context spanning multiple recording sources
 requires an explicit mixing/alignment step, which is not implemented here.
 
-`maptask_align.py` keeps its existing HCRC API, CLI, legacy `Move` shape, manifest
+`hcrc/maptask_align.py` keeps its existing HCRC API, CLI, legacy `Move` shape, manifest
 format, and output paths. Its legacy label export still saves target-only audio
 when `context` metadata is requested; use the new API for explicit audio scope.
-`test_audio.py` supports older HCRC WAV/TXT pairs, and the analyzer reads both
+`scripts/test_audio.py` supports older HCRC WAV/TXT pairs, and the analyzer reads both
 manifest layouts. Missing durations are omitted from duration statistics and
 reported through a separate timed count. Choose one experiment root when plotting
 to avoid pooling different policies or label taxonomies.
