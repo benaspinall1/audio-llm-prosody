@@ -259,22 +259,31 @@ def _repo_root():
     return start
 
 
-def write_instance_splits(top_n=10, output_dir=None):
-    """Write a train/eval/test split of the top short phrases already on disk.
+def write_instance_splits(top_n=10, output_dir=None, *, word=None, dialogue_act=None):
+    """Write a train/eval/test split of exported instances already on disk.
 
-    Download the instances first. This takes the phrases from
-    ``top_short_phrases``, looks each one up with ``find_instances``, and
-    assigns their conversations with ``assign_splits`` (80/10/10, seed 576).
-    Every instance from a conversation goes to that conversation's file:
-    ``train.json``, ``eval.json``, or ``test.json``.
+    Download the instances first. With no ``word``, this takes the phrases
+    from ``top_short_phrases`` and looks each one up with ``find_instances``.
+    Pass ``word`` and ``dialogue_act`` together to keep one form under one
+    tag, for example ``"mmhmm"`` and ``"acknowledge"``. Conversations are
+    assigned with ``assign_splits`` (80/10/10, seed 576). Every instance from
+    a conversation goes to that conversation's file: ``train.json``,
+    ``eval.json``, or ``test.json``.
     """
-    ranked = top_short_phrases(top_n)
+    if (word is None) != (dialogue_act is None):
+        raise ValueError("word and dialogue_act are set together")
     repo_root = _repo_root()
     rows = []
-    for word, _count in ranked:
-        for item in find_instances(word):
+    if word is None:
+        scopes = [(form, None) for form, _count in top_short_phrases(top_n)]
+    else:
+        scopes = [(word, EXPORT_ROOT.parent / str(dialogue_act))]
+    for form, export_root in scopes:
+        for item in find_instances(form, export_root):
+            if dialogue_act is not None and not item.sample_id.startswith(f"{dialogue_act}/"):
+                continue
             rows.append({
-                "word": word,
+                "word": form,
                 "sample_id": item.sample_id,
                 "move": item.move,
                 "directory": item.directory.resolve().relative_to(repo_root).as_posix(),
@@ -293,6 +302,48 @@ def write_instance_splits(top_n=10, output_dir=None):
         path.write_text(json.dumps(chosen, indent=2) + "\n")
         written[name] = {"path": path, "count": len(chosen)}
     return written
+
+
+def load_splits(split_dir=None):
+    """Read the records written to ``train.json``, ``eval.json``, and ``test.json``.
+
+    Returns a dict with keys ``train``, ``validation``, and ``test``.
+    ``validation`` is the contents of ``eval.json``. Each value is the list of
+    records in that file.
+    """
+    directory = Path(split_dir) if split_dir is not None else EXPORT_ROOT.parent / "splits"
+    loaded = {}
+    for name, filename in _SPLIT_FILES.items():
+        path = directory / filename
+        if not path.is_file():
+            raise FileNotFoundError(path)
+        records = json.loads(path.read_text())
+        if not isinstance(records, list):
+            raise ValueError(f"{path} must be a list of records")
+        loaded[name] = records
+    return loaded
+
+
+def download_all(top_n=10, min_conversations=10):
+    """Download every instance of the top short phrases.
+
+    ``top_short_phrases`` supplies the words, using ``min_conversations`` the
+    same way ``download_instances`` does. For each word, every native tag that
+    keeps that form is exported with ``download_instances``. Returns how many
+    clips were written. This does not write the split files.
+    """
+    if isinstance(top_n, bool) or not isinstance(top_n, int) or top_n < 1:
+        raise ValueError("top_n must be a positive integer")
+    ranked = top_short_phrases(top_n, min_conversations=min_conversations)
+    tags = sorted(load_label_descriptions(LABELS_FILE))
+    selector = SelectShort()
+    exported = 0
+    for form, _count in ranked:
+        for tag in tags:
+            if form not in selector(tag, min_conversations=min_conversations):
+                continue
+            exported += download_instances(form, tag, min_conversations=min_conversations)
+    return exported
 
 
 def _short_form(utterance):
@@ -440,12 +491,13 @@ class SelectShort:
         return [row["form"] for row in report["forms"]]
 
 
-def top_short_phrases(top_n=10):
+def top_short_phrases(top_n=10, min_conversations=10):
     """Print the most common short forms, pooled across every dialogue-act tag.
 
     Runs ``SelectShort`` once per native tag and adds each form's utterance
-    counts. ``top_n`` is how many forms to keep. The default, 10, prints
-    ``top 10 across all dialogue act tags``.
+    counts. ``top_n`` is how many forms to keep. ``min_conversations`` is how
+    many conversations a whole form must appear in before that tag keeps it.
+    The default, 10, prints ``top 10 across all dialogue act tags``.
     """
     if isinstance(top_n, bool) or not isinstance(top_n, int) or top_n < 1:
         raise ValueError("top_n must be a positive integer")
@@ -453,7 +505,7 @@ def top_short_phrases(top_n=10):
     selector = SelectShort()
     totals = Counter()
     for tag in tags:
-        for form in selector(tag):
+        for form in selector(tag, min_conversations=min_conversations):
             totals[form] += selector.utterance_counts[form]
     ranked = totals.most_common(top_n)
     print(f"top {top_n} across all dialogue act tags")
