@@ -113,7 +113,7 @@ class PipelineTests(unittest.TestCase):
             before_path = sidecar_path.parent / "before" / "instance_1.json"
             before = json.loads(before_path.read_text())
             self.assertTrue(before_path.read_text().startswith("[\n  {"))
-            self.assertEqual([item["context_words"] for item in before], [1, 2, 3, 4, 5, 6])
+            self.assertEqual([item["context_words"] for item in before], [1, 2, 3, 4, 5, 6, 7, 8])
             identity = "answer/target%2Fyes/target/0"
             self.assertEqual(row["move"], "target/yes")
             self.assertEqual(row["sample_id"], identity)

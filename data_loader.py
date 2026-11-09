@@ -111,7 +111,7 @@ def load_sample(sample):
     ``sample`` is a ``tag/move/direction/width`` sample id, such as
     ``acknowledge/q1ec3.f.move.10/target/0``. The dialogue-act tag is the
     first part of that id, and the clip is read from ``exports/<tag>``.
-    ``context`` maps ``before``, ``after``, and ``surrounding`` to widths 1..6.
+    ``context`` maps ``before``, ``after``, and ``surrounding`` to widths 1..8.
     Each window has the same fields, and its ``text`` is the word window.
     """
     if _is_sample_id(sample):
@@ -783,7 +783,7 @@ def _load_context(sample_dir):
         by_width = {row["context_words"]: row for row in rows}
         missing = [width for width in CONTEXT_WIDTHS if width not in by_width]
         if missing or len(rows) != len(CONTEXT_WIDTHS):
-            raise ValueError(f"{path} must contain context widths 1 through 6")
+            raise ValueError(f"{path} must contain context widths 1 through 8")
         context[direction] = by_width
     return context
 

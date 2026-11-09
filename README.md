@@ -24,7 +24,7 @@ After `load_splits` or `write_instance_splits`, the records are `loader.train`,
 
 | Method | Parameters | Explanation |
 | --- | --- | --- |
-| `load_sample` | `sample` | `sample` is a `tag/move/direction/width` id. The dialogue-act tag is the first part, and the clip is read from `exports/<tag>`. Returns the clip; `context` maps `before`, `after`, and `surrounding` to word windows 1 through 6. |
+| `load_sample` | `sample` | `sample` is a `tag/move/direction/width` id. The dialogue-act tag is the first part, and the clip is read from `exports/<tag>`. Returns the clip; `context` maps `before`, `after`, and `surrounding` to word windows 1 through 8. |
 | `find_instances` | `word`, `export_root` | One `WordInstance` (`sample_id`, `directory`, `move`) per exported target whose whole text is `word`. `export_root` limits the scan and defaults to `loader.exports`. |
 | `top_short_phrases` | `top_n=10`, `min_conversations`, `max_tokens=1` | Ranks short forms across every dialogue-act tag. A form is kept only when it occurs in at least `min_conversations` conversations. That cutoff defaults to `loader.min_conversations`. `max_tokens` is the longest phrase, in tokens. The default is 1. Returns the top `top_n` forms and their counts. |
 | `select_short` | `dialogue_act`, `max_tokens=1`, `min_conversations` | Short forms kept for one tag. `min_conversations` defaults to `loader.min_conversations`. |
@@ -53,7 +53,7 @@ Inside each instance folder:
 - `instance_N.txt` is the transcript.
 - `instance_N.wav` is the target clip.
 - `before/`, `after/`, and `surrounding/` each hold `instance_N.json`, a list
-  of six windows, plus `<width>.wav` for each window.
+  of eight windows, plus `<width>.wav` for each window.
 
 `exports/splits/train.json`, `eval.json`, and `test.json` are the split lists.
 The demo rewrites them for `mmhmm` under `acknowledge`.

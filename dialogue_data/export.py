@@ -8,7 +8,7 @@ from .audio import extract_audio
 from .selection import format_transcript, format_word_window, select_examples, word_window
 
 CONTEXT_DIRECTIONS = ("before", "after", "surrounding")
-CONTEXT_WIDTHS = (1, 2, 3, 4, 5, 6)
+CONTEXT_WIDTHS = (1, 2, 3, 4, 5, 6, 7, 8)
 
 def signals_dir():
     """Directory of HCRC mix recordings, next to the corpus data in this repo."""
@@ -64,7 +64,7 @@ def clip_sample_id(tag, move, direction, width):
 
     ``move`` is the full move path, such as ``q1ec3.f.move.10``. ``direction``
     is ``target``, ``before``, ``after``, or ``surrounding``. ``width`` is 0
-    for the target and 1 through 6 for a context window. The move is quoted so
+    for the target and 1 through 8 for a context window. The move is quoted so
     a slash inside it cannot collide with the separators. The raw move is also
     stored on the record as ``move``.
     """
@@ -75,7 +75,7 @@ def clip_sample_id(tag, move, direction, width):
     if direction == "target" and width != 0:
         raise ValueError("the target clip has width 0")
     if direction != "target" and width not in CONTEXT_WIDTHS:
-        raise ValueError("a context clip has width 1 through 6")
+        raise ValueError("a context clip has width 1 through 8")
     if tag is None or move is None or str(tag) == "" or str(move) == "":
         raise ValueError("clip id requires a tag and a move")
     return f"{quote(str(tag), safe='._-')}/{quote(str(move), safe='._-')}/{direction}/{width}"
@@ -187,7 +187,7 @@ def example_record(conversation, example):
 
     ``audio`` is the cut clip, filled in when audio is saved. ``start`` and
     ``end`` are that clip's bounds. ``text`` is the target utterance.
-    ``context_words`` is 0 for the target and 1..6 for a context window.
+    ``context_words`` is 0 for the target and 1..8 for a context window.
     ``sample_id`` is ``tag/move/direction/width``. ``move`` is the full move path.
     """
     if (example.corpus, example.conversation_id) != (conversation.corpus, conversation.id):
@@ -226,7 +226,7 @@ def window_bounds(window):
 
 
 def context_records(conversation, target_id):
-    """Six windows per side. ``text`` is the words in that window.
+    """Eight windows per side. ``text`` is the words in that window.
 
     ``start`` and ``end`` cover every word in that window. ``context_words`` is
     the requested width. ``speakers`` splits that same text by speaker. A
@@ -264,7 +264,7 @@ def write_context_variants(conversation, target_id, sample_dir, source=None,
                            padding=0.0, mono=False, rate=None, channel=None):
     """Write ``before``, ``after``, and ``surrounding`` lists under ``sample_dir``.
 
-    Each file is a JSON list of six objects, widths 1 through 6, with 2-space
+    Each file is a JSON list of eight objects, widths 1 through 8, with 2-space
     indentation. When ``source`` is set, each window also gets ``<width>.wav``
     cut to that window's word span, and the stored times are the cut bounds.
     """
