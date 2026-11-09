@@ -2,7 +2,7 @@
 
 Run from the repository root:
 
-    python DataLoaderDemo.py
+    python data_loader_demo.py
 
 load_samples is not called here. It walks every conversation and stops at the
 first sample that is missing its context files. Most conversations are in that
