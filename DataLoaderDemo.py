@@ -76,25 +76,25 @@ for item in instances[:8]:
 if len(instances) > 8:
     print(f"... {len(instances) - 8} more")
 
+# Downloads every instance of the top short phrases. Left commented so this
+# demo does not fetch them.
+section("6. download_all: top short phrases, not run")
+print(f"download_all(top_n=10, min_conversations={min_conversations})")
+# download_all(top_n=10, min_conversations=min_conversations)
+
 # download_instances must already have written the clips. assign_splits then
 # places each conversation in train, validation, or test (80/10/10, seed 576).
-section(f"6. write_instance_splits: {word} under {tag}")
+section(f"7. write_instance_splits: {word} under {tag}")
 print(f"splitter: {assign_splits.__module__}.{assign_splits.__name__}, 80/10/10, seed 576")
 written = write_instance_splits(word=word, dialogue_act=tag)
 for name in ("train", "validation", "test"):
     item = written[name]
     print(f"{name}: {item['count']} instances -> {item['path']}")
 
-section("7. load_splits: read train.json, eval.json, and test.json")
+section("8. load_splits: read train.json, eval.json, and test.json")
 loaded = load_splits()
 for name in ("train", "validation", "test"):
     records = loaded[name]
     print(f"{name}: {len(records)} instances")
     if records:
         print(" ", records[0]["word"], records[0]["sample_id"])
-
-# Downloads every instance of the top short phrases. Left commented so this
-# demo does not fetch them.
-section("8. download_all: top short phrases, not run")
-print(f"download_all(top_n=10, min_conversations={min_conversations})")
-# download_all(top_n=10, min_conversations=min_conversations)
