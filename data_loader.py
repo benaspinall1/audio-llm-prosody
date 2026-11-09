@@ -93,6 +93,7 @@ class WordInstance:
     directory: Path
     move: str
 
+
 @dataclass(frozen=True)
 class WordLabels:
     """One word and the dialogue-act labels of the utterances that contain it."""
@@ -249,6 +250,15 @@ def find_instances(word, export_root=None):
 _SPLIT_FILES = {"train": "train.json", "validation": "eval.json", "test": "test.json"}
 
 
+def _repo_root():
+    """Directory that contains this project, found by walking up to ``.git``."""
+    start = Path(__file__).resolve().parent
+    for candidate in (start, *start.parents):
+        if (candidate / ".git").exists():
+            return candidate
+    return start
+
+
 def write_instance_splits(top_n=10, output_dir=None):
     """Write a train/eval/test split of the top short phrases already on disk.
 
@@ -259,6 +269,7 @@ def write_instance_splits(top_n=10, output_dir=None):
     ``train.json``, ``eval.json``, or ``test.json``.
     """
     ranked = top_short_phrases(top_n)
+    repo_root = _repo_root()
     rows = []
     for word, _count in ranked:
         for item in find_instances(word):
@@ -266,7 +277,7 @@ def write_instance_splits(top_n=10, output_dir=None):
                 "word": word,
                 "sample_id": item.sample_id,
                 "move": item.move,
-                "directory": str(item.directory),
+                "directory": item.directory.resolve().relative_to(repo_root).as_posix(),
             })
     if not rows:
         raise ValueError("no exported instances for the top short phrases; download them first")
@@ -409,8 +420,6 @@ def ambiguous_words(word=None, move_id=None, query=None, *, eye_contact=None, fa
     return "\n".join(lines)
 
 
-
-
 class SelectShort:
     """Callable form of ``scripts.select_short``.
 
@@ -496,7 +505,6 @@ def show_ambiguous_terms(sample, dialogue_act):
         print("utterances:", row["utterance_count"])
         print("conversations:", row["conversation_count"])
         print("labels:", labels)
-
 
 
 @lru_cache(maxsize=1)
