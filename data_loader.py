@@ -197,8 +197,9 @@ def download_instances(word, dialogue_act, min_conversations=10):
     utterances of that whole form and tag are written. Each one is the word
     clip plus ``before``, ``after``, and ``surrounding`` context, in
     ``exports/<dialogue_act>/conversations/eye_contact`` or
-    ``no_eye_contact``, then familiarity and the conversation id. A missing mix
-    is downloaded for the cut and then removed. Returns how many clips were written.
+    ``no_eye_contact``, then familiarity and the conversation id.     A missing mix
+    is downloaded for the cut and then removed. A clip whose instance folder
+    is already on disk is skipped. Returns how many clips were written.
     """
     if dialogue_act is None or not str(dialogue_act).strip():
         raise ValueError("dialogue_act is required")
@@ -219,12 +220,35 @@ def download_instances(word, dialogue_act, min_conversations=10):
         ]
         if not matches:
             continue
-        print(f"{normalized} / {dialogue_act}: {conversation_id} ({len(matches)})")
+        present = _exported_moves(output_dir, conversation_id)
+        pending = [utterance for utterance in matches if utterance.id not in present]
+        skipped = len(matches) - len(pending)
+        if skipped:
+            print(f"skip {normalized} / {dialogue_act}: {conversation_id} ({skipped} already on disk)")
+        if not pending:
+            continue
+        print(f"{normalized} / {dialogue_act}: {conversation_id} ({len(pending)})")
         exported += export_conversation_clips(
             conversation, output_dir, labels=[dialogue_act],
-            utterance_ids=[utterance.id for utterance in matches],
+            utterance_ids=[utterance.id for utterance in pending],
+            append=True,
         )
     return exported
+
+
+def _exported_moves(output_dir, conversation_id):
+    """Move ids that already have an instance folder in this conversation."""
+    from dialogue_data.export import conversation_directory
+
+    directory = conversation_directory(output_dir, conversation_id)
+    moves = set()
+    if not directory.is_dir():
+        return moves
+    for path in directory.glob("instance_*/instance_*.json"):
+        row = json.loads(path.read_text())
+        if isinstance(row, dict) and row.get("move"):
+            moves.add(row["move"])
+    return moves
 
 
 def find_instances(word, export_root=None):

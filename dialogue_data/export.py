@@ -387,8 +387,10 @@ def export_conversation(conversation, output_dir, labels=None, before=0, after=0
     ``surrounding`` word-window files. The move ID stays in the record.
     ``utterance_ids`` limits the export to those targets. Use a distinct output
     root per experiment.
-    No acquisition or model calls occur.
+    No acquisition or model calls occur. ``append`` continues numbering after
+    instance folders already in the conversation and adds manifest rows.
     """
+    append = bool(write_options.pop("append", False))
     groups = {}
     examples = list(select_examples(conversation, labels, before, after, label_space, audio_scope))
     if utterance_ids is not None:
@@ -402,7 +404,9 @@ def export_conversation(conversation, output_dir, labels=None, before=0, after=0
     sample_numbers = {}
     for example in examples:
         directory = conversation_directory(output_dir, conversation.id)
-        sample_numbers[directory] = sample_numbers.get(directory, 0) + 1
+        if directory not in sample_numbers:
+            sample_numbers[directory] = _highest_instance_number(directory) if append else 0
+        sample_numbers[directory] += 1
         move_name = f"instance_{sample_numbers[directory]}"
         base = directory / move_name / move_name
         planned.append((example, directory, base))
@@ -420,7 +424,7 @@ def export_conversation(conversation, output_dir, labels=None, before=0, after=0
                         wav = base.parent / direction / f"{width}.wav"
                         if wav.exists():
                             raise FileExistsError(wav)
-            if (directory / "manifest.jsonl").exists():
+            if not append and (directory / "manifest.jsonl").exists():
                 raise FileExistsError(directory / "manifest.jsonl")
     for example, directory, base in planned:
         row = write_example(conversation, example, base, **write_options)
@@ -440,5 +444,23 @@ def export_conversation(conversation, output_dir, labels=None, before=0, after=0
             row["audio"] = f"{move_name}/{row['audio']}"
         groups.setdefault(directory, []).append(row)
     for directory, rows in groups.items():
-        (directory / "manifest.jsonl").write_text("".join(json.dumps(row) + "\n" for row in rows))
+        manifest = directory / "manifest.jsonl"
+        text = "".join(json.dumps(row) + "\n" for row in rows)
+        if append and manifest.is_file():
+            manifest.write_text(manifest.read_text() + text)
+        else:
+            manifest.write_text(text)
     return sum(map(len, groups.values()))
+
+
+def _highest_instance_number(directory):
+    highest = 0
+    if not directory.is_dir():
+        return highest
+    for path in directory.iterdir():
+        if not path.is_dir() or not path.name.startswith("instance_"):
+            continue
+        suffix = path.name.removeprefix("instance_")
+        if suffix.isdigit():
+            highest = max(highest, int(suffix))
+    return highest
