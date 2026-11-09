@@ -1,7 +1,6 @@
 """Examples with explicit targets, context, and audio provenance."""
 
 import json
-import os
 from pathlib import Path
 from urllib.parse import quote
 
@@ -11,46 +10,40 @@ from .selection import format_transcript, format_word_window, select_examples, w
 CONTEXT_DIRECTIONS = ("before", "after", "surrounding")
 CONTEXT_WIDTHS = (1, 2, 3, 4, 5, 6)
 
-SIGNALS_ENV = "HCRC_SIGNALS_DIR"
-
-
 def signals_dir():
-    """Directory of HCRC mix recordings. There is no default."""
-    value = os.environ.get(SIGNALS_ENV)
-    if not value:
-        raise ValueError(
-            "HCRC_SIGNALS_DIR is not set. Set it to the directory that contains "
-            "the HCRC *.mix.wav recordings."
-        )
-    return Path(value)
+    """Directory of HCRC mix recordings, next to the corpus data in this repo."""
+    from data_loader import SIGNALS_DIR
+    return SIGNALS_DIR
+
+
+def _repo_root():
+    return Path(__file__).resolve().parents[1]
 
 
 def source_audio_reference(path):
     """Portable source path for an example record.
 
-    HCRC mix files are stored as ``$HCRC_SIGNALS_DIR/<filename>``. Writing that
-    reference requires the variable to be set.
+    HCRC mix files are stored under ``hcrcmaptask.nxtformatv2-1/maptaskv2-1/Data/signals``.
     """
     if path is None:
         return None
     path = Path(path)
     if path.name.endswith(".mix.wav"):
-        signals_dir()
-        return f"${SIGNALS_ENV}/{path.name}"
+        return (signals_dir() / path.name).relative_to(_repo_root()).as_posix()
     return str(path.resolve())
 
 
 def resolve_source_audio(stored):
     """Turn a stored source path into a filesystem path.
 
-    A ``$HCRC_SIGNALS_DIR`` reference fails if the variable is unset.
+    A mix path stored relative to the repository root is resolved from that root.
     """
     if not stored:
         return None
-    prefix = f"${SIGNALS_ENV}/"
-    if stored.startswith(prefix):
-        return signals_dir() / stored[len(prefix):]
-    return Path(stored)
+    path = Path(stored)
+    if path.is_absolute():
+        return path
+    return _repo_root() / path
 
 def sample_id(corpus, conversation_id, utterance_id):
     """Stable utterance key, ``corpus:conversation:utterance``.

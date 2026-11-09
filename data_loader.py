@@ -4,8 +4,7 @@ No command-line interface. From the repository root::
 
     from data_loader import Familiarity, SampleQuery, ambiguous_words, label_diverse_words, load_sample, load_samples
 
-    sample = load_sample(
-        "exports/acknowledge/conversations/no_eye_contact/familiar/q1nc3/instance_1")
+    sample = load_sample("acknowledge/q1nc3.g.move.98/target/0")
     samples = load_samples(SampleQuery(eye_contact=True, familiar=Familiarity.YES, word="right"))
     diverse = label_diverse_words(SampleQuery(eye_contact=False, familiar="familiar"))
     diverse[0].word, diverse[0].label_count, diverse[0].labels
@@ -32,6 +31,7 @@ from dialogue_data.word_stats import tokens
 
 # exports/acknowledge/conversations/<eye_contact|no_eye_contact>/<familiar|unfamiliar>/<conversation>/instance_N/
 EXPORT_ROOT = Path(__file__).resolve().parent / "exports" / "acknowledge"
+SIGNALS_DIR = DATA_DIR / "signals"
 CORPUS_INDEX = DATA_DIR / "corpus-resources" / "maptask-corpus.xml"
 # Checked against every conversation in the corpus index: e is eye contact, n is not.
 _DIALOGUE_ID = re.compile(r"^q(?P<quad>[1-8])(?P<eye>[en])c(?P<number>[1-8])$")
@@ -103,20 +103,18 @@ class WordLabels:
     labels: dict
 
 
-def load_sample(sample, export_root=EXPORT_ROOT):
+def load_sample(sample):
     """Return one exported sample.
 
-    ``sample`` is an instance directory (``.../instance_1``), its ``instance_1.json``,
-    or an ``instance_N`` folder name that occurs once under ``export_root``.
+    ``sample`` is a ``tag/move/direction/width`` sample id, such as
+    ``acknowledge/q1ec3.f.move.10/target/0``. The dialogue-act tag is the
+    first part of that id, and the clip is read from ``exports/<tag>``.
     ``context`` maps ``before``, ``after``, and ``surrounding`` to widths 1..6.
-    Each window has the same five fields, and its ``text`` is the word window.
+    Each window has the same fields, and its ``text`` is the word window.
     """
-    export_root = Path(export_root)
+    if _is_sample_id(sample):
+        return _load_by_sample_id(str(sample))
     candidate = Path(sample)
-    if not candidate.is_absolute() and not candidate.exists():
-        rooted = export_root / sample
-        if rooted.exists():
-            candidate = rooted
     if candidate.is_file() and candidate.suffix == ".json":
         if candidate.parent.name in CONTEXT_DIRECTIONS:
             raise ValueError("pass the main sample JSON, not a context file")
@@ -129,21 +127,37 @@ def load_sample(sample, export_root=EXPORT_ROOT):
         if not json_path.is_file():
             raise FileNotFoundError(json_path)
         return _materialize(candidate, json.loads(json_path.read_text()))
-    if not export_root.is_dir():
-        raise FileNotFoundError(f"export directory does not exist: {export_root}")
-    name = Path(sample).name
-    matches = [
-        path for path in export_root.rglob(name)
-        if path.is_dir() and (path / f"{path.name}.json").is_file()
-        and path.parent.name not in CONTEXT_DIRECTIONS
-    ]
-    if not matches:
-        raise KeyError(f"no exported sample {sample!r} under {export_root}")
-    if len(matches) > 1:
-        places = ", ".join(str(path) for path in matches)
-        raise ValueError(f"{sample!r} matches more than one sample: {places}")
-    directory = matches[0]
-    return _materialize(directory, json.loads((directory / f"{directory.name}.json").read_text()))
+    raise KeyError(f"no exported sample {sample!r}")
+
+
+def _is_sample_id(sample):
+    text = str(sample)
+    if not text or Path(text).exists():
+        return False
+    parts = text.split("/")
+    if len(parts) < 4 or not parts[-1].isdigit():
+        return False
+    return parts[-2] in {"target", *CONTEXT_DIRECTIONS}
+
+
+def _load_by_sample_id(sample_id):
+    tag = sample_id.split("/", 1)[0]
+    root = EXPORT_ROOT.parent / tag
+    if not root.is_dir():
+        raise FileNotFoundError(f"export directory does not exist: {root}")
+    for path in sorted(root.rglob("*.json")):
+        data = json.loads(path.read_text())
+        if path.parent.name in CONTEXT_DIRECTIONS:
+            if not isinstance(data, list):
+                continue
+            if any(isinstance(row, dict) and row.get("sample_id") == sample_id for row in data):
+                instance_dir = path.parent.parent
+                sidecar = instance_dir / f"{instance_dir.name}.json"
+                return _materialize(instance_dir, json.loads(sidecar.read_text()))
+            continue
+        if isinstance(data, dict) and data.get("sample_id") == sample_id:
+            return _materialize(path.parent, data)
+    raise KeyError(f"no exported sample {sample_id!r}")
 
 
 def export_conversation_clips(conversation, output_dir, **options):
@@ -172,7 +186,7 @@ def export_conversation_clips(conversation, output_dir, **options):
             _release_mix(downloaded)
 
 
-def download_instances(word, dialogue_act, export_root=None, min_conversations=10):
+def download_instances(word, dialogue_act, min_conversations=10):
     """Export one short form under one dialogue-act tag.
 
     ``word`` is a form returned by ``SelectShort`` for ``dialogue_act``, such as
@@ -192,7 +206,7 @@ def download_instances(word, dialogue_act, export_root=None, min_conversations=1
     forms = SelectShort()(dialogue_act, min_conversations=min_conversations)
     if normalized not in forms:
         raise ValueError(f"{normalized!r} is not a short form for {dialogue_act}")
-    output_dir = Path(export_root) if export_root is not None else EXPORT_ROOT.parent / str(dialogue_act)
+    output_dir = EXPORT_ROOT.parent / str(dialogue_act)
     adapter = HCRCAdapter()
     exported = 0
     for conversation_id in adapter.list_conversations():
@@ -203,12 +217,7 @@ def download_instances(word, dialogue_act, export_root=None, min_conversations=1
         ]
         if not matches:
             continue
-        for utterance in matches:
-            print(
-                "downloading context and audio, downloading audio file context and transcripts "
-                f"for {normalized} across all {dialogue_act} conversations, "
-                f"annotated as {utterance.label}."
-            )
+        print(f"{normalized} / {dialogue_act}: {conversation_id} ({len(matches)})")
         exported += export_conversation_clips(
             conversation, output_dir, labels=[dialogue_act],
             utterance_ids=[utterance.id for utterance in matches],
@@ -259,39 +268,38 @@ def _repo_root():
     return start
 
 
-def write_instance_splits(top_n=10, output_dir=None, *, word=None, dialogue_act=None):
-    """Write a train/eval/test split of exported instances already on disk.
+def write_instance_splits(output_dir=None):
+    """Write a train/eval/test split of every instance already under ``exports``.
 
-    Download the instances first. With no ``word``, this takes the phrases
-    from ``top_short_phrases`` and looks each one up with ``find_instances``.
-    Pass ``word`` and ``dialogue_act`` together to keep one form under one
-    tag, for example ``"mmhmm"`` and ``"acknowledge"``. Conversations are
-    assigned with ``assign_splits`` (80/10/10, seed 576). Every instance from
-    a conversation goes to that conversation's file: ``train.json``,
-    ``eval.json``, or ``test.json``.
+    The split is whatever is on disk. It does not choose words or tags, and
+    it does not drop clips. Download the clips first. Each dialogue-act tag
+    is spread as evenly as possible across train, eval, and test. Every
+    instance from a conversation stays in that conversation's file.
     """
-    if (word is None) != (dialogue_act is None):
-        raise ValueError("word and dialogue_act are set together")
     repo_root = _repo_root()
+    export_root = EXPORT_ROOT.parent
+    if not export_root.is_dir():
+        raise FileNotFoundError(f"export directory does not exist: {export_root}")
     rows = []
-    if word is None:
-        scopes = [(form, None) for form, _count in top_short_phrases(top_n)]
-    else:
-        scopes = [(word, EXPORT_ROOT.parent / str(dialogue_act))]
-    for form, export_root in scopes:
-        for item in find_instances(form, export_root):
-            if dialogue_act is not None and not item.sample_id.startswith(f"{dialogue_act}/"):
-                continue
-            rows.append({
-                "word": form,
-                "sample_id": item.sample_id,
-                "move": item.move,
-                "directory": item.directory.resolve().relative_to(repo_root).as_posix(),
-            })
+    for path in sorted(export_root.rglob("*.json")):
+        if path.parent.name in CONTEXT_DIRECTIONS or "splits" in path.parts:
+            continue
+        row = json.loads(path.read_text())
+        if not isinstance(row, dict) or row.get("context_words", 0) != 0:
+            continue
+        sample_id = row.get("sample_id")
+        move = row.get("move")
+        if not sample_id or sample_id.count("/") < 3 or not move:
+            continue
+        rows.append({
+            "word": " ".join(tokens(row.get("text") or "")),
+            "sample_id": sample_id,
+            "move": move,
+            "directory": path.parent.resolve().relative_to(repo_root).as_posix(),
+        })
     if not rows:
-        raise ValueError("no exported instances for the top short phrases; download them first")
-    conversations = {row["move"].split(".", 1)[0] for row in rows}
-    splits = assign_splits(conversations)
+        raise ValueError("no exported instances; download them first")
+    splits = _balance_tag_splits(rows)
     directory = Path(output_dir) if output_dir is not None else EXPORT_ROOT.parent / "splits"
     directory.mkdir(parents=True, exist_ok=True)
     written = {}
@@ -302,6 +310,42 @@ def write_instance_splits(top_n=10, output_dir=None, *, word=None, dialogue_act=
         path.write_text(json.dumps(chosen, indent=2) + "\n")
         written[name] = {"path": path, "count": len(chosen)}
     return written
+
+
+def _balance_tag_splits(rows):
+    """Place each conversation so every dialogue-act tag is spread across the splits.
+
+    A conversation's clips stay together. Clips are never dropped. The next
+    conversation goes to the split where its tags are currently least
+    represented.
+    """
+    names = tuple(_SPLIT_FILES)
+    by_conversation = {}
+    for row in rows:
+        conversation = row["move"].split(".", 1)[0]
+        tag = row["sample_id"].split("/", 1)[0]
+        counts = by_conversation.setdefault(conversation, {})
+        counts[tag] = counts.get(tag, 0) + 1
+    held = {name: {} for name in names}
+    size = {name: 0 for name in names}
+    assigned = {}
+    ordered = sorted(
+        by_conversation,
+        key=lambda conversation: (-sum(by_conversation[conversation].values()), conversation),
+    )
+    for conversation in ordered:
+        tags = by_conversation[conversation]
+
+        def score(name, tags=tags):
+            load = sum((held[name].get(tag, 0) + added) ** 2 for tag, added in tags.items())
+            return (load, size[name], names.index(name))
+
+        chosen = min(names, key=score)
+        assigned[conversation] = chosen
+        size[chosen] += sum(tags.values())
+        for tag, added in tags.items():
+            held[chosen][tag] = held[chosen].get(tag, 0) + added
+    return {name: {conversation for conversation, split in assigned.items() if split == name} for name in names}
 
 
 def load_splits(split_dir=None):
@@ -476,10 +520,11 @@ class SelectShort:
 
     Call it with a native dialogue-act tag. It runs ``summarize_short`` on the
     whole corpus and returns the short forms that tag keeps. Each form is the
-    whole utterance, one to three tokens, occurring in at least ten conversations.
+    whole utterance, at most ``max_tokens`` tokens, occurring in at least ten
+    conversations. ``max_tokens`` defaults to 1.
     """
 
-    def __call__(self, dialogue_act, *, max_tokens=2, min_conversations=10, exclude_labels=()):
+    def __call__(self, dialogue_act, *, max_tokens=1, min_conversations=10, exclude_labels=()):
         report = summarize_short(
             HCRCAdapter(),
             label=dialogue_act,
@@ -491,12 +536,13 @@ class SelectShort:
         return [row["form"] for row in report["forms"]]
 
 
-def top_short_phrases(top_n=10, min_conversations=10):
+def top_short_phrases(top_n=10, min_conversations=10, max_tokens=1):
     """Print the most common short forms, pooled across every dialogue-act tag.
 
     Runs ``SelectShort`` once per native tag and adds each form's utterance
     counts. ``top_n`` is how many forms to keep. ``min_conversations`` is how
     many conversations a whole form must appear in before that tag keeps it.
+    ``max_tokens`` is passed straight to ``SelectShort`` and defaults to 1.
     The default, 10, prints ``top 10 across all dialogue act tags``.
     """
     if isinstance(top_n, bool) or not isinstance(top_n, int) or top_n < 1:
@@ -505,58 +551,22 @@ def top_short_phrases(top_n=10, min_conversations=10):
     selector = SelectShort()
     totals = Counter()
     for tag in tags:
-        for form in selector(tag, min_conversations=min_conversations):
+        for form in selector(tag, min_conversations=min_conversations, max_tokens=max_tokens):
             totals[form] += selector.utterance_counts[form]
     ranked = totals.most_common(top_n)
-    print(f"top {top_n} across all dialogue act tags")
-    print(f"tags scanned: {len(tags)}")
-    for form, count in ranked:
-        print(f"{form}: {count}")
     return ranked
 
 
-def show_ambiguous_terms(sample, dialogue_act):
-    """Print ambiguous words in sample and their select_short row for dialogue_act.
+def show_act_tags(word):
+    """Return every dialogue-act label for one word, with conversation counts.
 
-    dialogue_act is a native tag such as "acknowledge" or "reply_y". A word is
-    ambiguous when it occurs under at least two dialogue acts in at least two
-    conversations. select_short keeps the word only when that whole short
-    utterance occurs in at least 10 conversations under the tag you pass.
+    Each item is ``(label, conversations)``, sorted by conversation count,
+    highest first. A word is ambiguous when it occurs under at least two
+    dialogue acts in at least two conversations.
     """
-    print()
-    print("dialogue act:", dialogue_act)
-    print("sample:", sample.sample_id)
-    print("text:", sample.text)
-
-    ambiguous = []
-    for word in dict.fromkeys(tokens(sample.text)):
-        summary = ambiguous_words(word)
-        print(summary)
-        if "not ambiguous" in summary or "not in the selected conversations" in summary:
-            continue
-        ambiguous.append(word)
-
-    print()
-    print("select_short label:", dialogue_act)
-    if not ambiguous:
-        print("no ambiguous terms in this sample")
-        return
-
-    report = summarize_short(HCRCAdapter(), label=dialogue_act)
-    by_form = {row["form"]: row for row in report["forms"]}
-    for word in ambiguous:
-        row = by_form.get(word)
-        if row is None:
-            print(word + ": not a short form kept for this dialogue act")
-            continue
-        labels = ", ".join(
-            f"{item['label']} ({item['utterance_count']})" for item in row["labels"]
-        )
-        print("form:", row["form"])
-        print("tokens:", row["token_count"])
-        print("utterances:", row["utterance_count"])
-        print("conversations:", row["conversation_count"])
-        print("labels:", labels)
+    labels = _labels_by_conversation(HCRCAdapter(), None, None, None).get(_one_word(word), {})
+    ordered = sorted(labels.items(), key=lambda item: (-len(item[1]), item[0]))
+    return tuple((label, len(ids)) for label, ids in ordered)
 
 
 @lru_cache(maxsize=1)

@@ -12,7 +12,7 @@ from data_loader import (Familiarity, SampleQuery, ambiguous_words, export_conve
                         label_diverse_words, load_conversation_index, load_sample, load_samples)
 from dialogue_data.export import (conversation_directory, example_record, export_conversation,
                                   load_report, resolve_source_audio, safe_name,
-                                  source_audio_reference, write_example)
+                                  signals_dir, source_audio_reference, write_example)
 from dialogue_data.labels import LabelMapping
 from dialogue_data.selection import select, select_examples, with_context, word_example, word_window
 from tests.helpers import conversation, write_wav
@@ -336,22 +336,14 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(load_samples(eye_contact=False, export_root=root / "out",
                                           index=exported_index), [])
 
-    def test_hcrc_source_audio_requires_signals_dir(self):
-        from os import environ
-        from unittest.mock import patch
+    def test_hcrc_source_audio_uses_the_repo_signals_dir(self):
         example, = select_examples(self.conversation, ["answer"])
         self.conversation.audio_sources["recording"].path = Path("/tmp/q1ec1.mix.wav")
-        with patch.dict(environ, {}, clear=False):
-            environ.pop("HCRC_SIGNALS_DIR", None)
-            with self.assertRaisesRegex(ValueError, "HCRC_SIGNALS_DIR is not set"):
-                source_audio_reference(Path("/tmp/q1ec1.mix.wav"))
-            with self.assertRaisesRegex(ValueError, "HCRC_SIGNALS_DIR is not set"):
-                resolve_source_audio("$HCRC_SIGNALS_DIR/q1ec1.mix.wav")
-        with patch.dict(environ, {"HCRC_SIGNALS_DIR": "/data/signals"}):
-            row = example_record(self.conversation, example)
-            self.assertEqual(source_audio_reference(Path("/tmp/q1ec1.mix.wav")), "$HCRC_SIGNALS_DIR/q1ec1.mix.wav")
-            self.assertEqual(resolve_source_audio("$HCRC_SIGNALS_DIR/q1ec1.mix.wav"), Path("/data/signals/q1ec1.mix.wav"))
-            self.assertNotIn("source_audio", row)
+        row = example_record(self.conversation, example)
+        stored = "hcrcmaptask.nxtformatv2-1/maptaskv2-1/Data/signals/q1ec1.mix.wav"
+        self.assertEqual(source_audio_reference(Path("/tmp/q1ec1.mix.wav")), stored)
+        self.assertEqual(resolve_source_audio(stored), signals_dir() / "q1ec1.mix.wav")
+        self.assertNotIn("source_audio", row)
 
     def test_audio_export_tracks_actual_bounds_and_scope(self):
         with tempfile.TemporaryDirectory() as tmp:
