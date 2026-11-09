@@ -76,5 +76,31 @@
       "f": "aye",
       "g": "turning to your left then left"
     }
+  },
+  {
+    "sample_id": "acknowledge/q5ec1.f.move.2/after/7",
+    "move": "q5ec1.f.move.2",
+    "audio": "7.wav",
+    "start": 3.5046,
+    "end": 7.5321,
+    "text": "aye turning to your left then left again",
+    "context_words": 7,
+    "speakers": {
+      "f": "aye",
+      "g": "turning to your left then left again"
+    }
+  },
+  {
+    "sample_id": "acknowledge/q5ec1.f.move.2/after/8",
+    "move": "q5ec1.f.move.2",
+    "audio": "8.wav",
+    "start": 3.5046,
+    "end": 7.6746,
+    "text": "aye turning to your left then left again my",
+    "context_words": 8,
+    "speakers": {
+      "f": "aye my",
+      "g": "turning to your left then left again"
+    }
   }
 ]

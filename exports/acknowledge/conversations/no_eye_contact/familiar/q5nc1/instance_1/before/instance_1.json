@@ -76,5 +76,31 @@
       "f": "aye aye",
       "g": "head up towards west lake"
     }
+  },
+  {
+    "sample_id": "acknowledge/q5nc1.f.move.119/before/7",
+    "move": "q5nc1.f.move.119",
+    "audio": "7.wav",
+    "start": 231.917,
+    "end": 236.982,
+    "text": "lake aye head up towards west lake aye",
+    "context_words": 7,
+    "speakers": {
+      "g": "lake head up towards west lake",
+      "f": "aye aye"
+    }
+  },
+  {
+    "sample_id": "acknowledge/q5nc1.f.move.119/before/8",
+    "move": "q5nc1.f.move.119",
+    "audio": "8.wav",
+    "start": 231.4691,
+    "end": 236.982,
+    "text": "west lake aye head up towards west lake aye",
+    "context_words": 8,
+    "speakers": {
+      "g": "west lake head up towards west lake",
+      "f": "aye aye"
+    }
   }
 ]
