@@ -389,7 +389,7 @@ def export_conversation(conversation, output_dir, labels=None, before=0, after=0
     """Export one conversation under ``conversations/<eye>/<familiar>/<conversation>/``.
 
     ``output`` is the dialogue-act directory, such as ``exports/acknowledge``.
-    Each move's JSON, transcript, and WAV go in ``sample_N/``, numbered in
+    Each move's JSON, transcript, and WAV go in ``instance_N/``, numbered in
     manifest order. That folder also gets ``before``, ``after``, and
     ``surrounding`` word-window files. The move ID stays in the record.
     ``utterance_ids`` limits the export to those targets. Use a distinct output
@@ -410,7 +410,7 @@ def export_conversation(conversation, output_dir, labels=None, before=0, after=0
     for example in examples:
         directory = conversation_directory(output_dir, conversation.id)
         sample_numbers[directory] = sample_numbers.get(directory, 0) + 1
-        move_name = f"sample_{sample_numbers[directory]}"
+        move_name = f"instance_{sample_numbers[directory]}"
         base = directory / move_name / move_name
         planned.append((example, directory, base))
         if not write_options.get("overwrite", False):

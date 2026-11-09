@@ -5,7 +5,7 @@ No command-line interface. From the repository root::
     from data_loader import Familiarity, SampleQuery, ambiguous_words, label_diverse_words, load_sample, load_samples
 
     sample = load_sample(
-        "exports/acknowledge/conversations/no_eye_contact/familiar/q1nc3/sample_1")
+        "exports/acknowledge/conversations/no_eye_contact/familiar/q1nc3/instance_1")
     samples = load_samples(SampleQuery(eye_contact=True, familiar=Familiarity.YES, word="right"))
     diverse = label_diverse_words(SampleQuery(eye_contact=False, familiar="familiar"))
     diverse[0].word, diverse[0].label_count, diverse[0].labels
@@ -30,7 +30,7 @@ from dialogue_data.export import CONTEXT_DIRECTIONS, CONTEXT_WIDTHS
 from dialogue_data.short_utterances import assign_splits, lexical_tokens, summarize_short
 from dialogue_data.word_stats import tokens
 
-# exports/acknowledge/conversations/<eye_contact|no_eye_contact>/<familiar|unfamiliar>/<conversation>/sample_N/
+# exports/acknowledge/conversations/<eye_contact|no_eye_contact>/<familiar|unfamiliar>/<conversation>/instance_N/
 EXPORT_ROOT = Path(__file__).resolve().parent / "exports" / "acknowledge"
 CORPUS_INDEX = DATA_DIR / "corpus-resources" / "maptask-corpus.xml"
 # Checked against every conversation in the corpus index: e is eye contact, n is not.
@@ -106,8 +106,8 @@ class WordLabels:
 def load_sample(sample, export_root=EXPORT_ROOT):
     """Return one exported sample.
 
-    ``sample`` is a sample directory (``.../sample_1``), its ``sample_1.json``,
-    or a ``sample_N`` folder name that occurs once under ``export_root``.
+    ``sample`` is an instance directory (``.../instance_1``), its ``instance_1.json``,
+    or an ``instance_N`` folder name that occurs once under ``export_root``.
     ``context`` maps ``before``, ``after``, and ``surrounding`` to widths 1..6.
     Each window has the same five fields, and its ``text`` is the word window.
     """

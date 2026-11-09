@@ -63,11 +63,11 @@ corpus index, not from the ID: in quads 1–4, conversations 3, 4, 7, and 8 are
 familiar and 1, 2, 5, and 6 are strangers; quads 5–8 flip that.
 
 - `manifest.jsonl`: one record per target, each with a required `sample_id`;
-- `sample_N/sample_N.json`: the same example metadata as a sidecar;
-- `sample_N/sample_N.txt`: selected transcript, marking the target;
-- `sample_N/sample_N.wav`: optional continuous audio interval;
-- `sample_N/before/sample_N.json`, `sample_N/after/sample_N.json`, and
-  `sample_N/surrounding/sample_N.json`: a JSON list of six objects, one per
+- `instance_N/instance_N.json`: the same example metadata as a sidecar;
+- `instance_N/instance_N.txt`: selected transcript, marking the target;
+- `instance_N/instance_N.wav`: optional continuous audio interval;
+- `instance_N/before/instance_N.json`, `instance_N/after/instance_N.json`, and
+  `instance_N/surrounding/instance_N.json`: a JSON list of six objects, one per
   window from 1 word through 6. Sample JSON and these lists use 2-space
   indentation. `text` is the words in that window, `start` and `end` cover
   those words, and `speakers` gives each speaker's words. `<width>.wav` is that
@@ -77,7 +77,7 @@ familiar and 1, 2, 5, and 6 are strangers; quads 5–8 flip that.
 from data_loader import Familiarity, SampleQuery, label_diverse_words, load_sample, load_samples
 
 sample = load_sample(
-    "exports/acknowledge/conversations/no_eye_contact/familiar/q1nc3/sample_1")
+    "exports/acknowledge/conversations/no_eye_contact/familiar/q1nc3/instance_1")
 sample.audio_path, sample.text
 sample.context["before"][1]["text"]  # target plus one word before it
 

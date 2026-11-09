@@ -107,10 +107,10 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(row["context_words"], 0)
             self.assertIsNone(row["audio"])
             self.assertEqual(set(row), {"sample_id", "move", "audio", "start", "end", "text", "context_words"})
-            sidecar_path = path.parent / "sample_1" / "sample_1.json"
+            sidecar_path = path.parent / "instance_1" / "instance_1.json"
             sidecar = json.loads(sidecar_path.read_text())
             self.assertEqual(sidecar["text"], "yes")
-            before_path = sidecar_path.parent / "before" / "sample_1.json"
+            before_path = sidecar_path.parent / "before" / "instance_1.json"
             before = json.loads(before_path.read_text())
             self.assertTrue(before_path.read_text().startswith("[\n  {"))
             self.assertEqual([item["context_words"] for item in before], [1, 2, 3, 4, 5, 6])
@@ -127,12 +127,12 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(before[0]["speakers"], {"A": "you", "B": "yes"})
             self.assertEqual(before[1]["text"], "are you yes")
             self.assertEqual(before[1]["speakers"], {"A": "are you", "B": "yes"})
-            after = json.loads((sidecar_path.parent / "after" / "sample_1.json").read_text())[0]
+            after = json.loads((sidecar_path.parent / "after" / "instance_1.json").read_text())[0]
             self.assertEqual(after["text"], "yes sure")
             self.assertEqual((after["start"], after["end"]), (1.0, 3.0))
             self.assertEqual(after["speakers"], {"B": "yes", "A": "sure"})
             surrounding = json.loads(
-                (sidecar_path.parent / "surrounding" / "sample_1.json").read_text())[0]
+                (sidecar_path.parent / "surrounding" / "instance_1.json").read_text())[0]
             self.assertEqual(surrounding["text"], "you yes sure")
             self.assertEqual((surrounding["start"], surrounding["end"]), (0.5, 3.0))
             self.assertEqual(surrounding["speakers"], {"A": "you sure", "B": "yes"})
@@ -173,7 +173,7 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(count, 1)
             self.assertFalse(mix.exists())
             self.assertFalse(Path(str(mix) + ".part").exists())
-            self.assertTrue(any((root / "out").rglob("sample_1.wav")))
+            self.assertTrue(any((root / "out").rglob("instance_1.wav")))
 
             self.conversation.audio_sources["recording"].path = mix
             with patch("hcrc.download_maptask.download", fetch), \
@@ -216,13 +216,13 @@ class PipelineTests(unittest.TestCase):
             manifest, = (root / "out").rglob("manifest.jsonl")
             row = json.loads(manifest.read_text())
             self.assertEqual(row["text"], "yes")
-            self.assertEqual(row["audio"], "sample_1/sample_1.wav")
+            self.assertEqual(row["audio"], "instance_1/instance_1.wav")
             self.assertEqual(set(row), {"sample_id", "move", "audio", "start", "end", "text", "context_words"})
             self.assertEqual(row["move"], "target/yes")
             self.assertEqual(row["sample_id"], "answer/target%2Fyes/target/0")
             self.assertTrue((manifest.parent / row["audio"]).is_file())
             self.assertFalse((manifest.parent / "prior%3F").exists())
-            loaded = load_sample(manifest.parent / "sample_1")
+            loaded = load_sample(manifest.parent / "instance_1")
             self.assertEqual(loaded.audio_path, (manifest.parent / row["audio"]).resolve())
             self.assertEqual(loaded.text, "yes")
             self.assertEqual(loaded.context_words, 0)
@@ -231,7 +231,7 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(loaded.context["after"][1]["text"], "yes sure")
             self.assertEqual(loaded.context["after"][1]["speakers"], {"B": "yes", "A": "sure"})
             self.assertEqual((loaded.context["after"][1]["start"], loaded.context["after"][1]["end"]), (1.0, 3.0))
-            self.assertTrue((manifest.parent / "sample_1" / "after" / "1.wav").is_file())
+            self.assertTrue((manifest.parent / "instance_1" / "after" / "1.wav").is_file())
             self.assertEqual(len(loaded.context["surrounding"]), 6)
 
             class ListedAdapter:
@@ -250,7 +250,7 @@ class PipelineTests(unittest.TestCase):
             cli_manifest, = cli_out.rglob("manifest.jsonl")
             cli_rows = [json.loads(line) for line in cli_manifest.read_text().splitlines()]
             self.assertEqual([row["text"] for row in cli_rows], ["yes"])
-            self.assertEqual(cli_rows[0]["audio"], "sample_1/sample_1.wav")
+            self.assertEqual(cli_rows[0]["audio"], "instance_1/instance_1.wav")
             self.assertNotIn("schema_version", cli_rows[0])
             self.assertTrue((cli_manifest.parent / cli_rows[0]["audio"]).is_file())
             with self.assertRaisesRegex(ValueError, "does not match"):
