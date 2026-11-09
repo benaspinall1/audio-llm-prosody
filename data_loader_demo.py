@@ -12,13 +12,11 @@ raises FileNotFoundError on q4ec3/instance_1, which has no before/instance_1.jso
 
 The demo word is mmhmm and the demo tag is acknowledge. download_instances and
 download_all stay commented out, so running this file does not download audio.
-It does rewrite exports/splits for that one word and tag, then reads the files
-back with load_splits.
+Section 7 then writes the train, eval, and test lists for every clip already
+in exports, and the next section reads those files back.
 """
 
-from data_loader import (SelectShort, assign_splits, download_all, download_instances,
-                        find_instances, load_sample, load_splits, show_ambiguous_terms,
-                        write_instance_splits)
+from data_loader import DataLoader
 
 
 def section(title):
@@ -30,45 +28,37 @@ def section(title):
     print(line)
 
 
-# q1ec3 is a complete export: each sample has all three context directions.
-section("1. load_sample: one complete mmhmm acknowledge export")
-sample = load_sample(
-    "exports/acknowledge/conversations/eye_contact/familiar/q1ec3/instance_1"
+min_conversations = 8 # A short form is kept only when it occurs in at least this many conversations.
+loader = DataLoader(min_conversations=min_conversations)
+
+section("1. The most common short phrases, and how often each one is said")
+phrases = loader.top_short_phrases(top_n=10, min_conversations=10, max_tokens=1)
+print(phrases)
+
+word = phrases[-1][0] # last word in the list: "aye"
+section(f"2. Which dialogue acts use '{word}', and in how many conversations")
+act_tags = tuple(
+    (label, count)
+    for label, count in loader.show_act_tags(word)
+    if count >= loader.min_conversations
+    and word in loader.select_short(label)
 )
+print(act_tags)
 
-print("sample_id:", sample.sample_id)
-print("text:", sample.text)
-print("start:", sample.start)
-print("end:", sample.end)
-print("audio:", sample.audio_path)
-print("context:", ", ".join(sample.context))
-
-one_word_before = sample.context["before"][1]
-print("before, 1 word:", one_word_before["text"])
-print("speakers:", one_word_before["speakers"])
-
-# The header count is distinct conversations, not the sum of the rows.
-# "mmhmm: 6 labels, 107 conversations" is the union. A conversation that uses
-# the word as both reply_y and acknowledge is counted once in 107 and once
-# in each of those rows, so 94 + 91 + 2 + 2 + 2 + 1 is 192, not 107.
-section("2. show_ambiguous_terms: ambiguous words in that mmhmm sample, tag acknowledge")
-show_ambiguous_terms(sample, "acknowledge")
-
-section("3. SelectShort: short forms kept for acknowledge")
-select_short = SelectShort()
-tag = "acknowledge"
-word = "mmhmm"
-# A short form is kept only when it occurs in at least this many conversations.
-min_conversations = 10
-print("SelectShort acknowledge:", select_short(tag, min_conversations=min_conversations))
+tag = act_tags[-1][0] # rarest tag that still meets min_conversations
 
 # Uncomment the call to download. Left commented so this demo only prints.
-section(f"4. download_instances: {word} under {tag}")
-print(f"download_instances({word!r}, {tag!r}, min_conversations={min_conversations})")
-# download_instances(word, tag, min_conversations=min_conversations)
+section(f"3. Download the '{word}' clips tagged '{tag}'")
+loader.download_instances(word, tag)
 
-section(f"5. find_instances: exported {tag} targets whose whole text is {word}")
-instances = find_instances(word, f"exports/{tag}")
+# # Downloads every instance of the top short phrases. Left commented so this
+# # because it takes a long time to download. Run on ASU Sol. 
+section("5. Download every top short phrase. Skipped here because it takes a long time.")
+print(f"loader.download_all(top_n=10, min_conversations={loader.min_conversations})")
+# loader.download_all(top_n=10)
+
+section(f"6. Find exported '{tag}' clips whose whole text is '{word}'")
+instances = loader.find_instances(word, f"exports/{tag}")
 print("count:", len(instances))
 for item in instances[:8]:
     print(item.sample_id)
@@ -76,25 +66,38 @@ for item in instances[:8]:
 if len(instances) > 8:
     print(f"... {len(instances) - 8} more")
 
-# Downloads every instance of the top short phrases. Left commented so this
-# demo does not fetch them.
-section("6. download_all: top short phrases, not run")
-print(f"download_all(top_n=10, min_conversations={min_conversations})")
-# download_all(top_n=10, min_conversations=min_conversations)
 
-# download_instances must already have written the clips. assign_splits then
-# places each conversation in train, validation, or test (80/10/10, seed 576).
-section(f"7. write_instance_splits: {word} under {tag}")
-print(f"splitter: {assign_splits.__module__}.{assign_splits.__name__}, 80/10/10, seed 576")
-written = write_instance_splits(word=word, dialogue_act=tag)
+
+# Every clip under exports. Each dialogue-act tag is spread across the three splits.
+section("7. Split every exported clip into train, eval, and test")
+print("loader.write_instance_splits()")
+written = loader.write_instance_splits()
 for name in ("train", "validation", "test"):
     item = written[name]
     print(f"{name}: {item['count']} instances -> {item['path']}")
 
-section("8. load_splits: read train.json, eval.json, and test.json")
-loaded = load_splits()
-for name in ("train", "validation", "test"):
-    records = loaded[name]
+section("8. Read the train, eval, and test lists")
+loader.load_splits()
+for name in ("train", "eval", "test"):
+    records = getattr(loader, name)
     print(f"{name}: {len(records)} instances")
     if records:
         print(" ", records[0]["word"], records[0]["sample_id"])
+
+section("9. Fake training loop over the training split")
+print(f"{len(loader.train)} training clips. A real loop would train on every one. This one does not.")
+for step, record in enumerate(loader.train[:3], start=1):
+    sample = loader.load_sample(record["sample_id"])
+    fake_loss = 1 / step
+    print(f"train step {step}: {sample.text!r}  {sample.sample_id}  fake_loss={fake_loss:.3f}")
+if len(loader.train) > 3:
+    print(f"... {len(loader.train) - 3} more training clips not shown")
+
+if loader.eval:
+    held_out = loader.load_sample(loader.eval[0]["sample_id"])
+    print(f"fake eval: {held_out.text!r}  {held_out.sample_id}  fake_score=0.500")
+
+# The header count is distinct conversations, not the sum of the rows.
+# "mmhmm: 6 labels, 107 conversations" is the union. A conversation that uses
+# the word as both reply_y and acknowledge is counted once in 107 and once
+# in each of those rows, so 94 + 91 + 2 + 2 + 2 + 1 is 192, not 107.

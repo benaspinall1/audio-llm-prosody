@@ -26,7 +26,9 @@ from urllib.parse import unquote
 from dialogue_data.adapters.hcrc import DATA_DIR, HCRCAdapter, LABELS_FILE
 from dialogue_data.labels import load_label_descriptions
 from dialogue_data.export import CONTEXT_DIRECTIONS, CONTEXT_WIDTHS
-from dialogue_data.short_utterances import assign_splits, lexical_tokens, summarize_short
+from dialogue_data.short_utterances import (
+    DEFAULT_RATIOS, DEFAULT_SEED, assign_splits, lexical_tokens, summarize_short,
+)
 from dialogue_data.word_stats import tokens
 
 # exports/acknowledge/conversations/<eye_contact|no_eye_contact>/<familiar|unfamiliar>/<conversation>/instance_N/
@@ -760,3 +762,74 @@ def _load_context(sample_dir):
             raise ValueError(f"{path} must contain context widths 1 through 6")
         context[direction] = by_width
     return context
+
+
+class DataLoader:
+    """The data-loader API. Each method keeps the behavior of the function it calls.
+
+    ``exports`` is the folder of clips. ``min_conversations`` is the cutoff
+    used when a method is not given one. ``train``, ``eval``, and ``test``
+    are filled by ``load_splits`` and ``write_instance_splits``.
+    """
+
+    def __init__(self, export_root=None, min_conversations=10):
+        self.exports = Path(export_root) if export_root is not None else EXPORT_ROOT.parent
+        self.min_conversations = min_conversations
+        self.train = None
+        self.eval = None
+        self.test = None
+
+    def _remember_splits(self, loaded):
+        self.train = loaded["train"]
+        self.eval = loaded["validation"]
+        self.test = loaded["test"]
+
+    def load_label_descriptions(self, path=None, excluded=()):
+        return load_label_descriptions(LABELS_FILE if path is None else path, excluded)
+
+    def load_sample(self, sample):
+        return load_sample(sample)
+
+    def find_instances(self, word, export_root=None):
+        return find_instances(word, self.exports if export_root is None else export_root)
+
+    def show_act_tags(self, word):
+        return show_act_tags(word)
+
+    def top_short_phrases(self, top_n=10, min_conversations=None, max_tokens=1):
+        if min_conversations is None:
+            min_conversations = self.min_conversations
+        return top_short_phrases(top_n, min_conversations, max_tokens)
+
+    def select_short(self, dialogue_act, *, max_tokens=1, min_conversations=None, exclude_labels=()):
+        if min_conversations is None:
+            min_conversations = self.min_conversations
+        return SelectShort()(
+            dialogue_act,
+            max_tokens=max_tokens,
+            min_conversations=min_conversations,
+            exclude_labels=exclude_labels,
+        )
+
+    def assign_splits(self, conversation_ids, *, ratios=DEFAULT_RATIOS, seed=DEFAULT_SEED):
+        return assign_splits(conversation_ids, ratios=ratios, seed=seed)
+
+    def write_instance_splits(self, output_dir=None):
+        written = write_instance_splits(output_dir)
+        self._remember_splits(load_splits(output_dir))
+        return written
+
+    def load_splits(self, split_dir=None):
+        loaded = load_splits(split_dir)
+        self._remember_splits(loaded)
+        return loaded
+
+    def download_instances(self, word, dialogue_act, min_conversations=None):
+        if min_conversations is None:
+            min_conversations = self.min_conversations
+        return download_instances(word, dialogue_act, min_conversations)
+
+    def download_all(self, top_n=10, min_conversations=None):
+        if min_conversations is None:
+            min_conversations = self.min_conversations
+        return download_all(top_n, min_conversations)
