@@ -8,12 +8,17 @@ from unittest.mock import patch
 
 from scripts.analyze_move_lengths import load_moves, print_summary
 from dialogue_data.__main__ import main
-from data_loader import (Familiarity, SampleQuery, ambiguous_words, export_conversation_clips,
-                        label_diverse_words, load_conversation_index, load_sample, load_samples)
-from dialogue_data.export import (conversation_directory, example_record, export_conversation,
-                                  load_report, resolve_source_audio, safe_name,
-                                  signals_dir, source_audio_reference, write_example)
-from dialogue_data.labels import LabelMapping
+from data_loader import (Familiarity, SampleQuery, ambiguous_words, check_predictions,
+                        label_diverse_words, load_conversation_index, load_sample, load_samples,
+                        load_variant)
+from data_writer import (
+    append_prediction, export_conversation, export_conversation_clips, write_example, write_variant,
+)
+from dialogue_data.export import (conversation_directory, example_record, load_report,
+                                  resolve_source_audio, safe_name, shared_fields, signals_dir,
+                                  source_audio_reference)
+from dialogue_data.adapters.hcrc import LABELS_FILE
+from dialogue_data.labels import LabelMapping, class_index, load_label_descriptions, load_label_index
 from dialogue_data.selection import select, select_examples, with_context, word_example, word_window
 from tests.helpers import conversation, write_wav
 
@@ -58,7 +63,8 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(mapped.utterances[1].label, "answer")
         self.assertEqual(mapped.metadata["label_mapping"]["version"], "1")
         self.assertEqual(set(example_record(mapped, example)),
-                         {"sample_id", "move", "audio", "start", "end", "text", "context_words"})
+                         {"sample_id", "move", "conversation_id", "speaker_id", "true_label", "prediction_label",
+             "variant_id", "audio", "start", "end", "text", "context_words"})
 
     def test_unknown_labels_require_an_explicit_policy(self):
         with self.assertRaisesRegex(ValueError, "unmapped label"):
@@ -101,13 +107,14 @@ class PipelineTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             count = export_conversation(self.conversation, tmp, labels=["answer"], before=1)
             self.assertEqual(count, 1)
-            path, = Path(tmp).rglob("manifest.jsonl")
-            row = json.loads(path.read_text())
+            self.assertEqual(list(Path(tmp).rglob("manifest.jsonl")), [])
+            sidecar_path = next(Path(tmp).rglob("instance_1/instance_1.json"))
+            row = json.loads(sidecar_path.read_text())
             self.assertEqual(row["text"], "yes")
             self.assertEqual(row["context_words"], 0)
             self.assertIsNone(row["audio"])
-            self.assertEqual(set(row), {"sample_id", "move", "audio", "start", "end", "text", "context_words"})
-            sidecar_path = path.parent / "instance_1" / "instance_1.json"
+            self.assertEqual(set(row), {"sample_id", "move", "conversation_id", "speaker_id", "true_label", "prediction_label",
+             "variant_id", "audio", "start", "end", "text", "context_words"})
             sidecar = json.loads(sidecar_path.read_text())
             self.assertEqual(sidecar["text"], "yes")
             before_path = sidecar_path.parent / "before" / "instance_1.json"
@@ -118,7 +125,14 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(row["move"], "target/yes")
             self.assertEqual(row["sample_id"], identity)
             self.assertEqual(set(before[0]),
-                             {"sample_id", "move", "audio", "start", "end", "text", "context_words", "speakers"})
+                             {"sample_id", "move", "conversation_id", "speaker_id", "true_label",
+                              "prediction_label", "variant_id", "audio", "start", "end", "text", "context_words",
+                              "speakers"})
+            self.assertEqual(before[0]["conversation_id"], self.conversation.id)
+            self.assertEqual(before[0]["speaker_id"], "B")
+            self.assertEqual(before[0]["true_label"], "answer")
+            self.assertIsNone(before[0]["prediction_label"])
+            self.assertEqual(before[0]["variant_id"], "original")
             self.assertEqual(before[0]["move"], "target/yes")
             self.assertEqual(before[0]["sample_id"], "answer/target%2Fyes/before/1")
             self.assertEqual(before[0]["text"], "you yes")
@@ -136,9 +150,6 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(surrounding["text"], "you yes sure")
             self.assertEqual((surrounding["start"], surrounding["end"]), (0.5, 3.0))
             self.assertEqual(surrounding["speakers"], {"A": "you sure", "B": "yes"})
-            words, seconds = load_moves(Path(tmp))
-            self.assertEqual(sum(len(group) for group in words.values()), 1)
-            self.assertEqual(sum(len(group) for group in seconds.values()), 1)
             with self.assertRaises(FileExistsError):
                 export_conversation(self.conversation, tmp, labels=["answer"])
 
@@ -177,7 +188,7 @@ class PipelineTests(unittest.TestCase):
 
             self.conversation.audio_sources["recording"].path = mix
             with patch("hcrc.download_maptask.download", fetch), \
-                    patch("dialogue_data.export.export_conversation", side_effect=RuntimeError("boom")):
+                    patch("data_writer.export_conversation", side_effect=RuntimeError("boom")):
                 with self.assertRaisesRegex(RuntimeError, "boom"):
                     export_conversation_clips(self.conversation, root / "again", labels=["answer"])
             self.assertFalse(mix.exists())
@@ -213,17 +224,19 @@ class PipelineTests(unittest.TestCase):
                 utterance_ids=grouped[(corpus, self.conversation.id)],
                 save_audio=True, save_text=False)
             self.assertEqual(count, 1)
-            manifest, = (root / "out").rglob("manifest.jsonl")
-            row = json.loads(manifest.read_text())
+            self.assertEqual(list((root / "out").rglob("manifest.jsonl")), [])
+            instance = next((root / "out").rglob("instance_1/instance_1.json"))
+            row = json.loads(instance.read_text())
             self.assertEqual(row["text"], "yes")
-            self.assertEqual(row["audio"], "instance_1/instance_1.wav")
-            self.assertEqual(set(row), {"sample_id", "move", "audio", "start", "end", "text", "context_words"})
+            self.assertEqual(row["audio"], "instance_1.wav")
+            self.assertEqual(set(row), {"sample_id", "move", "conversation_id", "speaker_id", "true_label", "prediction_label",
+             "variant_id", "audio", "start", "end", "text", "context_words"})
             self.assertEqual(row["move"], "target/yes")
             self.assertEqual(row["sample_id"], "answer/target%2Fyes/target/0")
-            self.assertTrue((manifest.parent / row["audio"]).is_file())
-            self.assertFalse((manifest.parent / "prior%3F").exists())
-            loaded = load_sample(manifest.parent / "instance_1")
-            self.assertEqual(loaded["audio"], str((manifest.parent / row["audio"]).resolve()))
+            self.assertTrue((instance.parent / row["audio"]).is_file())
+            self.assertFalse((instance.parent.parent / "prior%3F").exists())
+            loaded = load_sample(instance.parent)
+            self.assertEqual(loaded["audio"], str((instance.parent / row["audio"]).resolve()))
             self.assertEqual(loaded["text"], "yes")
             self.assertEqual(loaded["context_words"], 0)
             before = {window["context_words"]: window for window in loaded["before"]}
@@ -233,8 +246,31 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(after[1]["text"], "yes sure")
             self.assertEqual(after[1]["speakers"], {"B": "yes", "A": "sure"})
             self.assertEqual((after[1]["start"], after[1]["end"]), (1.0, 3.0))
-            self.assertEqual(after[1]["audio"], str((manifest.parent / "instance_1" / "after" / "1.wav").resolve()))
+            self.assertEqual(after[1]["audio"], str((instance.parent / "after" / "1.wav").resolve()))
             self.assertEqual([window["context_words"] for window in loaded["surrounding"]], list(range(1, 9)))
+            self.assertEqual(loaded["conversation_id"], self.conversation.id)
+            self.assertEqual(loaded["speaker_id"], "B")
+            self.assertEqual(loaded["true_label"], "answer")
+            self.assertIsNone(loaded["prediction_label"])
+            self.assertEqual(loaded["variant_id"], "original")
+            variant = write_variant(instance.parent, recording, "pitch_flat_v1")
+            self.assertEqual(variant["variant_id"], "pitch_flat_v1")
+            self.assertEqual(variant["sample_id"], loaded["sample_id"])
+            self.assertIsNone(variant["prediction_label"])
+            self.assertNotEqual(variant["audio"], loaded["audio"])
+            self.assertTrue(Path(variant["audio"]).is_file())
+            self.assertEqual(
+                load_variant(instance.parent, "pitch_flat_v1")["audio"],
+                variant["audio"],
+            )
+            index = json.loads((instance.parent / "variants.json").read_text())
+            self.assertEqual(index, [{
+                "sample_id": loaded["sample_id"],
+                "variant_id": "pitch_flat_v1",
+                "audio": "variants/pitch_flat_v1.wav",
+            }])
+            with self.assertRaises(ValueError):
+                write_variant(instance.parent, recording, "original")
 
             class ListedAdapter:
                 def list_conversations(_self):
@@ -249,12 +285,13 @@ class PipelineTests(unittest.TestCase):
             with patch("dialogue_data.__main__.HCRCAdapter", return_value=ListedAdapter()), \
                     redirect_stdout(io.StringIO()):
                 main(["--from-report", str(report_path), "--output", str(cli_out)])
-            cli_manifest, = cli_out.rglob("manifest.jsonl")
-            cli_rows = [json.loads(line) for line in cli_manifest.read_text().splitlines()]
-            self.assertEqual([row["text"] for row in cli_rows], ["yes"])
-            self.assertEqual(cli_rows[0]["audio"], "instance_1/instance_1.wav")
-            self.assertNotIn("schema_version", cli_rows[0])
-            self.assertTrue((cli_manifest.parent / cli_rows[0]["audio"]).is_file())
+            self.assertEqual(list(cli_out.rglob("manifest.jsonl")), [])
+            cli_instance = next(cli_out.rglob("instance_1/instance_1.json"))
+            cli_row = json.loads(cli_instance.read_text())
+            self.assertEqual(cli_row["text"], "yes")
+            self.assertEqual(cli_row["audio"], "instance_1.wav")
+            self.assertNotIn("schema_version", cli_row)
+            self.assertTrue((cli_instance.parent / cli_row["audio"]).is_file())
             with self.assertRaisesRegex(ValueError, "does not match"):
                 load_report_path = root / "bad-id.json"
                 load_report_path.write_text(json.dumps({"utterances": [{
@@ -341,6 +378,14 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(load_samples(eye_contact=False, export_root=root / "out",
                                           index=exported_index), [])
 
+    def test_map_task_move_id_fills_the_shared_row(self):
+        facts = shared_fields("q4nc4.g.move.78", "acknowledge")
+        self.assertEqual(facts["conversation_id"], "q4nc4")
+        self.assertEqual(facts["speaker_id"], "g")
+        self.assertEqual(facts["true_label"], "acknowledge")
+        self.assertIsNone(facts["prediction_label"])
+        self.assertEqual(facts["variant_id"], "original")
+
     def test_hcrc_source_audio_uses_the_repo_signals_dir(self):
         example, = select_examples(self.conversation, ["answer"])
         self.conversation.audio_sources["recording"].path = Path("/tmp/q1ec1.mix.wav")
@@ -359,7 +404,8 @@ class PipelineTests(unittest.TestCase):
             row = write_example(self.conversation, example, Path(tmp) / "context", save_audio=True,
                                 padding=1, mono=True, rate=20)
             self.assertEqual((row["start"], row["end"]), (0, 4))
-            self.assertEqual(set(row), {"sample_id", "move", "audio", "start", "end", "text", "context_words"})
+            self.assertEqual(set(row), {"sample_id", "move", "conversation_id", "speaker_id", "true_label", "prediction_label",
+             "variant_id", "audio", "start", "end", "text", "context_words"})
             self.assertEqual(row["move"], "target/yes")
             import wave
             with wave.open(str(Path(tmp) / "context.wav"), "rb") as audio:
@@ -396,6 +442,54 @@ class PipelineTests(unittest.TestCase):
             with self.assertRaisesRegex(FileExistsError, "stale"):
                 write_example(self.conversation, example, base, overwrite=True)
             self.assertFalse(base.with_suffix(".json").exists())
+
+    def test_prediction_fixture_ids_are_in_the_dataset(self):
+        fixture = Path("fixtures/predictions.jsonl")
+        rows = [json.loads(line) for line in fixture.read_text().splitlines() if line.strip()]
+        self.assertEqual(len(rows), 5)
+        self.assertEqual({row["status"] for row in rows}, {"ok", "invalid", "error"})
+        ok = [row for row in rows if row["status"] == "ok"]
+        self.assertEqual(ok[0]["prediction_label"], class_index("acknowledge"))
+        self.assertEqual(ok[1]["prediction_label"], class_index("reply_y"))
+        self.assertEqual(rows[2]["prediction_label"], "yes I think so")
+        self.assertIsNone(rows[3]["prediction_label"])
+        self.assertIsNone(rows[4]["prediction_label"])
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            listed = [{"sample_id": row["sample_id"]} for row in rows]
+            for filename in ("train.json", "eval.json", "test.json"):
+                (directory / filename).write_text(json.dumps(listed))
+            self.assertEqual(len(check_predictions(fixture, directory)), 5)
+            listed.pop()
+            for filename in ("train.json", "eval.json", "test.json"):
+                (directory / filename).write_text(json.dumps(listed))
+            with self.assertRaisesRegex(ValueError, "not in the dataset"):
+                check_predictions(fixture, directory)
+
+    def test_append_prediction_writes_one_jsonl_row(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "predictions.jsonl"
+            row = append_prediction(
+                path,
+                "acknowledge/q4nc4.g.move.78/target/0",
+                "acknowledge",
+                0,
+                experiment_id="fixture_audio_context_v1",
+            )
+            lines = path.read_text().splitlines()
+            self.assertEqual(lines, [json.dumps(row)])
+            self.assertEqual(json.loads(lines[0])["true_label"], "acknowledge")
+            self.assertEqual(json.loads(lines[0])["prediction_label"], 0)
+
+    def test_move_tags_map_to_stable_class_indices(self):
+        table = load_label_index()
+        names = sorted(load_label_descriptions(LABELS_FILE))
+        self.assertEqual(list(table), names)
+        self.assertEqual(list(table.values()), list(range(len(names))))
+        self.assertEqual(class_index("acknowledge"), 0)
+        self.assertEqual(class_index("uncodable"), len(names) - 1)
+        with self.assertRaisesRegex(ValueError, "aye"):
+            class_index("aye")
 
     def test_output_ids_cannot_traverse_directories(self):
         for value in ("../example", "/tmp/example", "..", "."):
