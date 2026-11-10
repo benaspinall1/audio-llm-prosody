@@ -16,6 +16,9 @@ Section 7 then writes the train, eval, and test lists for every clip already
 in exports, and the next section reads those files back.
 """
 
+import json
+from pathlib import Path
+
 from data_loader import DataLoader
 
 
@@ -49,7 +52,7 @@ tag = act_tags[-1][0] # rarest tag that still meets min_conversations
 
 # Uncomment the call to download. Left commented so this demo only prints.
 section(f"3. Download the '{word}' clips tagged '{tag}'")
-loader.download_instances(word, tag)
+# loader.download_instances(word, tag)
 
 # # Downloads every instance of the top short phrases. Left commented so this
 # # because it takes a long time to download. Run on ASU Sol. 
@@ -102,7 +105,79 @@ if loader.eval:
     held_out = loader.load_sample(loader.eval[0]["sample_id"])
     print(f"fake eval: {held_out['text']!r}  {held_out['sample_id']}  fake_score=0.500")
 
-# The header count is distinct conversations, not the sum of the rows.
-# "mmhmm: 6 labels, 107 conversations" is the union. A conversation that uses
-# the word as both reply_y and acknowledge is counted once in 107 and once
-# in each of those rows, so 94 + 91 + 2 + 2 + 2 + 1 is 192, not 107.
+def mark_target(text, target):
+    """Wrap each whole-word occurrence of the target in brackets."""
+    return " ".join(f"[{word}]" if word == target else word for word in text.split())
+
+
+def print_windows(rows, target, align="left"):
+    """Print each window on its own line.
+
+    Before right-aligns the transcript. Surrounding pads both sides of each
+    transcript so the bracketed target is the center of the line, in the same
+    column for every length. After stays left-aligned. Width numbers stay on
+    the left in every case.
+    """
+    texts = [repr(mark_target(row["text"], target)) for row in rows]
+    if align == "target":
+        needle = f"[{target}]"
+        centers = []
+        for text in texts:
+            start = text.index(needle) if needle in text else 0
+            centers.append(start + len(needle) // 2)
+        radius = max(
+            max(centers),
+            max(len(text) - center for text, center in zip(texts, centers)),
+        )
+        for row, text, center in zip(rows, texts, centers):
+            left = " " * (radius - center)
+            right = " " * (radius - (len(text) - center))
+            print(f"    {row['context_words']}: {left}{text}{right}")
+        return
+    if align != "right":
+        for row, text in zip(rows, texts):
+            print(f"    {row['context_words']}: {text}")
+        return
+    width = max(len(text) for text in texts)
+    for row, text in zip(rows, texts):
+        print(f"    {row['context_words']}: {text.rjust(width)}")
+
+
+section("10. Context windows")
+context_id = loader.train[0]["sample_id"]
+sample = loader.load_sample(context_id)
+target = sample["text"]
+print(f"load_sample   {context_id}")
+print(f"  target      {mark_target(target, target)!r}")
+
+print()
+print("one side, every window in the folder (widths 1 through 8)")
+returned = {}
+for name, load in (
+    ("before", loader.load_before),
+    ("after", loader.load_after),
+    ("surrounding", loader.load_surrounding),
+):
+    windows = load(context_id)
+    returned[name] = windows
+    widths = [window["context_words"] for window in windows]
+    span = f"{widths[0]} through {widths[-1]}" if widths else "none"
+    print()
+    print(f"  {name}(sample_id) -> {len(windows)} windows, widths {span}")
+    print_windows(windows, target, align="target" if name == "surrounding" else "right" if name == "before" else "left")
+    for window in windows:
+        print(json.dumps(window, indent=2))
+    print("-" * 180)
+
+print()
+print("using the first before window")
+print("  window = load_before(sample_id)[0]")
+window = returned["before"][0]
+print(f"  window['sample_id']  {window['sample_id']}")
+print(f"  window['text']       {window['text']}")
+print(f"  window['audio']      {window['audio']}")
+print(f"  directory            {Path(window['audio']).parent}")
+print(f"  window['speakers']")
+for speaker, words in window["speakers"].items():
+    print(f"    {speaker}: {words}")
+
