@@ -73,9 +73,9 @@ class SampleQuery:
 class Sample:
     """Field names shared by a target clip and each context window.
 
-    ``load_sample`` returns a dict with these fields, not an instance of
-    this class. On that dict ``audio`` is the wav path and ``text`` is the
-    words.
+    ``load_sample`` and the context loaders return a dict with these fields,
+    not an instance of this class. On that dict ``audio`` is the wav path and
+    ``text`` is the words.
     """
 
     sample_id: str
@@ -116,12 +116,38 @@ def load_sample(sample):
     The result is a JSON object with the same fields as the clip record:
     ``sample_id``, ``move``, ``audio``, ``start``, ``end``, ``text``, and
     ``context_words``. ``audio`` is the wav path. ``text`` is the transcript.
-    ``before``, ``after``, and ``surrounding`` are lists of the same object,
-    one per window in that folder, nearest first. A folder usually holds
-    widths 1 through 8. A shorter folder returns every window it has.
+    ``before``, ``after``, and ``surrounding`` are the same lists
+    ``load_before``, ``load_after``, and ``load_surrounding`` return: every
+    window in that folder, widths 1 through 8 when they are all present.
     """
     directory, row = _locate_sample(sample)
     return _materialize(directory, row)
+
+
+def load_before(sample_id):
+    """Return every before-context window for ``sample_id``.
+
+    The folder usually holds widths 1 through 8. A folder with fewer windows
+    returns all of them. Each item is the clip-record JSON: the wav path in
+    ``audio`` and the words in ``text``.
+    """
+    return _load_direction(sample_id, "before")
+
+
+def load_after(sample_id):
+    """Return every after-context window for ``sample_id``.
+
+    Same window set as ``load_before``.
+    """
+    return _load_direction(sample_id, "after")
+
+
+def load_surrounding(sample_id):
+    """Return every surrounding-context window for ``sample_id``.
+
+    Same window set as ``load_before``.
+    """
+    return _load_direction(sample_id, "surrounding")
 
 
 def _locate_sample(sample):
@@ -172,6 +198,19 @@ def _locate_by_sample_id(sample_id):
         if isinstance(data, dict) and data.get("sample_id") == sample_id:
             return path.parent, data
     raise KeyError(f"no exported sample {sample_id!r}")
+
+
+def _load_direction(sample_id, direction, sample_dir=None):
+    """Every context window in one folder, nearest first.
+
+    Widths 1 through 8 are the usual export. A shorter folder returns every
+    window it has. ``sample_dir`` is set when the caller already opened the
+    instance, so ``load_sample`` can fill its lists without a second search.
+    """
+    if sample_dir is None:
+        directory, row = _locate_by_sample_id(sample_id)
+        sample_dir = _sample_dir(directory, row)
+    return _window_records(sample_dir, direction)
 
 
 def export_conversation_clips(conversation, output_dir, **options):
@@ -770,7 +809,7 @@ def _materialize(directory, row):
     if record["sample_id"].count("/") < 3:
         raise ValueError(f"{sample_dir} is missing a tag/move/direction/width sample_id")
     for direction in CONTEXT_DIRECTIONS:
-        record[direction] = _window_records(sample_dir, direction)
+        record[direction] = _load_direction(record["sample_id"], direction, sample_dir)
     return record
 
 
@@ -857,6 +896,15 @@ class DataLoader:
 
     def load_sample(self, sample):
         return load_sample(sample)
+
+    def load_before(self, sample_id):
+        return load_before(sample_id)
+
+    def load_after(self, sample_id):
+        return load_after(sample_id)
+
+    def load_surrounding(self, sample_id):
+        return load_surrounding(sample_id)
 
     def find_instances(self, word, export_root=None):
         return find_instances(word, self.exports if export_root is None else export_root)
