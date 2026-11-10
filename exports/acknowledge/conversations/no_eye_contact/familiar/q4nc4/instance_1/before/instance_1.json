@@ -1,0 +1,146 @@
+[
+  {
+    "sample_id": "acknowledge/q4nc4.g.move.78/before/1",
+    "move": "q4nc4.g.move.78",
+    "conversation_id": "q4nc4",
+    "speaker_id": "g",
+    "true_label": "acknowledge",
+    "prediction_label": null,
+    "variant_id": "original",
+    "audio": "1.wav",
+    "start": 100.047,
+    "end": 100.3054,
+    "text": "right aye",
+    "context_words": 1,
+    "speakers": {
+      "f": "right",
+      "g": "aye"
+    }
+  },
+  {
+    "sample_id": "acknowledge/q4nc4.g.move.78/before/2",
+    "move": "q4nc4.g.move.78",
+    "conversation_id": "q4nc4",
+    "speaker_id": "g",
+    "true_label": "acknowledge",
+    "prediction_label": null,
+    "variant_id": "original",
+    "audio": "2.wav",
+    "start": 99.6593,
+    "end": 100.3054,
+    "text": "yes right aye",
+    "context_words": 2,
+    "speakers": {
+      "g": "yes aye",
+      "f": "right"
+    }
+  },
+  {
+    "sample_id": "acknowledge/q4nc4.g.move.78/before/3",
+    "move": "q4nc4.g.move.78",
+    "conversation_id": "q4nc4",
+    "speaker_id": "g",
+    "true_label": "acknowledge",
+    "prediction_label": null,
+    "variant_id": "original",
+    "audio": "3.wav",
+    "start": 99.0461,
+    "end": 100.3054,
+    "text": "it yes right aye",
+    "context_words": 3,
+    "speakers": {
+      "f": "it right",
+      "g": "yes aye"
+    }
+  },
+  {
+    "sample_id": "acknowledge/q4nc4.g.move.78/before/4",
+    "move": "q4nc4.g.move.78",
+    "conversation_id": "q4nc4",
+    "speaker_id": "g",
+    "true_label": "acknowledge",
+    "prediction_label": null,
+    "variant_id": "original",
+    "audio": "4.wav",
+    "start": 98.84395,
+    "end": 100.3054,
+    "text": "miss it yes right aye",
+    "context_words": 4,
+    "speakers": {
+      "f": "miss it right",
+      "g": "yes aye"
+    }
+  },
+  {
+    "sample_id": "acknowledge/q4nc4.g.move.78/before/5",
+    "move": "q4nc4.g.move.78",
+    "conversation_id": "q4nc4",
+    "speaker_id": "g",
+    "true_label": "acknowledge",
+    "prediction_label": null,
+    "variant_id": "original",
+    "audio": "5.wav",
+    "start": 98.7758,
+    "end": 100.3054,
+    "text": "i miss it yes right aye",
+    "context_words": 5,
+    "speakers": {
+      "f": "i miss it right",
+      "g": "yes aye"
+    }
+  },
+  {
+    "sample_id": "acknowledge/q4nc4.g.move.78/before/6",
+    "move": "q4nc4.g.move.78",
+    "conversation_id": "q4nc4",
+    "speaker_id": "g",
+    "true_label": "acknowledge",
+    "prediction_label": null,
+    "variant_id": "original",
+    "audio": "6.wav",
+    "start": 98.6889,
+    "end": 100.3054,
+    "text": "will i miss it yes right aye",
+    "context_words": 6,
+    "speakers": {
+      "f": "will i miss it right",
+      "g": "yes aye"
+    }
+  },
+  {
+    "sample_id": "acknowledge/q4nc4.g.move.78/before/7",
+    "move": "q4nc4.g.move.78",
+    "conversation_id": "q4nc4",
+    "speaker_id": "g",
+    "true_label": "acknowledge",
+    "prediction_label": null,
+    "variant_id": "original",
+    "audio": "7.wav",
+    "start": 98.5221,
+    "end": 100.3054,
+    "text": "right will i miss it yes right aye",
+    "context_words": 7,
+    "speakers": {
+      "f": "right will i miss it right",
+      "g": "yes aye"
+    }
+  },
+  {
+    "sample_id": "acknowledge/q4nc4.g.move.78/before/8",
+    "move": "q4nc4.g.move.78",
+    "conversation_id": "q4nc4",
+    "speaker_id": "g",
+    "true_label": "acknowledge",
+    "prediction_label": null,
+    "variant_id": "original",
+    "audio": "8.wav",
+    "start": 98.2998,
+    "end": 100.3054,
+    "text": "turn right will i miss it yes right aye",
+    "context_words": 8,
+    "speakers": {
+      "f": "turn right will i miss it right",
+      "g": "yes aye"
+    }
+  }
+]

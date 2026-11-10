@@ -1,0 +1,146 @@
+[
+  {
+    "sample_id": "acknowledge/q5ec2.f.move.13/surrounding/1",
+    "move": "q5ec2.f.move.13",
+    "conversation_id": "q5ec2",
+    "speaker_id": "f",
+    "true_label": "acknowledge",
+    "prediction_label": null,
+    "variant_id": "original",
+    "audio": "1.wav",
+    "start": 21.2681,
+    "end": 23.0468,
+    "text": "half aye you",
+    "context_words": 1,
+    "speakers": {
+      "g": "half you",
+      "f": "aye"
+    }
+  },
+  {
+    "sample_id": "acknowledge/q5ec2.f.move.13/surrounding/2",
+    "move": "q5ec2.f.move.13",
+    "conversation_id": "q5ec2",
+    "speaker_id": "f",
+    "true_label": "acknowledge",
+    "prediction_label": null,
+    "variant_id": "original",
+    "audio": "2.wav",
+    "start": 21.19885,
+    "end": 23.36955,
+    "text": "a half aye you past",
+    "context_words": 2,
+    "speakers": {
+      "g": "a half you past",
+      "f": "aye"
+    }
+  },
+  {
+    "sample_id": "acknowledge/q5ec2.f.move.13/surrounding/3",
+    "move": "q5ec2.f.move.13",
+    "conversation_id": "q5ec2",
+    "speaker_id": "f",
+    "true_label": "acknowledge",
+    "prediction_label": null,
+    "variant_id": "original",
+    "audio": "3.wav",
+    "start": 21.166,
+    "end": 23.4552,
+    "text": "and a half aye you past it",
+    "context_words": 3,
+    "speakers": {
+      "g": "and a half you past it",
+      "f": "aye"
+    }
+  },
+  {
+    "sample_id": "acknowledge/q5ec2.f.move.13/surrounding/4",
+    "move": "q5ec2.f.move.13",
+    "conversation_id": "q5ec2",
+    "speaker_id": "f",
+    "true_label": "acknowledge",
+    "prediction_label": null,
+    "variant_id": "original",
+    "audio": "4.wav",
+    "start": 20.6291,
+    "end": 24.33295,
+    "text": "centimetre and a half aye you past it oh",
+    "context_words": 4,
+    "speakers": {
+      "g": "centimetre and a half you past it",
+      "f": "aye oh"
+    }
+  },
+  {
+    "sample_id": "acknowledge/q5ec2.f.move.13/surrounding/5",
+    "move": "q5ec2.f.move.13",
+    "conversation_id": "q5ec2",
+    "speaker_id": "f",
+    "true_label": "acknowledge",
+    "prediction_label": null,
+    "variant_id": "original",
+    "audio": "5.wav",
+    "start": 17.9084,
+    "end": 24.468,
+    "text": "about centimetre and a half aye you past it oh right",
+    "context_words": 5,
+    "speakers": {
+      "g": "about centimetre and a half you past it",
+      "f": "aye oh right"
+    }
+  },
+  {
+    "sample_id": "acknowledge/q5ec2.f.move.13/surrounding/6",
+    "move": "q5ec2.f.move.13",
+    "conversation_id": "q5ec2",
+    "speaker_id": "f",
+    "true_label": "acknowledge",
+    "prediction_label": null,
+    "variant_id": "original",
+    "audio": "6.wav",
+    "start": 17.108,
+    "end": 24.7365,
+    "text": "far about centimetre and a half aye you past it oh right okay",
+    "context_words": 6,
+    "speakers": {
+      "f": "far aye oh right okay",
+      "g": "about centimetre and a half you past it"
+    }
+  },
+  {
+    "sample_id": "acknowledge/q5ec2.f.move.13/surrounding/7",
+    "move": "q5ec2.f.move.13",
+    "conversation_id": "q5ec2",
+    "speaker_id": "f",
+    "true_label": "acknowledge",
+    "prediction_label": null,
+    "variant_id": "original",
+    "audio": "7.wav",
+    "start": 16.9483,
+    "end": 24.9802,
+    "text": "how far about centimetre and a half aye you past it oh right okay right",
+    "context_words": 7,
+    "speakers": {
+      "f": "how far aye oh right okay right",
+      "g": "about centimetre and a half you past it"
+    }
+  },
+  {
+    "sample_id": "acknowledge/q5ec2.f.move.13/surrounding/8",
+    "move": "q5ec2.f.move.13",
+    "conversation_id": "q5ec2",
+    "speaker_id": "f",
+    "true_label": "acknowledge",
+    "prediction_label": null,
+    "variant_id": "original",
+    "audio": "8.wav",
+    "start": 16.7326,
+    "end": 25.2223,
+    "text": "left how far about centimetre and a half aye you past it oh right okay right okay",
+    "context_words": 8,
+    "speakers": {
+      "g": "left about centimetre and a half you past it",
+      "f": "how far aye oh right okay right okay"
+    }
+  }
+]

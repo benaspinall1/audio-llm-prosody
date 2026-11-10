@@ -1,0 +1,146 @@
+[
+  {
+    "sample_id": "acknowledge/q7ec6.f.move.372/surrounding/1",
+    "move": "q7ec6.f.move.372",
+    "conversation_id": "q7ec6",
+    "speaker_id": "f",
+    "true_label": "acknowledge",
+    "prediction_label": null,
+    "variant_id": "original",
+    "audio": "1.wav",
+    "start": 745.0809,
+    "end": 745.9176,
+    "text": "truck aye you've",
+    "context_words": 1,
+    "speakers": {
+      "g": "truck you've",
+      "f": "aye"
+    }
+  },
+  {
+    "sample_id": "acknowledge/q7ec6.f.move.372/surrounding/2",
+    "move": "q7ec6.f.move.372",
+    "conversation_id": "q7ec6",
+    "speaker_id": "f",
+    "true_label": "acknowledge",
+    "prediction_label": null,
+    "variant_id": "original",
+    "audio": "2.wav",
+    "start": 744.6875,
+    "end": 746.1669,
+    "text": "abandoned truck aye you've went",
+    "context_words": 2,
+    "speakers": {
+      "g": "abandoned truck you've went",
+      "f": "aye"
+    }
+  },
+  {
+    "sample_id": "acknowledge/q7ec6.f.move.372/surrounding/3",
+    "move": "q7ec6.f.move.372",
+    "conversation_id": "q7ec6",
+    "speaker_id": "f",
+    "true_label": "acknowledge",
+    "prediction_label": null,
+    "variant_id": "original",
+    "audio": "3.wav",
+    "start": 744.5712,
+    "end": 746.4927,
+    "text": "of abandoned truck aye you've went down",
+    "context_words": 3,
+    "speakers": {
+      "g": "of abandoned truck you've went down",
+      "f": "aye"
+    }
+  },
+  {
+    "sample_id": "acknowledge/q7ec6.f.move.372/surrounding/4",
+    "move": "q7ec6.f.move.372",
+    "conversation_id": "q7ec6",
+    "speaker_id": "f",
+    "true_label": "acknowledge",
+    "prediction_label": null,
+    "variant_id": "original",
+    "audio": "4.wav",
+    "start": 744.2653,
+    "end": 747.3394,
+    "text": "\"a\" of abandoned truck aye you've went down uh-huh",
+    "context_words": 4,
+    "speakers": {
+      "g": "\"a\" of abandoned truck you've went down",
+      "f": "aye uh-huh"
+    }
+  },
+  {
+    "sample_id": "acknowledge/q7ec6.f.move.372/surrounding/5",
+    "move": "q7ec6.f.move.372",
+    "conversation_id": "q7ec6",
+    "speaker_id": "f",
+    "true_label": "acknowledge",
+    "prediction_label": null,
+    "variant_id": "original",
+    "audio": "5.wav",
+    "start": 744.1523,
+    "end": 747.66955,
+    "text": "the \"a\" of abandoned truck aye you've went down uh-huh and",
+    "context_words": 5,
+    "speakers": {
+      "g": "the \"a\" of abandoned truck you've went down and",
+      "f": "aye uh-huh"
+    }
+  },
+  {
+    "sample_id": "acknowledge/q7ec6.f.move.372/surrounding/6",
+    "move": "q7ec6.f.move.372",
+    "conversation_id": "q7ec6",
+    "speaker_id": "f",
+    "true_label": "acknowledge",
+    "prediction_label": null,
+    "variant_id": "original",
+    "audio": "6.wav",
+    "start": 743.8464,
+    "end": 747.8425,
+    "text": "from the \"a\" of abandoned truck aye you've went down uh-huh and then",
+    "context_words": 6,
+    "speakers": {
+      "g": "from the \"a\" of abandoned truck you've went down and then",
+      "f": "aye uh-huh"
+    }
+  },
+  {
+    "sample_id": "acknowledge/q7ec6.f.move.372/surrounding/7",
+    "move": "q7ec6.f.move.372",
+    "conversation_id": "q7ec6",
+    "speaker_id": "f",
+    "true_label": "acknowledge",
+    "prediction_label": null,
+    "variant_id": "original",
+    "audio": "7.wav",
+    "start": 743.2015,
+    "end": 748.3111,
+    "text": "right from the \"a\" of abandoned truck aye you've went down uh-huh and then along",
+    "context_words": 7,
+    "speakers": {
+      "g": "right from the \"a\" of abandoned truck you've went down and then along",
+      "f": "aye uh-huh"
+    }
+  },
+  {
+    "sample_id": "acknowledge/q7ec6.f.move.372/surrounding/8",
+    "move": "q7ec6.f.move.372",
+    "conversation_id": "q7ec6",
+    "speaker_id": "f",
+    "true_label": "acknowledge",
+    "prediction_label": null,
+    "variant_id": "original",
+    "audio": "8.wav",
+    "start": 742.5502,
+    "end": 748.6964,
+    "text": "truck right from the \"a\" of abandoned truck aye you've went down uh-huh and then along yeah",
+    "context_words": 8,
+    "speakers": {
+      "f": "truck aye uh-huh yeah",
+      "g": "right from the \"a\" of abandoned truck you've went down and then along"
+    }
+  }
+]

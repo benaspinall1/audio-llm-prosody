@@ -1,0 +1,146 @@
+[
+  {
+    "sample_id": "acknowledge/q8ec2.g.move.98/before/1",
+    "move": "q8ec2.g.move.98",
+    "conversation_id": "q8ec2",
+    "speaker_id": "g",
+    "true_label": "acknowledge",
+    "prediction_label": null,
+    "variant_id": "original",
+    "audio": "1.wav",
+    "start": 171.554,
+    "end": 171.9847,
+    "text": "wee aye",
+    "context_words": 1,
+    "speakers": {
+      "f": "wee",
+      "g": "aye"
+    }
+  },
+  {
+    "sample_id": "acknowledge/q8ec2.g.move.98/before/2",
+    "move": "q8ec2.g.move.98",
+    "conversation_id": "q8ec2",
+    "speaker_id": "g",
+    "true_label": "acknowledge",
+    "prediction_label": null,
+    "variant_id": "original",
+    "audio": "2.wav",
+    "start": 171.4805,
+    "end": 171.9847,
+    "text": "a wee aye",
+    "context_words": 2,
+    "speakers": {
+      "f": "a wee",
+      "g": "aye"
+    }
+  },
+  {
+    "sample_id": "acknowledge/q8ec2.g.move.98/before/3",
+    "move": "q8ec2.g.move.98",
+    "conversation_id": "q8ec2",
+    "speaker_id": "g",
+    "true_label": "acknowledge",
+    "prediction_label": null,
+    "variant_id": "original",
+    "audio": "3.wav",
+    "start": 170.9577,
+    "end": 171.9847,
+    "text": "northeast a wee aye",
+    "context_words": 3,
+    "speakers": {
+      "f": "northeast a wee",
+      "g": "aye"
+    }
+  },
+  {
+    "sample_id": "acknowledge/q8ec2.g.move.98/before/4",
+    "move": "q8ec2.g.move.98",
+    "conversation_id": "q8ec2",
+    "speaker_id": "g",
+    "true_label": "acknowledge",
+    "prediction_label": null,
+    "variant_id": "original",
+    "audio": "4.wav",
+    "start": 169.8704,
+    "end": 171.9847,
+    "text": "bit northeast a wee aye",
+    "context_words": 4,
+    "speakers": {
+      "g": "bit aye",
+      "f": "northeast a wee"
+    }
+  },
+  {
+    "sample_id": "acknowledge/q8ec2.g.move.98/before/5",
+    "move": "q8ec2.g.move.98",
+    "conversation_id": "q8ec2",
+    "speaker_id": "g",
+    "true_label": "acknowledge",
+    "prediction_label": null,
+    "variant_id": "original",
+    "audio": "5.wav",
+    "start": 169.7108,
+    "end": 171.9847,
+    "text": "wee bit northeast a wee aye",
+    "context_words": 5,
+    "speakers": {
+      "g": "wee bit aye",
+      "f": "northeast a wee"
+    }
+  },
+  {
+    "sample_id": "acknowledge/q8ec2.g.move.98/before/6",
+    "move": "q8ec2.g.move.98",
+    "conversation_id": "q8ec2",
+    "speaker_id": "g",
+    "true_label": "acknowledge",
+    "prediction_label": null,
+    "variant_id": "original",
+    "audio": "6.wav",
+    "start": 169.6659,
+    "end": 171.9847,
+    "text": "a wee bit northeast a wee aye",
+    "context_words": 6,
+    "speakers": {
+      "g": "a wee bit aye",
+      "f": "northeast a wee"
+    }
+  },
+  {
+    "sample_id": "acknowledge/q8ec2.g.move.98/before/7",
+    "move": "q8ec2.g.move.98",
+    "conversation_id": "q8ec2",
+    "speaker_id": "g",
+    "true_label": "acknowledge",
+    "prediction_label": null,
+    "variant_id": "original",
+    "audio": "7.wav",
+    "start": 169.07405,
+    "end": 171.9847,
+    "text": "northeast a wee bit northeast a wee aye",
+    "context_words": 7,
+    "speakers": {
+      "g": "northeast a wee bit aye",
+      "f": "northeast a wee"
+    }
+  },
+  {
+    "sample_id": "acknowledge/q8ec2.g.move.98/before/8",
+    "move": "q8ec2.g.move.98",
+    "conversation_id": "q8ec2",
+    "speaker_id": "g",
+    "true_label": "acknowledge",
+    "prediction_label": null,
+    "variant_id": "original",
+    "audio": "8.wav",
+    "start": 168.8133,
+    "end": 171.9847,
+    "text": "there northeast a wee bit northeast a wee aye",
+    "context_words": 8,
+    "speakers": {
+      "f": "there northeast a wee",
+      "g": "northeast a wee bit aye"
+    }
+  }
+]
