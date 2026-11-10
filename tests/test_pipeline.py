@@ -446,7 +446,7 @@ class PipelineTests(unittest.TestCase):
     def test_prediction_fixture_ids_are_in_the_dataset(self):
         fixture = Path("fixtures/predictions.jsonl")
         rows = [json.loads(line) for line in fixture.read_text().splitlines() if line.strip()]
-        self.assertEqual(len(rows), 5)
+        self.assertEqual(len(rows), 6)
         self.assertEqual({row["status"] for row in rows}, {"ok", "invalid", "error"})
         ok = [row for row in rows if row["status"] == "ok"]
         self.assertEqual(ok[0]["prediction_label"], class_index("acknowledge"))
@@ -459,7 +459,7 @@ class PipelineTests(unittest.TestCase):
             listed = [{"sample_id": row["sample_id"]} for row in rows]
             for filename in ("train.json", "eval.json", "test.json"):
                 (directory / filename).write_text(json.dumps(listed))
-            self.assertEqual(len(check_predictions(fixture, directory)), 5)
+            self.assertEqual(len(check_predictions(fixture, directory)), 6)
             listed.pop()
             for filename in ("train.json", "eval.json", "test.json"):
                 (directory / filename).write_text(json.dumps(listed))
