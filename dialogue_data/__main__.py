@@ -5,10 +5,10 @@ import fnmatch
 import json
 from pathlib import Path
 
-from data_loader import export_conversation_clips
+from data_writer import export_conversation, export_conversation_clips
 
 from .adapters.hcrc import DATA_DIR, HCRCAdapter
-from .export import conversation_directory, export_conversation, load_report, sample_id
+from .export import conversation_directory, load_report
 from .labels import LabelMapping
 
 
@@ -20,25 +20,27 @@ def nonnegative(value):
 
 
 def export_is_complete(output_dir, corpus, conversation_id, utterance_ids):
-    """True when this conversation's manifest already points at every clip."""
+    """True when each requested move already has an instance folder and wav.
+
+    We still pass corpus in, but this check doesn't use it.
+    """
     root = conversation_directory(output_dir, conversation_id)
     if not root.is_dir():
         return False
-    expected = {sample_id(corpus, conversation_id, utterance) for utterance in utterance_ids}
+    wanted = set(utterance_ids)
     found = set()
-    manifests = list(root.rglob("manifest.jsonl"))
-    if not manifests:
-        return False
-    for manifest in manifests:
-        for line in manifest.read_text().splitlines():
-            if not line.strip():
-                continue
-            row = json.loads(line)
-            audio = row.get("audio")
-            if row.get("sample_id") not in expected or not audio or not (manifest.parent / audio).is_file():
-                return False
-            found.add(row["sample_id"])
-    return found == expected
+    for path in root.glob("instance_*/instance_*.json"):
+        if path.parent.name in {"before", "after", "surrounding"}:
+            continue
+        row = json.loads(path.read_text())
+        move = row.get("move")
+        audio = row.get("audio")
+        if move not in wanted:
+            continue
+        if not audio or not (path.parent / audio).is_file():
+            return False
+        found.add(move)
+    return found == wanted
 
 
 def main(argv=None):

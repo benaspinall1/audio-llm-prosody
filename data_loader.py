@@ -24,8 +24,10 @@ from pathlib import Path
 from urllib.parse import unquote
 
 from dialogue_data.adapters.hcrc import DATA_DIR, HCRCAdapter, LABELS_FILE
-from dialogue_data.labels import load_label_descriptions
-from dialogue_data.export import CONTEXT_DIRECTIONS
+from dialogue_data.labels import class_index, load_label_descriptions, load_label_index
+from dialogue_data.export import (
+    CONTEXT_DIRECTIONS, ORIGINAL_VARIANT, conversation_directory, safe_name, shared_fields,
+)
 from dialogue_data.short_utterances import (
     DEFAULT_RATIOS, DEFAULT_SEED, assign_splits, lexical_tokens, summarize_short,
 )
@@ -114,8 +116,11 @@ def load_sample(sample):
     id, and the clip is read from ``exports/<tag>``.
 
     The result is a JSON object with the same fields as the clip record:
-    ``sample_id``, ``move``, ``audio``, ``start``, ``end``, ``text``, and
-    ``context_words``. ``audio`` is the wav path. ``text`` is the transcript.
+    ``sample_id``, ``move``, ``conversation_id``, ``speaker_id``,
+    ``true_label``, ``prediction_label``, ``variant_id``, ``audio``, ``start``,
+    ``end``, ``text``, and ``context_words``. ``audio`` is the wav path.
+    ``text`` is the transcript. ``prediction_label`` is null. ``variant_id`` is
+    ``original`` until a teammate writes an altered clip.
     ``before``, ``after``, and ``surrounding`` are the same lists
     ``load_before``, ``load_after``, and ``load_surrounding`` return: every
     window in that folder, widths 1 through 8 when they are all present.
@@ -148,6 +153,33 @@ def load_surrounding(sample_id):
     Same window set as ``load_before``.
     """
     return _load_direction(sample_id, "surrounding")
+
+
+def load_variant(sample, variant_id):
+    """Return one altered clip registered beside ``sample``.
+
+    ``variant_id`` is the name passed to ``write_variant``. The result is that
+    clip's record, with ``audio`` resolved to the wav in ``variants/``.
+    """
+    name = _variant_name(variant_id)
+    directory, row = _locate_sample(sample)
+    sample_dir = _sample_dir(directory, row)
+    path = sample_dir / "variants" / f"{name}.json"
+    if not path.is_file():
+        raise KeyError(f"no variant {name!r} for {row.get('sample_id')}")
+    stored = json.loads(path.read_text())
+    if not isinstance(stored, dict):
+        raise ValueError(f"{path} is not a clip record")
+    return _clip_record(path.parent, stored)
+
+
+def _variant_name(variant_id):
+    text = str(variant_id) if variant_id is not None else ""
+    if text == ORIGINAL_VARIANT or safe_name(text) != text:
+        raise ValueError(
+            "variant_id must name the alteration; 'original' is the unaltered clip"
+        )
+    return text
 
 
 def _locate_sample(sample):
@@ -213,95 +245,6 @@ def _load_direction(sample_id, direction, sample_dir=None):
     return _window_records(sample_dir, direction)
 
 
-def export_conversation_clips(conversation, output_dir, **options):
-    """Cut one conversation's clips and delete a full mix downloaded for that cut.
-
-    A missing ``*.mix.wav`` is downloaded, the clips are extracted, and the mix
-    is removed before this returns, including when extraction fails. A recording
-    that was already on disk is left in place.
-    """
-    from dialogue_data.export import export_conversation
-
-    options = {**options, "save_audio": True}
-    source = next(iter(conversation.audio_sources.values()), None)
-    downloaded = None
-    try:
-        if source is not None and source.path is not None and not source.available and source.path.name.endswith(".mix.wav"):
-            downloaded = source.path
-            source.path.parent.mkdir(parents=True, exist_ok=True)
-            from hcrc.download_maptask import download
-            download(source.path.name, source.path.parent, overwrite=False)
-            if not source.available:
-                raise FileNotFoundError(f"audio unavailable for {conversation.id!r}: {source.path}")
-        return export_conversation(conversation, output_dir, **options)
-    finally:
-        if downloaded is not None:
-            _release_mix(downloaded)
-
-
-def download_instances(word, dialogue_act, min_conversations=10):
-    """Export one short form under one dialogue-act tag.
-
-    ``word`` is a form returned by ``SelectShort`` for ``dialogue_act``, such as
-    ``"mmhmm"`` with ``"reply_y"``. ``min_conversations`` is how many
-    conversations that whole form must appear in before it counts. Only
-    utterances of that whole form and tag are written. Each one is the word
-    clip plus ``before``, ``after``, and ``surrounding`` context, in
-    ``exports/<dialogue_act>/conversations/eye_contact`` or
-    ``no_eye_contact``, then familiarity and the conversation id.     A missing mix
-    is downloaded for the cut and then removed. A clip whose instance folder
-    is already on disk is skipped. Returns how many clips were written.
-    """
-    if dialogue_act is None or not str(dialogue_act).strip():
-        raise ValueError("dialogue_act is required")
-    normalized = " ".join(tokens(str(word)))
-    if not normalized:
-        raise ValueError("word is required")
-    forms = SelectShort()(dialogue_act, min_conversations=min_conversations)
-    if normalized not in forms:
-        raise ValueError(f"{normalized!r} is not a short form for {dialogue_act}")
-    output_dir = EXPORT_ROOT.parent / str(dialogue_act)
-    adapter = HCRCAdapter()
-    exported = 0
-    for conversation_id in adapter.list_conversations():
-        conversation = adapter.load_conversation(conversation_id)
-        matches = [
-            utterance for utterance in conversation.utterances
-            if utterance.label == dialogue_act and _short_form(utterance) == normalized
-        ]
-        if not matches:
-            continue
-        present = _exported_moves(output_dir, conversation_id)
-        pending = [utterance for utterance in matches if utterance.id not in present]
-        skipped = len(matches) - len(pending)
-        if skipped:
-            print(f"skip {normalized} / {dialogue_act}: {conversation_id} ({skipped} already on disk)")
-        if not pending:
-            continue
-        print(f"{normalized} / {dialogue_act}: {conversation_id} ({len(pending)})")
-        exported += export_conversation_clips(
-            conversation, output_dir, labels=[dialogue_act],
-            utterance_ids=[utterance.id for utterance in pending],
-            append=True,
-        )
-    return exported
-
-
-def _exported_moves(output_dir, conversation_id):
-    """Move ids that already have an instance folder in this conversation."""
-    from dialogue_data.export import conversation_directory
-
-    directory = conversation_directory(output_dir, conversation_id)
-    moves = set()
-    if not directory.is_dir():
-        return moves
-    for path in directory.glob("instance_*/instance_*.json"):
-        row = json.loads(path.read_text())
-        if isinstance(row, dict) and row.get("move"):
-            moves.add(row["move"])
-    return moves
-
-
 def find_instances(word, export_root=None):
     """Return every exported target whose whole text is ``word``.
 
@@ -336,103 +279,6 @@ def find_instances(word, export_root=None):
 _SPLIT_FILES = {"train": "train.json", "validation": "eval.json", "test": "test.json"}
 
 
-def _repo_root():
-    """Directory that contains this project, found by walking up to ``.git``."""
-    start = Path(__file__).resolve().parent
-    for candidate in (start, *start.parents):
-        if (candidate / ".git").exists():
-            return candidate
-    return start
-
-
-def write_instance_splits(output_dir=None):
-    """Write a train/eval/test split of every instance already under ``exports``.
-
-    The split is whatever is on disk. It does not choose words or tags, and
-    it does not drop clips. Download the clips first. Each dialogue-act tag
-    is spread as evenly as possible across train, eval, and test. Every
-    instance from a conversation stays in that conversation's file.
-
-    Each record keeps ``directory`` for the target clip and adds
-    ``before_directory``, ``after_directory``, and ``surrounding_directory``.
-    Those folders hold the context wavs and the JSON that lists the words in
-    each window. A longer export adds wavs in the same folders.
-    """
-    repo_root = _repo_root()
-    export_root = EXPORT_ROOT.parent
-    if not export_root.is_dir():
-        raise FileNotFoundError(f"export directory does not exist: {export_root}")
-    rows = []
-    for path in sorted(export_root.rglob("*.json")):
-        if path.parent.name in CONTEXT_DIRECTIONS or "splits" in path.parts:
-            continue
-        row = json.loads(path.read_text())
-        if not isinstance(row, dict) or row.get("context_words", 0) != 0:
-            continue
-        sample_id = row.get("sample_id")
-        move = row.get("move")
-        if not sample_id or sample_id.count("/") < 3 or not move:
-            continue
-        directory = path.parent.resolve().relative_to(repo_root).as_posix()
-        rows.append({
-            "word": " ".join(tokens(row.get("text") or "")),
-            "sample_id": sample_id,
-            "move": move,
-            "directory": directory,
-            "before_directory": f"{directory}/before",
-            "after_directory": f"{directory}/after",
-            "surrounding_directory": f"{directory}/surrounding",
-        })
-    if not rows:
-        raise ValueError("no exported instances; download them first")
-    splits = _balance_tag_splits(rows)
-    directory = Path(output_dir) if output_dir is not None else EXPORT_ROOT.parent / "splits"
-    directory.mkdir(parents=True, exist_ok=True)
-    written = {}
-    for name, filename in _SPLIT_FILES.items():
-        chosen = [row for row in rows if row["move"].split(".", 1)[0] in set(splits[name])]
-        chosen.sort(key=lambda row: row["sample_id"])
-        path = directory / filename
-        path.write_text(json.dumps(chosen, indent=2) + "\n")
-        written[name] = {"path": path, "count": len(chosen)}
-    return written
-
-
-def _balance_tag_splits(rows):
-    """Place each conversation so every dialogue-act tag is spread across the splits.
-
-    A conversation's clips stay together. Clips are never dropped. The next
-    conversation goes to the split where its tags are currently least
-    represented.
-    """
-    names = tuple(_SPLIT_FILES)
-    by_conversation = {}
-    for row in rows:
-        conversation = row["move"].split(".", 1)[0]
-        tag = row["sample_id"].split("/", 1)[0]
-        counts = by_conversation.setdefault(conversation, {})
-        counts[tag] = counts.get(tag, 0) + 1
-    held = {name: {} for name in names}
-    size = {name: 0 for name in names}
-    assigned = {}
-    ordered = sorted(
-        by_conversation,
-        key=lambda conversation: (-sum(by_conversation[conversation].values()), conversation),
-    )
-    for conversation in ordered:
-        tags = by_conversation[conversation]
-
-        def score(name, tags=tags):
-            load = sum((held[name].get(tag, 0) + added) ** 2 for tag, added in tags.items())
-            return (load, size[name], names.index(name))
-
-        chosen = min(names, key=score)
-        assigned[conversation] = chosen
-        size[chosen] += sum(tags.values())
-        for tag, added in tags.items():
-            held[chosen][tag] = held[chosen].get(tag, 0) + added
-    return {name: {conversation for conversation, split in assigned.items() if split == name} for name in names}
-
 
 def load_splits(split_dir=None):
     """Read the records written to ``train.json``, ``eval.json``, and ``test.json``.
@@ -440,8 +286,9 @@ def load_splits(split_dir=None):
     Returns a dict with keys ``train``, ``validation``, and ``test``.
     ``validation`` is the contents of ``eval.json``. Each value is the list of
     records in that file. A record has ``word``, ``sample_id``, ``move``,
-    ``directory``, ``before_directory``, ``after_directory``, and
-    ``surrounding_directory``.
+    ``conversation_id``, ``speaker_id``, ``true_label``, ``prediction_label``,
+    ``variant_id``, ``directory``, ``before_directory``, ``after_directory``,
+    and ``surrounding_directory``.
     """
     directory = Path(split_dir) if split_dir is not None else EXPORT_ROOT.parent / "splits"
     loaded = {}
@@ -456,36 +303,52 @@ def load_splits(split_dir=None):
     return loaded
 
 
-def download_all(top_n=10, min_conversations=10):
-    """Download every instance of the top short phrases.
+_PREDICTION_STATUSES = {"ok", "invalid", "error"}
 
-    ``top_short_phrases`` supplies the words, using ``min_conversations`` the
-    same way ``download_instances`` does. For each word, every native tag that
-    keeps that form is exported with ``download_instances``. Returns how many
-    clips were written. This does not write the split files.
+
+# Preflight guard, not an API. Member 4 runs this before scoring to confirm
+# every prediction row's sample id is in the dataset, so a bad join doesn't
+# quietly wreck the metrics.
+def check_predictions(path, split_dir=None):
+    """Return prediction rows whose ``sample_id`` is in the split files.
+
+    ``path`` is a JSONL file. Each line has ``sample_id``, ``experiment_id``,
+    ``prediction_label``, ``true_label``, and ``status``.     ``status`` is
+    ``ok``, ``invalid``, or ``error``. An ``ok`` row stores the class index
+    from ``class_index``. ``prediction_label`` is null when the run did not
+    produce a label. A ``sample_id`` that is not in train, eval,
+    or test raises ``ValueError``.
     """
-    if isinstance(top_n, bool) or not isinstance(top_n, int) or top_n < 1:
-        raise ValueError("top_n must be a positive integer")
-    ranked = top_short_phrases(top_n, min_conversations=min_conversations)
-    tags = sorted(load_label_descriptions(LABELS_FILE))
-    selector = SelectShort()
-    exported = 0
-    for form, _count in ranked:
-        for tag in tags:
-            if form not in selector(tag, min_conversations=min_conversations):
-                continue
-            exported += download_instances(form, tag, min_conversations=min_conversations)
-    return exported
+    path = Path(path)
+    rows = []
+    for line_number, line in enumerate(path.read_text().splitlines(), start=1):
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        if not isinstance(row, dict):
+            raise ValueError(f"{path}:{line_number} must be an object")
+        missing = [field for field in ("sample_id", "experiment_id", "status", "prediction_label", "true_label") if field not in row]
+        if missing:
+            raise ValueError(f"{path}:{line_number} is missing {', '.join(missing)}")
+        if row["status"] not in _PREDICTION_STATUSES:
+            raise ValueError(f"{path}:{line_number} has status {row['status']!r}")
+        predicted = row["prediction_label"]
+        if row["status"] == "ok" and (isinstance(predicted, bool) or not isinstance(predicted, int)):
+            raise ValueError(f"{path}:{line_number} ok row needs a class index")
+        rows.append(row)
+    if not rows:
+        raise ValueError(f"{path} has no predictions")
+    known = {
+        record.get("sample_id")
+        for records in load_splits(split_dir).values()
+        for record in records
+        if isinstance(record, dict)
+    }
+    absent = [row["sample_id"] for row in rows if row["sample_id"] not in known]
+    if absent:
+        raise ValueError("prediction sample_id not in the dataset: " + ", ".join(absent))
+    return rows
 
-
-def _short_form(utterance):
-    return " ".join(lexical_tokens(utterance)[0])
-
-
-def _release_mix(path):
-    for candidate in (path, Path(str(path) + ".part")):
-        if candidate.is_file():
-            candidate.unlink()
 
 
 def load_samples(query=None, *, eye_contact=None, familiar=None, word=None,
@@ -504,23 +367,26 @@ def load_samples(query=None, *, eye_contact=None, familiar=None, word=None,
         index = load_conversation_index()
     samples = []
     seen = set()
-    manifests = sorted(export_root.rglob("manifest.jsonl"), key=_manifest_rank)
-    for manifest in manifests:
-        for line in manifest.read_text().splitlines():
-            if not line.strip():
-                continue
-            row = json.loads(line)
-            audio = row.get("audio")
-            key = str(manifest.parent / audio) if audio else f"{manifest}:{len(seen)}"
-            if key in seen:
-                continue
-            conversation_id = unquote(manifest.parent.name)
-            if index is not None and not _design_matches(conversation_id, eye, familiar_flag, index):
-                continue
-            if normalized and normalized not in tokens(row.get("text") or ""):
-                continue
-            samples.append(_materialize(manifest.parent, row))
-            seen.add(key)
+    for path in sorted(export_root.rglob("instance_*.json")):
+        if path.parent.name in {*CONTEXT_DIRECTIONS, "variants"} or "splits" in path.parts:
+            continue
+        row = json.loads(path.read_text())
+        if not isinstance(row, dict) or row.get("context_words", 0) != 0:
+            continue
+        sample_id = row.get("sample_id")
+        if not sample_id or sample_id.count("/") < 3:
+            continue
+        audio = row.get("audio")
+        key = str(path.parent / audio) if audio else str(path)
+        if key in seen:
+            continue
+        conversation_id = unquote(path.parent.parent.name)
+        if index is not None and not _design_matches(conversation_id, eye, familiar_flag, index):
+            continue
+        if normalized and normalized not in tokens(row.get("text") or ""):
+            continue
+        samples.append(_materialize(path.parent, row))
+        seen.add(key)
     return samples
 
 
@@ -792,10 +658,6 @@ def _utterance_tokens(utterance):
     return tokens(utterance.text)
 
 
-def _manifest_rank(path):
-    return (0 if "conversations" in path.parts else 1, str(path))
-
-
 def _sample_dir(directory, row):
     audio = row.get("audio")
     if audio and Path(audio).parent != Path("."):
@@ -814,7 +676,14 @@ def _materialize(directory, row):
 
 
 def _clip_record(directory, row):
-    """JSON object for one clip: the wav path and the words, plus its times."""
+    """JSON object for one clip: the wav path, the words, and the shared fields.
+
+    Conversation, speaker, and the dialogue-act tag are copied from the row
+    when it has them. Otherwise a Map Task move id fills the conversation and
+    speaker, and the tag on ``sample_id`` is ``true_label``.
+    ``prediction_label`` stays null unless the row already carries one.
+    ``variant_id`` is ``original`` for an unaltered clip.
+    """
     audio = row.get("audio")
     audio_path = (directory / audio).resolve() if audio else None
     if audio_path is not None and not audio_path.is_file():
@@ -822,9 +691,20 @@ def _clip_record(directory, row):
     identity = row.get("sample_id")
     if not identity or not row.get("move"):
         raise ValueError(f"{directory} is missing a sample_id")
+    facts = shared_fields(
+        row.get("move"),
+        str(identity).split("/", 1)[0],
+        conversation_id=row.get("conversation_id"),
+        speaker_id=row.get("speaker_id"),
+        true_label=row.get("true_label"),
+        variant_id=row.get("variant_id"),
+    )
+    if "prediction_label" in row:
+        facts["prediction_label"] = row["prediction_label"]
     record = {
         "sample_id": identity,
         "move": row.get("move"),
+        **facts,
         "audio": None if audio_path is None else str(audio_path),
         "start": row.get("start"),
         "end": row.get("end"),
@@ -871,17 +751,107 @@ def _window_records(sample_dir, direction):
     return records
 
 
+def download_instances(word, dialogue_act, min_conversations=10):
+    """Export one short form under one dialogue-act tag.
+
+    ``word`` is a form returned by ``SelectShort`` for ``dialogue_act``, such as
+    ``"mmhmm"`` with ``"reply_y"``. ``min_conversations`` is how many
+    conversations that whole form must appear in before it counts. Only
+    utterances of that whole form and tag are written. Each one is the word
+    clip plus ``before``, ``after``, and ``surrounding`` context, in
+    ``exports/<dialogue_act>/conversations/eye_contact`` or
+    ``no_eye_contact``, then familiarity and the conversation id.     A missing mix
+    is downloaded for the cut and then removed. A clip whose instance folder
+    is already on disk is skipped. Returns how many clips were written.
+    """
+    from data_writer import export_conversation_clips
+
+    if dialogue_act is None or not str(dialogue_act).strip():
+        raise ValueError("dialogue_act is required")
+    normalized = " ".join(tokens(str(word)))
+    if not normalized:
+        raise ValueError("word is required")
+    forms = SelectShort()(dialogue_act, min_conversations=min_conversations)
+    if normalized not in forms:
+        raise ValueError(f"{normalized!r} is not a short form for {dialogue_act}")
+    output_dir = EXPORT_ROOT.parent / str(dialogue_act)
+    adapter = HCRCAdapter()
+    exported = 0
+    for conversation_id in adapter.list_conversations():
+        conversation = adapter.load_conversation(conversation_id)
+        matches = [
+            utterance for utterance in conversation.utterances
+            if utterance.label == dialogue_act and _short_form(utterance) == normalized
+        ]
+        if not matches:
+            continue
+        present = _exported_moves(output_dir, conversation_id)
+        pending = [utterance for utterance in matches if utterance.id not in present]
+        skipped = len(matches) - len(pending)
+        if skipped:
+            print(f"skip {normalized} / {dialogue_act}: {conversation_id} ({skipped} already on disk)")
+        if not pending:
+            continue
+        print(f"{normalized} / {dialogue_act}: {conversation_id} ({len(pending)})")
+        exported += export_conversation_clips(
+            conversation, output_dir, labels=[dialogue_act],
+            utterance_ids=[utterance.id for utterance in pending],
+            append=True,
+        )
+    return exported
+
+
+def _exported_moves(output_dir, conversation_id):
+    """Move ids that already have an instance folder in this conversation."""
+    directory = conversation_directory(output_dir, conversation_id)
+    moves = set()
+    if not directory.is_dir():
+        return moves
+    for path in directory.glob("instance_*/instance_*.json"):
+        row = json.loads(path.read_text())
+        if isinstance(row, dict) and row.get("move"):
+            moves.add(row["move"])
+    return moves
+
+
+def download_all(top_n=10, min_conversations=10):
+    """Download every instance of the top short phrases.
+
+    ``top_short_phrases`` supplies the words, using ``min_conversations`` the
+    same way ``download_instances`` does. For each word, every native tag that
+    keeps that form is exported with ``download_instances``. Returns how many
+    clips were written. This does not write the split files.
+    """
+    if isinstance(top_n, bool) or not isinstance(top_n, int) or top_n < 1:
+        raise ValueError("top_n must be a positive integer")
+    ranked = top_short_phrases(top_n, min_conversations=min_conversations)
+    tags = sorted(load_label_descriptions(LABELS_FILE))
+    selector = SelectShort()
+    exported = 0
+    for form, _count in ranked:
+        for tag in tags:
+            if form not in selector(tag, min_conversations=min_conversations):
+                continue
+            exported += download_instances(form, tag, min_conversations=min_conversations)
+    return exported
+
+
+def _short_form(utterance):
+    return " ".join(lexical_tokens(utterance)[0])
+
+
 class DataLoader:
     """The data-loader API. Each method keeps the behavior of the function it calls.
 
     ``exports`` is the folder of clips. ``min_conversations`` is the cutoff
     used when a method is not given one. ``train``, ``eval``, and ``test``
-    are filled by ``load_splits`` and ``write_instance_splits``.
+    are filled by ``load_splits``. Downloads live here too. Writing clips and
+    split files is ``data_writer``.
     """
 
-    def __init__(self, export_root=None, min_conversations=10):
+    def __init__(self, export_root=None):
         self.exports = Path(export_root) if export_root is not None else EXPORT_ROOT.parent
-        self.min_conversations = min_conversations
+        self.min_conversations = 8
         self.train = None
         self.eval = None
         self.test = None
@@ -893,6 +863,12 @@ class DataLoader:
 
     def load_label_descriptions(self, path=None, excluded=()):
         return load_label_descriptions(LABELS_FILE if path is None else path, excluded)
+
+    def label_index(self):
+        return load_label_index()
+
+    def class_index(self, true_label):
+        return class_index(true_label)
 
     def load_sample(self, sample):
         return load_sample(sample)
@@ -906,16 +882,17 @@ class DataLoader:
     def load_surrounding(self, sample_id):
         return load_surrounding(sample_id)
 
+    def load_variant(self, sample, variant_id):
+        return load_variant(sample, variant_id)
+
     def find_instances(self, word, export_root=None):
         return find_instances(word, self.exports if export_root is None else export_root)
 
     def show_act_tags(self, word):
         return show_act_tags(word)
 
-    def top_short_phrases(self, top_n=10, min_conversations=None, max_tokens=1):
-        if min_conversations is None:
-            min_conversations = self.min_conversations
-        return top_short_phrases(top_n, min_conversations, max_tokens)
+    def top_short_phrases(self, top_n=10, max_tokens=1):
+        return top_short_phrases(top_n, min_conversations=self.min_conversations, max_tokens=max_tokens)
 
     def select_short(self, dialogue_act, *, max_tokens=1, min_conversations=None, exclude_labels=()):
         if min_conversations is None:
@@ -930,15 +907,13 @@ class DataLoader:
     def assign_splits(self, conversation_ids, *, ratios=DEFAULT_RATIOS, seed=DEFAULT_SEED):
         return assign_splits(conversation_ids, ratios=ratios, seed=seed)
 
-    def write_instance_splits(self, output_dir=None):
-        written = write_instance_splits(output_dir)
-        self._remember_splits(load_splits(output_dir))
-        return written
-
     def load_splits(self, split_dir=None):
         loaded = load_splits(split_dir)
         self._remember_splits(loaded)
         return loaded
+
+    def check_predictions(self, path, split_dir=None):
+        return check_predictions(path, split_dir)
 
     def download_instances(self, word, dialogue_act, min_conversations=None):
         if min_conversations is None:

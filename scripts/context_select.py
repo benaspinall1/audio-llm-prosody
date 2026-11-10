@@ -41,7 +41,8 @@ from dotenv import load_dotenv
 from typesafe_sdk import Choice, Noul, NoulCriteria, TypeSafeClient, TypeSafeError
 
 from dialogue_data.adapters.hcrc import DATA_DIR, DESCRIPTION, HCRCAdapter, LABELS_FILE
-from dialogue_data.export import safe_name, write_example
+from data_writer import write_example
+from dialogue_data.export import safe_name
 from dialogue_data.labels import load_label_descriptions
 from dialogue_data.models import Conversation
 from dialogue_data.selection import format_word_window, word_example, word_window
