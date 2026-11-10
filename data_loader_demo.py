@@ -82,7 +82,11 @@ for name in ("train", "eval", "test"):
     records = getattr(loader, name)
     print(f"{name}: {len(records)} instances")
     if records:
-        print(" ", records[0]["word"], records[0]["sample_id"])
+        record = records[0]
+        print(" ", record["word"], record["sample_id"])
+        print(" ", record["before_directory"])
+        print(" ", record["after_directory"])
+        print(" ", record["surrounding_directory"])
 
 section("9. Fake training loop over the training split")
 print(f"{len(loader.train)} training clips. A real loop would train on every one. This one does not.")

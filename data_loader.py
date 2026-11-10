@@ -301,6 +301,11 @@ def write_instance_splits(output_dir=None):
     it does not drop clips. Download the clips first. Each dialogue-act tag
     is spread as evenly as possible across train, eval, and test. Every
     instance from a conversation stays in that conversation's file.
+
+    Each record keeps ``directory`` for the target clip and adds
+    ``before_directory``, ``after_directory``, and ``surrounding_directory``.
+    Those folders hold the context wavs and the JSON that lists the words in
+    each window. A longer export adds wavs in the same folders.
     """
     repo_root = _repo_root()
     export_root = EXPORT_ROOT.parent
@@ -317,11 +322,15 @@ def write_instance_splits(output_dir=None):
         move = row.get("move")
         if not sample_id or sample_id.count("/") < 3 or not move:
             continue
+        directory = path.parent.resolve().relative_to(repo_root).as_posix()
         rows.append({
             "word": " ".join(tokens(row.get("text") or "")),
             "sample_id": sample_id,
             "move": move,
-            "directory": path.parent.resolve().relative_to(repo_root).as_posix(),
+            "directory": directory,
+            "before_directory": f"{directory}/before",
+            "after_directory": f"{directory}/after",
+            "surrounding_directory": f"{directory}/surrounding",
         })
     if not rows:
         raise ValueError("no exported instances; download them first")
@@ -379,7 +388,9 @@ def load_splits(split_dir=None):
 
     Returns a dict with keys ``train``, ``validation``, and ``test``.
     ``validation`` is the contents of ``eval.json``. Each value is the list of
-    records in that file.
+    records in that file. A record has ``word``, ``sample_id``, ``move``,
+    ``directory``, ``before_directory``, ``after_directory``, and
+    ``surrounding_directory``.
     """
     directory = Path(split_dir) if split_dir is not None else EXPORT_ROOT.parent / "splits"
     loaded = {}
