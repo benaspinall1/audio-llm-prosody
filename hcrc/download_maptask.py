@@ -45,7 +45,15 @@ def download(filename, out_dir, overwrite):
         print(f"skip {filename} (already exists)")
         return
     tmp = dest.with_suffix(dest.suffix + ".part")
-    with urllib.request.urlopen(BASE_URL + filename) as resp, open(tmp, "wb") as f:
+    # The Map Task server rejects Python-urllib's default user agent with 403.
+    request = urllib.request.Request(
+        BASE_URL + filename,
+        headers={"User-Agent": (
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+            "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+        )},
+    )
+    with urllib.request.urlopen(request) as resp, open(tmp, "wb") as f:
         total = int(resp.headers.get("Content-Length", 0))
         done = 0
         while chunk := resp.read(1 << 16):

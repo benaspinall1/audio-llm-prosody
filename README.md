@@ -1,40 +1,49 @@
 # Audio dialogue-act dataset pipeline
 
 This project prepares HCRC Map Task dialogue-act clips for experiments on
-conversational context and prosody. Teammates should use two files:
+conversational context and prosody. Teammates should use these files:
 
-- `data_loader.py` is the API. Import `DataLoader`. It loads clips, finds a word,
-  downloads instances, and writes the train, eval, and test lists.
-- `data_loader_demo.py` is a short walkthrough of that API. It loads the word
-  `aye` and downloads it, then steps through a fake training loop. It is there
-  to look at.
+- `data_loader.py` is the read API. Import `DataLoader`. It loads clips, finds a word,
+  and downloads instances.
+- `data_writer.py` is the write API. Import `DataWriter`. It writes a variant
+  and the train, eval, and test lists.
+- `data_pipeline_demo.py` walks through both. It loads the word `aye`, and the
+  writer steps are there to look at, including a fake training loop.
 
 ## The demo
 
-`data_loader_demo.py` is just a demo. It walks through an example of loading
+`data_pipeline_demo.py` is just a demo. It walks through an example of loading
 the word `aye` and downloading it, so the shape of the calls is easy to see.
 It also goes through a fake training loop, the one in section 9. There is
 no model.
 
 ## Calling the loader yourself
 
-`loader = DataLoader(min_conversations=10)` holds `exports` and `min_conversations`.
-After `load_splits` or `write_instance_splits`, the records are `loader.train`,
+`loader = DataLoader()` holds `exports`. `loader.min_conversations` is 8.
+After `load_splits`, the records are `loader.train`,
 `loader.eval`, and `loader.test`. `eval` is the validation split.
 
 | Method | Parameters | Explanation |
 | --- | --- | --- |
 | `load_sample` | `sample` | `sample` is a `tag/move/direction/width` id. The dialogue-act tag is the first part, and the clip is read from `exports/<tag>`. Returns the clip; `context` maps `before`, `after`, and `surrounding` to word windows 1 through 8. |
 | `find_instances` | `word`, `export_root` | One `WordInstance` (`sample_id`, `directory`, `move`) per exported target whose whole text is `word`. `export_root` limits the scan and defaults to `loader.exports`. |
-| `top_short_phrases` | `top_n=10`, `min_conversations`, `max_tokens=1` | Ranks short forms across every dialogue-act tag. A form is kept only when it occurs in at least `min_conversations` conversations. That cutoff defaults to `loader.min_conversations`. `max_tokens` is the longest phrase, in tokens. The default is 1. Returns the top `top_n` forms and their counts. |
-| `select_short` | `dialogue_act`, `max_tokens=1`, `min_conversations` | Short forms kept for one tag. `min_conversations` defaults to `loader.min_conversations`. |
+| `top_short_phrases` | `top_n=10`, `max_tokens=1` | Ranks short forms across every dialogue-act tag. A form is kept only when it occurs in at least `loader.min_conversations` conversations. `max_tokens` is the longest phrase, in tokens. The default is 1. Returns the top `top_n` forms and their counts. |
+| `select_short` | `dialogue_act`, `max_tokens=1` | Short forms kept for one tag, using `loader.min_conversations`. |
 | `assign_splits` | `conversation_ids`, `ratios`, `seed=576` | Assigns conversations to train, validation, and test. The default shares are 80/10/10. |
-| `write_instance_splits` | `output_dir` | Reads every exported clip under `exports`. Nothing is dropped. Each dialogue-act tag is spread as evenly as possible across train, eval, and test, and a conversation's clips stay together. Stores the records on `loader.train`, `loader.eval`, and `loader.test`. `output_dir` defaults to `exports/splits`. |
 | `load_splits` | `split_dir` | Reads the split files and stores them on `loader.train`, `loader.eval`, and `loader.test`. Each record has `word`, `sample_id`, `move`, and a `directory` relative to the repository root. `split_dir` defaults to `exports/splits`. |
+| `download_instances` | `word`, `dialogue_act` | Exports that short form under that tag, using `loader.min_conversations`. |
+| `download_all` | `top_n=10` | Downloads the top short phrases, using `loader.min_conversations`. It is meant to be run on ASU Sol. |
 | `load_label_descriptions` | `path` | Reads the dialogue-act tag names. `path` defaults to the corpus label file. |
-| `download_instances` | `word`, `dialogue_act`, `min_conversations` | Exports that short form under that tag, into `exports/<dialogue_act>`. `min_conversations` defaults to `loader.min_conversations`. A missing mix is downloaded for the cut, then removed. A clip whose instance folder is already on disk is skipped. Uncomment the demo call to download. |
-| `download_all` | `top_n=10`, `min_conversations` | Downloads every instance of the top short phrases, under every tag that keeps each form. Clips already on disk are skipped. `min_conversations` defaults to `loader.min_conversations`. It downloads a lot of data, so it is meant to be run on ASU Sol. |
 | `show_act_tags` | `word` | Looks up `word` and returns a tuple of `(label, conversations)` for every dialogue-act label it occurs under, highest conversation count first. |
+
+## Calling the writer
+
+`writer = DataWriter()`.
+
+| Method | Parameters | Explanation |
+| --- | --- | --- |
+| `write_instance_splits` | `output_dir` | Reads every exported clip under `exports` and writes train, eval, and test. A conversation's clips stay together. `output_dir` defaults to `exports/splits`. Call `loader.load_splits` to read them back. |
+| `write_variant` | `sample`, `audio`, `variant_id` | Saves an altered wav next to the original clip. |
 
 ## Where the clips live
 
