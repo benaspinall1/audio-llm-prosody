@@ -25,7 +25,7 @@ from urllib.parse import unquote
 
 from dialogue_data.adapters.hcrc import DATA_DIR, HCRCAdapter, LABELS_FILE
 from dialogue_data.labels import load_label_descriptions
-from dialogue_data.export import CONTEXT_DIRECTIONS, CONTEXT_WIDTHS
+from dialogue_data.export import CONTEXT_DIRECTIONS
 from dialogue_data.short_utterances import (
     DEFAULT_RATIOS, DEFAULT_SEED, assign_splits, lexical_tokens, summarize_short,
 )
@@ -71,11 +71,11 @@ class SampleQuery:
 
 @dataclass(frozen=True)
 class Sample:
-    """One exported move and its 1-through-6 word windows.
+    """Field names shared by a target clip and each context window.
 
-    The on-disk record is ``sample_id`` (``tag/move/direction/width``),
-    ``move``, ``audio``, ``start``, ``end``, ``text``, and ``context_words``.
-    ``context`` maps each direction to those widths.
+    ``load_sample`` returns a dict with these fields, not an instance of
+    this class. On that dict ``audio`` is the wav path and ``text`` is the
+    words.
     """
 
     sample_id: str
@@ -106,16 +106,28 @@ class WordLabels:
 
 
 def load_sample(sample):
-    """Return one exported sample.
+    """Return one exported sample and every context window stored beside it.
 
     ``sample`` is a ``tag/move/direction/width`` sample id, such as
-    ``acknowledge/q1ec3.f.move.10/target/0``. The dialogue-act tag is the
-    first part of that id, and the clip is read from ``exports/<tag>``.
-    ``context`` maps ``before``, ``after``, and ``surrounding`` to widths 1..8.
-    Each window has the same fields, and its ``text`` is the word window.
+    ``acknowledge/q1ec3.f.move.10/target/0``, or the path of the target JSON
+    or its instance folder. The dialogue-act tag is the first part of that
+    id, and the clip is read from ``exports/<tag>``.
+
+    The result is a JSON object with the same fields as the clip record:
+    ``sample_id``, ``move``, ``audio``, ``start``, ``end``, ``text``, and
+    ``context_words``. ``audio`` is the wav path. ``text`` is the transcript.
+    ``before``, ``after``, and ``surrounding`` are lists of the same object,
+    one per window in that folder, nearest first. A folder usually holds
+    widths 1 through 8. A shorter folder returns every window it has.
     """
+    directory, row = _locate_sample(sample)
+    return _materialize(directory, row)
+
+
+def _locate_sample(sample):
+    """Return the ``(directory, row)`` pair ``_materialize`` reads."""
     if _is_sample_id(sample):
-        return _load_by_sample_id(str(sample))
+        return _locate_by_sample_id(str(sample))
     candidate = Path(sample)
     if candidate.is_file() and candidate.suffix == ".json":
         if candidate.parent.name in CONTEXT_DIRECTIONS:
@@ -123,12 +135,12 @@ def load_sample(sample):
         row = json.loads(candidate.read_text())
         if not isinstance(row, dict):
             raise ValueError(f"{candidate} is not a sample record")
-        return _materialize(candidate.parent, row)
+        return candidate.parent, row
     if candidate.is_dir():
         json_path = candidate / f"{candidate.name}.json"
         if not json_path.is_file():
             raise FileNotFoundError(json_path)
-        return _materialize(candidate, json.loads(json_path.read_text()))
+        return candidate, json.loads(json_path.read_text())
     raise KeyError(f"no exported sample {sample!r}")
 
 
@@ -142,7 +154,7 @@ def _is_sample_id(sample):
     return parts[-2] in {"target", *CONTEXT_DIRECTIONS}
 
 
-def _load_by_sample_id(sample_id):
+def _locate_by_sample_id(sample_id):
     tag = sample_id.split("/", 1)[0]
     root = EXPORT_ROOT.parent / tag
     if not root.is_dir():
@@ -155,10 +167,10 @@ def _load_by_sample_id(sample_id):
             if any(isinstance(row, dict) and row.get("sample_id") == sample_id for row in data):
                 instance_dir = path.parent.parent
                 sidecar = instance_dir / f"{instance_dir.name}.json"
-                return _materialize(instance_dir, json.loads(sidecar.read_text()))
+                return instance_dir, json.loads(sidecar.read_text())
             continue
         if isinstance(data, dict) and data.get("sample_id") == sample_id:
-            return _materialize(path.parent, data)
+            return path.parent, data
     raise KeyError(f"no exported sample {sample_id!r}")
 
 
@@ -441,7 +453,7 @@ def load_samples(query=None, *, eye_contact=None, familiar=None, word=None,
                  export_root=EXPORT_ROOT, index=None):
     """Return exported samples matching every filter that is set.
 
-    The result is a list of the same ``Sample`` objects ``load_sample`` returns.
+    The result is a list of the same JSON records ``load_sample`` returns.
     Eye contact and familiarity come from the HCRC corpus index. A word filter
     keeps target utterances that contain that whole word.
     """
@@ -754,49 +766,70 @@ def _sample_dir(directory, row):
 
 def _materialize(directory, row):
     sample_dir = _sample_dir(directory, row)
+    record = _clip_record(directory, row)
+    if record["sample_id"].count("/") < 3:
+        raise ValueError(f"{sample_dir} is missing a tag/move/direction/width sample_id")
+    for direction in CONTEXT_DIRECTIONS:
+        record[direction] = _window_records(sample_dir, direction)
+    return record
+
+
+def _clip_record(directory, row):
+    """JSON object for one clip: the wav path and the words, plus its times."""
     audio = row.get("audio")
     audio_path = (directory / audio).resolve() if audio else None
     if audio_path is not None and not audio_path.is_file():
         raise FileNotFoundError(audio_path)
     identity = row.get("sample_id")
-    if not identity or not row.get("move") or identity.count("/") < 3:
-        raise ValueError(f"{sample_dir} is missing a tag/move/direction/width sample_id")
-    return Sample(
-        sample_id=identity,
-        audio_path=audio_path,
-        text=row.get("text") or "",
-        start=row.get("start"),
-        end=row.get("end"),
-        context_words=row.get("context_words", 0),
-        context=_load_context(sample_dir),
-    )
+    if not identity or not row.get("move"):
+        raise ValueError(f"{directory} is missing a sample_id")
+    record = {
+        "sample_id": identity,
+        "move": row.get("move"),
+        "audio": None if audio_path is None else str(audio_path),
+        "start": row.get("start"),
+        "end": row.get("end"),
+        "text": row.get("text") or "",
+        "context_words": row.get("context_words", 0),
+    }
+    if "speakers" in row:
+        record["speakers"] = row["speakers"]
+    return record
 
 
-def _load_context(sample_dir):
-    context = {}
-    filename = sample_dir.name + ".json"
-    for direction in CONTEXT_DIRECTIONS:
-        path = sample_dir / direction / filename
-        if not path.is_file():
-            raise FileNotFoundError(
-                f"missing {direction} context for {sample_dir.name}: {path}"
-            )
-        rows = json.loads(path.read_text())
-        if not isinstance(rows, list):
-            raise ValueError(f"{path} must be a JSON list of context windows")
-        for row in rows:
-            speakers = row.get("speakers")
-            if (not isinstance(speakers, dict) or not speakers
-                    or any(not isinstance(name, str) or not name
-                           or not isinstance(words, str) or not words
-                           for name, words in speakers.items())):
-                raise ValueError(f"{path} width {row.get('context_words')} must split text by speaker")
-        by_width = {row["context_words"]: row for row in rows}
-        missing = [width for width in CONTEXT_WIDTHS if width not in by_width]
-        if missing or len(rows) != len(CONTEXT_WIDTHS):
-            raise ValueError(f"{path} must contain context widths 1 through 8")
-        context[direction] = by_width
-    return context
+def _window_records(sample_dir, direction):
+    """Every context window in one direction folder, nearest first.
+
+    The folder's JSON lists the words. Each entry's ``audio`` name is the wav
+    beside that JSON. The list is whatever the export wrote, so a longer
+    context does not require a new loader.
+    """
+    path = sample_dir / direction / f"{sample_dir.name}.json"
+    if not path.is_file():
+        raise FileNotFoundError(
+            f"missing {direction} context for {sample_dir.name}: {path}"
+        )
+    rows = json.loads(path.read_text())
+    if not isinstance(rows, list) or not rows:
+        raise ValueError(f"{path} must be a JSON list of context windows")
+    records = []
+    seen = set()
+    for row in rows:
+        speakers = row.get("speakers")
+        if (not isinstance(speakers, dict) or not speakers
+                or any(not isinstance(name, str) or not name
+                       or not isinstance(words, str) or not words
+                       for name, words in speakers.items())):
+            raise ValueError(f"{path} width {row.get('context_words')} must split text by speaker")
+        width = row.get("context_words")
+        if isinstance(width, bool) or not isinstance(width, int) or width < 1:
+            raise ValueError(f"{path} has a context window without a length")
+        if width in seen:
+            raise ValueError(f"{path} repeats context length {width}")
+        seen.add(width)
+        records.append(_clip_record(sample_dir / direction, row))
+    records.sort(key=lambda record: record["context_words"])
+    return records
 
 
 class DataLoader:

@@ -93,13 +93,14 @@ print(f"{len(loader.train)} training clips. A real loop would train on every one
 for step, record in enumerate(loader.train[:3], start=1):
     sample = loader.load_sample(record["sample_id"])
     fake_loss = 1 / step
-    print(f"train step {step}: {sample.text!r}  {sample.sample_id}  fake_loss={fake_loss:.3f}")
+    print(f"train step {step}: {sample['text']!r}  {sample['sample_id']}  fake_loss={fake_loss:.3f}")
+    print(f"  before {len(sample['before'])}, after {len(sample['after'])}, surrounding {len(sample['surrounding'])}")
 if len(loader.train) > 3:
     print(f"... {len(loader.train) - 3} more training clips not shown")
 
 if loader.eval:
     held_out = loader.load_sample(loader.eval[0]["sample_id"])
-    print(f"fake eval: {held_out.text!r}  {held_out.sample_id}  fake_score=0.500")
+    print(f"fake eval: {held_out['text']!r}  {held_out['sample_id']}  fake_score=0.500")
 
 # The header count is distinct conversations, not the sum of the rows.
 # "mmhmm: 6 labels, 107 conversations" is the union. A conversation that uses

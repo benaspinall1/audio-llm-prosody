@@ -223,16 +223,18 @@ class PipelineTests(unittest.TestCase):
             self.assertTrue((manifest.parent / row["audio"]).is_file())
             self.assertFalse((manifest.parent / "prior%3F").exists())
             loaded = load_sample(manifest.parent / "instance_1")
-            self.assertEqual(loaded.audio_path, (manifest.parent / row["audio"]).resolve())
-            self.assertEqual(loaded.text, "yes")
-            self.assertEqual(loaded.context_words, 0)
-            self.assertEqual(loaded.context["before"][2]["text"], "are you yes")
-            self.assertEqual(loaded.sample_id, "answer/target%2Fyes/target/0")
-            self.assertEqual(loaded.context["after"][1]["text"], "yes sure")
-            self.assertEqual(loaded.context["after"][1]["speakers"], {"B": "yes", "A": "sure"})
-            self.assertEqual((loaded.context["after"][1]["start"], loaded.context["after"][1]["end"]), (1.0, 3.0))
-            self.assertTrue((manifest.parent / "instance_1" / "after" / "1.wav").is_file())
-            self.assertEqual(len(loaded.context["surrounding"]), 6)
+            self.assertEqual(loaded["audio"], str((manifest.parent / row["audio"]).resolve()))
+            self.assertEqual(loaded["text"], "yes")
+            self.assertEqual(loaded["context_words"], 0)
+            before = {window["context_words"]: window for window in loaded["before"]}
+            self.assertEqual(before[2]["text"], "are you yes")
+            self.assertEqual(loaded["sample_id"], "answer/target%2Fyes/target/0")
+            after = {window["context_words"]: window for window in loaded["after"]}
+            self.assertEqual(after[1]["text"], "yes sure")
+            self.assertEqual(after[1]["speakers"], {"B": "yes", "A": "sure"})
+            self.assertEqual((after[1]["start"], after[1]["end"]), (1.0, 3.0))
+            self.assertEqual(after[1]["audio"], str((manifest.parent / "instance_1" / "after" / "1.wav").resolve()))
+            self.assertEqual([window["context_words"] for window in loaded["surrounding"]], list(range(1, 9)))
 
             class ListedAdapter:
                 def list_conversations(_self):
@@ -331,8 +333,11 @@ class PipelineTests(unittest.TestCase):
             matched = load_samples(
                 SampleQuery(eye_contact=True, familiar="unfamiliar", word="yes"),
                 export_root=root / "out", index=exported_index)
-            self.assertEqual([sample.text for sample in matched], ["yes"])
-            self.assertEqual(len(matched[0].context["before"]), 6)
+            self.assertEqual([sample["text"] for sample in matched], ["yes"])
+            self.assertEqual(
+                [window["context_words"] for window in matched[0]["before"]],
+                list(range(1, 9)),
+            )
             self.assertEqual(load_samples(eye_contact=False, export_root=root / "out",
                                           index=exported_index), [])
 
