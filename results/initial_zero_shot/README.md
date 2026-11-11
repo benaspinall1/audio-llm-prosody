@@ -42,6 +42,18 @@ rerun.
 The split has 102, 13 and 13 conversations. They are listed in `summary.json`
 under `by_split_80_10_10`. The charts use all clips.
 
+## Predictions
+
+`predictions.jsonl` has every row from the run: 33,412 rows, one per clip per
+condition, with `sample_id`, `experiment_id`, `condition`, `predicted_label`
+and `status`. Failed rows are kept with `predicted_label` set to null.
+
+`sample_id` is `corpus:conversation:move`, for example
+`hcrc:q5ec1:q5ec1.f.move.2`. The part after the second colon is the `move`
+field in the clip's instance record, which is how to look up the true label.
+
+`predictions_metadata.json` has the model, prompt version and status counts.
+
 ## Charts
 
 1. `1_accuracy_by_condition.png`: accuracy per condition.
@@ -57,4 +69,3 @@ under `by_split_80_10_10`. The charts use all clips.
   incomplete. Their audio rows count as wrong.
 - Six tags occur in this data (`acknowledge`, `reply_y`, `ready`, `align`,
   `reply_n`, `check`), but the model picks from all twelve move labels.
-- The prediction files are not in this folder.

@@ -1,0 +1,55 @@
+{
+ "file": "predictions.jsonl",
+ "rows": 33412,
+ "clips": 8353,
+ "conditions": [
+  "text_only",
+  "text_context",
+  "audio_only",
+  "audio_context"
+ ],
+ "keys": [
+  "sample_id",
+  "experiment_id",
+  "condition",
+  "predicted_label",
+  "status"
+ ],
+ "sample_id": "corpus:conversation:move, for example hcrc:q5ec1:q5ec1.f.move.2",
+ "sha256": "3e1e87461d6f45f2de6d0da778c32cdab40cc40d9745310999763fab22750839",
+ "model": {
+  "model_id": "Qwen/Qwen2.5-Omni-3B",
+  "revision": "f75b40e3da2003cdd6e1829b1f420ca70797c34e",
+  "dtype": "bfloat16",
+  "decoding": "greedy (do_sample=False); stop at <|im_end|>; new tokens only, special tokens skipped"
+ },
+ "prompt": {
+  "version": "zs_prompt_v2",
+  "template_sha256": "d3301c081e00cd2a572f752e53282f5c258b24c779fb312fd36e97f601992197"
+ },
+ "config_id": "hcrc_native_proposed_v1",
+ "context_words": 8,
+ "generation": {
+  "max_new_tokens": 20,
+  "do_sample": false,
+  "seed": 0
+ },
+ "data_pipeline_commit": "4d157fc3ef7358203ccadcbbc402cdebea19507e",
+ "merged_from": "three local runs: 120 conversations, 8 conversations downloaded later, and 2 clips rerun after the audio bounds fix",
+ "status_counts": {
+  "text_only": {
+   "ok": 8353
+  },
+  "text_context": {
+   "ok": 8353
+  },
+  "audio_only": {
+   "ok": 8238,
+   "input_error": 115
+  },
+  "audio_context": {
+   "ok": 8238,
+   "input_error": 115
+  }
+ }
+}
