@@ -1,4 +1,6 @@
 import json
+import random
+import numpy as np
 from dialogue_data.adapters.hcrc import HCRCAdapter
 from sklearn.metrics import classification_report, confusion_matrix
 import matplotlib.pyplot as plt
@@ -254,97 +256,166 @@ for sample_id in samples:
 print("\nTotal unique samples:", len(samples))
 print("Samples with all four conditions:", complete)
 
+
+def compare_conditions(first_condition, second_condition, title, first_name, second_name):
+    both_correct = 0
+    first_only = 0
+    second_only = 0
+    both_wrong = 0
+
+    for sample_id in samples:
+        move_id = sample_id.split(":")[2]
+        correct_label = true_labels[move_id]
+
+        first_prediction = samples[sample_id][first_condition]
+        second_prediction = samples[sample_id][second_condition]
+
+        first_correct = first_prediction["status"] == "ok" and first_prediction["predicted_label"] == correct_label
+        second_correct = second_prediction["status"] == "ok" and second_prediction["predicted_label"] == correct_label
+
+        if first_correct and second_correct:
+            both_correct = both_correct + 1
+        elif first_correct:
+            first_only = first_only + 1
+        elif second_correct:
+            second_only = second_only + 1
+        else:
+            both_wrong = both_wrong + 1
+
+    print("\n" + title)
+    print("Both correct:", both_correct)
+    print("Only " + first_name + " correct:", first_only)
+    print("Only " + second_name + " correct:", second_only)
+    print("Both wrong:", both_wrong)
+
+
 # Comparing text-only and audio-only predictions
-both_correct = 0
-text_better = 0
-audio_better = 0
-both_wrong = 0
-
-for sample_id in samples:
-    move_id = sample_id.split(":")[2]
-    correct_label = true_labels[move_id]
-
-    text_prediction = samples[sample_id]["text_only"]
-    audio_prediction = samples[sample_id]["audio_only"]
-
-    text_correct = text_prediction["status"] == "ok" and text_prediction["predicted_label"] == correct_label
-    audio_correct = audio_prediction["status"] == "ok" and audio_prediction["predicted_label"] == correct_label
-
-    if text_correct and audio_correct:
-        both_correct = both_correct + 1
-    elif text_correct:
-        text_better = text_better + 1
-    elif audio_correct:
-        audio_better = audio_better + 1
-    else:
-        both_wrong = both_wrong + 1
-
-print("\nText-only vs Audio-only comparison:")
-print("Both correct:", both_correct)
-print("Only text correct:", text_better)
-print("Only audio correct:", audio_better)
-print("Both wrong:", both_wrong)
-
+compare_conditions("text_only", "audio_only", "Text-only vs Audio-only comparison:", "text", "audio")
 
 # Comparing the text predictions with and without context
-both_correct_text = 0
-text_only_better = 0
-text_context_better = 0
-both_wrong_text = 0
-
-for sample_id in samples:
-    move_id = sample_id.split(":")[2]
-    correct_label = true_labels[move_id]
-
-    text_prediction = samples[sample_id]["text_only"]
-    context_prediction = samples[sample_id]["text_context"]
-
-    text_correct = text_prediction["status"] == "ok" and text_prediction["predicted_label"] == correct_label
-    context_correct = context_prediction["status"] == "ok" and context_prediction["predicted_label"] == correct_label
-
-    if text_correct and context_correct:
-        both_correct_text = both_correct_text + 1
-    elif text_correct:
-        text_only_better = text_only_better + 1
-    elif context_correct:
-        text_context_better = text_context_better + 1
-    else:
-        both_wrong_text = both_wrong_text + 1
-
-print("\nText-only vs Text-context comparison:")
-print("Both correct:", both_correct_text)
-print("Only text-only correct:", text_only_better)
-print("Only text-context correct:", text_context_better)
-print("Both wrong:", both_wrong_text)
-
+compare_conditions("text_only", "text_context", "Text-only vs Text-context comparison:", "text-only", "text-context")
 
 # Comparing audio predictions with and without context
-both_correct_audio = 0
-audio_only_better = 0
-audio_context_better = 0
-both_wrong_audio = 0
+compare_conditions("audio_only", "audio_context", "Audio-only vs Audio-context comparison:", "audio-only", "audio-context")
+
+# Grouping the samples by conversation
+conversation_samples = {}
 
 for sample_id in samples:
-    move_id = sample_id.split(":")[2]
-    correct_label = true_labels[move_id]
+    conversation_id = sample_id.split(":")[1]
 
-    audio_prediction = samples[sample_id]["audio_only"]
-    context_prediction = samples[sample_id]["audio_context"]
+    if conversation_id not in conversation_samples:
+        conversation_samples[conversation_id] = []
 
-    audio_correct = audio_prediction["status"] == "ok" and audio_prediction["predicted_label"] == correct_label
-    context_correct = context_prediction["status"] == "ok" and context_prediction["predicted_label"] == correct_label
+    conversation_samples[conversation_id].append(sample_id)
 
-    if audio_correct and context_correct:
-        both_correct_audio = both_correct_audio + 1
-    elif audio_correct:
-        audio_only_better = audio_only_better + 1
-    elif context_correct:
-        audio_context_better = audio_context_better + 1
-    else:
-        both_wrong_audio = both_wrong_audio + 1
+# Checking how many conversations and samples we currently have
+total_grouped = 0
 
-print("\nAudio-only vs Audio-context comparison:")
-print("Both correct:", both_correct_audio)
-print("Only audio-only correct:", audio_only_better)
-print("Only audio-context correct:", audio_context_better)
-print("Both wrong:", both_wrong_audio)
+for conversation_id in conversation_samples:
+    total_grouped = total_grouped + len(conversation_samples[conversation_id])
+
+print("\nTotal conversations:", len(conversation_samples))
+print("Total samples grouped:", total_grouped)
+
+
+# Calculating bootstrap confidence intervals for every condition
+random.seed(42)
+
+print("\nBootstrap 95% confidence intervals:")
+
+for condition in conditions:
+    conversation_correct = {}
+
+    for conversation_id in conversation_samples:
+        correct = 0
+
+        for sample_id in conversation_samples[conversation_id]:
+            move_id = sample_id.split(":")[2]
+            prediction = samples[sample_id][condition]
+
+            if prediction["status"] == "ok" and prediction["predicted_label"] == true_labels[move_id]:
+                correct = correct + 1
+
+        conversation_correct[conversation_id] = correct
+
+    # Repeating the calculation with randomly selected conversations
+    bootstrap_accuracies = []
+    conversation_list = list(conversation_samples.keys())
+
+    for repeat in range(1000):
+        selected = random.choices(conversation_list, k=len(conversation_list))
+
+        total = 0
+        correct = 0
+
+        for conversation_id in selected:
+            total = total + len(conversation_samples[conversation_id])
+            correct = correct + conversation_correct[conversation_id]
+
+        bootstrap_accuracies.append((correct / total) * 100)
+
+    # Finding the 95% confidence interval
+    lower = np.percentile(bootstrap_accuracies, 2.5)
+    upper = np.percentile(bootstrap_accuracies, 97.5)
+
+    print(condition, "- Bootstrap 95% CI:", round(lower, 2), "% to", round(upper, 2), "%")
+
+
+# Comparing the accuracy differences using bootstrap
+comparisons = [
+    ("Text-only vs Audio-only", "text_only", "audio_only"),
+    ("Text-context vs Text-only", "text_context", "text_only"),
+    ("Audio-context vs Audio-only", "audio_context", "audio_only")
+]
+
+random.seed(42)
+
+for title, first_condition, second_condition in comparisons:
+    conversation_differences = {}
+    observed_difference = 0
+
+    for conversation_id in conversation_samples:
+        difference = 0
+
+        for sample_id in conversation_samples[conversation_id]:
+            move_id = sample_id.split(":")[2]
+            correct_label = true_labels[move_id]
+
+            first_prediction = samples[sample_id][first_condition]
+            second_prediction = samples[sample_id][second_condition]
+
+            if first_prediction["status"] == "ok" and first_prediction["predicted_label"] == correct_label:
+                difference = difference + 1
+
+            if second_prediction["status"] == "ok" and second_prediction["predicted_label"] == correct_label:
+                difference = difference - 1
+
+        conversation_differences[conversation_id] = difference
+        observed_difference = observed_difference + difference
+
+    # Repeating the comparison with randomly selected conversations
+    bootstrap_differences = []
+    conversation_list = list(conversation_samples.keys())
+
+    for repeat in range(1000):
+        selected = random.choices(conversation_list, k=len(conversation_list))
+
+        total = 0
+        difference = 0
+
+        for conversation_id in selected:
+            total = total + len(conversation_samples[conversation_id])
+            difference = difference + conversation_differences[conversation_id]
+
+        bootstrap_differences.append((difference / total) * 100)
+
+    # Finding the 95% confidence interval
+    lower = np.percentile(bootstrap_differences, 2.5)
+    upper = np.percentile(bootstrap_differences, 97.5)
+
+    accuracy_difference = (observed_difference / len(samples)) * 100
+
+    print("\nBootstrap comparison:", title)
+    print("Accuracy difference:", round(accuracy_difference, 2), "percentage points")
+    print("95% CI:", round(lower, 2), "to", round(upper, 2), "percentage points")

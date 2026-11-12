@@ -1,0 +1,242 @@
+Total predictions loaded: 33412
+First prediction: {'sample_id': 'hcrc:q1ec1:q1ec1.f.move.11', 'experiment_id': 'qwen25omni3b_text_only_zs_prompt_v2', 'condition': 'text_only', 'predicted_label': 'acknowledge', 'status': 'ok'}
+Correct label: acknowledge
+Predicted label: acknowledge
+First sample information: {'word': 'mmhmm', 'duration': 0.3883999999999972}
+Predictions matched: 33412
+Predictions missing labels: 0
+text_only - Accuracy: 28.76 %
+text_context - Accuracy: 38.19 %
+audio_only - Accuracy: 26.27 %
+audio_context - Accuracy: 18.39 %
+
+Results for: text_only
+              precision    recall  f1-score   support
+
+ acknowledge       0.40      0.53      0.45      3520
+       align       0.00      0.00      0.00       803
+       check       0.00      0.00      0.00        14
+       ready       0.00      0.00      0.00      1302
+     reply_n       0.85      1.00      0.92       523
+     reply_y       0.00      0.00      0.00      2191
+
+   micro avg       0.44      0.29      0.35      8353
+   macro avg       0.21      0.26      0.23      8353
+weighted avg       0.22      0.29      0.25      8353
+
+Confusion matrix for: text_only
+Labels: ['acknowledge', 'align', 'check', 'clarify', 'instruct', 'query_w', 'ready', 'reply_n', 'reply_y']
+[[1879    0    0    0  336 1225    0   80    0]
+ [ 436    0    0    0  349   18    0    0    0]
+ [   0    0    0    0    0    0    0   14    0]
+ [   0    0    0    0    0    0    0    0    0]
+ [   0    0    0    0    0    0    0    0    0]
+ [   0    0    0    0    0    0    0    0    0]
+ [ 390  123    0    1  595  193    0    0    0]
+ [   0    0    0    0    0    0    0  523    0]
+ [2035    0    0    0   21  135    0    0    0]]
+Total predictions in the matrix: 8353
+Confusion matrix image saved for: text_only
+
+Results for: text_context
+              precision    recall  f1-score   support
+
+ acknowledge       0.43      0.72      0.54      3520
+       align       0.12      0.07      0.09       803
+       check       0.00      0.00      0.00        14
+       ready       0.00      0.00      0.00      1302
+     reply_n       0.84      0.97      0.90       523
+     reply_y       0.98      0.04      0.07      2191
+
+   micro avg       0.45      0.38      0.41      8353
+   macro avg       0.39      0.30      0.27      8353
+weighted avg       0.50      0.38      0.31      8353
+
+Confusion matrix for: text_context
+Labels: ['acknowledge', 'align', 'check', 'clarify', 'instruct', 'query_w', 'query_yn', 'ready', 'reply_n', 'reply_y']
+[[2543  287    0    4  493  116    0    0   75    2]
+ [ 586   57    0    3  156    1    0    0    0    0]
+ [   0    0    0    0    0    0    0    0   14    0]
+ [   0    0    0    0    0    0    0    0    0    0]
+ [   0    0    0    0    0    0    0    0    0    0]
+ [   0    0    0    0    0    0    0    0    0    0]
+ [   0    0    0    0    0    0    0    0    0    0]
+ [ 798  118    0   19  356   11    0    0    0    0]
+ [   4    0    0    5    0    0    5    0  509    0]
+ [2017   22    0    0   48   13    2    0    8   81]]
+Total predictions in the matrix: 8353
+Confusion matrix image saved for: text_context
+
+Results for: audio_only
+              precision    recall  f1-score   support
+
+ acknowledge       0.50      0.61      0.55      3520
+       align       0.69      0.01      0.02       803
+       check       0.00      0.00      0.00        14
+       ready       0.00      0.00      0.00      1302
+     reply_n       0.96      0.04      0.08       523
+     reply_y       0.00      0.00      0.00      2191
+
+   micro avg       0.51      0.26      0.35      8353
+   macro avg       0.36      0.11      0.11      8353
+weighted avg       0.34      0.26      0.24      8353
+
+Confusion matrix for: audio_only
+Labels: ['acknowledge', 'align', 'check', 'clarify', 'failed_prediction', 'instruct', 'query_w', 'query_yn', 'ready', 'reply_n', 'reply_y']
+[[2162    3    0   46   31  485  792    0    0    1    0]
+ [ 351    9    0   10    9  414   10    0    0    0    0]
+ [   4    0    0    0    0    1    8    1    0    0    0]
+ [   0    0    0    0    0    0    0    0    0    0    0]
+ [   0    0    0    0    0    0    0    0    0    0    0]
+ [   0    0    0    0    0    0    0    0    0    0    0]
+ [   0    0    0    0    0    0    0    0    0    0    0]
+ [   0    0    0    0    0    0    0    0    0    0    0]
+ [ 170    0    0   31   43  870  188    0    0    0    0]
+ [ 177    0    0   47    8  138  130    0    0   23    0]
+ [1432    1    1   35   24  422  276    0    0    0    0]]
+Total predictions in the matrix: 8353
+Confusion matrix image saved for: audio_only
+
+Results for: audio_context
+              precision    recall  f1-score   support
+
+ acknowledge       0.51      0.33      0.41      3520
+       align       0.25      0.44      0.32       803
+       check       0.00      0.00      0.00        14
+       ready       0.00      0.00      0.00      1302
+     reply_n       0.80      0.01      0.02       523
+     reply_y       0.00      0.00      0.00      2191
+
+   micro avg       0.41      0.18      0.25      8353
+   macro avg       0.26      0.13      0.12      8353
+weighted avg       0.29      0.18      0.20      8353
+
+Confusion matrix for: audio_context
+Labels: ['acknowledge', 'align', 'check', 'clarify', 'failed_prediction', 'instruct', 'query_w', 'query_yn', 'ready', 'reply_n', 'reply_y']
+[[1178  480    0 1357   31  266  206    1    0    1    0]
+ [  70  354    0  233    9  135    2    0    0    0    0]
+ [   0    0    0    8    0    0    3    3    0    0    0]
+ [   0    0    0    0    0    0    0    0    0    0    0]
+ [   0    0    0    0    0    0    0    0    0    0    0]
+ [   0    0    0    0    0    0    0    0    0    0    0]
+ [   0    0    0    0    0    0    0    0    0    0    0]
+ [   0    0    0    0    0    0    0    0    0    0    0]
+ [ 109  235    0  575   43  274   66    0    0    0    0]
+ [  53   29    0  244    8   73  112    0    0    4    0]
+ [ 886  341    0  563   24  274  103    0    0    0    0]]
+Total predictions in the matrix: 8353
+Confusion matrix image saved for: audio_context
+
+Accuracy by word for: text_only
+aye - Accuracy: 23.71 % - Samples: 97
+mmhmm - Accuracy: 59.28 % - Samples: 830
+no - Accuracy: 84.76 % - Samples: 617
+now - Accuracy: 0.0 % - Samples: 130
+okay - Accuracy: 53.15 % - Samples: 1317
+right - Accuracy: 0.0 % - Samples: 2865
+uh-huh - Accuracy: 38.23 % - Samples: 1083
+well - Accuracy: 0.0 % - Samples: 238
+well-- - Accuracy: 0.0 % - Samples: 1
+yeah - Accuracy: 23.88 % - Samples: 984
+yes - Accuracy: 7.85 % - Samples: 191
+
+Accuracy by word for: text_context
+aye - Accuracy: 38.14 % - Samples: 97
+mmhmm - Accuracy: 59.28 % - Samples: 830
+no - Accuracy: 83.14 % - Samples: 617
+now - Accuracy: 0.0 % - Samples: 130
+okay - Accuracy: 53.15 % - Samples: 1317
+right - Accuracy: 25.1 % - Samples: 2865
+uh-huh - Accuracy: 38.23 % - Samples: 1083
+well - Accuracy: 0.0 % - Samples: 238
+well-- - Accuracy: 0.0 % - Samples: 1
+yeah - Accuracy: 23.98 % - Samples: 984
+yes - Accuracy: 41.36 % - Samples: 191
+
+Accuracy by word for: audio_only
+aye - Accuracy: 11.34 % - Samples: 97
+mmhmm - Accuracy: 45.06 % - Samples: 830
+no - Accuracy: 8.1 % - Samples: 617
+now - Accuracy: 0.0 % - Samples: 130
+okay - Accuracy: 42.29 % - Samples: 1317
+right - Accuracy: 27.16 % - Samples: 2865
+uh-huh - Accuracy: 24.19 % - Samples: 1083
+well - Accuracy: 0.0 % - Samples: 238
+well-- - Accuracy: 0.0 % - Samples: 1
+yeah - Accuracy: 15.45 % - Samples: 984
+yes - Accuracy: 5.24 % - Samples: 191
+
+Accuracy by word for: audio_context
+aye - Accuracy: 8.25 % - Samples: 97
+mmhmm - Accuracy: 35.06 % - Samples: 830
+no - Accuracy: 1.3 % - Samples: 617
+now - Accuracy: 0.0 % - Samples: 130
+okay - Accuracy: 43.66 % - Samples: 1317
+right - Accuracy: 13.68 % - Samples: 2865
+uh-huh - Accuracy: 14.5 % - Samples: 1083
+well - Accuracy: 0.0 % - Samples: 238
+well-- - Accuracy: 0.0 % - Samples: 1
+yeah - Accuracy: 9.96 % - Samples: 984
+yes - Accuracy: 3.66 % - Samples: 191
+
+Accuracy by duration for: text_only
+Short - Accuracy: 28.08 % - Samples: 7953
+Medium - Accuracy: 42.01 % - Samples: 388
+Long - Accuracy: 50.0 % - Samples: 12
+
+Accuracy by duration for: text_context
+Short - Accuracy: 37.26 % - Samples: 7953
+Medium - Accuracy: 56.96 % - Samples: 388
+Long - Accuracy: 50.0 % - Samples: 12
+
+Accuracy by duration for: audio_only
+Short - Accuracy: 24.97 % - Samples: 7953
+Medium - Accuracy: 52.06 % - Samples: 388
+Long - Accuracy: 50.0 % - Samples: 12
+
+Accuracy by duration for: audio_context
+Short - Accuracy: 17.41 % - Samples: 7953
+Medium - Accuracy: 37.89 % - Samples: 388
+Long - Accuracy: 33.33 % - Samples: 12
+
+Total unique samples: 8353
+Samples with all four conditions: 8353
+
+Text-only vs Audio-only comparison:
+Both correct: 1386
+Only text correct: 1016
+Only audio correct: 808
+Both wrong: 5143
+
+Text-only vs Text-context comparison:
+Both correct: 2386
+Only text-only correct: 16
+Only text-context correct: 804
+Both wrong: 5147
+
+Audio-only vs Audio-context comparison:
+Both correct: 1133
+Only audio-only correct: 1061
+Only audio-context correct: 403
+Both wrong: 5756
+
+Total conversations: 128
+Total samples grouped: 8353
+
+Bootstrap 95% confidence intervals:
+text_only - Bootstrap 95% CI: 26.51 % to 31.14 %
+text_context - Bootstrap 95% CI: 36.05 % to 40.26 %
+audio_only - Bootstrap 95% CI: 23.84 % to 28.75 %
+audio_context - Bootstrap 95% CI: 16.58 % to 20.18 %
+
+Bootstrap comparison: Text-only vs Audio-only
+Accuracy difference: 2.49 percentage points
+95% CI: 0.38 to 4.68 percentage points
+
+Bootstrap comparison: Text-context vs Text-only
+Accuracy difference: 9.43 percentage points
+95% CI: 8.35 to 10.57 percentage points
+
+Bootstrap comparison: Audio-context vs Audio-only
+Accuracy difference: -7.88 percentage points
+95% CI: -9.55 to -6.36 percentage points
