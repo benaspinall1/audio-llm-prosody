@@ -62,7 +62,7 @@ for conversation_id in conversation_ids:
             "word": utterance.text,
             "duration": duration
         }
-        
+
 # Checking the word and the duration for the first prediction
 first_move = predictions[0]["sample_id"].split(":")[2]
 
@@ -233,4 +233,118 @@ for condition in conditions:
             print(group, "- Accuracy:", round(accuracy, 2), "%", "- Samples:", total)
 
 
+# Organizing the predictions to compare the results
+samples = {}
 
+for prediction in predictions:
+    sample_id = prediction["sample_id"]
+
+    if sample_id not in samples:
+        samples[sample_id] = {}
+
+    samples[sample_id][prediction["condition"]] = prediction
+
+# Checking how many samples have all four of the conditions
+complete = 0
+
+for sample_id in samples:
+    if len(samples[sample_id]) == len(conditions):
+        complete = complete + 1
+
+print("\nTotal unique samples:", len(samples))
+print("Samples with all four conditions:", complete)
+
+# Comparing text-only and audio-only predictions
+both_correct = 0
+text_better = 0
+audio_better = 0
+both_wrong = 0
+
+for sample_id in samples:
+    move_id = sample_id.split(":")[2]
+    correct_label = true_labels[move_id]
+
+    text_prediction = samples[sample_id]["text_only"]
+    audio_prediction = samples[sample_id]["audio_only"]
+
+    text_correct = text_prediction["status"] == "ok" and text_prediction["predicted_label"] == correct_label
+    audio_correct = audio_prediction["status"] == "ok" and audio_prediction["predicted_label"] == correct_label
+
+    if text_correct and audio_correct:
+        both_correct = both_correct + 1
+    elif text_correct:
+        text_better = text_better + 1
+    elif audio_correct:
+        audio_better = audio_better + 1
+    else:
+        both_wrong = both_wrong + 1
+
+print("\nText-only vs Audio-only comparison:")
+print("Both correct:", both_correct)
+print("Only text correct:", text_better)
+print("Only audio correct:", audio_better)
+print("Both wrong:", both_wrong)
+
+
+# Comparing the text predictions with and without context
+both_correct_text = 0
+text_only_better = 0
+text_context_better = 0
+both_wrong_text = 0
+
+for sample_id in samples:
+    move_id = sample_id.split(":")[2]
+    correct_label = true_labels[move_id]
+
+    text_prediction = samples[sample_id]["text_only"]
+    context_prediction = samples[sample_id]["text_context"]
+
+    text_correct = text_prediction["status"] == "ok" and text_prediction["predicted_label"] == correct_label
+    context_correct = context_prediction["status"] == "ok" and context_prediction["predicted_label"] == correct_label
+
+    if text_correct and context_correct:
+        both_correct_text = both_correct_text + 1
+    elif text_correct:
+        text_only_better = text_only_better + 1
+    elif context_correct:
+        text_context_better = text_context_better + 1
+    else:
+        both_wrong_text = both_wrong_text + 1
+
+print("\nText-only vs Text-context comparison:")
+print("Both correct:", both_correct_text)
+print("Only text-only correct:", text_only_better)
+print("Only text-context correct:", text_context_better)
+print("Both wrong:", both_wrong_text)
+
+
+# Comparing audio predictions with and without context
+both_correct_audio = 0
+audio_only_better = 0
+audio_context_better = 0
+both_wrong_audio = 0
+
+for sample_id in samples:
+    move_id = sample_id.split(":")[2]
+    correct_label = true_labels[move_id]
+
+    audio_prediction = samples[sample_id]["audio_only"]
+    context_prediction = samples[sample_id]["audio_context"]
+
+    audio_correct = audio_prediction["status"] == "ok" and audio_prediction["predicted_label"] == correct_label
+    context_correct = context_prediction["status"] == "ok" and context_prediction["predicted_label"] == correct_label
+
+    if audio_correct and context_correct:
+        both_correct_audio = both_correct_audio + 1
+    elif audio_correct:
+        audio_only_better = audio_only_better + 1
+    elif context_correct:
+        audio_context_better = audio_context_better + 1
+    else:
+        both_wrong_audio = both_wrong_audio + 1
+
+print("\nAudio-only vs Audio-context comparison:")
+print("Both correct:", both_correct_audio)
+print("Only audio-only correct:", audio_only_better)
+print("Only audio-context correct:", audio_context_better)
+print("Both wrong:", both_wrong_audio)
