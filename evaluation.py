@@ -44,14 +44,29 @@ for prediction in predictions:
     conversation_id = prediction["sample_id"].split(":")[1]
     conversation_ids.add(conversation_id)
 
-# Storing the correct labels from each conversation
+# Storing the correct labels and utterance information
 true_labels = {}
+utterance_info = {}
 
 for conversation_id in conversation_ids:
     conversation = adapter.load_conversation(conversation_id)
 
     for utterance in conversation.utterances:
         true_labels[utterance.id] = utterance.label
+
+        duration = None
+        if utterance.start is not None and utterance.end is not None:
+            duration = utterance.end - utterance.start
+
+        utterance_info[utterance.id] = {
+            "word": utterance.text,
+            "duration": duration
+        }
+        
+# Checking the word and the duration for the first prediction
+first_move = predictions[0]["sample_id"].split(":")[2]
+
+print("First sample information:", utterance_info[first_move])        
 
 # Checking how many predictions have a matching correct label
 matched = 0
@@ -88,7 +103,6 @@ for condition in conditions:
 
 
 # Calculating precision, recall, and F1 scores for every condition
-
 # Get the labels that actually appear in the predictions dataset
 label_names = set()
 
@@ -153,6 +167,70 @@ for condition in conditions:
     plt.close()
 
     print("Confusion matrix image saved for:", condition)
+
+
+# Calculating the accuracy for each spoken word in every condition
+for condition in conditions:
+    word_counts = {}
+    word_correct = {}
+
+    for prediction in predictions:
+        if prediction["condition"] == condition:
+            move_id = prediction["sample_id"].split(":")[2]
+            word = utterance_info[move_id]["word"].strip().lower()
+
+            if word not in word_counts:
+                word_counts[word] = 0
+                word_correct[word] = 0
+
+            word_counts[word] = word_counts[word] + 1
+
+            if prediction["status"] == "ok" and prediction["predicted_label"] == true_labels[move_id]:
+                word_correct[word] = word_correct[word] + 1
+
+    # Displaying the accuracy for each word
+    print("\nAccuracy by word for:", condition)
+
+    for word in sorted(word_counts):
+        accuracy = (word_correct[word] / word_counts[word]) * 100
+        print(word, "- Accuracy:", round(accuracy, 2), "%", "- Samples:", word_counts[word])
+
+
+# Calculating the accuracy based on clip duration
+for condition in conditions:
+    duration_counts = {"Short": 0, "Medium": 0, "Long": 0}
+    duration_correct = {"Short": 0, "Medium": 0, "Long": 0}
+
+    for prediction in predictions:
+        if prediction["condition"] == condition:
+            move_id = prediction["sample_id"].split(":")[2]
+            duration = utterance_info[move_id]["duration"]
+
+            # Skip clips with missing or invalid durations
+            if duration is None or duration < 0:
+                continue
+
+            if duration < 0.5:
+                group = "Short"
+            elif duration < 1:
+                group = "Medium"
+            else:
+                group = "Long"
+
+            duration_counts[group] = duration_counts[group] + 1
+
+            if prediction["status"] == "ok" and prediction["predicted_label"] == true_labels[move_id]:
+                duration_correct[group] = duration_correct[group] + 1
+
+    # Displaying the accuracy for each duration group
+    print("\nAccuracy by duration for:", condition)
+
+    for group in duration_counts:
+        total = duration_counts[group]
+
+        if total > 0:
+            accuracy = (duration_correct[group] / total) * 100
+            print(group, "- Accuracy:", round(accuracy, 2), "%", "- Samples:", total)
 
 
 
