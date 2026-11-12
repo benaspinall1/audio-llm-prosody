@@ -34,14 +34,14 @@ for utterance in conversation.utterances:
         break
 
 
-# Get the conversation IDs from all predictions
+# Getting the conversation IDs from all predictions
 conversation_ids = set()
 
 for prediction in predictions:
     conversation_id = prediction["sample_id"].split(":")[1]
     conversation_ids.add(conversation_id)
 
-# Store the correct labels from each conversation
+# Storing the correct labels from each conversation
 true_labels = {}
 
 for conversation_id in conversation_ids:
@@ -50,14 +50,35 @@ for conversation_id in conversation_ids:
     for utterance in conversation.utterances:
         true_labels[utterance.id] = utterance.label
 
-# Check how many predictions have a matching correct label
+# Checking how many predictions have a matching correct label
 matched = 0
 
 for prediction in predictions:
     move_id = prediction["sample_id"].split(":")[2]
 
     if move_id in true_labels:
-        matched += 1
+        matched = matched + 1
 
 print("Predictions matched:", matched)
 print("Predictions missing labels:", len(predictions) - matched)
+
+# Calculating the accuracy for each condition
+conditions = ["text_only", "text_context", "audio_only", "audio_context"]
+
+for condition in conditions:
+    total = 0
+    correct = 0
+
+    for prediction in predictions:
+        if prediction["condition"] == condition:
+            total = total + 1
+
+            move_id = prediction["sample_id"].split(":")[2]
+            true_label = true_labels[move_id]
+
+            if prediction["status"] == "ok" and prediction["predicted_label"] == true_label:
+                correct = correct + 1
+
+    accuracy = (correct / total) * 100
+
+    print(condition, "- Accuracy:", round(accuracy, 2), "%")
