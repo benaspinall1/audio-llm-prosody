@@ -1,4 +1,5 @@
 import json
+from dialogue_data.adapters.hcrc import HCRCAdapter
 
 # Reading the predictions
 predictions = []
@@ -13,3 +14,50 @@ print("Total predictions loaded:", len(predictions))
 
 # Displaying the first prediction
 print("First prediction:", predictions[0])
+
+
+# Finding the correct label for the first prediction
+sample_id = predictions[0]["sample_id"]
+
+conversation_id = sample_id.split(":")[1]
+move_id = sample_id.split(":")[2]
+
+# Loading the conversation from the dataset
+adapter = HCRCAdapter()
+conversation = adapter.load_conversation(conversation_id)
+
+# Finding the matching utterance
+for utterance in conversation.utterances:
+    if utterance.id == move_id:
+        print("Correct label:", utterance.label)
+        print("Predicted label:", predictions[0]["predicted_label"])
+        break
+
+
+# Get the conversation IDs from all predictions
+conversation_ids = set()
+
+for prediction in predictions:
+    conversation_id = prediction["sample_id"].split(":")[1]
+    conversation_ids.add(conversation_id)
+
+# Store the correct labels from each conversation
+true_labels = {}
+
+for conversation_id in conversation_ids:
+    conversation = adapter.load_conversation(conversation_id)
+
+    for utterance in conversation.utterances:
+        true_labels[utterance.id] = utterance.label
+
+# Check how many predictions have a matching correct label
+matched = 0
+
+for prediction in predictions:
+    move_id = prediction["sample_id"].split(":")[2]
+
+    if move_id in true_labels:
+        matched += 1
+
+print("Predictions matched:", matched)
+print("Predictions missing labels:", len(predictions) - matched)
