@@ -1,5 +1,6 @@
 import json
 from dialogue_data.adapters.hcrc import HCRCAdapter
+from sklearn.metrics import classification_report
 
 # Reading the predictions
 predictions = []
@@ -82,3 +83,40 @@ for condition in conditions:
     accuracy = (correct / total) * 100
 
     print(condition, "- Accuracy:", round(accuracy, 2), "%")
+
+
+# Calculating precision, recall, and F1 scores for every condition
+
+# Get the labels that actually appear in the predictions dataset
+label_names = set()
+
+for prediction in predictions:
+    move_id = prediction["sample_id"].split(":")[2]
+    label_names.add(true_labels[move_id])
+
+label_names = sorted(label_names)
+
+for condition in conditions:
+    actual_labels = []
+    predicted_labels = []
+
+    for prediction in predictions:
+        if prediction["condition"] == condition:
+            move_id = prediction["sample_id"].split(":")[2]
+
+            actual_labels.append(true_labels[move_id])
+
+            if prediction["status"] == "ok":
+                predicted_labels.append(prediction["predicted_label"])
+            else:
+                predicted_labels.append("failed_prediction")
+
+    # Displaying the classification results
+    print("\nResults for:", condition)
+    print(classification_report(
+        actual_labels,
+        predicted_labels,
+        labels=label_names,
+        zero_division=0
+    ))
+
