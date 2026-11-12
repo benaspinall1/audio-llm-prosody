@@ -8,8 +8,6 @@ import matplotlib.pyplot as plt
 from sklearn.metrics import ConfusionMatrixDisplay
 
 # Reading the predictions
-
-# Reading the predictions
 predictions = []
 
 prediction_file = Path("results/initial_zero_shot/predictions.jsonl")
