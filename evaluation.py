@@ -1,18 +1,27 @@
 import json
 import random
 import numpy as np
+from pathlib import Path
 from dialogue_data.adapters.hcrc import HCRCAdapter
 from sklearn.metrics import classification_report, confusion_matrix
 import matplotlib.pyplot as plt
 from sklearn.metrics import ConfusionMatrixDisplay
 
 # Reading the predictions
+
+# Reading the predictions
 predictions = []
 
-with open("member2_predictions.jsonl", "r") as file:
+prediction_file = Path("results/initial_zero_shot/predictions.jsonl")
+
+if not prediction_file.exists():
+    prediction_file = Path("member2_predictions.jsonl")
+
+with open(prediction_file, "r") as file:
     for line in file:
         if line.strip():
             predictions.append(json.loads(line))
+
 
 # Checking how many predictions we have loaded
 print("Total predictions loaded:", len(predictions))
@@ -255,7 +264,6 @@ for sample_id in samples:
 
 print("\nTotal unique samples:", len(samples))
 print("Samples with all four conditions:", complete)
-
 
 def compare_conditions(first_condition, second_condition, title, first_name, second_name):
     both_correct = 0
