@@ -1,6 +1,8 @@
 import json
 from dialogue_data.adapters.hcrc import HCRCAdapter
-from sklearn.metrics import classification_report
+from sklearn.metrics import classification_report, confusion_matrix
+import matplotlib.pyplot as plt
+from sklearn.metrics import ConfusionMatrixDisplay
 
 # Reading the predictions
 predictions = []
@@ -119,4 +121,38 @@ for condition in conditions:
         labels=label_names,
         zero_division=0
     ))
+
+    # Creating a confusion matrix for every condition
+    matrix_labels = sorted(set(actual_labels + predicted_labels))
+
+    matrix = confusion_matrix(
+        actual_labels,
+        predicted_labels,
+        labels=matrix_labels
+    )
+
+    print("Confusion matrix for:", condition)
+    print("Labels:", matrix_labels)
+    print(matrix)
+    print("Total predictions in the matrix:", matrix.sum())
+
+
+    # Saving the matrix as an image
+    fig, ax = plt.subplots(figsize=(13, 10))
+
+    display = ConfusionMatrixDisplay(
+        confusion_matrix=matrix,
+        display_labels=matrix_labels
+    )
+
+    display.plot(ax=ax, cmap="Blues", xticks_rotation=90)
+
+    plt.title("Confusion Matrix - " + condition)
+    plt.tight_layout()
+    plt.savefig("results/confusion_matrix_" + condition + ".png")
+    plt.close()
+
+    print("Confusion matrix image saved for:", condition)
+
+
 
