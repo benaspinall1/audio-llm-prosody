@@ -1,0 +1,844 @@
+{
+  "schema_version": 1,
+  "definition": {
+    "label": "check",
+    "max_tokens": 3,
+    "min_tokens": 1,
+    "min_conversations": 10,
+    "tokenization": "Unicode words with internal apostrophes/hyphens; no stemming or substring matches"
+  },
+  "scope": {
+    "label": "check",
+    "conversations_scanned": 128,
+    "utterances_scanned": 27084,
+    "excluded_labels": [],
+    "corpora_and_label_sets": [
+      {
+        "corpus": "hcrc",
+        "label_set": "hcrc-moves"
+      }
+    ]
+  },
+  "utterance_count": 26,
+  "conversation_count": 22,
+  "form_count": 2,
+  "multi_label_form_count": 0,
+  "forms": [
+    {
+      "form": "no",
+      "token_count": 1,
+      "utterance_count": 14,
+      "conversation_ids": [
+        "q1nc2",
+        "q1nc4",
+        "q2ec1",
+        "q2ec6",
+        "q5nc4",
+        "q6ec3",
+        "q6nc3",
+        "q7nc2",
+        "q8ec5",
+        "q8ec6",
+        "q8nc6"
+      ],
+      "occurrences": [
+        {
+          "sample_id": "hcrc:q1nc2:q1nc2.g.move.146",
+          "corpus": "hcrc",
+          "conversation_id": "q1nc2",
+          "utterance_id": "q1nc2.g.move.146"
+        },
+        {
+          "sample_id": "hcrc:q1nc2:q1nc2.g.move.234",
+          "corpus": "hcrc",
+          "conversation_id": "q1nc2",
+          "utterance_id": "q1nc2.g.move.234"
+        },
+        {
+          "sample_id": "hcrc:q1nc2:q1nc2.g.move.240",
+          "corpus": "hcrc",
+          "conversation_id": "q1nc2",
+          "utterance_id": "q1nc2.g.move.240"
+        },
+        {
+          "sample_id": "hcrc:q1nc4:q1nc4.f.move.33",
+          "corpus": "hcrc",
+          "conversation_id": "q1nc4",
+          "utterance_id": "q1nc4.f.move.33"
+        },
+        {
+          "sample_id": "hcrc:q1nc4:q1nc4.f.move.143",
+          "corpus": "hcrc",
+          "conversation_id": "q1nc4",
+          "utterance_id": "q1nc4.f.move.143"
+        },
+        {
+          "sample_id": "hcrc:q2ec1:q2ec1.f.move.105",
+          "corpus": "hcrc",
+          "conversation_id": "q2ec1",
+          "utterance_id": "q2ec1.f.move.105"
+        },
+        {
+          "sample_id": "hcrc:q2ec6:q2ec6.g.move.157",
+          "corpus": "hcrc",
+          "conversation_id": "q2ec6",
+          "utterance_id": "q2ec6.g.move.157"
+        },
+        {
+          "sample_id": "hcrc:q5nc4:q5nc4.f.move.30",
+          "corpus": "hcrc",
+          "conversation_id": "q5nc4",
+          "utterance_id": "q5nc4.f.move.30"
+        },
+        {
+          "sample_id": "hcrc:q6ec3:q6ec3.g.move.80",
+          "corpus": "hcrc",
+          "conversation_id": "q6ec3",
+          "utterance_id": "q6ec3.g.move.80"
+        },
+        {
+          "sample_id": "hcrc:q6nc3:q6nc3.g.move.9",
+          "corpus": "hcrc",
+          "conversation_id": "q6nc3",
+          "utterance_id": "q6nc3.g.move.9"
+        },
+        {
+          "sample_id": "hcrc:q7nc2:q7nc2.g.move.34",
+          "corpus": "hcrc",
+          "conversation_id": "q7nc2",
+          "utterance_id": "q7nc2.g.move.34"
+        },
+        {
+          "sample_id": "hcrc:q8ec5:q8ec5.f.move.73",
+          "corpus": "hcrc",
+          "conversation_id": "q8ec5",
+          "utterance_id": "q8ec5.f.move.73"
+        },
+        {
+          "sample_id": "hcrc:q8ec6:q8ec6.f.move.95",
+          "corpus": "hcrc",
+          "conversation_id": "q8ec6",
+          "utterance_id": "q8ec6.f.move.95"
+        },
+        {
+          "sample_id": "hcrc:q8nc6:q8nc6.g.move.7",
+          "corpus": "hcrc",
+          "conversation_id": "q8nc6",
+          "utterance_id": "q8nc6.g.move.7"
+        }
+      ],
+      "labels": [
+        {
+          "label": "check",
+          "description": "Asks to confirm something the speaker thinks they already know",
+          "utterance_count": 14,
+          "examples": [
+            {
+              "sample_id": "hcrc:q1nc2:q1nc2.g.move.146",
+              "corpus": "hcrc",
+              "conversation_id": "q1nc2",
+              "utterance_id": "q1nc2.g.move.146",
+              "speaker": "g",
+              "native_label": "check",
+              "text": "no",
+              "start": 340.5054,
+              "end": 340.7426,
+              "token_source": "annotated_words",
+              "tokens": [
+                "no"
+              ],
+              "token_count": 1,
+              "form": "no"
+            },
+            {
+              "sample_id": "hcrc:q1nc2:q1nc2.g.move.234",
+              "corpus": "hcrc",
+              "conversation_id": "q1nc2",
+              "utterance_id": "q1nc2.g.move.234",
+              "speaker": "g",
+              "native_label": "check",
+              "text": "no",
+              "start": 528.8157,
+              "end": 528.9972,
+              "token_source": "annotated_words",
+              "tokens": [
+                "no"
+              ],
+              "token_count": 1,
+              "form": "no"
+            },
+            {
+              "sample_id": "hcrc:q1nc2:q1nc2.g.move.240",
+              "corpus": "hcrc",
+              "conversation_id": "q1nc2",
+              "utterance_id": "q1nc2.g.move.240",
+              "speaker": "g",
+              "native_label": "check",
+              "text": "no",
+              "start": 542.4017,
+              "end": 542.6869,
+              "token_source": "annotated_words",
+              "tokens": [
+                "no"
+              ],
+              "token_count": 1,
+              "form": "no"
+            }
+          ]
+        }
+      ],
+      "conversation_count": 11,
+      "multi_label": false
+    },
+    {
+      "form": "straight down",
+      "token_count": 2,
+      "utterance_count": 12,
+      "conversation_ids": [
+        "q1nc3",
+        "q2nc4",
+        "q3nc4",
+        "q4nc1",
+        "q4nc2",
+        "q5nc2",
+        "q7nc4",
+        "q7nc8",
+        "q8ec2",
+        "q8ec7",
+        "q8nc8"
+      ],
+      "occurrences": [
+        {
+          "sample_id": "hcrc:q1nc3:q1nc3.f.move.40",
+          "corpus": "hcrc",
+          "conversation_id": "q1nc3",
+          "utterance_id": "q1nc3.f.move.40"
+        },
+        {
+          "sample_id": "hcrc:q2nc4:q2nc4.f.move.9",
+          "corpus": "hcrc",
+          "conversation_id": "q2nc4",
+          "utterance_id": "q2nc4.f.move.9"
+        },
+        {
+          "sample_id": "hcrc:q3nc4:q3nc4.f.move.36",
+          "corpus": "hcrc",
+          "conversation_id": "q3nc4",
+          "utterance_id": "q3nc4.f.move.36"
+        },
+        {
+          "sample_id": "hcrc:q4nc1:q4nc1.f.move.260",
+          "corpus": "hcrc",
+          "conversation_id": "q4nc1",
+          "utterance_id": "q4nc1.f.move.260"
+        },
+        {
+          "sample_id": "hcrc:q4nc2:q4nc2.f.move.9",
+          "corpus": "hcrc",
+          "conversation_id": "q4nc2",
+          "utterance_id": "q4nc2.f.move.9"
+        },
+        {
+          "sample_id": "hcrc:q5nc2:q5nc2.f.move.5",
+          "corpus": "hcrc",
+          "conversation_id": "q5nc2",
+          "utterance_id": "q5nc2.f.move.5"
+        },
+        {
+          "sample_id": "hcrc:q5nc2:q5nc2.f.move.15",
+          "corpus": "hcrc",
+          "conversation_id": "q5nc2",
+          "utterance_id": "q5nc2.f.move.15"
+        },
+        {
+          "sample_id": "hcrc:q7nc4:q7nc4.f.move.82",
+          "corpus": "hcrc",
+          "conversation_id": "q7nc4",
+          "utterance_id": "q7nc4.f.move.82"
+        },
+        {
+          "sample_id": "hcrc:q7nc8:q7nc8.f.move.7.9",
+          "corpus": "hcrc",
+          "conversation_id": "q7nc8",
+          "utterance_id": "q7nc8.f.move.7.9"
+        },
+        {
+          "sample_id": "hcrc:q8ec2:q8ec2.f.move.89",
+          "corpus": "hcrc",
+          "conversation_id": "q8ec2",
+          "utterance_id": "q8ec2.f.move.89"
+        },
+        {
+          "sample_id": "hcrc:q8ec7:q8ec7.f.move.15",
+          "corpus": "hcrc",
+          "conversation_id": "q8ec7",
+          "utterance_id": "q8ec7.f.move.15"
+        },
+        {
+          "sample_id": "hcrc:q8nc8:q8nc8.f.move.12",
+          "corpus": "hcrc",
+          "conversation_id": "q8nc8",
+          "utterance_id": "q8nc8.f.move.12"
+        }
+      ],
+      "labels": [
+        {
+          "label": "check",
+          "description": "Asks to confirm something the speaker thinks they already know",
+          "utterance_count": 12,
+          "examples": [
+            {
+              "sample_id": "hcrc:q1nc3:q1nc3.f.move.40",
+              "corpus": "hcrc",
+              "conversation_id": "q1nc3",
+              "utterance_id": "q1nc3.f.move.40",
+              "speaker": "f",
+              "native_label": "check",
+              "text": "straight down",
+              "start": 45.987,
+              "end": 46.5922,
+              "token_source": "annotated_words",
+              "tokens": [
+                "straight",
+                "down"
+              ],
+              "token_count": 2,
+              "form": "straight down"
+            },
+            {
+              "sample_id": "hcrc:q2nc4:q2nc4.f.move.9",
+              "corpus": "hcrc",
+              "conversation_id": "q2nc4",
+              "utterance_id": "q2nc4.f.move.9",
+              "speaker": "f",
+              "native_label": "check",
+              "text": "straight down",
+              "start": 12.4749,
+              "end": 12.9037,
+              "token_source": "annotated_words",
+              "tokens": [
+                "straight",
+                "down"
+              ],
+              "token_count": 2,
+              "form": "straight down"
+            },
+            {
+              "sample_id": "hcrc:q3nc4:q3nc4.f.move.36",
+              "corpus": "hcrc",
+              "conversation_id": "q3nc4",
+              "utterance_id": "q3nc4.f.move.36",
+              "speaker": "f",
+              "native_label": "check",
+              "text": "straight down",
+              "start": 65.5563,
+              "end": 66.0824,
+              "token_source": "annotated_words",
+              "tokens": [
+                "straight",
+                "down"
+              ],
+              "token_count": 2,
+              "form": "straight down"
+            }
+          ]
+        }
+      ],
+      "conversation_count": 11,
+      "multi_label": false
+    }
+  ],
+  "utterances": [
+    {
+      "sample_id": "hcrc:q1nc2:q1nc2.g.move.146",
+      "corpus": "hcrc",
+      "conversation_id": "q1nc2",
+      "utterance_id": "q1nc2.g.move.146",
+      "speaker": "g",
+      "native_label": "check",
+      "text": "no",
+      "start": 340.5054,
+      "end": 340.7426,
+      "token_source": "annotated_words",
+      "tokens": [
+        "no"
+      ],
+      "token_count": 1,
+      "form": "no"
+    },
+    {
+      "sample_id": "hcrc:q1nc2:q1nc2.g.move.234",
+      "corpus": "hcrc",
+      "conversation_id": "q1nc2",
+      "utterance_id": "q1nc2.g.move.234",
+      "speaker": "g",
+      "native_label": "check",
+      "text": "no",
+      "start": 528.8157,
+      "end": 528.9972,
+      "token_source": "annotated_words",
+      "tokens": [
+        "no"
+      ],
+      "token_count": 1,
+      "form": "no"
+    },
+    {
+      "sample_id": "hcrc:q1nc2:q1nc2.g.move.240",
+      "corpus": "hcrc",
+      "conversation_id": "q1nc2",
+      "utterance_id": "q1nc2.g.move.240",
+      "speaker": "g",
+      "native_label": "check",
+      "text": "no",
+      "start": 542.4017,
+      "end": 542.6869,
+      "token_source": "annotated_words",
+      "tokens": [
+        "no"
+      ],
+      "token_count": 1,
+      "form": "no"
+    },
+    {
+      "sample_id": "hcrc:q1nc3:q1nc3.f.move.40",
+      "corpus": "hcrc",
+      "conversation_id": "q1nc3",
+      "utterance_id": "q1nc3.f.move.40",
+      "speaker": "f",
+      "native_label": "check",
+      "text": "straight down",
+      "start": 45.987,
+      "end": 46.5922,
+      "token_source": "annotated_words",
+      "tokens": [
+        "straight",
+        "down"
+      ],
+      "token_count": 2,
+      "form": "straight down"
+    },
+    {
+      "sample_id": "hcrc:q1nc4:q1nc4.f.move.33",
+      "corpus": "hcrc",
+      "conversation_id": "q1nc4",
+      "utterance_id": "q1nc4.f.move.33",
+      "speaker": "f",
+      "native_label": "check",
+      "text": "no",
+      "start": 73.5729,
+      "end": 73.8858,
+      "token_source": "annotated_words",
+      "tokens": [
+        "no"
+      ],
+      "token_count": 1,
+      "form": "no"
+    },
+    {
+      "sample_id": "hcrc:q1nc4:q1nc4.f.move.143",
+      "corpus": "hcrc",
+      "conversation_id": "q1nc4",
+      "utterance_id": "q1nc4.f.move.143",
+      "speaker": "f",
+      "native_label": "check",
+      "text": "no",
+      "start": 259.1243,
+      "end": 259.4401,
+      "token_source": "annotated_words",
+      "tokens": [
+        "no"
+      ],
+      "token_count": 1,
+      "form": "no"
+    },
+    {
+      "sample_id": "hcrc:q2ec1:q2ec1.f.move.105",
+      "corpus": "hcrc",
+      "conversation_id": "q2ec1",
+      "utterance_id": "q2ec1.f.move.105",
+      "speaker": "f",
+      "native_label": "check",
+      "text": "no",
+      "start": 222.2353,
+      "end": 222.5755,
+      "token_source": "annotated_words",
+      "tokens": [
+        "no"
+      ],
+      "token_count": 1,
+      "form": "no"
+    },
+    {
+      "sample_id": "hcrc:q2ec6:q2ec6.g.move.157",
+      "corpus": "hcrc",
+      "conversation_id": "q2ec6",
+      "utterance_id": "q2ec6.g.move.157",
+      "speaker": "g",
+      "native_label": "check",
+      "text": "no",
+      "start": 321.7111,
+      "end": 322.0389,
+      "token_source": "annotated_words",
+      "tokens": [
+        "no"
+      ],
+      "token_count": 1,
+      "form": "no"
+    },
+    {
+      "sample_id": "hcrc:q2nc4:q2nc4.f.move.9",
+      "corpus": "hcrc",
+      "conversation_id": "q2nc4",
+      "utterance_id": "q2nc4.f.move.9",
+      "speaker": "f",
+      "native_label": "check",
+      "text": "straight down",
+      "start": 12.4749,
+      "end": 12.9037,
+      "token_source": "annotated_words",
+      "tokens": [
+        "straight",
+        "down"
+      ],
+      "token_count": 2,
+      "form": "straight down"
+    },
+    {
+      "sample_id": "hcrc:q3nc4:q3nc4.f.move.36",
+      "corpus": "hcrc",
+      "conversation_id": "q3nc4",
+      "utterance_id": "q3nc4.f.move.36",
+      "speaker": "f",
+      "native_label": "check",
+      "text": "straight down",
+      "start": 65.5563,
+      "end": 66.0824,
+      "token_source": "annotated_words",
+      "tokens": [
+        "straight",
+        "down"
+      ],
+      "token_count": 2,
+      "form": "straight down"
+    },
+    {
+      "sample_id": "hcrc:q4nc1:q4nc1.f.move.260",
+      "corpus": "hcrc",
+      "conversation_id": "q4nc1",
+      "utterance_id": "q4nc1.f.move.260",
+      "speaker": "f",
+      "native_label": "check",
+      "text": "straight down",
+      "start": 374.8047,
+      "end": 375.275,
+      "token_source": "annotated_words",
+      "tokens": [
+        "straight",
+        "down"
+      ],
+      "token_count": 2,
+      "form": "straight down"
+    },
+    {
+      "sample_id": "hcrc:q4nc2:q4nc2.f.move.9",
+      "corpus": "hcrc",
+      "conversation_id": "q4nc2",
+      "utterance_id": "q4nc2.f.move.9",
+      "speaker": "f",
+      "native_label": "check",
+      "text": "straight down",
+      "start": 10.6659,
+      "end": 11.3498,
+      "token_source": "annotated_words",
+      "tokens": [
+        "straight",
+        "down"
+      ],
+      "token_count": 2,
+      "form": "straight down"
+    },
+    {
+      "sample_id": "hcrc:q5nc2:q5nc2.f.move.5",
+      "corpus": "hcrc",
+      "conversation_id": "q5nc2",
+      "utterance_id": "q5nc2.f.move.5",
+      "speaker": "f",
+      "native_label": "check",
+      "text": "straight down",
+      "start": 13.7317,
+      "end": 14.3351,
+      "token_source": "annotated_words",
+      "tokens": [
+        "straight",
+        "down"
+      ],
+      "token_count": 2,
+      "form": "straight down"
+    },
+    {
+      "sample_id": "hcrc:q5nc2:q5nc2.f.move.15",
+      "corpus": "hcrc",
+      "conversation_id": "q5nc2",
+      "utterance_id": "q5nc2.f.move.15",
+      "speaker": "f",
+      "native_label": "check",
+      "text": "straight down",
+      "start": 36.245,
+      "end": 37.0047,
+      "token_source": "annotated_words",
+      "tokens": [
+        "straight",
+        "down"
+      ],
+      "token_count": 2,
+      "form": "straight down"
+    },
+    {
+      "sample_id": "hcrc:q5nc4:q5nc4.f.move.30",
+      "corpus": "hcrc",
+      "conversation_id": "q5nc4",
+      "utterance_id": "q5nc4.f.move.30",
+      "speaker": "f",
+      "native_label": "check",
+      "text": "no",
+      "start": 41.1661,
+      "end": 41.5003,
+      "token_source": "annotated_words",
+      "tokens": [
+        "no"
+      ],
+      "token_count": 1,
+      "form": "no"
+    },
+    {
+      "sample_id": "hcrc:q6ec3:q6ec3.g.move.80",
+      "corpus": "hcrc",
+      "conversation_id": "q6ec3",
+      "utterance_id": "q6ec3.g.move.80",
+      "speaker": "g",
+      "native_label": "check",
+      "text": "no",
+      "start": 170.7481,
+      "end": 170.995,
+      "token_source": "annotated_words",
+      "tokens": [
+        "no"
+      ],
+      "token_count": 1,
+      "form": "no"
+    },
+    {
+      "sample_id": "hcrc:q6nc3:q6nc3.g.move.9",
+      "corpus": "hcrc",
+      "conversation_id": "q6nc3",
+      "utterance_id": "q6nc3.g.move.9",
+      "speaker": "g",
+      "native_label": "check",
+      "text": "no",
+      "start": 14.5715,
+      "end": 14.8376,
+      "token_source": "annotated_words",
+      "tokens": [
+        "no"
+      ],
+      "token_count": 1,
+      "form": "no"
+    },
+    {
+      "sample_id": "hcrc:q7nc2:q7nc2.g.move.34",
+      "corpus": "hcrc",
+      "conversation_id": "q7nc2",
+      "utterance_id": "q7nc2.g.move.34",
+      "speaker": "g",
+      "native_label": "check",
+      "text": "no",
+      "start": 74.9269,
+      "end": 75.2793,
+      "token_source": "annotated_words",
+      "tokens": [
+        "no"
+      ],
+      "token_count": 1,
+      "form": "no"
+    },
+    {
+      "sample_id": "hcrc:q7nc4:q7nc4.f.move.82",
+      "corpus": "hcrc",
+      "conversation_id": "q7nc4",
+      "utterance_id": "q7nc4.f.move.82",
+      "speaker": "f",
+      "native_label": "check",
+      "text": "straight down",
+      "start": 156.9705,
+      "end": 157.6952,
+      "token_source": "annotated_words",
+      "tokens": [
+        "straight",
+        "down"
+      ],
+      "token_count": 2,
+      "form": "straight down"
+    },
+    {
+      "sample_id": "hcrc:q7nc8:q7nc8.f.move.7.9",
+      "corpus": "hcrc",
+      "conversation_id": "q7nc8",
+      "utterance_id": "q7nc8.f.move.7.9",
+      "speaker": "f",
+      "native_label": "check",
+      "text": "straight down",
+      "start": 10.3107,
+      "end": 10.9247,
+      "token_source": "annotated_words",
+      "tokens": [
+        "straight",
+        "down"
+      ],
+      "token_count": 2,
+      "form": "straight down"
+    },
+    {
+      "sample_id": "hcrc:q8ec2:q8ec2.f.move.89",
+      "corpus": "hcrc",
+      "conversation_id": "q8ec2",
+      "utterance_id": "q8ec2.f.move.89",
+      "speaker": "f",
+      "native_label": "check",
+      "text": "straight down",
+      "start": 152.7433,
+      "end": 153.2968,
+      "token_source": "annotated_words",
+      "tokens": [
+        "straight",
+        "down"
+      ],
+      "token_count": 2,
+      "form": "straight down"
+    },
+    {
+      "sample_id": "hcrc:q8ec5:q8ec5.f.move.73",
+      "corpus": "hcrc",
+      "conversation_id": "q8ec5",
+      "utterance_id": "q8ec5.f.move.73",
+      "speaker": "f",
+      "native_label": "check",
+      "text": "no",
+      "start": 82.2693,
+      "end": 82.478,
+      "token_source": "annotated_words",
+      "tokens": [
+        "no"
+      ],
+      "token_count": 1,
+      "form": "no"
+    },
+    {
+      "sample_id": "hcrc:q8ec6:q8ec6.f.move.95",
+      "corpus": "hcrc",
+      "conversation_id": "q8ec6",
+      "utterance_id": "q8ec6.f.move.95",
+      "speaker": "f",
+      "native_label": "check",
+      "text": "no",
+      "start": 156.3717,
+      "end": 156.6092,
+      "token_source": "annotated_words",
+      "tokens": [
+        "no"
+      ],
+      "token_count": 1,
+      "form": "no"
+    },
+    {
+      "sample_id": "hcrc:q8ec7:q8ec7.f.move.15",
+      "corpus": "hcrc",
+      "conversation_id": "q8ec7",
+      "utterance_id": "q8ec7.f.move.15",
+      "speaker": "f",
+      "native_label": "check",
+      "text": "straight down",
+      "start": 43.3457,
+      "end": 43.897,
+      "token_source": "annotated_words",
+      "tokens": [
+        "straight",
+        "down"
+      ],
+      "token_count": 2,
+      "form": "straight down"
+    },
+    {
+      "sample_id": "hcrc:q8nc6:q8nc6.g.move.7",
+      "corpus": "hcrc",
+      "conversation_id": "q8nc6",
+      "utterance_id": "q8nc6.g.move.7",
+      "speaker": "g",
+      "native_label": "check",
+      "text": "no",
+      "start": 9.0283,
+      "end": 9.3274,
+      "token_source": "annotated_words",
+      "tokens": [
+        "no"
+      ],
+      "token_count": 1,
+      "form": "no"
+    },
+    {
+      "sample_id": "hcrc:q8nc8:q8nc8.f.move.12",
+      "corpus": "hcrc",
+      "conversation_id": "q8nc8",
+      "utterance_id": "q8nc8.f.move.12",
+      "speaker": "f",
+      "native_label": "check",
+      "text": "straight down",
+      "start": 13.9724,
+      "end": 14.6268,
+      "token_source": "annotated_words",
+      "tokens": [
+        "straight",
+        "down"
+      ],
+      "token_count": 2,
+      "form": "straight down"
+    }
+  ],
+  "splits": {
+    "seed": 576,
+    "ratios": {
+      "train": 0.8,
+      "validation": 0.1,
+      "test": 0.1
+    },
+    "population": "conversations with a short form in at least 10 conversations",
+    "train": [
+      "q1nc2",
+      "q1nc3",
+      "q1nc4",
+      "q2ec1",
+      "q2ec6",
+      "q2nc4",
+      "q4nc1",
+      "q4nc2",
+      "q5nc2",
+      "q5nc4",
+      "q6ec3",
+      "q6nc3",
+      "q7nc2",
+      "q7nc4",
+      "q8ec2",
+      "q8ec5",
+      "q8ec7",
+      "q8nc6"
+    ],
+    "validation": [
+      "q3nc4",
+      "q7nc8"
+    ],
+    "test": [
+      "q8ec6",
+      "q8nc8"
+    ]
+  }
+}

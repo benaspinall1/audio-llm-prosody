@@ -1,202 +1,75 @@
 # Audio dialogue-act dataset pipeline
 
-This project prepares dialogue-act examples for experiments on conversational
-context and prosody. HCRC Map Task is the implemented corpus adapter. A future
-Switchboard adapter can provide the same conversation records without changing
-selection, label mapping, or evaluation code.
+This project prepares HCRC Map Task dialogue-act clips for experiments on
+conversational context and prosody. Teammates should use these files:
 
-## Setup and checks
+- `data_loader.py` is the read API. Import `DataLoader`. It loads clips, finds a word,
+  and downloads instances.
+- `data_writer.py` is the write API. Import `DataWriter`. It writes a variant
+  and the train, eval, and test lists.
+- `data_pipeline_demo.py` walks through both. It loads the word `aye`, and the
+  writer steps are there to look at, including a fake training loop.
 
-Use Python 3.10 or newer from the repository root. The core pipeline and offline
-tests use the standard library. Optional scripts require `matplotlib` for plots,
-`python-dotenv` and `openai` for audio evaluation, and `python-dotenv` and
-`typesafe-sdk` for Jev context selection. Model credentials belong in the
-environment or local `.env`: `OPENAI_API_KEY` and `TYPESAFE_API_KEY`.
+## The demo
 
-```bash
-python -m unittest discover -s tests -v
-python maptask_align.py q1ec1 --limit 10 --no-save
-```
+`data_pipeline_demo.py` is just a demo. It walks through an example of loading
+the word `aye` and downloading it, so the shape of the calls is easy to see.
+It also goes through a fake training loop, the one in section 9. There is
+no model.
 
-The tests use synthetic XML, WAV recordings, a second adapter, and injected model
-clients. They do not download data or call model APIs. Optional Jev tests are
-skipped if its dependencies are unavailable.
+## Calling the loader yourself
 
-## Export HCRC examples
+`loader = DataLoader()` holds `exports`. `loader.min_conversations` is 8.
+After `load_splits`, the records are `loader.train`,
+`loader.eval`, and `loader.test`. `eval` is the validation split.
 
-The default annotation root is
-`hcrcmaptask.nxtformatv2-1/maptaskv2-1/Data/`; override it with `--data-dir`.
-Audio acquisition remains a separate, explicit operation:
+| Method | Parameters | Explanation |
+| --- | --- | --- |
+| `load_sample` | `sample` | `sample` is a `tag/move/direction/width` id. The dialogue-act tag is the first part, and the clip is read from `exports/<tag>`. Returns the clip; `context` maps `before`, `after`, and `surrounding` to word windows 1 through 8. |
+| `find_instances` | `word`, `export_root` | One `WordInstance` (`sample_id`, `directory`, `move`) per exported target whose whole text is `word`. `export_root` limits the scan and defaults to `loader.exports`. |
+| `top_short_phrases` | `top_n=10`, `max_tokens=1` | Ranks short forms across every dialogue-act tag. A form is kept only when it occurs in at least `loader.min_conversations` conversations. `max_tokens` is the longest phrase, in tokens. The default is 1. Returns the top `top_n` forms and their counts. |
+| `select_short` | `dialogue_act`, `max_tokens=1` | Short forms kept for one tag, using `loader.min_conversations`. |
+| `assign_splits` | `conversation_ids`, `ratios`, `seed=576` | Assigns conversations to train, validation, and test. The default shares are 80/10/10. |
+| `load_splits` | `split_dir` | Reads the split files and stores them on `loader.train`, `loader.eval`, and `loader.test`. Each record has `word`, `sample_id`, `move`, and a `directory` relative to the repository root. `split_dir` defaults to `exports/splits`. |
+| `download_instances` | `word`, `dialogue_act` | Exports that short form under that tag, using `loader.min_conversations`. |
+| `download_all` | `top_n=10` | Downloads the top short phrases, using `loader.min_conversations`. It is meant to be run on ASU Sol. |
+| `load_label_descriptions` | `path` | Reads the dialogue-act tag names. `path` defaults to the corpus label file. |
+| `show_act_tags` | `word` | Looks up `word` and returns a tuple of `(label, conversations)` for every dialogue-act label it occurs under, highest conversation count first. |
 
-```bash
-python download_maptask.py q1ec1
-python -m dialogue_data q1ec1 --label acknowledge --before 3 \
-  --output exports/hcrc-context3 --save-audio
-```
+## Calling the writer
 
-Each matching utterance becomes a target. Its context includes up to three
-preceding annotated units across both speakers, including other labels. These
-units are not necessarily speaker turns. `--after N` includes following units.
-`--audio-scope context` is the default; `--audio-scope target` cuts only the target
-while retaining selected context in the metadata.
+`writer = DataWriter()`.
 
-Without `--save-audio`, exports work even when recordings are absent. No audio is
-downloaded automatically. Selecting all native labels includes `uncodable`;
-use explicit `--label` filters or a mapping to define your experiment's targets.
+| Method | Parameters | Explanation |
+| --- | --- | --- |
+| `write_instance_splits` | `output_dir` | Reads every exported clip under `exports` and writes train, eval, and test. A conversation's clips stay together. `output_dir` defaults to `exports/splits`. Call `loader.load_splits` to read them back. |
+| `write_variant` | `sample`, `audio`, `variant_id` | Saves an altered wav next to the original clip. |
 
-Outputs live under `<output>/<corpus>/<conversation>/<label>/`:
+## Where the clips live
 
-- `manifest.jsonl`: one versioned record per target;
-- `<target>.json`: the same example metadata as a sidecar;
-- `<target>.txt`: selected transcript, marking the target;
-- `<target>.wav`: optional continuous audio interval.
+Checked-in audio for the demo is `mmhmm` tagged `acknowledge`:
 
-Opaque IDs are escaped for filenames and preserved in metadata. Use a separate
-output root for each experiment; existing files require `--overwrite`.
-Metadata-only overwrites cannot silently reuse an older WAV with new annotations.
+`exports/acknowledge/conversations/<eye_contact|no_eye_contact>/<familiar|unfamiliar>/<conversation>/instance_N/`
 
-```bash
-python analyze_move_lengths.py --clips-dir exports/hcrc-context3 --summary-only
-python test_audio.py path/to/example.wav --dry-run
-python test_audio.py path/to/example.wav
-```
+The `e` or `n` in a conversation ID such as `q1ec3` is eye contact. Familiarity
+comes from the corpus index, not from the ID.
 
-The last command sends audio to the configured model and may incur API charges.
-`--dry-run` prints the prompt without contacting a service. Evaluation reads the
-sidecar's label descriptions, speakers, and target timing; gold text and labels
-are retained for scoring and are not included as answers in the prompt.
+Inside each instance folder:
 
-## Look up words across dialogue acts
+- `instance_N.json` is the target. `sample_id` is `tag/move/direction/width`,
+  for example `acknowledge/q1ec3.f.move.10/target/0`. `move` is the move path.
+  `audio` is `instance_N.wav`.
+- `instance_N.txt` is the transcript.
+- `instance_N.wav` is the target clip.
+- `before/`, `after/`, and `surrounding/` each hold `instance_N.json`, a list
+  of eight windows, plus `<width>.wav` for each window.
 
-```bash
-python analyze_word.py right
-python analyze_word.py right --json
-python analyze_word.py right --output reports/right.json --plot plots/right.png
-python analyze_word.py okay -c 'q1*' --exclude-label uncodable
-```
+`exports/splits/train.json`, `eval.json`, and `test.json` are the split lists.
+The demo rewrites them for `mmhmm` under `acknowledge`.
 
-The command searches **all annotated conversations**, including conversations
-without downloaded audio. The default output is a readable summary; `--json`
-prints the complete report, and `--output` saves it. `--plot` creates a two-panel
-figure showing occurrences and distinct conversations per label. Plotting requires
-`matplotlib` in the active Python environment; JSON and summaries need no extra
-dependencies.
+## Setup
 
-The report includes total token occurrences, distinct matching utterances,
-conversation IDs and counts, label names and counts, counts per conversation,
-and up to three example utterances per label. Repeating a word twice in one
-utterance counts as two occurrences but only one utterance. A conversation can
-contribute to several label counts. `--examples N` adjusts the examples per label.
-
-Matching is case-insensitive by default (`--case-sensitive` preserves case),
-normalizes Unicode and curly apostrophes, and ignores surrounding punctuation.
-Internal apostrophes and hyphens are retained: `right` does not match `bright`,
-`rightly`, or `right-hand`. Annotated word text is preferred; transcripts are
-tokenized when word records are absent. Multiword annotation records such as
-`all right` are split into lexical tokens; their matches retain the source record's
-ID and interval, which may cover the whole phrase. No word timestamps are invented.
-
-Labels describe the **containing utterance**. `multi_label_candidate` is true
-when a word appears under more than one label; this identifies candidates for
-inspection, not established pragmatic ambiguity. Inspect the counts and examples
-to distinguish standalone uses from words inside longer utterances. Native labels,
-including `uncodable`, are included unless excluded explicitly. Use
-`--exclude-label uncodable` to omit it, or `--mapping mapping.json --label-space
-mapped` to analyze an explicit mapped taxonomy.
-
-The shared function works with any adapter:
-
-```python
-from dialogue_data.word_stats import analyze_word
-
-report = analyze_word(adapter, "right", exclude_labels={"uncodable"})
-```
-
-## Shared API and adapter boundary
-
-```python
-from dialogue_data.adapters import HCRCAdapter
-from dialogue_data.export import write_example
-from dialogue_data.selection import select_examples, word_example
-
-conversation = HCRCAdapter().load_conversation("q1ec1")
-examples = select_examples(conversation, labels=["instruct"], before=2)
-example = next(examples)
-write_example(conversation, example, "exports/demo/first", save_audio=True)
-
-word = word_example(conversation, "q1ec1.g.move.24", word=1, before=5, after=2)
-write_example(conversation, word, "exports/demo/word", save_audio=True)
-```
-
-`dialogue_data/adapters/base.py` defines two methods: `list_conversations()` and
-`load_conversation(id)`. The latter returns a `Conversation` with:
-
-- ordered `Utterance` records, native labels, words, and optional timestamps;
-- opaque conversation, utterance, speaker, and word IDs;
-- optional speaker roles and recording references;
-- label descriptions, corpus setting, and source metadata.
-
-Utterance IDs and word IDs must each be unique within a conversation. The adapter
-defines utterance order; HCRC preserves the previous `(start, end)` ordering and
-retains each speaker's XML position and annotation flags. No shared function
-parses an ID to discover its conversation or speaker.
-
-`models.py` contains records; `selection.py` handles filtering and windows;
-`labels.py` handles mappings; `audio.py` handles recordings; `export.py` handles
-versioned metadata and artifacts. Model-specific selection stays in
-`context_select.py`, outside corpus loading.
-
-## Labels and experimental provenance
-
-Native labels are never replaced. `LabelMapping` adds `mapped_label`, records its
-name/version/table, and explicitly handles unknown labels (`error`, `exclude`, or
-`identity`). A `null` mapping excludes a target while keeping it available as
-context. For example, a mapping JSON can contain:
-
-```json
-{
-  "name": "hcrc-acknowledgment-subset",
-  "version": "1",
-  "labels": {"acknowledge": "acknowledge"},
-  "unknown": "exclude"
-}
-```
-
-Pass `--mapping mapping.json --label-space mapped` to use it, or call
-`mapping.apply(conversation)` in Python. There is deliberately no assumed
-HCRC-to-SwDA equivalence table.
-
-`context_select.select_window(conversation, target_id, word=0)` accepts shared
-conversations and keeps the existing Jev scoring algorithm. Use `save_selection`
-to save its chosen example and scores. Its provenance records
-`strategy=jev-text-gold-label`: it sees text and the correct label. Treat this as
-a distinct experimental policy from fixed context selection. The existing HCRC
-CLI remains available and supports `--conversation` and `--data-dir`.
-
-## Timing, audio, and compatibility
-
-All timestamps use seconds on the conversation timeline. `AudioSource` records a
-path, an optional timeline offset, and any verified speaker-channel associations.
-WAV extraction preserves channels and sample rate unless requested otherwise;
-`--mono` and `--rate` retain the original 16-bit conversion and linear resampler.
-Sidecars record requested intervals, actual frame-aligned bounds, and conversions.
-
-Audio spans are continuous: pauses, intervening speech, and overlapping speakers
-remain audible. “Preceding” means earlier in annotation order, not necessarily
-finished before the target. Fully untimed words can form text windows in sequence
-order; partially timed word streams fail explicitly. Audio extraction requires
-alignment and an available recording. Context spanning multiple recording sources
-requires an explicit mixing/alignment step, which is not implemented here.
-
-`maptask_align.py` keeps its existing HCRC API, CLI, legacy `Move` shape, manifest
-format, and output paths. Its legacy label export still saves target-only audio
-when `context` metadata is requested; use the new API for explicit audio scope.
-`test_audio.py` supports older HCRC WAV/TXT pairs, and the analyzer reads both
-manifest layouts. Missing durations are omitted from duration statistics and
-reported through a separate timed count. Choose one experiment root when plotting
-to avoid pooling different policies or label taxonomies.
-
-Implement `adapters/swda.py` only after inspecting the available annotations,
-recordings, and alignment. Missing audio/timing is represented by `None`; it is
-never inferred from transcript length. The shared pipeline currently decodes WAV
-only; another recording format would need a decoder at the audio boundary.
+Use Python 3.10 or newer from the repository root. The loader uses the
+standard library plus the corpus files already in the checkout. Mix
+recordings are read from `hcrcmaptask.nxtformatv2-1/maptaskv2-1/Data/signals`
+under that root.

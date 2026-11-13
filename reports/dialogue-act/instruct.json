@@ -1,0 +1,379 @@
+{
+  "schema_version": 1,
+  "definition": {
+    "label": "instruct",
+    "max_tokens": 3,
+    "min_tokens": 1,
+    "min_conversations": 10,
+    "tokenization": "Unicode words with internal apostrophes/hyphens; no stemming or substring matches"
+  },
+  "scope": {
+    "label": "instruct",
+    "conversations_scanned": 128,
+    "utterances_scanned": 27084,
+    "excluded_labels": [],
+    "corpora_and_label_sets": [
+      {
+        "corpus": "hcrc",
+        "label_set": "hcrc-moves"
+      }
+    ]
+  },
+  "utterance_count": 10,
+  "conversation_count": 10,
+  "form_count": 1,
+  "multi_label_form_count": 0,
+  "forms": [
+    {
+      "form": "and then",
+      "token_count": 2,
+      "utterance_count": 10,
+      "conversation_ids": [
+        "q1nc2",
+        "q2ec6",
+        "q2nc7",
+        "q3nc3",
+        "q5ec8",
+        "q7ec1",
+        "q7ec3",
+        "q7nc5",
+        "q8ec6",
+        "q8nc5"
+      ],
+      "occurrences": [
+        {
+          "sample_id": "hcrc:q1nc2:q1nc2.g.move.126",
+          "corpus": "hcrc",
+          "conversation_id": "q1nc2",
+          "utterance_id": "q1nc2.g.move.126"
+        },
+        {
+          "sample_id": "hcrc:q2ec6:q2ec6.g.move.150",
+          "corpus": "hcrc",
+          "conversation_id": "q2ec6",
+          "utterance_id": "q2ec6.g.move.150"
+        },
+        {
+          "sample_id": "hcrc:q2nc7:q2nc7.g.move.49",
+          "corpus": "hcrc",
+          "conversation_id": "q2nc7",
+          "utterance_id": "q2nc7.g.move.49"
+        },
+        {
+          "sample_id": "hcrc:q3nc3:q3nc3.g.move.52",
+          "corpus": "hcrc",
+          "conversation_id": "q3nc3",
+          "utterance_id": "q3nc3.g.move.52"
+        },
+        {
+          "sample_id": "hcrc:q5ec8:q5ec8.g.move.155",
+          "corpus": "hcrc",
+          "conversation_id": "q5ec8",
+          "utterance_id": "q5ec8.g.move.155"
+        },
+        {
+          "sample_id": "hcrc:q7ec1:q7ec1.g.move.96",
+          "corpus": "hcrc",
+          "conversation_id": "q7ec1",
+          "utterance_id": "q7ec1.g.move.96"
+        },
+        {
+          "sample_id": "hcrc:q7ec3:q7ec3.g.move.69",
+          "corpus": "hcrc",
+          "conversation_id": "q7ec3",
+          "utterance_id": "q7ec3.g.move.69"
+        },
+        {
+          "sample_id": "hcrc:q7nc5:q7nc5.g.move.40",
+          "corpus": "hcrc",
+          "conversation_id": "q7nc5",
+          "utterance_id": "q7nc5.g.move.40"
+        },
+        {
+          "sample_id": "hcrc:q8ec6:q8ec6.g.move.333",
+          "corpus": "hcrc",
+          "conversation_id": "q8ec6",
+          "utterance_id": "q8ec6.g.move.333"
+        },
+        {
+          "sample_id": "hcrc:q8nc5:q8nc5.g.move.67",
+          "corpus": "hcrc",
+          "conversation_id": "q8nc5",
+          "utterance_id": "q8nc5.g.move.67"
+        }
+      ],
+      "labels": [
+        {
+          "label": "instruct",
+          "description": "Tells the partner to do something, like draw part of the route",
+          "utterance_count": 10,
+          "examples": [
+            {
+              "sample_id": "hcrc:q1nc2:q1nc2.g.move.126",
+              "corpus": "hcrc",
+              "conversation_id": "q1nc2",
+              "utterance_id": "q1nc2.g.move.126",
+              "speaker": "g",
+              "native_label": "instruct",
+              "text": "and then",
+              "start": 295.6846,
+              "end": 296.1907,
+              "token_source": "annotated_words",
+              "tokens": [
+                "and",
+                "then"
+              ],
+              "token_count": 2,
+              "form": "and then"
+            },
+            {
+              "sample_id": "hcrc:q2ec6:q2ec6.g.move.150",
+              "corpus": "hcrc",
+              "conversation_id": "q2ec6",
+              "utterance_id": "q2ec6.g.move.150",
+              "speaker": "g",
+              "native_label": "instruct",
+              "text": "and then",
+              "start": 312.949,
+              "end": 313.2557,
+              "token_source": "annotated_words",
+              "tokens": [
+                "and",
+                "then"
+              ],
+              "token_count": 2,
+              "form": "and then"
+            },
+            {
+              "sample_id": "hcrc:q2nc7:q2nc7.g.move.49",
+              "corpus": "hcrc",
+              "conversation_id": "q2nc7",
+              "utterance_id": "q2nc7.g.move.49",
+              "speaker": "g",
+              "native_label": "instruct",
+              "text": "and then",
+              "start": 67.3938,
+              "end": 68.0476,
+              "token_source": "annotated_words",
+              "tokens": [
+                "and",
+                "then"
+              ],
+              "token_count": 2,
+              "form": "and then"
+            }
+          ]
+        }
+      ],
+      "conversation_count": 10,
+      "multi_label": false
+    }
+  ],
+  "utterances": [
+    {
+      "sample_id": "hcrc:q1nc2:q1nc2.g.move.126",
+      "corpus": "hcrc",
+      "conversation_id": "q1nc2",
+      "utterance_id": "q1nc2.g.move.126",
+      "speaker": "g",
+      "native_label": "instruct",
+      "text": "and then",
+      "start": 295.6846,
+      "end": 296.1907,
+      "token_source": "annotated_words",
+      "tokens": [
+        "and",
+        "then"
+      ],
+      "token_count": 2,
+      "form": "and then"
+    },
+    {
+      "sample_id": "hcrc:q2ec6:q2ec6.g.move.150",
+      "corpus": "hcrc",
+      "conversation_id": "q2ec6",
+      "utterance_id": "q2ec6.g.move.150",
+      "speaker": "g",
+      "native_label": "instruct",
+      "text": "and then",
+      "start": 312.949,
+      "end": 313.2557,
+      "token_source": "annotated_words",
+      "tokens": [
+        "and",
+        "then"
+      ],
+      "token_count": 2,
+      "form": "and then"
+    },
+    {
+      "sample_id": "hcrc:q2nc7:q2nc7.g.move.49",
+      "corpus": "hcrc",
+      "conversation_id": "q2nc7",
+      "utterance_id": "q2nc7.g.move.49",
+      "speaker": "g",
+      "native_label": "instruct",
+      "text": "and then",
+      "start": 67.3938,
+      "end": 68.0476,
+      "token_source": "annotated_words",
+      "tokens": [
+        "and",
+        "then"
+      ],
+      "token_count": 2,
+      "form": "and then"
+    },
+    {
+      "sample_id": "hcrc:q3nc3:q3nc3.g.move.52",
+      "corpus": "hcrc",
+      "conversation_id": "q3nc3",
+      "utterance_id": "q3nc3.g.move.52",
+      "speaker": "g",
+      "native_label": "instruct",
+      "text": "and then",
+      "start": 81.0098,
+      "end": 81.4606,
+      "token_source": "annotated_words",
+      "tokens": [
+        "and",
+        "then"
+      ],
+      "token_count": 2,
+      "form": "and then"
+    },
+    {
+      "sample_id": "hcrc:q5ec8:q5ec8.g.move.155",
+      "corpus": "hcrc",
+      "conversation_id": "q5ec8",
+      "utterance_id": "q5ec8.g.move.155",
+      "speaker": "g",
+      "native_label": "instruct",
+      "text": "and then",
+      "start": 254.0652,
+      "end": 254.4012,
+      "token_source": "annotated_words",
+      "tokens": [
+        "and",
+        "then"
+      ],
+      "token_count": 2,
+      "form": "and then"
+    },
+    {
+      "sample_id": "hcrc:q7ec1:q7ec1.g.move.96",
+      "corpus": "hcrc",
+      "conversation_id": "q7ec1",
+      "utterance_id": "q7ec1.g.move.96",
+      "speaker": "g",
+      "native_label": "instruct",
+      "text": "and then",
+      "start": 220.8062,
+      "end": 221.6456,
+      "token_source": "annotated_words",
+      "tokens": [
+        "and",
+        "then"
+      ],
+      "token_count": 2,
+      "form": "and then"
+    },
+    {
+      "sample_id": "hcrc:q7ec3:q7ec3.g.move.69",
+      "corpus": "hcrc",
+      "conversation_id": "q7ec3",
+      "utterance_id": "q7ec3.g.move.69",
+      "speaker": "g",
+      "native_label": "instruct",
+      "text": "and then",
+      "start": 167.2643,
+      "end": 167.7139,
+      "token_source": "annotated_words",
+      "tokens": [
+        "and",
+        "then"
+      ],
+      "token_count": 2,
+      "form": "and then"
+    },
+    {
+      "sample_id": "hcrc:q7nc5:q7nc5.g.move.40",
+      "corpus": "hcrc",
+      "conversation_id": "q7nc5",
+      "utterance_id": "q7nc5.g.move.40",
+      "speaker": "g",
+      "native_label": "instruct",
+      "text": "and then",
+      "start": 71.6462,
+      "end": 72.0961,
+      "token_source": "annotated_words",
+      "tokens": [
+        "and",
+        "then"
+      ],
+      "token_count": 2,
+      "form": "and then"
+    },
+    {
+      "sample_id": "hcrc:q8ec6:q8ec6.g.move.333",
+      "corpus": "hcrc",
+      "conversation_id": "q8ec6",
+      "utterance_id": "q8ec6.g.move.333",
+      "speaker": "g",
+      "native_label": "instruct",
+      "text": "and then",
+      "start": 554.3844,
+      "end": 554.6064,
+      "token_source": "annotated_words",
+      "tokens": [
+        "and",
+        "then"
+      ],
+      "token_count": 2,
+      "form": "and then"
+    },
+    {
+      "sample_id": "hcrc:q8nc5:q8nc5.g.move.67",
+      "corpus": "hcrc",
+      "conversation_id": "q8nc5",
+      "utterance_id": "q8nc5.g.move.67",
+      "speaker": "g",
+      "native_label": "instruct",
+      "text": "and then",
+      "start": 118.421,
+      "end": 118.9331,
+      "token_source": "annotated_words",
+      "tokens": [
+        "and",
+        "then"
+      ],
+      "token_count": 2,
+      "form": "and then"
+    }
+  ],
+  "splits": {
+    "seed": 576,
+    "ratios": {
+      "train": 0.8,
+      "validation": 0.1,
+      "test": 0.1
+    },
+    "population": "conversations with a short form in at least 10 conversations",
+    "train": [
+      "q1nc2",
+      "q2ec6",
+      "q2nc7",
+      "q3nc3",
+      "q5ec8",
+      "q7ec1",
+      "q7ec3",
+      "q8ec6"
+    ],
+    "validation": [
+      "q7nc5"
+    ],
+    "test": [
+      "q8nc5"
+    ]
+  }
+}

@@ -1,0 +1,2896 @@
+{
+  "schema_version": 1,
+  "definition": {
+    "label": "uncodable",
+    "max_tokens": 3,
+    "min_tokens": 1,
+    "min_conversations": 10,
+    "tokenization": "Unicode words with internal apostrophes/hyphens; no stemming or substring matches"
+  },
+  "scope": {
+    "label": "uncodable",
+    "conversations_scanned": 128,
+    "utterances_scanned": 27084,
+    "excluded_labels": [],
+    "corpora_and_label_sets": [
+      {
+        "corpus": "hcrc",
+        "label_set": "hcrc-moves"
+      }
+    ]
+  },
+  "utterance_count": 106,
+  "conversation_count": 58,
+  "form_count": 4,
+  "multi_label_form_count": 0,
+  "forms": [
+    {
+      "form": "ehm",
+      "token_count": 1,
+      "utterance_count": 57,
+      "conversation_ids": [
+        "q1ec5",
+        "q1ec7",
+        "q1nc1",
+        "q1nc2",
+        "q1nc5",
+        "q1nc7",
+        "q1nc8",
+        "q3ec6",
+        "q3nc2",
+        "q3nc3",
+        "q3nc4",
+        "q4ec2",
+        "q4ec4",
+        "q4nc2",
+        "q4nc3",
+        "q5nc2",
+        "q5nc3",
+        "q5nc4",
+        "q5nc6",
+        "q5nc7",
+        "q5nc8",
+        "q6ec2",
+        "q6ec7",
+        "q6nc3",
+        "q6nc4",
+        "q6nc7",
+        "q6nc8",
+        "q7ec4",
+        "q7ec6",
+        "q7nc5",
+        "q8ec1",
+        "q8nc8"
+      ],
+      "occurrences": [
+        {
+          "sample_id": "hcrc:q1ec5:q1ec5.g.move.143",
+          "corpus": "hcrc",
+          "conversation_id": "q1ec5",
+          "utterance_id": "q1ec5.g.move.143"
+        },
+        {
+          "sample_id": "hcrc:q1ec7:q1ec7.f.move.269",
+          "corpus": "hcrc",
+          "conversation_id": "q1ec7",
+          "utterance_id": "q1ec7.f.move.269"
+        },
+        {
+          "sample_id": "hcrc:q1nc1:q1nc1.g.move.346",
+          "corpus": "hcrc",
+          "conversation_id": "q1nc1",
+          "utterance_id": "q1nc1.g.move.346"
+        },
+        {
+          "sample_id": "hcrc:q1nc2:q1nc2.g.move.46",
+          "corpus": "hcrc",
+          "conversation_id": "q1nc2",
+          "utterance_id": "q1nc2.g.move.46"
+        },
+        {
+          "sample_id": "hcrc:q1nc2:q1nc2.g.move.53",
+          "corpus": "hcrc",
+          "conversation_id": "q1nc2",
+          "utterance_id": "q1nc2.g.move.53"
+        },
+        {
+          "sample_id": "hcrc:q1nc2:q1nc2.g.move.60",
+          "corpus": "hcrc",
+          "conversation_id": "q1nc2",
+          "utterance_id": "q1nc2.g.move.60"
+        },
+        {
+          "sample_id": "hcrc:q1nc2:q1nc2.g.move.76.7",
+          "corpus": "hcrc",
+          "conversation_id": "q1nc2",
+          "utterance_id": "q1nc2.g.move.76.7"
+        },
+        {
+          "sample_id": "hcrc:q1nc2:q1nc2.g.move.113",
+          "corpus": "hcrc",
+          "conversation_id": "q1nc2",
+          "utterance_id": "q1nc2.g.move.113"
+        },
+        {
+          "sample_id": "hcrc:q1nc2:q1nc2.g.move.136",
+          "corpus": "hcrc",
+          "conversation_id": "q1nc2",
+          "utterance_id": "q1nc2.g.move.136"
+        },
+        {
+          "sample_id": "hcrc:q1nc2:q1nc2.g.move.165",
+          "corpus": "hcrc",
+          "conversation_id": "q1nc2",
+          "utterance_id": "q1nc2.g.move.165"
+        },
+        {
+          "sample_id": "hcrc:q1nc2:q1nc2.g.move.184",
+          "corpus": "hcrc",
+          "conversation_id": "q1nc2",
+          "utterance_id": "q1nc2.g.move.184"
+        },
+        {
+          "sample_id": "hcrc:q1nc2:q1nc2.g.move.262",
+          "corpus": "hcrc",
+          "conversation_id": "q1nc2",
+          "utterance_id": "q1nc2.g.move.262"
+        },
+        {
+          "sample_id": "hcrc:q1nc2:q1nc2.g.move.266",
+          "corpus": "hcrc",
+          "conversation_id": "q1nc2",
+          "utterance_id": "q1nc2.g.move.266"
+        },
+        {
+          "sample_id": "hcrc:q1nc5:q1nc5.f.move.37",
+          "corpus": "hcrc",
+          "conversation_id": "q1nc5",
+          "utterance_id": "q1nc5.f.move.37"
+        },
+        {
+          "sample_id": "hcrc:q1nc7:q1nc7.g.move.297",
+          "corpus": "hcrc",
+          "conversation_id": "q1nc7",
+          "utterance_id": "q1nc7.g.move.297"
+        },
+        {
+          "sample_id": "hcrc:q1nc7:q1nc7.f.move.344",
+          "corpus": "hcrc",
+          "conversation_id": "q1nc7",
+          "utterance_id": "q1nc7.f.move.344"
+        },
+        {
+          "sample_id": "hcrc:q1nc8:q1nc8.f.move.64",
+          "corpus": "hcrc",
+          "conversation_id": "q1nc8",
+          "utterance_id": "q1nc8.f.move.64"
+        },
+        {
+          "sample_id": "hcrc:q1nc8:q1nc8.g.move.117",
+          "corpus": "hcrc",
+          "conversation_id": "q1nc8",
+          "utterance_id": "q1nc8.g.move.117"
+        },
+        {
+          "sample_id": "hcrc:q1nc8:q1nc8.g.move.145.9",
+          "corpus": "hcrc",
+          "conversation_id": "q1nc8",
+          "utterance_id": "q1nc8.g.move.145.9"
+        },
+        {
+          "sample_id": "hcrc:q3ec6:q3ec6.g.move.72",
+          "corpus": "hcrc",
+          "conversation_id": "q3ec6",
+          "utterance_id": "q3ec6.g.move.72"
+        },
+        {
+          "sample_id": "hcrc:q3nc2:q3nc2.g.move.54",
+          "corpus": "hcrc",
+          "conversation_id": "q3nc2",
+          "utterance_id": "q3nc2.g.move.54"
+        },
+        {
+          "sample_id": "hcrc:q3nc3:q3nc3.f.move.37",
+          "corpus": "hcrc",
+          "conversation_id": "q3nc3",
+          "utterance_id": "q3nc3.f.move.37"
+        },
+        {
+          "sample_id": "hcrc:q3nc4:q3nc4.f.move.120.9",
+          "corpus": "hcrc",
+          "conversation_id": "q3nc4",
+          "utterance_id": "q3nc4.f.move.120.9"
+        },
+        {
+          "sample_id": "hcrc:q4ec2:q4ec2.g.move.112",
+          "corpus": "hcrc",
+          "conversation_id": "q4ec2",
+          "utterance_id": "q4ec2.g.move.112"
+        },
+        {
+          "sample_id": "hcrc:q4ec4:q4ec4.f.move.122",
+          "corpus": "hcrc",
+          "conversation_id": "q4ec4",
+          "utterance_id": "q4ec4.f.move.122"
+        },
+        {
+          "sample_id": "hcrc:q4nc2:q4nc2.g.move.56",
+          "corpus": "hcrc",
+          "conversation_id": "q4nc2",
+          "utterance_id": "q4nc2.g.move.56"
+        },
+        {
+          "sample_id": "hcrc:q4nc2:q4nc2.g.move.187",
+          "corpus": "hcrc",
+          "conversation_id": "q4nc2",
+          "utterance_id": "q4nc2.g.move.187"
+        },
+        {
+          "sample_id": "hcrc:q4nc3:q4nc3.g.move.277.2",
+          "corpus": "hcrc",
+          "conversation_id": "q4nc3",
+          "utterance_id": "q4nc3.g.move.277.2"
+        },
+        {
+          "sample_id": "hcrc:q4nc3:q4nc3.g.move.487",
+          "corpus": "hcrc",
+          "conversation_id": "q4nc3",
+          "utterance_id": "q4nc3.g.move.487"
+        },
+        {
+          "sample_id": "hcrc:q5nc2:q5nc2.g.move.28",
+          "corpus": "hcrc",
+          "conversation_id": "q5nc2",
+          "utterance_id": "q5nc2.g.move.28"
+        },
+        {
+          "sample_id": "hcrc:q5nc2:q5nc2.g.move.35",
+          "corpus": "hcrc",
+          "conversation_id": "q5nc2",
+          "utterance_id": "q5nc2.g.move.35"
+        },
+        {
+          "sample_id": "hcrc:q5nc2:q5nc2.g.move.140",
+          "corpus": "hcrc",
+          "conversation_id": "q5nc2",
+          "utterance_id": "q5nc2.g.move.140"
+        },
+        {
+          "sample_id": "hcrc:q5nc3:q5nc3.g.move.93",
+          "corpus": "hcrc",
+          "conversation_id": "q5nc3",
+          "utterance_id": "q5nc3.g.move.93"
+        },
+        {
+          "sample_id": "hcrc:q5nc4:q5nc4.g.move.112",
+          "corpus": "hcrc",
+          "conversation_id": "q5nc4",
+          "utterance_id": "q5nc4.g.move.112"
+        },
+        {
+          "sample_id": "hcrc:q5nc4:q5nc4.g.move.281.9",
+          "corpus": "hcrc",
+          "conversation_id": "q5nc4",
+          "utterance_id": "q5nc4.g.move.281.9"
+        },
+        {
+          "sample_id": "hcrc:q5nc6:q5nc6.g.move.162",
+          "corpus": "hcrc",
+          "conversation_id": "q5nc6",
+          "utterance_id": "q5nc6.g.move.162"
+        },
+        {
+          "sample_id": "hcrc:q5nc7:q5nc7.g.move.70",
+          "corpus": "hcrc",
+          "conversation_id": "q5nc7",
+          "utterance_id": "q5nc7.g.move.70"
+        },
+        {
+          "sample_id": "hcrc:q5nc7:q5nc7.g.move.147.6",
+          "corpus": "hcrc",
+          "conversation_id": "q5nc7",
+          "utterance_id": "q5nc7.g.move.147.6"
+        },
+        {
+          "sample_id": "hcrc:q5nc8:q5nc8.g.move.12",
+          "corpus": "hcrc",
+          "conversation_id": "q5nc8",
+          "utterance_id": "q5nc8.g.move.12"
+        },
+        {
+          "sample_id": "hcrc:q5nc8:q5nc8.g.move.48.9",
+          "corpus": "hcrc",
+          "conversation_id": "q5nc8",
+          "utterance_id": "q5nc8.g.move.48.9"
+        },
+        {
+          "sample_id": "hcrc:q6ec2:q6ec2.g.move.250.9",
+          "corpus": "hcrc",
+          "conversation_id": "q6ec2",
+          "utterance_id": "q6ec2.g.move.250.9"
+        },
+        {
+          "sample_id": "hcrc:q6ec2:q6ec2.f.move.408",
+          "corpus": "hcrc",
+          "conversation_id": "q6ec2",
+          "utterance_id": "q6ec2.f.move.408"
+        },
+        {
+          "sample_id": "hcrc:q6ec7:q6ec7.g.move.112",
+          "corpus": "hcrc",
+          "conversation_id": "q6ec7",
+          "utterance_id": "q6ec7.g.move.112"
+        },
+        {
+          "sample_id": "hcrc:q6nc3:q6nc3.g.move.84.2",
+          "corpus": "hcrc",
+          "conversation_id": "q6nc3",
+          "utterance_id": "q6nc3.g.move.84.2"
+        },
+        {
+          "sample_id": "hcrc:q6nc3:q6nc3.g.move.161",
+          "corpus": "hcrc",
+          "conversation_id": "q6nc3",
+          "utterance_id": "q6nc3.g.move.161"
+        },
+        {
+          "sample_id": "hcrc:q6nc4:q6nc4.g.move.65.5",
+          "corpus": "hcrc",
+          "conversation_id": "q6nc4",
+          "utterance_id": "q6nc4.g.move.65.5"
+        },
+        {
+          "sample_id": "hcrc:q6nc4:q6nc4.g.move.217.2",
+          "corpus": "hcrc",
+          "conversation_id": "q6nc4",
+          "utterance_id": "q6nc4.g.move.217.2"
+        },
+        {
+          "sample_id": "hcrc:q6nc4:q6nc4.g.move.229.2",
+          "corpus": "hcrc",
+          "conversation_id": "q6nc4",
+          "utterance_id": "q6nc4.g.move.229.2"
+        },
+        {
+          "sample_id": "hcrc:q6nc7:q6nc7.g.move.93",
+          "corpus": "hcrc",
+          "conversation_id": "q6nc7",
+          "utterance_id": "q6nc7.g.move.93"
+        },
+        {
+          "sample_id": "hcrc:q6nc8:q6nc8.f.move.134",
+          "corpus": "hcrc",
+          "conversation_id": "q6nc8",
+          "utterance_id": "q6nc8.f.move.134"
+        },
+        {
+          "sample_id": "hcrc:q7ec4:q7ec4.g.move.70",
+          "corpus": "hcrc",
+          "conversation_id": "q7ec4",
+          "utterance_id": "q7ec4.g.move.70"
+        },
+        {
+          "sample_id": "hcrc:q7ec6:q7ec6.g.move.43",
+          "corpus": "hcrc",
+          "conversation_id": "q7ec6",
+          "utterance_id": "q7ec6.g.move.43"
+        },
+        {
+          "sample_id": "hcrc:q7ec6:q7ec6.g.move.63",
+          "corpus": "hcrc",
+          "conversation_id": "q7ec6",
+          "utterance_id": "q7ec6.g.move.63"
+        },
+        {
+          "sample_id": "hcrc:q7ec6:q7ec6.g.move.362.2",
+          "corpus": "hcrc",
+          "conversation_id": "q7ec6",
+          "utterance_id": "q7ec6.g.move.362.2"
+        },
+        {
+          "sample_id": "hcrc:q7nc5:q7nc5.g.move.34",
+          "corpus": "hcrc",
+          "conversation_id": "q7nc5",
+          "utterance_id": "q7nc5.g.move.34"
+        },
+        {
+          "sample_id": "hcrc:q8ec1:q8ec1.g.move.142",
+          "corpus": "hcrc",
+          "conversation_id": "q8ec1",
+          "utterance_id": "q8ec1.g.move.142"
+        },
+        {
+          "sample_id": "hcrc:q8nc8:q8nc8.g.move.127",
+          "corpus": "hcrc",
+          "conversation_id": "q8nc8",
+          "utterance_id": "q8nc8.g.move.127"
+        }
+      ],
+      "labels": [
+        {
+          "label": "uncodable",
+          "description": "Couldn't be classified",
+          "utterance_count": 57,
+          "examples": [
+            {
+              "sample_id": "hcrc:q1ec5:q1ec5.g.move.143",
+              "corpus": "hcrc",
+              "conversation_id": "q1ec5",
+              "utterance_id": "q1ec5.g.move.143",
+              "speaker": "g",
+              "native_label": "uncodable",
+              "text": "ehm",
+              "start": 327.1542,
+              "end": 327.7043,
+              "token_source": "annotated_words",
+              "tokens": [
+                "ehm"
+              ],
+              "token_count": 1,
+              "form": "ehm"
+            },
+            {
+              "sample_id": "hcrc:q1ec7:q1ec7.f.move.269",
+              "corpus": "hcrc",
+              "conversation_id": "q1ec7",
+              "utterance_id": "q1ec7.f.move.269",
+              "speaker": "f",
+              "native_label": "uncodable",
+              "text": "ehm",
+              "start": 437.141,
+              "end": 437.6746,
+              "token_source": "annotated_words",
+              "tokens": [
+                "ehm"
+              ],
+              "token_count": 1,
+              "form": "ehm"
+            },
+            {
+              "sample_id": "hcrc:q1nc1:q1nc1.g.move.346",
+              "corpus": "hcrc",
+              "conversation_id": "q1nc1",
+              "utterance_id": "q1nc1.g.move.346",
+              "speaker": "g",
+              "native_label": "uncodable",
+              "text": "ehm",
+              "start": 578.9794,
+              "end": 579.4614,
+              "token_source": "annotated_words",
+              "tokens": [
+                "ehm"
+              ],
+              "token_count": 1,
+              "form": "ehm"
+            }
+          ]
+        }
+      ],
+      "conversation_count": 32,
+      "multi_label": false
+    },
+    {
+      "form": "erm",
+      "token_count": 1,
+      "utterance_count": 20,
+      "conversation_ids": [
+        "q1ec2",
+        "q1ec3",
+        "q1nc2",
+        "q1nc3",
+        "q2ec4",
+        "q2ec5",
+        "q2nc3",
+        "q6ec5",
+        "q8ec1",
+        "q8ec3",
+        "q8ec4",
+        "q8ec5",
+        "q8ec6"
+      ],
+      "occurrences": [
+        {
+          "sample_id": "hcrc:q1ec2:q1ec2.f.move.20",
+          "corpus": "hcrc",
+          "conversation_id": "q1ec2",
+          "utterance_id": "q1ec2.f.move.20"
+        },
+        {
+          "sample_id": "hcrc:q1ec2:q1ec2.f.move.28",
+          "corpus": "hcrc",
+          "conversation_id": "q1ec2",
+          "utterance_id": "q1ec2.f.move.28"
+        },
+        {
+          "sample_id": "hcrc:q1ec2:q1ec2.g.move.124",
+          "corpus": "hcrc",
+          "conversation_id": "q1ec2",
+          "utterance_id": "q1ec2.g.move.124"
+        },
+        {
+          "sample_id": "hcrc:q1ec2:q1ec2.g.move.131",
+          "corpus": "hcrc",
+          "conversation_id": "q1ec2",
+          "utterance_id": "q1ec2.g.move.131"
+        },
+        {
+          "sample_id": "hcrc:q1ec3:q1ec3.g.move.67",
+          "corpus": "hcrc",
+          "conversation_id": "q1ec3",
+          "utterance_id": "q1ec3.g.move.67"
+        },
+        {
+          "sample_id": "hcrc:q1nc2:q1nc2.g.move.365",
+          "corpus": "hcrc",
+          "conversation_id": "q1nc2",
+          "utterance_id": "q1nc2.g.move.365"
+        },
+        {
+          "sample_id": "hcrc:q1nc3:q1nc3.f.move.217",
+          "corpus": "hcrc",
+          "conversation_id": "q1nc3",
+          "utterance_id": "q1nc3.f.move.217"
+        },
+        {
+          "sample_id": "hcrc:q2ec4:q2ec4.f.move.209",
+          "corpus": "hcrc",
+          "conversation_id": "q2ec4",
+          "utterance_id": "q2ec4.f.move.209"
+        },
+        {
+          "sample_id": "hcrc:q2ec5:q2ec5.f.move.175",
+          "corpus": "hcrc",
+          "conversation_id": "q2ec5",
+          "utterance_id": "q2ec5.f.move.175"
+        },
+        {
+          "sample_id": "hcrc:q2nc3:q2nc3.g.move.128.4",
+          "corpus": "hcrc",
+          "conversation_id": "q2nc3",
+          "utterance_id": "q2nc3.g.move.128.4"
+        },
+        {
+          "sample_id": "hcrc:q6ec5:q6ec5.g.move.69.7",
+          "corpus": "hcrc",
+          "conversation_id": "q6ec5",
+          "utterance_id": "q6ec5.g.move.69.7"
+        },
+        {
+          "sample_id": "hcrc:q8ec1:q8ec1.g.move.6.9",
+          "corpus": "hcrc",
+          "conversation_id": "q8ec1",
+          "utterance_id": "q8ec1.g.move.6.9"
+        },
+        {
+          "sample_id": "hcrc:q8ec1:q8ec1.g.move.21",
+          "corpus": "hcrc",
+          "conversation_id": "q8ec1",
+          "utterance_id": "q8ec1.g.move.21"
+        },
+        {
+          "sample_id": "hcrc:q8ec1:q8ec1.g.move.181",
+          "corpus": "hcrc",
+          "conversation_id": "q8ec1",
+          "utterance_id": "q8ec1.g.move.181"
+        },
+        {
+          "sample_id": "hcrc:q8ec1:q8ec1.g.move.189",
+          "corpus": "hcrc",
+          "conversation_id": "q8ec1",
+          "utterance_id": "q8ec1.g.move.189"
+        },
+        {
+          "sample_id": "hcrc:q8ec1:q8ec1.g.move.315",
+          "corpus": "hcrc",
+          "conversation_id": "q8ec1",
+          "utterance_id": "q8ec1.g.move.315"
+        },
+        {
+          "sample_id": "hcrc:q8ec3:q8ec3.g.move.95",
+          "corpus": "hcrc",
+          "conversation_id": "q8ec3",
+          "utterance_id": "q8ec3.g.move.95"
+        },
+        {
+          "sample_id": "hcrc:q8ec4:q8ec4.f.move.9",
+          "corpus": "hcrc",
+          "conversation_id": "q8ec4",
+          "utterance_id": "q8ec4.f.move.9"
+        },
+        {
+          "sample_id": "hcrc:q8ec5:q8ec5.g.move.185",
+          "corpus": "hcrc",
+          "conversation_id": "q8ec5",
+          "utterance_id": "q8ec5.g.move.185"
+        },
+        {
+          "sample_id": "hcrc:q8ec6:q8ec6.g.move.351",
+          "corpus": "hcrc",
+          "conversation_id": "q8ec6",
+          "utterance_id": "q8ec6.g.move.351"
+        }
+      ],
+      "labels": [
+        {
+          "label": "uncodable",
+          "description": "Couldn't be classified",
+          "utterance_count": 20,
+          "examples": [
+            {
+              "sample_id": "hcrc:q1ec2:q1ec2.f.move.20",
+              "corpus": "hcrc",
+              "conversation_id": "q1ec2",
+              "utterance_id": "q1ec2.f.move.20",
+              "speaker": "f",
+              "native_label": "uncodable",
+              "text": "erm",
+              "start": 36.5982,
+              "end": 37.0936,
+              "token_source": "annotated_words",
+              "tokens": [
+                "erm"
+              ],
+              "token_count": 1,
+              "form": "erm"
+            },
+            {
+              "sample_id": "hcrc:q1ec2:q1ec2.f.move.28",
+              "corpus": "hcrc",
+              "conversation_id": "q1ec2",
+              "utterance_id": "q1ec2.f.move.28",
+              "speaker": "f",
+              "native_label": "uncodable",
+              "text": "erm",
+              "start": 51.348,
+              "end": 51.7478,
+              "token_source": "annotated_words",
+              "tokens": [
+                "erm"
+              ],
+              "token_count": 1,
+              "form": "erm"
+            },
+            {
+              "sample_id": "hcrc:q1ec2:q1ec2.g.move.124",
+              "corpus": "hcrc",
+              "conversation_id": "q1ec2",
+              "utterance_id": "q1ec2.g.move.124",
+              "speaker": "g",
+              "native_label": "uncodable",
+              "text": "erm",
+              "start": 268.8462,
+              "end": 269.1591,
+              "token_source": "annotated_words",
+              "tokens": [
+                "erm"
+              ],
+              "token_count": 1,
+              "form": "erm"
+            }
+          ]
+        }
+      ],
+      "conversation_count": 13,
+      "multi_label": false
+    },
+    {
+      "form": "eh",
+      "token_count": 1,
+      "utterance_count": 16,
+      "conversation_ids": [
+        "q1nc1",
+        "q3nc4",
+        "q4nc4",
+        "q4nc5",
+        "q4nc6",
+        "q5ec4",
+        "q5ec5",
+        "q5ec7",
+        "q6nc1",
+        "q6nc2",
+        "q6nc4",
+        "q7ec2",
+        "q7ec4",
+        "q8ec8"
+      ],
+      "occurrences": [
+        {
+          "sample_id": "hcrc:q1nc1:q1nc1.g.move.150",
+          "corpus": "hcrc",
+          "conversation_id": "q1nc1",
+          "utterance_id": "q1nc1.g.move.150"
+        },
+        {
+          "sample_id": "hcrc:q3nc4:q3nc4.g.move.136.9",
+          "corpus": "hcrc",
+          "conversation_id": "q3nc4",
+          "utterance_id": "q3nc4.g.move.136.9"
+        },
+        {
+          "sample_id": "hcrc:q4nc4:q4nc4.g.move.313",
+          "corpus": "hcrc",
+          "conversation_id": "q4nc4",
+          "utterance_id": "q4nc4.g.move.313"
+        },
+        {
+          "sample_id": "hcrc:q4nc5:q4nc5.g.move.170",
+          "corpus": "hcrc",
+          "conversation_id": "q4nc5",
+          "utterance_id": "q4nc5.g.move.170"
+        },
+        {
+          "sample_id": "hcrc:q4nc6:q4nc6.g.move.84",
+          "corpus": "hcrc",
+          "conversation_id": "q4nc6",
+          "utterance_id": "q4nc6.g.move.84"
+        },
+        {
+          "sample_id": "hcrc:q4nc6:q4nc6.g.move.297",
+          "corpus": "hcrc",
+          "conversation_id": "q4nc6",
+          "utterance_id": "q4nc6.g.move.297"
+        },
+        {
+          "sample_id": "hcrc:q5ec4:q5ec4.g.move.80.2",
+          "corpus": "hcrc",
+          "conversation_id": "q5ec4",
+          "utterance_id": "q5ec4.g.move.80.2"
+        },
+        {
+          "sample_id": "hcrc:q5ec5:q5ec5.g.move.99",
+          "corpus": "hcrc",
+          "conversation_id": "q5ec5",
+          "utterance_id": "q5ec5.g.move.99"
+        },
+        {
+          "sample_id": "hcrc:q5ec7:q5ec7.g.move.110",
+          "corpus": "hcrc",
+          "conversation_id": "q5ec7",
+          "utterance_id": "q5ec7.g.move.110"
+        },
+        {
+          "sample_id": "hcrc:q6nc1:q6nc1.g.move.199.5",
+          "corpus": "hcrc",
+          "conversation_id": "q6nc1",
+          "utterance_id": "q6nc1.g.move.199.5"
+        },
+        {
+          "sample_id": "hcrc:q6nc2:q6nc2.g.move.282",
+          "corpus": "hcrc",
+          "conversation_id": "q6nc2",
+          "utterance_id": "q6nc2.g.move.282"
+        },
+        {
+          "sample_id": "hcrc:q6nc4:q6nc4.f.move.24.6",
+          "corpus": "hcrc",
+          "conversation_id": "q6nc4",
+          "utterance_id": "q6nc4.f.move.24.6"
+        },
+        {
+          "sample_id": "hcrc:q7ec2:q7ec2.g.move.51",
+          "corpus": "hcrc",
+          "conversation_id": "q7ec2",
+          "utterance_id": "q7ec2.g.move.51"
+        },
+        {
+          "sample_id": "hcrc:q7ec4:q7ec4.g.move.8",
+          "corpus": "hcrc",
+          "conversation_id": "q7ec4",
+          "utterance_id": "q7ec4.g.move.8"
+        },
+        {
+          "sample_id": "hcrc:q7ec4:q7ec4.g.move.19",
+          "corpus": "hcrc",
+          "conversation_id": "q7ec4",
+          "utterance_id": "q7ec4.g.move.19"
+        },
+        {
+          "sample_id": "hcrc:q8ec8:q8ec8.g.move.92",
+          "corpus": "hcrc",
+          "conversation_id": "q8ec8",
+          "utterance_id": "q8ec8.g.move.92"
+        }
+      ],
+      "labels": [
+        {
+          "label": "uncodable",
+          "description": "Couldn't be classified",
+          "utterance_count": 16,
+          "examples": [
+            {
+              "sample_id": "hcrc:q1nc1:q1nc1.g.move.150",
+              "corpus": "hcrc",
+              "conversation_id": "q1nc1",
+              "utterance_id": "q1nc1.g.move.150",
+              "speaker": "g",
+              "native_label": "uncodable",
+              "text": "eh",
+              "start": 281.6473,
+              "end": 282.1892,
+              "token_source": "annotated_words",
+              "tokens": [
+                "eh"
+              ],
+              "token_count": 1,
+              "form": "eh"
+            },
+            {
+              "sample_id": "hcrc:q3nc4:q3nc4.g.move.136.9",
+              "corpus": "hcrc",
+              "conversation_id": "q3nc4",
+              "utterance_id": "q3nc4.g.move.136.9",
+              "speaker": "g",
+              "native_label": "uncodable",
+              "text": "eh",
+              "start": 260.2605,
+              "end": 260.6309,
+              "token_source": "annotated_words",
+              "tokens": [
+                "eh"
+              ],
+              "token_count": 1,
+              "form": "eh"
+            },
+            {
+              "sample_id": "hcrc:q4nc4:q4nc4.g.move.313",
+              "corpus": "hcrc",
+              "conversation_id": "q4nc4",
+              "utterance_id": "q4nc4.g.move.313",
+              "speaker": "g",
+              "native_label": "uncodable",
+              "text": "eh",
+              "start": 422.6852,
+              "end": 422.9238,
+              "token_source": "annotated_words",
+              "tokens": [
+                "eh"
+              ],
+              "token_count": 1,
+              "form": "eh"
+            }
+          ]
+        }
+      ],
+      "conversation_count": 14,
+      "multi_label": false
+    },
+    {
+      "form": "mm",
+      "token_count": 1,
+      "utterance_count": 13,
+      "conversation_ids": [
+        "q1ec7",
+        "q1nc2",
+        "q4nc5",
+        "q6ec1",
+        "q6ec7",
+        "q6ec8",
+        "q6nc1",
+        "q6nc4",
+        "q7ec1",
+        "q7ec6",
+        "q7ec8",
+        "q8ec2"
+      ],
+      "occurrences": [
+        {
+          "sample_id": "hcrc:q1ec7:q1ec7.f.move.141",
+          "corpus": "hcrc",
+          "conversation_id": "q1ec7",
+          "utterance_id": "q1ec7.f.move.141"
+        },
+        {
+          "sample_id": "hcrc:q1ec7:q1ec7.f.move.270",
+          "corpus": "hcrc",
+          "conversation_id": "q1ec7",
+          "utterance_id": "q1ec7.f.move.270"
+        },
+        {
+          "sample_id": "hcrc:q1nc2:q1nc2.f.move.93",
+          "corpus": "hcrc",
+          "conversation_id": "q1nc2",
+          "utterance_id": "q1nc2.f.move.93"
+        },
+        {
+          "sample_id": "hcrc:q4nc5:q4nc5.f.move.380.2",
+          "corpus": "hcrc",
+          "conversation_id": "q4nc5",
+          "utterance_id": "q4nc5.f.move.380.2"
+        },
+        {
+          "sample_id": "hcrc:q6ec1:q6ec1.g.move.59.9",
+          "corpus": "hcrc",
+          "conversation_id": "q6ec1",
+          "utterance_id": "q6ec1.g.move.59.9"
+        },
+        {
+          "sample_id": "hcrc:q6ec7:q6ec7.g.move.30",
+          "corpus": "hcrc",
+          "conversation_id": "q6ec7",
+          "utterance_id": "q6ec7.g.move.30"
+        },
+        {
+          "sample_id": "hcrc:q6ec8:q6ec8.g.move.116.6",
+          "corpus": "hcrc",
+          "conversation_id": "q6ec8",
+          "utterance_id": "q6ec8.g.move.116.6"
+        },
+        {
+          "sample_id": "hcrc:q6nc1:q6nc1.f.move.180",
+          "corpus": "hcrc",
+          "conversation_id": "q6nc1",
+          "utterance_id": "q6nc1.f.move.180"
+        },
+        {
+          "sample_id": "hcrc:q6nc4:q6nc4.f.move.33",
+          "corpus": "hcrc",
+          "conversation_id": "q6nc4",
+          "utterance_id": "q6nc4.f.move.33"
+        },
+        {
+          "sample_id": "hcrc:q7ec1:q7ec1.f.move.26.2",
+          "corpus": "hcrc",
+          "conversation_id": "q7ec1",
+          "utterance_id": "q7ec1.f.move.26.2"
+        },
+        {
+          "sample_id": "hcrc:q7ec6:q7ec6.f.move.410",
+          "corpus": "hcrc",
+          "conversation_id": "q7ec6",
+          "utterance_id": "q7ec6.f.move.410"
+        },
+        {
+          "sample_id": "hcrc:q7ec8:q7ec8.f.move.285",
+          "corpus": "hcrc",
+          "conversation_id": "q7ec8",
+          "utterance_id": "q7ec8.f.move.285"
+        },
+        {
+          "sample_id": "hcrc:q8ec2:q8ec2.f.move.119",
+          "corpus": "hcrc",
+          "conversation_id": "q8ec2",
+          "utterance_id": "q8ec2.f.move.119"
+        }
+      ],
+      "labels": [
+        {
+          "label": "uncodable",
+          "description": "Couldn't be classified",
+          "utterance_count": 13,
+          "examples": [
+            {
+              "sample_id": "hcrc:q1ec7:q1ec7.f.move.141",
+              "corpus": "hcrc",
+              "conversation_id": "q1ec7",
+              "utterance_id": "q1ec7.f.move.141",
+              "speaker": "f",
+              "native_label": "uncodable",
+              "text": "mm",
+              "start": 239.5949,
+              "end": 239.7546,
+              "token_source": "annotated_words",
+              "tokens": [
+                "mm"
+              ],
+              "token_count": 1,
+              "form": "mm"
+            },
+            {
+              "sample_id": "hcrc:q1ec7:q1ec7.f.move.270",
+              "corpus": "hcrc",
+              "conversation_id": "q1ec7",
+              "utterance_id": "q1ec7.f.move.270",
+              "speaker": "f",
+              "native_label": "uncodable",
+              "text": "mm",
+              "start": 438.9526,
+              "end": 439.3413,
+              "token_source": "annotated_words",
+              "tokens": [
+                "mm"
+              ],
+              "token_count": 1,
+              "form": "mm"
+            },
+            {
+              "sample_id": "hcrc:q1nc2:q1nc2.f.move.93",
+              "corpus": "hcrc",
+              "conversation_id": "q1nc2",
+              "utterance_id": "q1nc2.f.move.93",
+              "speaker": "f",
+              "native_label": "uncodable",
+              "text": "mm",
+              "start": 214.711,
+              "end": 214.9382,
+              "token_source": "annotated_words",
+              "tokens": [
+                "mm"
+              ],
+              "token_count": 1,
+              "form": "mm"
+            }
+          ]
+        }
+      ],
+      "conversation_count": 12,
+      "multi_label": false
+    }
+  ],
+  "utterances": [
+    {
+      "sample_id": "hcrc:q1ec2:q1ec2.f.move.20",
+      "corpus": "hcrc",
+      "conversation_id": "q1ec2",
+      "utterance_id": "q1ec2.f.move.20",
+      "speaker": "f",
+      "native_label": "uncodable",
+      "text": "erm",
+      "start": 36.5982,
+      "end": 37.0936,
+      "token_source": "annotated_words",
+      "tokens": [
+        "erm"
+      ],
+      "token_count": 1,
+      "form": "erm"
+    },
+    {
+      "sample_id": "hcrc:q1ec2:q1ec2.f.move.28",
+      "corpus": "hcrc",
+      "conversation_id": "q1ec2",
+      "utterance_id": "q1ec2.f.move.28",
+      "speaker": "f",
+      "native_label": "uncodable",
+      "text": "erm",
+      "start": 51.348,
+      "end": 51.7478,
+      "token_source": "annotated_words",
+      "tokens": [
+        "erm"
+      ],
+      "token_count": 1,
+      "form": "erm"
+    },
+    {
+      "sample_id": "hcrc:q1ec2:q1ec2.g.move.124",
+      "corpus": "hcrc",
+      "conversation_id": "q1ec2",
+      "utterance_id": "q1ec2.g.move.124",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "erm",
+      "start": 268.8462,
+      "end": 269.1591,
+      "token_source": "annotated_words",
+      "tokens": [
+        "erm"
+      ],
+      "token_count": 1,
+      "form": "erm"
+    },
+    {
+      "sample_id": "hcrc:q1ec2:q1ec2.g.move.131",
+      "corpus": "hcrc",
+      "conversation_id": "q1ec2",
+      "utterance_id": "q1ec2.g.move.131",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "erm",
+      "start": 291.7144,
+      "end": 292.0471,
+      "token_source": "annotated_words",
+      "tokens": [
+        "erm"
+      ],
+      "token_count": 1,
+      "form": "erm"
+    },
+    {
+      "sample_id": "hcrc:q1ec3:q1ec3.g.move.67",
+      "corpus": "hcrc",
+      "conversation_id": "q1ec3",
+      "utterance_id": "q1ec3.g.move.67",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "erm",
+      "start": 138.0342,
+      "end": 138.6293,
+      "token_source": "annotated_words",
+      "tokens": [
+        "erm"
+      ],
+      "token_count": 1,
+      "form": "erm"
+    },
+    {
+      "sample_id": "hcrc:q1ec5:q1ec5.g.move.143",
+      "corpus": "hcrc",
+      "conversation_id": "q1ec5",
+      "utterance_id": "q1ec5.g.move.143",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 327.1542,
+      "end": 327.7043,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q1ec7:q1ec7.f.move.141",
+      "corpus": "hcrc",
+      "conversation_id": "q1ec7",
+      "utterance_id": "q1ec7.f.move.141",
+      "speaker": "f",
+      "native_label": "uncodable",
+      "text": "mm",
+      "start": 239.5949,
+      "end": 239.7546,
+      "token_source": "annotated_words",
+      "tokens": [
+        "mm"
+      ],
+      "token_count": 1,
+      "form": "mm"
+    },
+    {
+      "sample_id": "hcrc:q1ec7:q1ec7.f.move.269",
+      "corpus": "hcrc",
+      "conversation_id": "q1ec7",
+      "utterance_id": "q1ec7.f.move.269",
+      "speaker": "f",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 437.141,
+      "end": 437.6746,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q1ec7:q1ec7.f.move.270",
+      "corpus": "hcrc",
+      "conversation_id": "q1ec7",
+      "utterance_id": "q1ec7.f.move.270",
+      "speaker": "f",
+      "native_label": "uncodable",
+      "text": "mm",
+      "start": 438.9526,
+      "end": 439.3413,
+      "token_source": "annotated_words",
+      "tokens": [
+        "mm"
+      ],
+      "token_count": 1,
+      "form": "mm"
+    },
+    {
+      "sample_id": "hcrc:q1nc1:q1nc1.g.move.150",
+      "corpus": "hcrc",
+      "conversation_id": "q1nc1",
+      "utterance_id": "q1nc1.g.move.150",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "eh",
+      "start": 281.6473,
+      "end": 282.1892,
+      "token_source": "annotated_words",
+      "tokens": [
+        "eh"
+      ],
+      "token_count": 1,
+      "form": "eh"
+    },
+    {
+      "sample_id": "hcrc:q1nc1:q1nc1.g.move.346",
+      "corpus": "hcrc",
+      "conversation_id": "q1nc1",
+      "utterance_id": "q1nc1.g.move.346",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 578.9794,
+      "end": 579.4614,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q1nc2:q1nc2.g.move.46",
+      "corpus": "hcrc",
+      "conversation_id": "q1nc2",
+      "utterance_id": "q1nc2.g.move.46",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 101.9368,
+      "end": 102.4828,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q1nc2:q1nc2.g.move.53",
+      "corpus": "hcrc",
+      "conversation_id": "q1nc2",
+      "utterance_id": "q1nc2.g.move.53",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 116.6856,
+      "end": 117.2247,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q1nc2:q1nc2.g.move.60",
+      "corpus": "hcrc",
+      "conversation_id": "q1nc2",
+      "utterance_id": "q1nc2.g.move.60",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 140.6437,
+      "end": 141.2366,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q1nc2:q1nc2.g.move.76.7",
+      "corpus": "hcrc",
+      "conversation_id": "q1nc2",
+      "utterance_id": "q1nc2.g.move.76.7",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 181.1045,
+      "end": 181.4602,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q1nc2:q1nc2.f.move.93",
+      "corpus": "hcrc",
+      "conversation_id": "q1nc2",
+      "utterance_id": "q1nc2.f.move.93",
+      "speaker": "f",
+      "native_label": "uncodable",
+      "text": "mm",
+      "start": 214.711,
+      "end": 214.9382,
+      "token_source": "annotated_words",
+      "tokens": [
+        "mm"
+      ],
+      "token_count": 1,
+      "form": "mm"
+    },
+    {
+      "sample_id": "hcrc:q1nc2:q1nc2.g.move.113",
+      "corpus": "hcrc",
+      "conversation_id": "q1nc2",
+      "utterance_id": "q1nc2.g.move.113",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 265.7686,
+      "end": 266.2286,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q1nc2:q1nc2.g.move.136",
+      "corpus": "hcrc",
+      "conversation_id": "q1nc2",
+      "utterance_id": "q1nc2.g.move.136",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 311.7227,
+      "end": 312.2527,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q1nc2:q1nc2.g.move.165",
+      "corpus": "hcrc",
+      "conversation_id": "q1nc2",
+      "utterance_id": "q1nc2.g.move.165",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 373.9371,
+      "end": 374.4375,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q1nc2:q1nc2.g.move.184",
+      "corpus": "hcrc",
+      "conversation_id": "q1nc2",
+      "utterance_id": "q1nc2.g.move.184",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 417.053,
+      "end": 417.631,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q1nc2:q1nc2.g.move.262",
+      "corpus": "hcrc",
+      "conversation_id": "q1nc2",
+      "utterance_id": "q1nc2.g.move.262",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 598.752,
+      "end": 599.1723,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q1nc2:q1nc2.g.move.266",
+      "corpus": "hcrc",
+      "conversation_id": "q1nc2",
+      "utterance_id": "q1nc2.g.move.266",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 615.0787,
+      "end": 615.5779,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q1nc2:q1nc2.g.move.365",
+      "corpus": "hcrc",
+      "conversation_id": "q1nc2",
+      "utterance_id": "q1nc2.g.move.365",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "erm",
+      "start": 826.9725,
+      "end": 827.427,
+      "token_source": "annotated_words",
+      "tokens": [
+        "erm"
+      ],
+      "token_count": 1,
+      "form": "erm"
+    },
+    {
+      "sample_id": "hcrc:q1nc3:q1nc3.f.move.217",
+      "corpus": "hcrc",
+      "conversation_id": "q1nc3",
+      "utterance_id": "q1nc3.f.move.217",
+      "speaker": "f",
+      "native_label": "uncodable",
+      "text": "erm",
+      "start": 306.8625,
+      "end": 307.4337,
+      "token_source": "annotated_words",
+      "tokens": [
+        "erm"
+      ],
+      "token_count": 1,
+      "form": "erm"
+    },
+    {
+      "sample_id": "hcrc:q1nc5:q1nc5.f.move.37",
+      "corpus": "hcrc",
+      "conversation_id": "q1nc5",
+      "utterance_id": "q1nc5.f.move.37",
+      "speaker": "f",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 61.9681,
+      "end": 62.3205,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q1nc7:q1nc7.g.move.297",
+      "corpus": "hcrc",
+      "conversation_id": "q1nc7",
+      "utterance_id": "q1nc7.g.move.297",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 387.7046,
+      "end": 388.1833,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q1nc7:q1nc7.f.move.344",
+      "corpus": "hcrc",
+      "conversation_id": "q1nc7",
+      "utterance_id": "q1nc7.f.move.344",
+      "speaker": "f",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 452.6647,
+      "end": 453.0336,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q1nc8:q1nc8.f.move.64",
+      "corpus": "hcrc",
+      "conversation_id": "q1nc8",
+      "utterance_id": "q1nc8.f.move.64",
+      "speaker": "f",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 109.8814,
+      "end": 110.1574,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q1nc8:q1nc8.g.move.117",
+      "corpus": "hcrc",
+      "conversation_id": "q1nc8",
+      "utterance_id": "q1nc8.g.move.117",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 173.8761,
+      "end": 174.4031,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q1nc8:q1nc8.g.move.145.9",
+      "corpus": "hcrc",
+      "conversation_id": "q1nc8",
+      "utterance_id": "q1nc8.g.move.145.9",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 225.0619,
+      "end": 225.5295,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q2ec4:q2ec4.f.move.209",
+      "corpus": "hcrc",
+      "conversation_id": "q2ec4",
+      "utterance_id": "q2ec4.f.move.209",
+      "speaker": "f",
+      "native_label": "uncodable",
+      "text": "erm",
+      "start": 482.8488,
+      "end": 483.2876,
+      "token_source": "annotated_words",
+      "tokens": [
+        "erm"
+      ],
+      "token_count": 1,
+      "form": "erm"
+    },
+    {
+      "sample_id": "hcrc:q2ec5:q2ec5.f.move.175",
+      "corpus": "hcrc",
+      "conversation_id": "q2ec5",
+      "utterance_id": "q2ec5.f.move.175",
+      "speaker": "f",
+      "native_label": "uncodable",
+      "text": "erm",
+      "start": 257.2707,
+      "end": 257.4229,
+      "token_source": "annotated_words",
+      "tokens": [
+        "erm"
+      ],
+      "token_count": 1,
+      "form": "erm"
+    },
+    {
+      "sample_id": "hcrc:q2nc3:q2nc3.g.move.128.4",
+      "corpus": "hcrc",
+      "conversation_id": "q2nc3",
+      "utterance_id": "q2nc3.g.move.128.4",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "erm",
+      "start": 268.5499,
+      "end": 268.8591,
+      "token_source": "annotated_words",
+      "tokens": [
+        "erm"
+      ],
+      "token_count": 1,
+      "form": "erm"
+    },
+    {
+      "sample_id": "hcrc:q3ec6:q3ec6.g.move.72",
+      "corpus": "hcrc",
+      "conversation_id": "q3ec6",
+      "utterance_id": "q3ec6.g.move.72",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 206.305,
+      "end": 207.0,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q3nc2:q3nc2.g.move.54",
+      "corpus": "hcrc",
+      "conversation_id": "q3nc2",
+      "utterance_id": "q3nc2.g.move.54",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 134.8405,
+      "end": 135.2061,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q3nc3:q3nc3.f.move.37",
+      "corpus": "hcrc",
+      "conversation_id": "q3nc3",
+      "utterance_id": "q3nc3.f.move.37",
+      "speaker": "f",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 55.8262,
+      "end": 56.2932,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q3nc4:q3nc4.f.move.120.9",
+      "corpus": "hcrc",
+      "conversation_id": "q3nc4",
+      "utterance_id": "q3nc4.f.move.120.9",
+      "speaker": "f",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 230.0093,
+      "end": 230.4749,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q3nc4:q3nc4.g.move.136.9",
+      "corpus": "hcrc",
+      "conversation_id": "q3nc4",
+      "utterance_id": "q3nc4.g.move.136.9",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "eh",
+      "start": 260.2605,
+      "end": 260.6309,
+      "token_source": "annotated_words",
+      "tokens": [
+        "eh"
+      ],
+      "token_count": 1,
+      "form": "eh"
+    },
+    {
+      "sample_id": "hcrc:q4ec2:q4ec2.g.move.112",
+      "corpus": "hcrc",
+      "conversation_id": "q4ec2",
+      "utterance_id": "q4ec2.g.move.112",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 269.4072,
+      "end": 269.8106,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q4ec4:q4ec4.f.move.122",
+      "corpus": "hcrc",
+      "conversation_id": "q4ec4",
+      "utterance_id": "q4ec4.f.move.122",
+      "speaker": "f",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 293.2888,
+      "end": 293.6986,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q4nc2:q4nc2.g.move.56",
+      "corpus": "hcrc",
+      "conversation_id": "q4nc2",
+      "utterance_id": "q4nc2.g.move.56",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 102.6295,
+      "end": 103.0533,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q4nc2:q4nc2.g.move.187",
+      "corpus": "hcrc",
+      "conversation_id": "q4nc2",
+      "utterance_id": "q4nc2.g.move.187",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 304.6909,
+      "end": 305.197,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q4nc3:q4nc3.g.move.277.2",
+      "corpus": "hcrc",
+      "conversation_id": "q4nc3",
+      "utterance_id": "q4nc3.g.move.277.2",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 396.9429,
+      "end": 397.6012,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q4nc3:q4nc3.g.move.487",
+      "corpus": "hcrc",
+      "conversation_id": "q4nc3",
+      "utterance_id": "q4nc3.g.move.487",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 742.7285,
+      "end": 743.0758,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q4nc4:q4nc4.g.move.313",
+      "corpus": "hcrc",
+      "conversation_id": "q4nc4",
+      "utterance_id": "q4nc4.g.move.313",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "eh",
+      "start": 422.6852,
+      "end": 422.9238,
+      "token_source": "annotated_words",
+      "tokens": [
+        "eh"
+      ],
+      "token_count": 1,
+      "form": "eh"
+    },
+    {
+      "sample_id": "hcrc:q4nc5:q4nc5.g.move.170",
+      "corpus": "hcrc",
+      "conversation_id": "q4nc5",
+      "utterance_id": "q4nc5.g.move.170",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "eh",
+      "start": 266.8151,
+      "end": 267.6429,
+      "token_source": "annotated_words",
+      "tokens": [
+        "eh"
+      ],
+      "token_count": 1,
+      "form": "eh"
+    },
+    {
+      "sample_id": "hcrc:q4nc5:q4nc5.f.move.380.2",
+      "corpus": "hcrc",
+      "conversation_id": "q4nc5",
+      "utterance_id": "q4nc5.f.move.380.2",
+      "speaker": "f",
+      "native_label": "uncodable",
+      "text": "mm",
+      "start": 542.1403,
+      "end": 542.4594,
+      "token_source": "annotated_words",
+      "tokens": [
+        "mm"
+      ],
+      "token_count": 1,
+      "form": "mm"
+    },
+    {
+      "sample_id": "hcrc:q4nc6:q4nc6.g.move.84",
+      "corpus": "hcrc",
+      "conversation_id": "q4nc6",
+      "utterance_id": "q4nc6.g.move.84",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "eh",
+      "start": 114.481,
+      "end": 115.1775,
+      "token_source": "annotated_words",
+      "tokens": [
+        "eh"
+      ],
+      "token_count": 1,
+      "form": "eh"
+    },
+    {
+      "sample_id": "hcrc:q4nc6:q4nc6.g.move.297",
+      "corpus": "hcrc",
+      "conversation_id": "q4nc6",
+      "utterance_id": "q4nc6.g.move.297",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "eh",
+      "start": 416.3935,
+      "end": 416.7782,
+      "token_source": "annotated_words",
+      "tokens": [
+        "eh"
+      ],
+      "token_count": 1,
+      "form": "eh"
+    },
+    {
+      "sample_id": "hcrc:q5ec4:q5ec4.g.move.80.2",
+      "corpus": "hcrc",
+      "conversation_id": "q5ec4",
+      "utterance_id": "q5ec4.g.move.80.2",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "eh",
+      "start": 133.9196,
+      "end": 134.3313,
+      "token_source": "annotated_words",
+      "tokens": [
+        "eh"
+      ],
+      "token_count": 1,
+      "form": "eh"
+    },
+    {
+      "sample_id": "hcrc:q5ec5:q5ec5.g.move.99",
+      "corpus": "hcrc",
+      "conversation_id": "q5ec5",
+      "utterance_id": "q5ec5.g.move.99",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "eh",
+      "start": 192.3066,
+      "end": 192.663,
+      "token_source": "annotated_words",
+      "tokens": [
+        "eh"
+      ],
+      "token_count": 1,
+      "form": "eh"
+    },
+    {
+      "sample_id": "hcrc:q5ec7:q5ec7.g.move.110",
+      "corpus": "hcrc",
+      "conversation_id": "q5ec7",
+      "utterance_id": "q5ec7.g.move.110",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "eh",
+      "start": 171.6308,
+      "end": 172.0829,
+      "token_source": "annotated_words",
+      "tokens": [
+        "eh"
+      ],
+      "token_count": 1,
+      "form": "eh"
+    },
+    {
+      "sample_id": "hcrc:q5nc2:q5nc2.g.move.28",
+      "corpus": "hcrc",
+      "conversation_id": "q5nc2",
+      "utterance_id": "q5nc2.g.move.28",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 54.5357,
+      "end": 54.9346,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q5nc2:q5nc2.g.move.35",
+      "corpus": "hcrc",
+      "conversation_id": "q5nc2",
+      "utterance_id": "q5nc2.g.move.35",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 64.6171,
+      "end": 64.9679,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q5nc2:q5nc2.g.move.140",
+      "corpus": "hcrc",
+      "conversation_id": "q5nc2",
+      "utterance_id": "q5nc2.g.move.140",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 288.0896,
+      "end": 288.5683,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q5nc3:q5nc3.g.move.93",
+      "corpus": "hcrc",
+      "conversation_id": "q5nc3",
+      "utterance_id": "q5nc3.g.move.93",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 196.3966,
+      "end": 196.8248,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q5nc4:q5nc4.g.move.112",
+      "corpus": "hcrc",
+      "conversation_id": "q5nc4",
+      "utterance_id": "q5nc4.g.move.112",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 177.7102,
+      "end": 178.277,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q5nc4:q5nc4.g.move.281.9",
+      "corpus": "hcrc",
+      "conversation_id": "q5nc4",
+      "utterance_id": "q5nc4.g.move.281.9",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 467.6717,
+      "end": 468.2566,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q5nc6:q5nc6.g.move.162",
+      "corpus": "hcrc",
+      "conversation_id": "q5nc6",
+      "utterance_id": "q5nc6.g.move.162",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 304.278,
+      "end": 304.8419,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q5nc7:q5nc7.g.move.70",
+      "corpus": "hcrc",
+      "conversation_id": "q5nc7",
+      "utterance_id": "q5nc7.g.move.70",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 106.7125,
+      "end": 107.1525,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q5nc7:q5nc7.g.move.147.6",
+      "corpus": "hcrc",
+      "conversation_id": "q5nc7",
+      "utterance_id": "q5nc7.g.move.147.6",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 236.389,
+      "end": 236.8996,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q5nc8:q5nc8.g.move.12",
+      "corpus": "hcrc",
+      "conversation_id": "q5nc8",
+      "utterance_id": "q5nc8.g.move.12",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 25.1466,
+      "end": 25.5287,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q5nc8:q5nc8.g.move.48.9",
+      "corpus": "hcrc",
+      "conversation_id": "q5nc8",
+      "utterance_id": "q5nc8.g.move.48.9",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 117.6762,
+      "end": 118.0286,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q6ec1:q6ec1.g.move.59.9",
+      "corpus": "hcrc",
+      "conversation_id": "q6ec1",
+      "utterance_id": "q6ec1.g.move.59.9",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "mm",
+      "start": 105.398,
+      "end": 105.9482,
+      "token_source": "annotated_words",
+      "tokens": [
+        "mm"
+      ],
+      "token_count": 1,
+      "form": "mm"
+    },
+    {
+      "sample_id": "hcrc:q6ec2:q6ec2.g.move.250.9",
+      "corpus": "hcrc",
+      "conversation_id": "q6ec2",
+      "utterance_id": "q6ec2.g.move.250.9",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 456.6019,
+      "end": 457.1488,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q6ec2:q6ec2.f.move.408",
+      "corpus": "hcrc",
+      "conversation_id": "q6ec2",
+      "utterance_id": "q6ec2.f.move.408",
+      "speaker": "f",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 735.9135,
+      "end": 736.182,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q6ec5:q6ec5.g.move.69.7",
+      "corpus": "hcrc",
+      "conversation_id": "q6ec5",
+      "utterance_id": "q6ec5.g.move.69.7",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "erm",
+      "start": 115.8704,
+      "end": 116.2443,
+      "token_source": "annotated_words",
+      "tokens": [
+        "erm"
+      ],
+      "token_count": 1,
+      "form": "erm"
+    },
+    {
+      "sample_id": "hcrc:q6ec7:q6ec7.g.move.30",
+      "corpus": "hcrc",
+      "conversation_id": "q6ec7",
+      "utterance_id": "q6ec7.g.move.30",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "mm",
+      "start": 41.883,
+      "end": 42.7041,
+      "token_source": "annotated_words",
+      "tokens": [
+        "mm"
+      ],
+      "token_count": 1,
+      "form": "mm"
+    },
+    {
+      "sample_id": "hcrc:q6ec7:q6ec7.g.move.112",
+      "corpus": "hcrc",
+      "conversation_id": "q6ec7",
+      "utterance_id": "q6ec7.g.move.112",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 186.591,
+      "end": 187.322,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q6ec8:q6ec8.g.move.116.6",
+      "corpus": "hcrc",
+      "conversation_id": "q6ec8",
+      "utterance_id": "q6ec8.g.move.116.6",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "mm",
+      "start": 287.5299,
+      "end": 288.4042,
+      "token_source": "annotated_words",
+      "tokens": [
+        "mm"
+      ],
+      "token_count": 1,
+      "form": "mm"
+    },
+    {
+      "sample_id": "hcrc:q6nc1:q6nc1.f.move.180",
+      "corpus": "hcrc",
+      "conversation_id": "q6nc1",
+      "utterance_id": "q6nc1.f.move.180",
+      "speaker": "f",
+      "native_label": "uncodable",
+      "text": "mm",
+      "start": 264.0508,
+      "end": 264.4181,
+      "token_source": "annotated_words",
+      "tokens": [
+        "mm"
+      ],
+      "token_count": 1,
+      "form": "mm"
+    },
+    {
+      "sample_id": "hcrc:q6nc1:q6nc1.g.move.199.5",
+      "corpus": "hcrc",
+      "conversation_id": "q6nc1",
+      "utterance_id": "q6nc1.g.move.199.5",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "eh",
+      "start": 291.7645,
+      "end": 292.2349,
+      "token_source": "annotated_words",
+      "tokens": [
+        "eh"
+      ],
+      "token_count": 1,
+      "form": "eh"
+    },
+    {
+      "sample_id": "hcrc:q6nc2:q6nc2.g.move.282",
+      "corpus": "hcrc",
+      "conversation_id": "q6nc2",
+      "utterance_id": "q6nc2.g.move.282",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "eh",
+      "start": 496.6605,
+      "end": 496.8699,
+      "token_source": "annotated_words",
+      "tokens": [
+        "eh"
+      ],
+      "token_count": 1,
+      "form": "eh"
+    },
+    {
+      "sample_id": "hcrc:q6nc3:q6nc3.g.move.84.2",
+      "corpus": "hcrc",
+      "conversation_id": "q6nc3",
+      "utterance_id": "q6nc3.g.move.84.2",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 160.5729,
+      "end": 161.0911,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q6nc3:q6nc3.g.move.161",
+      "corpus": "hcrc",
+      "conversation_id": "q6nc3",
+      "utterance_id": "q6nc3.g.move.161",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 276.1051,
+      "end": 276.6046,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q6nc4:q6nc4.f.move.24.6",
+      "corpus": "hcrc",
+      "conversation_id": "q6nc4",
+      "utterance_id": "q6nc4.f.move.24.6",
+      "speaker": "f",
+      "native_label": "uncodable",
+      "text": "eh",
+      "start": 40.4117,
+      "end": 40.8563,
+      "token_source": "annotated_words",
+      "tokens": [
+        "eh"
+      ],
+      "token_count": 1,
+      "form": "eh"
+    },
+    {
+      "sample_id": "hcrc:q6nc4:q6nc4.f.move.33",
+      "corpus": "hcrc",
+      "conversation_id": "q6nc4",
+      "utterance_id": "q6nc4.f.move.33",
+      "speaker": "f",
+      "native_label": "uncodable",
+      "text": "mm",
+      "start": 50.5649,
+      "end": 50.9337,
+      "token_source": "annotated_words",
+      "tokens": [
+        "mm"
+      ],
+      "token_count": 1,
+      "form": "mm"
+    },
+    {
+      "sample_id": "hcrc:q6nc4:q6nc4.g.move.65.5",
+      "corpus": "hcrc",
+      "conversation_id": "q6nc4",
+      "utterance_id": "q6nc4.g.move.65.5",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 108.2612,
+      "end": 108.5903,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q6nc4:q6nc4.g.move.217.2",
+      "corpus": "hcrc",
+      "conversation_id": "q6nc4",
+      "utterance_id": "q6nc4.g.move.217.2",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 392.3206,
+      "end": 392.8891,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q6nc4:q6nc4.g.move.229.2",
+      "corpus": "hcrc",
+      "conversation_id": "q6nc4",
+      "utterance_id": "q6nc4.g.move.229.2",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 427.9663,
+      "end": 428.4085,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q6nc7:q6nc7.g.move.93",
+      "corpus": "hcrc",
+      "conversation_id": "q6nc7",
+      "utterance_id": "q6nc7.g.move.93",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 132.6682,
+      "end": 133.1227,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q6nc8:q6nc8.f.move.134",
+      "corpus": "hcrc",
+      "conversation_id": "q6nc8",
+      "utterance_id": "q6nc8.f.move.134",
+      "speaker": "f",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 237.4503,
+      "end": 238.0629,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q7ec1:q7ec1.f.move.26.2",
+      "corpus": "hcrc",
+      "conversation_id": "q7ec1",
+      "utterance_id": "q7ec1.f.move.26.2",
+      "speaker": "f",
+      "native_label": "uncodable",
+      "text": "mm",
+      "start": 49.1272,
+      "end": 49.3347,
+      "token_source": "annotated_words",
+      "tokens": [
+        "mm"
+      ],
+      "token_count": 1,
+      "form": "mm"
+    },
+    {
+      "sample_id": "hcrc:q7ec2:q7ec2.g.move.51",
+      "corpus": "hcrc",
+      "conversation_id": "q7ec2",
+      "utterance_id": "q7ec2.g.move.51",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "eh",
+      "start": 234.563,
+      "end": 235.09,
+      "token_source": "annotated_words",
+      "tokens": [
+        "eh"
+      ],
+      "token_count": 1,
+      "form": "eh"
+    },
+    {
+      "sample_id": "hcrc:q7ec4:q7ec4.g.move.8",
+      "corpus": "hcrc",
+      "conversation_id": "q7ec4",
+      "utterance_id": "q7ec4.g.move.8",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "eh",
+      "start": 19.7017,
+      "end": 20.0241,
+      "token_source": "annotated_words",
+      "tokens": [
+        "eh"
+      ],
+      "token_count": 1,
+      "form": "eh"
+    },
+    {
+      "sample_id": "hcrc:q7ec4:q7ec4.g.move.19",
+      "corpus": "hcrc",
+      "conversation_id": "q7ec4",
+      "utterance_id": "q7ec4.g.move.19",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "eh",
+      "start": 42.5074,
+      "end": 42.7451,
+      "token_source": "annotated_words",
+      "tokens": [
+        "eh"
+      ],
+      "token_count": 1,
+      "form": "eh"
+    },
+    {
+      "sample_id": "hcrc:q7ec4:q7ec4.g.move.70",
+      "corpus": "hcrc",
+      "conversation_id": "q7ec4",
+      "utterance_id": "q7ec4.g.move.70",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 200.1264,
+      "end": 200.4638,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q7ec6:q7ec6.g.move.43",
+      "corpus": "hcrc",
+      "conversation_id": "q7ec6",
+      "utterance_id": "q7ec6.g.move.43",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 82.633,
+      "end": 82.9588,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q7ec6:q7ec6.g.move.63",
+      "corpus": "hcrc",
+      "conversation_id": "q7ec6",
+      "utterance_id": "q7ec6.g.move.63",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 121.4761,
+      "end": 121.7321,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q7ec6:q7ec6.g.move.362.2",
+      "corpus": "hcrc",
+      "conversation_id": "q7ec6",
+      "utterance_id": "q7ec6.g.move.362.2",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 717.0811,
+      "end": 717.4102,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q7ec6:q7ec6.f.move.410",
+      "corpus": "hcrc",
+      "conversation_id": "q7ec6",
+      "utterance_id": "q7ec6.f.move.410",
+      "speaker": "f",
+      "native_label": "uncodable",
+      "text": "mm",
+      "start": 834.2333,
+      "end": 834.9514,
+      "token_source": "annotated_words",
+      "tokens": [
+        "mm"
+      ],
+      "token_count": 1,
+      "form": "mm"
+    },
+    {
+      "sample_id": "hcrc:q7ec8:q7ec8.f.move.285",
+      "corpus": "hcrc",
+      "conversation_id": "q7ec8",
+      "utterance_id": "q7ec8.f.move.285",
+      "speaker": "f",
+      "native_label": "uncodable",
+      "text": "mm",
+      "start": 530.9335,
+      "end": 531.3387,
+      "token_source": "annotated_words",
+      "tokens": [
+        "mm"
+      ],
+      "token_count": 1,
+      "form": "mm"
+    },
+    {
+      "sample_id": "hcrc:q7nc5:q7nc5.g.move.34",
+      "corpus": "hcrc",
+      "conversation_id": "q7nc5",
+      "utterance_id": "q7nc5.g.move.34",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 60.4028,
+      "end": 60.868,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q8ec1:q8ec1.g.move.6.9",
+      "corpus": "hcrc",
+      "conversation_id": "q8ec1",
+      "utterance_id": "q8ec1.g.move.6.9",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "erm",
+      "start": 12.957,
+      "end": 13.4612,
+      "token_source": "annotated_words",
+      "tokens": [
+        "erm"
+      ],
+      "token_count": 1,
+      "form": "erm"
+    },
+    {
+      "sample_id": "hcrc:q8ec1:q8ec1.g.move.21",
+      "corpus": "hcrc",
+      "conversation_id": "q8ec1",
+      "utterance_id": "q8ec1.g.move.21",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "erm",
+      "start": 49.8174,
+      "end": 50.2595,
+      "token_source": "annotated_words",
+      "tokens": [
+        "erm"
+      ],
+      "token_count": 1,
+      "form": "erm"
+    },
+    {
+      "sample_id": "hcrc:q8ec1:q8ec1.g.move.142",
+      "corpus": "hcrc",
+      "conversation_id": "q8ec1",
+      "utterance_id": "q8ec1.g.move.142",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 251.9046,
+      "end": 252.2396,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    },
+    {
+      "sample_id": "hcrc:q8ec1:q8ec1.g.move.181",
+      "corpus": "hcrc",
+      "conversation_id": "q8ec1",
+      "utterance_id": "q8ec1.g.move.181",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "erm",
+      "start": 313.6819,
+      "end": 314.2403,
+      "token_source": "annotated_words",
+      "tokens": [
+        "erm"
+      ],
+      "token_count": 1,
+      "form": "erm"
+    },
+    {
+      "sample_id": "hcrc:q8ec1:q8ec1.g.move.189",
+      "corpus": "hcrc",
+      "conversation_id": "q8ec1",
+      "utterance_id": "q8ec1.g.move.189",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "erm",
+      "start": 327.266,
+      "end": 328.2035,
+      "token_source": "annotated_words",
+      "tokens": [
+        "erm"
+      ],
+      "token_count": 1,
+      "form": "erm"
+    },
+    {
+      "sample_id": "hcrc:q8ec1:q8ec1.g.move.315",
+      "corpus": "hcrc",
+      "conversation_id": "q8ec1",
+      "utterance_id": "q8ec1.g.move.315",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "erm",
+      "start": 536.4557,
+      "end": 536.8446,
+      "token_source": "annotated_words",
+      "tokens": [
+        "erm"
+      ],
+      "token_count": 1,
+      "form": "erm"
+    },
+    {
+      "sample_id": "hcrc:q8ec2:q8ec2.f.move.119",
+      "corpus": "hcrc",
+      "conversation_id": "q8ec2",
+      "utterance_id": "q8ec2.f.move.119",
+      "speaker": "f",
+      "native_label": "uncodable",
+      "text": "mm",
+      "start": 214.3324,
+      "end": 214.7271,
+      "token_source": "annotated_words",
+      "tokens": [
+        "mm"
+      ],
+      "token_count": 1,
+      "form": "mm"
+    },
+    {
+      "sample_id": "hcrc:q8ec3:q8ec3.g.move.95",
+      "corpus": "hcrc",
+      "conversation_id": "q8ec3",
+      "utterance_id": "q8ec3.g.move.95",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "erm",
+      "start": 152.4478,
+      "end": 152.7888,
+      "token_source": "annotated_words",
+      "tokens": [
+        "erm"
+      ],
+      "token_count": 1,
+      "form": "erm"
+    },
+    {
+      "sample_id": "hcrc:q8ec4:q8ec4.f.move.9",
+      "corpus": "hcrc",
+      "conversation_id": "q8ec4",
+      "utterance_id": "q8ec4.f.move.9",
+      "speaker": "f",
+      "native_label": "uncodable",
+      "text": "erm",
+      "start": 22.1969,
+      "end": 22.5377,
+      "token_source": "annotated_words",
+      "tokens": [
+        "erm"
+      ],
+      "token_count": 1,
+      "form": "erm"
+    },
+    {
+      "sample_id": "hcrc:q8ec5:q8ec5.g.move.185",
+      "corpus": "hcrc",
+      "conversation_id": "q8ec5",
+      "utterance_id": "q8ec5.g.move.185",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "erm",
+      "start": 263.5373,
+      "end": 263.9203,
+      "token_source": "annotated_words",
+      "tokens": [
+        "erm"
+      ],
+      "token_count": 1,
+      "form": "erm"
+    },
+    {
+      "sample_id": "hcrc:q8ec6:q8ec6.g.move.351",
+      "corpus": "hcrc",
+      "conversation_id": "q8ec6",
+      "utterance_id": "q8ec6.g.move.351",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "erm",
+      "start": 578.9106,
+      "end": 579.266,
+      "token_source": "annotated_words",
+      "tokens": [
+        "erm"
+      ],
+      "token_count": 1,
+      "form": "erm"
+    },
+    {
+      "sample_id": "hcrc:q8ec8:q8ec8.g.move.92",
+      "corpus": "hcrc",
+      "conversation_id": "q8ec8",
+      "utterance_id": "q8ec8.g.move.92",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "eh",
+      "start": 194.7579,
+      "end": 195.244,
+      "token_source": "annotated_words",
+      "tokens": [
+        "eh"
+      ],
+      "token_count": 1,
+      "form": "eh"
+    },
+    {
+      "sample_id": "hcrc:q8nc8:q8nc8.g.move.127",
+      "corpus": "hcrc",
+      "conversation_id": "q8nc8",
+      "utterance_id": "q8nc8.g.move.127",
+      "speaker": "g",
+      "native_label": "uncodable",
+      "text": "ehm",
+      "start": 200.3742,
+      "end": 200.7909,
+      "token_source": "annotated_words",
+      "tokens": [
+        "ehm"
+      ],
+      "token_count": 1,
+      "form": "ehm"
+    }
+  ],
+  "splits": {
+    "seed": 576,
+    "ratios": {
+      "train": 0.8,
+      "validation": 0.1,
+      "test": 0.1
+    },
+    "population": "conversations with a short form in at least 10 conversations",
+    "train": [
+      "q1ec3",
+      "q1ec5",
+      "q1ec7",
+      "q1nc1",
+      "q1nc3",
+      "q1nc5",
+      "q1nc7",
+      "q1nc8",
+      "q2ec4",
+      "q2ec5",
+      "q3ec6",
+      "q3nc2",
+      "q3nc3",
+      "q3nc4",
+      "q4ec2",
+      "q4ec4",
+      "q4nc2",
+      "q4nc3",
+      "q4nc5",
+      "q4nc6",
+      "q5ec5",
+      "q5ec7",
+      "q5nc2",
+      "q5nc3",
+      "q5nc4",
+      "q5nc6",
+      "q5nc8",
+      "q6ec2",
+      "q6ec5",
+      "q6ec7",
+      "q6nc1",
+      "q6nc2",
+      "q6nc3",
+      "q6nc4",
+      "q6nc7",
+      "q7ec1",
+      "q7ec2",
+      "q7ec4",
+      "q7ec6",
+      "q7nc5",
+      "q8ec1",
+      "q8ec2",
+      "q8ec3",
+      "q8ec5",
+      "q8ec8",
+      "q8nc8"
+    ],
+    "validation": [
+      "q1nc2",
+      "q4nc4",
+      "q5ec4",
+      "q6ec1",
+      "q8ec4",
+      "q8ec6"
+    ],
+    "test": [
+      "q1ec2",
+      "q2nc3",
+      "q5nc7",
+      "q6ec8",
+      "q6nc8",
+      "q7ec8"
+    ]
+  }
+}

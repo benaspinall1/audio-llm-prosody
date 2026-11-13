@@ -13,6 +13,34 @@ def load_label_descriptions(path: Path, excluded=()):
             if name not in excluded}
 
 
+# This is the label mapping we agreed on. HCRC move tags become class
+# indices for training and scoring. Alphabetical, starting at 0.
+LABEL_INDEX = Path(__file__).resolve().parents[1] / "hcrc" / "label_index.json"
+
+
+def load_label_index(path=None):
+    """The mapping we agreed on, tag to class index."""
+    stored = json.loads(Path(LABEL_INDEX if path is None else path).read_text())
+    labels = stored.get("labels") if isinstance(stored, dict) else None
+    if not isinstance(labels, dict) or not labels:
+        raise ValueError("label index must map each move tag to an integer")
+    table = {}
+    for name, index in labels.items():
+        if isinstance(index, bool) or not isinstance(index, int):
+            raise ValueError(f"{name} must map to an integer")
+        table[name] = index
+    return table
+
+
+def class_index(true_label, table=None):
+    """Class index for one move tag."""
+    labels = load_label_index() if table is None else table
+    try:
+        return labels[true_label]
+    except KeyError:
+        raise ValueError(f"no class index for {true_label!r}") from None
+
+
 @dataclass
 class LabelMapping:
     name: str

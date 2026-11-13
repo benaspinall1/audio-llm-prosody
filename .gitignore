@@ -8,3 +8,6 @@
 __pycache__/
 *.py[cod]
 *$py.class
+
+# Cut clips sit next to the slim JSON. The audio is too large to commit.
+exports/**/*.wav

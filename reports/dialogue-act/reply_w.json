@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "definition": {
+    "label": "reply_w",
+    "max_tokens": 3,
+    "min_tokens": 1,
+    "min_conversations": 10,
+    "tokenization": "Unicode words with internal apostrophes/hyphens; no stemming or substring matches"
+  },
+  "scope": {
+    "label": "reply_w",
+    "conversations_scanned": 128,
+    "utterances_scanned": 27084,
+    "excluded_labels": [],
+    "corpora_and_label_sets": [
+      {
+        "corpus": "hcrc",
+        "label_set": "hcrc-moves"
+      }
+    ]
+  },
+  "utterance_count": 0,
+  "conversation_count": 0,
+  "form_count": 0,
+  "multi_label_form_count": 0,
+  "forms": [],
+  "utterances": [],
+  "splits": {
+    "seed": 576,
+    "ratios": {
+      "train": 0.8,
+      "validation": 0.1,
+      "test": 0.1
+    },
+    "population": "conversations with a short form in at least 10 conversations",
+    "train": [],
+    "validation": [],
+    "test": []
+  }
+}
