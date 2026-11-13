@@ -9,7 +9,6 @@ from sklearn.metrics import ConfusionMatrixDisplay
 
 # Reading the predictions
 predictions = []
-
 prediction_file = Path("results/initial_zero_shot/predictions.jsonl")
 
 if not prediction_file.exists():
@@ -20,13 +19,11 @@ with open(prediction_file, "r") as file:
         if line.strip():
             predictions.append(json.loads(line))
 
-
 # Checking how many predictions we have loaded
 print("Total predictions loaded:", len(predictions))
 
 # Displaying the first prediction
 print("First prediction:", predictions[0])
-
 
 # Finding the correct label for the first prediction
 sample_id = predictions[0]["sample_id"]
@@ -89,6 +86,11 @@ for prediction in predictions:
 print("Predictions matched:", matched)
 print("Predictions missing labels:", len(predictions) - matched)
 
+# Checking if the model's prediction is correct
+def is_correct(prediction):
+    move_id = prediction["sample_id"].split(":")[2]
+    return prediction["status"] == "ok" and prediction["predicted_label"] == true_labels[move_id]
+
 # Calculating the accuracy for each condition
 conditions = ["text_only", "text_context", "audio_only", "audio_context"]
 
@@ -100,16 +102,12 @@ for condition in conditions:
         if prediction["condition"] == condition:
             total = total + 1
 
-            move_id = prediction["sample_id"].split(":")[2]
-            true_label = true_labels[move_id]
-
-            if prediction["status"] == "ok" and prediction["predicted_label"] == true_label:
+            if is_correct(prediction):
                 correct = correct + 1
 
     accuracy = (correct / total) * 100
 
     print(condition, "- Accuracy:", round(accuracy, 2), "%")
-
 
 # Calculating precision, recall, and F1 scores for every condition
 # Get the labels that actually appear in the predictions dataset
@@ -159,7 +157,6 @@ for condition in conditions:
     print(matrix)
     print("Total predictions in the matrix:", matrix.sum())
 
-
     # Saving the matrix as an image
     fig, ax = plt.subplots(figsize=(13, 10))
 
@@ -177,7 +174,6 @@ for condition in conditions:
 
     print("Confusion matrix image saved for:", condition)
 
-
 # Calculating the accuracy for each spoken word in every condition
 for condition in conditions:
     word_counts = {}
@@ -194,7 +190,7 @@ for condition in conditions:
 
             word_counts[word] = word_counts[word] + 1
 
-            if prediction["status"] == "ok" and prediction["predicted_label"] == true_labels[move_id]:
+            if is_correct(prediction):
                 word_correct[word] = word_correct[word] + 1
 
     # Displaying the accuracy for each word
@@ -203,7 +199,6 @@ for condition in conditions:
     for word in sorted(word_counts):
         accuracy = (word_correct[word] / word_counts[word]) * 100
         print(word, "- Accuracy:", round(accuracy, 2), "%", "- Samples:", word_counts[word])
-
 
 # Calculating the accuracy based on clip duration
 for condition in conditions:
@@ -228,7 +223,7 @@ for condition in conditions:
 
             duration_counts[group] = duration_counts[group] + 1
 
-            if prediction["status"] == "ok" and prediction["predicted_label"] == true_labels[move_id]:
+            if is_correct(prediction):
                 duration_correct[group] = duration_correct[group] + 1
 
     # Displaying the accuracy for each duration group
@@ -240,7 +235,6 @@ for condition in conditions:
         if total > 0:
             accuracy = (duration_correct[group] / total) * 100
             print(group, "- Accuracy:", round(accuracy, 2), "%", "- Samples:", total)
-
 
 # Organizing the predictions to compare the results
 samples = {}
@@ -270,14 +264,12 @@ def compare_conditions(first_condition, second_condition, title, first_name, sec
     both_wrong = 0
 
     for sample_id in samples:
-        move_id = sample_id.split(":")[2]
-        correct_label = true_labels[move_id]
-
+        
         first_prediction = samples[sample_id][first_condition]
         second_prediction = samples[sample_id][second_condition]
 
-        first_correct = first_prediction["status"] == "ok" and first_prediction["predicted_label"] == correct_label
-        second_correct = second_prediction["status"] == "ok" and second_prediction["predicted_label"] == correct_label
+        first_correct = is_correct(first_prediction)
+        second_correct = is_correct(second_prediction)
 
         if first_correct and second_correct:
             both_correct = both_correct + 1
@@ -293,7 +285,6 @@ def compare_conditions(first_condition, second_condition, title, first_name, sec
     print("Only " + first_name + " correct:", first_only)
     print("Only " + second_name + " correct:", second_only)
     print("Both wrong:", both_wrong)
-
 
 # Comparing text-only and audio-only predictions
 compare_conditions("text_only", "audio_only", "Text-only vs Audio-only comparison:", "text", "audio")
@@ -324,6 +315,24 @@ for conversation_id in conversation_samples:
 print("\nTotal conversations:", len(conversation_samples))
 print("Total samples grouped:", total_grouped)
 
+# Running the bootstrap calculations
+def run_bootstrap(conversation_values):
+    results = []
+    conversation_list = list(conversation_samples.keys())
+
+    for repeat in range(1000):
+        selected = random.choices(conversation_list, k=len(conversation_list))
+
+        total = 0
+        value = 0
+
+        for conversation_id in selected:
+            total = total + len(conversation_samples[conversation_id])
+            value = value + conversation_values[conversation_id]
+
+        results.append((value / total) * 100)
+
+    return results
 
 # Calculating bootstrap confidence intervals for every condition
 random.seed(42)
@@ -337,29 +346,15 @@ for condition in conditions:
         correct = 0
 
         for sample_id in conversation_samples[conversation_id]:
-            move_id = sample_id.split(":")[2]
             prediction = samples[sample_id][condition]
 
-            if prediction["status"] == "ok" and prediction["predicted_label"] == true_labels[move_id]:
+            if is_correct(prediction):
                 correct = correct + 1
 
         conversation_correct[conversation_id] = correct
 
-    # Repeating the calculation with randomly selected conversations
-    bootstrap_accuracies = []
-    conversation_list = list(conversation_samples.keys())
-
-    for repeat in range(1000):
-        selected = random.choices(conversation_list, k=len(conversation_list))
-
-        total = 0
-        correct = 0
-
-        for conversation_id in selected:
-            total = total + len(conversation_samples[conversation_id])
-            correct = correct + conversation_correct[conversation_id]
-
-        bootstrap_accuracies.append((correct / total) * 100)
+    # Calculating bootstrap accuracy
+    bootstrap_accuracies = run_bootstrap(conversation_correct)
 
     # Finding the 95% confidence interval
     lower = np.percentile(bootstrap_accuracies, 2.5)
@@ -385,36 +380,21 @@ for title, first_condition, second_condition in comparisons:
         difference = 0
 
         for sample_id in conversation_samples[conversation_id]:
-            move_id = sample_id.split(":")[2]
-            correct_label = true_labels[move_id]
-
+            
             first_prediction = samples[sample_id][first_condition]
             second_prediction = samples[sample_id][second_condition]
 
-            if first_prediction["status"] == "ok" and first_prediction["predicted_label"] == correct_label:
+            if is_correct(first_prediction):
                 difference = difference + 1
 
-            if second_prediction["status"] == "ok" and second_prediction["predicted_label"] == correct_label:
+            if is_correct(second_prediction):
                 difference = difference - 1
 
         conversation_differences[conversation_id] = difference
         observed_difference = observed_difference + difference
 
-    # Repeating the comparison with randomly selected conversations
-    bootstrap_differences = []
-    conversation_list = list(conversation_samples.keys())
-
-    for repeat in range(1000):
-        selected = random.choices(conversation_list, k=len(conversation_list))
-
-        total = 0
-        difference = 0
-
-        for conversation_id in selected:
-            total = total + len(conversation_samples[conversation_id])
-            difference = difference + conversation_differences[conversation_id]
-
-        bootstrap_differences.append((difference / total) * 100)
+    # Calculating bootstrap accuracy differences
+    bootstrap_differences = run_bootstrap(conversation_differences)
 
     # Finding the 95% confidence interval
     lower = np.percentile(bootstrap_differences, 2.5)
