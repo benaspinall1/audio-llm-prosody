@@ -1,0 +1,36 @@
+{
+  "config_id": "fixture_v1",
+  "fixture_only": true,
+  "status": "synthetic fixture configuration; not a research protocol",
+  "prompt_version": "zs_prompt_v2",
+  "task_description": "The following comes from a two-speaker conversation in which one speaker describes a route to the other.",
+  "label_policy": {
+    "name": "fixture-native",
+    "version": "1",
+    "status": "synthetic",
+    "labels": {
+      "inform": "States information",
+      "acknowledge": "Shows the speaker heard",
+      "agree": "Agrees with the partner",
+      "query": "Asks a question"
+    },
+    "uncodable_policy": "not applicable to the synthetic fixture"
+  },
+  "context_policy": {
+    "name": "preceding_words_v1",
+    "before": 8,
+    "after": 0,
+    "unit": "words before the target's first word, both speakers in time order (the data loader's 'before' window, target words removed)",
+    "speaker_ids": true,
+    "status": "proposed"
+  },
+  "audio_policy": {
+    "name": "target_interval_v1",
+    "scope": "target_only"
+  },
+  "generation": {
+    "max_new_tokens": 20,
+    "do_sample": false,
+    "seed": 0
+  }
+}

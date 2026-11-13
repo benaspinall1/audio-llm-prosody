@@ -1,0 +1,222 @@
+import contextlib
+import io
+import json
+import tempfile
+import unittest
+from dataclasses import replace
+from pathlib import Path
+
+from baselines import CONDITIONS
+from baselines.__main__ import main
+from baselines.backends import FakeBackend
+from baselines.data import load_examples
+from baselines.fixtures import build_fixture
+from baselines.prompts import ConfigError, load_config
+from baselines.runner import STATUSES, parse_prediction, run_experiment
+from tests.baseline_helpers import NATIVE_LABELS, read_jsonl, rewrite_record, synthetic_examples
+
+REPO = Path(__file__).resolve().parents[1]
+CONFIG = REPO / "baselines" / "configs" / "fixture_v1.json"
+HCRC_CONFIG = CONFIG.with_name("hcrc_native_proposed_v1.json")
+LABELS = ("inform", "acknowledge", "agree", "query")
+
+
+def _fid(number):
+    """Fixture sample id for utterance u<number>."""
+    return f"synthetic:fixture-conv:u{number}"
+
+
+class ParsePredictionTests(unittest.TestCase):
+    def test_valid_and_fenced(self):
+        self.assertEqual(parse_prediction('{"label": "agree"}', LABELS), ("agree", "ok", None))
+        self.assertEqual(parse_prediction('  {"label":"query"}\n', LABELS)[:2], ("query", "ok"))
+        self.assertEqual(parse_prediction('```json\n{"label": "inform"}\n```', LABELS)[:2], ("inform", "ok"))
+
+    def test_rejections(self):
+        for raw in ['{"label": ', "", "   ", None, '{"label": "Agree"}', '{"label": "unknown"}',
+                    '{"label": "agree", "label": "agree"}', '{"label": "agree", "reason": "x"}',
+                    'The label is {"label": "agree"}', '{"label": "agree"} {"label": "query"}',
+                    '["agree"]', '{"label": ["agree"]}', "agree", '```\n{"label": "agree"}']:
+            label, status, detail = parse_prediction(raw, LABELS)
+            self.assertIsNone(label, raw)
+            self.assertEqual(status, "invalid_output", raw)
+            self.assertTrue(detail)
+
+
+class RunnerTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        self.fixture = build_fixture(self.root / "fx")
+        self.examples, self.inputs = load_examples(self.fixture["directories"],
+                                                   conversations=self.fixture["conversations"])
+        self.config = load_config(CONFIG)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def _run(self, name="run", backend=None, examples=None, **kwargs):
+        backend = backend or FakeBackend({_fid(4): "malformed",
+                                          (_fid(8), "text_context"): "raise",
+                                          (_fid(2), "audio_only"): "unknown_label",
+                                          (_fid(5), "text_only"): "empty"})
+        metadata = run_experiment(examples or self.examples, self.config, backend, self.root / name,
+                                  inputs_provenance=self.inputs, **kwargs)
+        return metadata, read_jsonl(self.root / name / "predictions.jsonl")
+
+    def test_output_contract_and_failure_statuses(self):
+        metadata, rows = self._run()
+        n = len(self.examples)
+        self.assertEqual(n, 5)
+        self.assertEqual(len(rows), 4 * n)
+        self.assertEqual(len({(r["sample_id"], r["experiment_id"]) for r in rows}), 4 * n)
+        for row in rows:
+            self.assertTrue({"sample_id", "experiment_id", "predicted_label", "status"} <= set(row))
+            self.assertIn(row["status"], STATUSES)
+            self.assertEqual(row["predicted_label"] is None, row["status"] != "ok")
+        experiments = {r["experiment_id"] for r in rows}
+        self.assertEqual(experiments, {e["experiment_id"] for e in metadata["experiments"]})
+        self.assertEqual(len(metadata["experiments"]), 4)
+        # Same sample set in every condition.
+        by_exp = {e: sorted(r["sample_id"] for r in rows if r["experiment_id"] == e) for e in experiments}
+        self.assertEqual(len({tuple(v) for v in by_exp.values()}), 1)
+        status = {(r["sample_id"], r["condition"]): r["status"] for r in rows}
+        for condition in CONDITIONS:
+            self.assertEqual(status[(_fid(4), condition)], "invalid_output")
+            self.assertEqual(status[(_fid(7), condition)],
+                             "missing_audio" if condition.startswith("audio_") else "ok")
+        self.assertEqual(status[(_fid(8), "text_context")], "inference_error")
+        self.assertEqual(status[(_fid(2), "audio_only")], "invalid_output")
+        self.assertEqual(status[(_fid(5), "text_only")], "invalid_output")
+        self.assertEqual(metadata["status"], "complete")
+        self.assertEqual(metadata["written_records"], 4 * n)
+        for entry in metadata["experiments"]:
+            self.assertEqual(entry["attempted"], n)
+            self.assertEqual(sum(entry["status_counts"].values()), n)
+        self.assertTrue(metadata["synthetic_fixture"])
+        self.assertFalse(metadata["backend_is_real_model"])
+        self.assertFalse(metadata["benchmark_ready"])
+        self.assertTrue(metadata["research_use"].startswith("NOT A RESEARCH RESULT"))
+        self.assertTrue(all(e.startswith("fixture_fake_") for e in experiments))
+        diagnostics = read_jsonl(self.root / "run" / "diagnostics.jsonl")
+        self.assertEqual([(d["sample_id"], d["experiment_id"]) for d in diagnostics],
+                         [(r["sample_id"], r["experiment_id"]) for r in rows])
+        audio = [d["audio"] for d in diagnostics if d["condition"] == "audio_only" and d["audio"]]
+        self.assertTrue(audio and all(a["method"] == "crop_exported_clip" for a in audio))
+
+    def test_existing_output_directory_is_refused(self):
+        (self.root / "run").mkdir()
+        with self.assertRaises(FileExistsError):
+            self._run()
+        self.assertEqual(list((self.root / "run").iterdir()), [])
+
+    def test_deterministic_and_independent_of_true_labels(self):
+        _, first = self._run("a", FakeBackend())
+        # Rewrite the true label inside every exported clip id; predictions must not move.
+        for directory in self.fixture["directories"]:
+            rewrite_record(directory, lambda r: r.update(
+                sample_id="inform/" + r["sample_id"].split("/", 1)[1]))
+        examples, _ = load_examples(self.fixture["directories"],
+                                    conversations=self.fixture["conversations"])
+        _, second = self._run("b", FakeBackend(), examples=examples)
+        self.assertEqual(first, second)
+
+    def test_interrupted_run_is_marked(self):
+        class Interrupting(FakeBackend):
+            def generate(self, request):
+                if len(self.calls) == 3:
+                    raise KeyboardInterrupt
+                return super().generate(request)
+        with self.assertRaises(KeyboardInterrupt):
+            self._run(backend=Interrupting())
+        metadata = json.loads((self.root / "run" / "metadata.json").read_text())
+        self.assertEqual(metadata["status"], "interrupted")
+        self.assertEqual(metadata["written_records"], 3)
+        self.assertLess(metadata["written_records"], metadata["expected_records"])
+
+    def test_input_error_and_preflight(self):
+        broken = [replace(e, target_start=None) if e.sample_id == _fid(2) else e for e in self.examples]
+        _, rows = self._run(examples=broken, backend=FakeBackend())
+        status = {(r["sample_id"], r["condition"]): r["status"] for r in rows}
+        self.assertEqual(status[(_fid(2), "audio_only")], "input_error")
+        self.assertEqual(status[(_fid(2), "text_only")], "ok")
+        with self.assertRaisesRegex(ConfigError, "duplicate"):
+            self._run("dup", examples=self.examples + self.examples[:1])
+        other = [replace(e, provenance={**e.provenance, "selection": {"before": 3}}) for e in self.examples]
+        with self.assertRaisesRegex(ConfigError, "other than 8 preceding words"):
+            self._run("other", examples=other)
+        self._run("other-no-context", examples=other, conditions=["text_only", "audio_only"])
+
+    def test_outputs_do_not_expose_true_labels_or_paths(self):
+        by_move, inputs = synthetic_examples(self.root / "", root="TRUE_LABEL_DIR_SENTINEL")
+        examples = list(by_move.values())
+        run_experiment(examples, self.config, FakeBackend({examples[0].sample_id: "raise"}),
+                       self.root / "leak", inputs_provenance=inputs)
+        for path in (self.root / "leak").iterdir():
+            text = path.read_text(encoding="utf-8")
+            self.assertNotIn("SENTINEL", text, path.name)
+            self.assertNotIn(self.tmp.name.replace("\\", "/"), text.replace("\\\\", "/"), path.name)
+            self.assertNotIn("/target/0", text, path.name)
+            # True native labels of the synthetic conversation, as JSON string values.
+            for label in NATIVE_LABELS:
+                self.assertNotIn(f'"{label}"', text, path.name)
+
+
+class CliTests(unittest.TestCase):
+    def test_fixture_cli_runs_and_refuses_overwrite(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "run"
+            with contextlib.redirect_stdout(io.StringIO()) as stdout:
+                self.assertEqual(main(["--backend", "fake", "--fixture", "--conditions", "all",
+                                       "--output", str(output)]), 0)
+            self.assertIn("NOT A RESEARCH RESULT", stdout.getvalue())
+            rows = read_jsonl(output / "predictions.jsonl")
+            self.assertEqual(len(rows), 20)
+            status = {(r["sample_id"], r["condition"]): r["status"] for r in rows}
+            self.assertEqual(status[(_fid(4), "text_only")], "invalid_output")
+            self.assertEqual(status[(_fid(8), "text_context")], "inference_error")
+            self.assertEqual(status[(_fid(7), "audio_only")], "missing_audio")
+            with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                main(["--backend", "fake", "--fixture", "--output", str(output)])
+
+    def test_exports_without_known_annotations_are_rejected_before_inference(self):
+        # A synthetic export is not in the HCRC corpus, so the default lookup must refuse it.
+        with tempfile.TemporaryDirectory() as tmp:
+            fixture = build_fixture(Path(tmp) / "fx")
+            args = ["--backend", "fake", "--output", str(Path(tmp) / "run"), "--config", str(CONFIG),
+                    "--exports", str(fixture["export_root"])]
+            with contextlib.redirect_stderr(io.StringIO()) as stderr, self.assertRaises(SystemExit) as exit_:
+                main(args)
+            self.assertEqual(exit_.exception.code, 2)
+            self.assertIn("annotations are unavailable", stderr.getvalue())
+            self.assertFalse((Path(tmp) / "run").exists())
+
+    def test_real_runs_require_a_config_and_a_source(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for args in (["--split", "test"], ["--exports", tmp], ["--config", str(CONFIG)]):
+                with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as exit_:
+                    main(["--backend", "fake", "--output", str(Path(tmp) / "run")] + args)
+                self.assertEqual(exit_.exception.code, 2)
+
+    @unittest.skipUnless((REPO / "exports" / "splits" / "test.json").is_file(),
+                         "repository export and split files are not present")
+    def test_committed_test_split_runs_text_conditions(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "run"
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(main(["--backend", "fake", "--split", "test", "--config", str(HCRC_CONFIG),
+                                       "--conditions", "text_only,text_context", "--output", str(output)]), 0)
+            rows = read_jsonl(output / "predictions.jsonl")
+            self.assertTrue(rows and all(r["status"] == "ok" for r in rows))
+            self.assertTrue(all(r["sample_id"].startswith("hcrc:") for r in rows))
+            metadata = json.loads((output / "metadata.json").read_text())
+            self.assertEqual(metadata["inputs"]["split"], "test")
+            self.assertEqual(metadata["inputs"]["context_without_exported_window"], 0)
+            self.assertFalse(metadata["backend_is_real_model"])
+            text = "".join(p.read_text(encoding="utf-8") for p in output.iterdir())
+            self.assertNotIn("/target/0", text)
+            self.assertNotIn("exports/", text.replace("\\\\", "/"))
+
+
+if __name__ == "__main__":
+    unittest.main()

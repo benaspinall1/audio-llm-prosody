@@ -1,0 +1,17 @@
+# Environment for the local Qwen2.5-Omni-3B backend.
+# The fake backend and the tests do not need it.
+# Verified working 2026-11-07 on Windows 11, Python 3.13.14, driver CUDA 13.4.
+#
+#   python -m venv %USERPROFILE%\.venvs\audio-llm-prosody-qwen
+#   <venv>\Scripts\python -m pip install -r baselines/requirements-qwen.txt
+#
+# torch/torchvision come from the PyTorch CUDA 13.0 index (Blackwell needs a CUDA 12.8+ build).
+--extra-index-url https://download.pytorch.org/whl/cu130
+torch==2.14.1+cu130
+torchvision==0.29.1+cu130  # required by Qwen2_5OmniProcessor's video processor, even for audio/text
+transformers==5.20.2
+accelerate==1.12.0
+pillow==12.3.0  # required by the processor's image processor
+numpy==2.5.4
+# Weights: Qwen/Qwen2.5-Omni-3B @ f75b40e3da2003cdd6e1829b1f420ca70797c34e (~12 GB, HF cache),
+# fetched once with huggingface_hub.snapshot_download; the backend loads with local_files_only=True.
