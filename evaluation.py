@@ -22,26 +22,8 @@ with open(prediction_file, "r") as file:
 # Checking how many predictions we have loaded
 print("Total predictions loaded:", len(predictions))
 
-# Displaying the first prediction
-print("First prediction:", predictions[0])
-
-# Finding the correct label for the first prediction
-sample_id = predictions[0]["sample_id"]
-
-conversation_id = sample_id.split(":")[1]
-move_id = sample_id.split(":")[2]
-
-# Loading the conversation from the dataset
+# Loading the dataset
 adapter = HCRCAdapter()
-conversation = adapter.load_conversation(conversation_id)
-
-# Finding the matching utterance
-for utterance in conversation.utterances:
-    if utterance.id == move_id:
-        print("Correct label:", utterance.label)
-        print("Predicted label:", predictions[0]["predicted_label"])
-        break
-
 
 # Getting the conversation IDs from all predictions
 conversation_ids = set()
@@ -68,11 +50,6 @@ for conversation_id in conversation_ids:
             "word": utterance.text,
             "duration": duration
         }
-
-# Checking the word and the duration for the first prediction
-first_move = predictions[0]["sample_id"].split(":")[2]
-
-print("First sample information:", utterance_info[first_move])        
 
 # Checking how many predictions have a matching correct label
 matched = 0
@@ -306,14 +283,8 @@ for sample_id in samples:
 
     conversation_samples[conversation_id].append(sample_id)
 
-# Checking how many conversations and samples we currently have
-total_grouped = 0
-
-for conversation_id in conversation_samples:
-    total_grouped = total_grouped + len(conversation_samples[conversation_id])
-
+# Checking how many conversations we have
 print("\nTotal conversations:", len(conversation_samples))
-print("Total samples grouped:", total_grouped)
 
 # Running the bootstrap calculations
 def run_bootstrap(conversation_values):

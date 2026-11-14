@@ -1,8 +1,4 @@
 Total predictions loaded: 33412
-First prediction: {'sample_id': 'hcrc:q1ec1:q1ec1.f.move.11', 'experiment_id': 'qwen25omni3b_text_only_zs_prompt_v2', 'condition': 'text_only', 'predicted_label': 'acknowledge', 'status': 'ok'}
-Correct label: acknowledge
-Predicted label: acknowledge
-First sample information: {'word': 'mmhmm', 'duration': 0.3883999999999972}
 Predictions matched: 33412
 Predictions missing labels: 0
 text_only - Accuracy: 28.76 %
@@ -221,7 +217,6 @@ Only audio-context correct: 403
 Both wrong: 5756
 
 Total conversations: 128
-Total samples grouped: 8353
 
 Bootstrap 95% confidence intervals:
 text_only - Bootstrap 95% CI: 26.51 % to 31.14 %
