@@ -129,11 +129,6 @@ for condition in conditions:
         labels=matrix_labels
     )
 
-    print("Confusion matrix for:", condition)
-    print("Labels:", matrix_labels)
-    print(matrix)
-    print("Total predictions in the matrix:", matrix.sum())
-
     # Saving the matrix as an image
     fig, ax = plt.subplots(figsize=(13, 10))
 
