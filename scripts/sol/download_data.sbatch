@@ -6,7 +6,7 @@
 # Files already on disk are skipped, so if it hits the time limit, submit it again.
 #SBATCH --job-name=prosody-data
 #SBATCH --partition=public
-#SBATCH --qos=public
+#SBATCH --qos=class
 #SBATCH --account=class_cse57669240fall2026
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=8G
