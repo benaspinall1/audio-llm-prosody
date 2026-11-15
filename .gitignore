@@ -11,3 +11,7 @@ __pycache__/
 
 # Cut clips sit next to the slim JSON. The audio is too large to commit.
 exports/**/*.wav
+
+# Sol job logs and baseline run folders
+logs/
+runs/
