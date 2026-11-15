@@ -7,8 +7,10 @@ checkpoint is evaluated by the same runner as the zero-shot runs.
 
 ## Running it on Sol
 
+Connect to the ASU Cisco VPN first; SSH asks for a Duo push.
+
 ```bash
-ssh <asurite>@login.sol.rc.asu.edu
+ssh <asurite>@sol.asu.edu
 cd /scratch/$USER
 git clone -b fine-tuning git@github.com:benaspinall1/audio-llm-prosody.git
 cd audio-llm-prosody
@@ -32,6 +34,8 @@ behind a running download: `bash scripts/sol/submit.sh --smoke --after <download
 | `env.sh` | sourced by the jobs | activates (or creates) the mamba env in `/scratch/$USER/envs/prosody` |
 
 The download and prepare jobs skip work already on disk, so a timed-out job can be resubmitted.
+Scratch is not backed up, and files not accessed for 90 days are deleted; copy results you
+want to keep (`runs/*/plots`, `scores.json`) elsewhere.
 Override a resource on the command line, e.g. `sbatch --gres=gpu:h100:1 scripts/sol/train.sbatch`.
 
 ## Pipeline
