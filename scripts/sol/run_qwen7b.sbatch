@@ -6,7 +6,6 @@
 # Check the Sol docs for the partition and QOS your account can use.
 #SBATCH --job-name=qwen7b-baseline
 #SBATCH --partition=public
-#SBATCH --qos=public
 #SBATCH --gres=gpu:a100:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
