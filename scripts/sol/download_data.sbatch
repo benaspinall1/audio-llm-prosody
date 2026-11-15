@@ -5,7 +5,7 @@
 #   mkdir -p logs && sbatch scripts/sol/download_data.sbatch
 # Files already on disk are skipped, so if it hits the time limit, submit it again.
 #SBATCH --job-name=prosody-data
-#SBATCH --partition=public
+#SBATCH --partition=general
 #SBATCH --qos=public
 #SBATCH --account=class_cse57669240fall2026
 #SBATCH --cpus-per-task=2
