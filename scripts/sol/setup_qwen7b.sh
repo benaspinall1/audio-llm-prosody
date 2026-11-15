@@ -37,9 +37,8 @@ print(snapshot_download('$MODEL_ID', revision='$REVISION'))"
 
 # Clips for the top 10 short phrases (~8,353 instances), then the split files.
 # Audio: all 128 HCRC dialogue recordings (several GB) from the corpus site.
-if [ -z "$(ls hcrcmaptask.nxtformatv2-1/maptaskv2-1/Data/signals/*.mix.wav 2>/dev/null)" ]; then
-    python -m hcrc.download_maptask --all
-fi
+# Files already downloaded are skipped, and the script stops here if any file is still missing.
+python -m hcrc.download_maptask --all
 python -c "from data_loader import DataLoader; DataLoader().download_all(top_n=10)"
 python -c "from data_writer import DataWriter; DataWriter().write_instance_splits()"
 
