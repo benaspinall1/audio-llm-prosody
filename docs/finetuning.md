@@ -27,9 +27,9 @@ behind a running download: `bash scripts/sol/submit.sh --smoke --after <download
 
 | Script | Resources | What it does |
 |---|---|---|
-| `download_data.sbatch` | CPU, `general`, 24 h | all HCRC recordings, `download_all(top_n=10)`, split files |
+| `download_data.sbatch` | CPU, `public`, 24 h | all HCRC recordings, `download_all(top_n=10)`, split files |
 | `prepare.sbatch` | CPU, `htc`, 4 h | Python packages, pinned weights, `finetune.prepare`; stops if the data is missing |
-| `train.sbatch` | 1 A100, `general`, 12 h, array 0-2 (seeds) | SFT, DPO, then test-split evaluation, scores and charts |
+| `train.sbatch` | 1 A100, `public`, 12 h, array 0-2 (seeds) | SFT, DPO, then test-split evaluation, scores and charts |
 | `submit.sh` | login node | submits prepare, then training with `--dependency=afterok` |
 | `env.sh` | sourced by the jobs | activates (or creates) the mamba env in `/scratch/$USER/envs/prosody` |
 
