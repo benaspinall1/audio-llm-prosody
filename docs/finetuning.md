@@ -12,22 +12,26 @@ ssh <asurite>@login.sol.rc.asu.edu
 cd /scratch/$USER
 git clone -b fine-tuning git@github.com:benaspinall1/audio-llm-prosody.git
 cd audio-llm-prosody
-bash scripts/sol/submit.sh --smoke   # first time: setup, then a few-minute training run
-bash scripts/sol/submit.sh --no-setup   # after the smoke run looks right: 3 seeds
-bash scripts/sol/status.sh           # any time: queue, newest log lines, last validation scores
+mkdir -p logs && sbatch scripts/sol/download_data.sbatch   # once: the data (~40 GB), separate job
+bash scripts/sol/submit.sh --smoke     # after the download finishes: prepare + a short training run
+bash scripts/sol/submit.sh --no-prepare   # after the smoke run looks right: 3 seeds
+bash scripts/sol/status.sh             # any time: queue, newest log lines, last validation scores
 ```
 
 The repository lives in scratch, so the environment, weights (~12 GB), recordings
-and clips all land in `/scratch/$USER`. You can log out once the jobs are queued.
-Slurm emails your ASU address when a job ends or fails.
+and clips all land in `/scratch/$USER`. You can log out once a job is queued.
+Slurm emails your ASU address when a job ends or fails. To queue fine-tuning
+behind a running download: `bash scripts/sol/submit.sh --smoke --after <download job id>`.
 
 | Script | Resources | What it does |
 |---|---|---|
-| `setup.sbatch` | CPU, `htc`, 4 h | mamba env, pinned weights, all 128 recordings, `download_all(top_n=10)`, split files, `finetune.prepare` |
-| `train.sbatch` | 1 A100, `general`, 12 h, array 0-2 (seeds) | SFT, DPO, then test-split evaluation and scores |
-| `submit.sh` | login node | submits setup, then training with `--dependency=afterok` |
+| `download_data.sbatch` | CPU, `general`, 24 h | all HCRC recordings, `download_all(top_n=10)`, split files |
+| `prepare.sbatch` | CPU, `htc`, 4 h | Python packages, pinned weights, `finetune.prepare`; stops if the data is missing |
+| `train.sbatch` | 1 A100, `general`, 12 h, array 0-2 (seeds) | SFT, DPO, then test-split evaluation, scores and charts |
+| `submit.sh` | login node | submits prepare, then training with `--dependency=afterok` |
+| `env.sh` | sourced by the jobs | activates (or creates) the mamba env in `/scratch/$USER/envs/prosody` |
 
-Every setup step skips work already on disk, so a timed-out setup can be resubmitted.
+The download and prepare jobs skip work already on disk, so a timed-out job can be resubmitted.
 Override a resource on the command line, e.g. `sbatch --gres=gpu:h100:1 scripts/sol/train.sbatch`.
 
 ## Pipeline
