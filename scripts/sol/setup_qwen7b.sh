@@ -4,9 +4,8 @@
 #   interactive -p general -q public -G a100:1 -t 0-2
 #   bash scripts/sol/setup_qwen7b.sh
 #
-# Before running it, put the HCRC Map Task mix recordings in
-#   hcrcmaptask.nxtformatv2-1/maptaskv2-1/Data/signals/
-# The repository does not include them.
+# It downloads everything it needs (packages, model weights, HCRC audio), so nothing
+# has to be uploaded. Rerunning it skips the parts that are already done.
 set -euo pipefail
 
 ENV_DIR=${ENV_DIR:-/scratch/$USER/envs/qwen}
@@ -36,9 +35,9 @@ python -c "from huggingface_hub import snapshot_download; \
 print(snapshot_download('$MODEL_ID', revision='$REVISION'))"
 
 # Clips for the top 10 short phrases (~8,353 instances), then the split files.
-if [ ! -d hcrcmaptask.nxtformatv2-1/maptaskv2-1/Data/signals ]; then
-    echo "Missing hcrcmaptask.nxtformatv2-1/maptaskv2-1/Data/signals; add the recordings and rerun." >&2
-    exit 1
+# Audio: all 128 HCRC dialogue recordings (several GB) from the corpus site.
+if [ -z "$(ls hcrcmaptask.nxtformatv2-1/maptaskv2-1/Data/signals/*.mix.wav 2>/dev/null)" ]; then
+    python -m hcrc.download_maptask --all
 fi
 python -c "from data_loader import DataLoader; DataLoader().download_all(top_n=10)"
 python -c "from data_writer import DataWriter; DataWriter().write_instance_splits()"
