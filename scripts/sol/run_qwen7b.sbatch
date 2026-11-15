@@ -1,11 +1,13 @@
 #!/bin/bash
 # Qwen2.5-Omni-7B zero-shot baseline on ASU Sol, all four conditions, then evaluation.
 # Submit from the repository root after scripts/sol/setup_qwen7b.sh:
-#   LIMIT=20 sbatch scripts/sol/run_qwen7b.sbatch     # smoke test
-#   sbatch scripts/sol/run_qwen7b.sbatch              # full run (~33k rows)
-# Check the Sol docs for the partition and QOS your account can use.
+#   ACCT=$(sacctmgr -nP show assoc user=$USER format=account | grep cse576)
+#   LIMIT=20 sbatch -A "$ACCT" scripts/sol/run_qwen7b.sbatch     # smoke test
+#   sbatch -A "$ACCT" scripts/sol/run_qwen7b.sbatch              # full run (~33k rows)
+# The class QOS may cap the time limit; lower --time if sbatch rejects it.
 #SBATCH --job-name=qwen7b-baseline
 #SBATCH --partition=public
+#SBATCH --qos=class
 #SBATCH --gres=gpu:a100:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
