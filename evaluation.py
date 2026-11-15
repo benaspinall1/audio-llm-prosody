@@ -1,3 +1,4 @@
+import argparse
 import json
 import random
 import numpy as np
@@ -7,11 +8,20 @@ from sklearn.metrics import classification_report, confusion_matrix
 import matplotlib.pyplot as plt
 from sklearn.metrics import ConfusionMatrixDisplay
 
+# Choosing which predictions to score and where to save the figures
+parser = argparse.ArgumentParser(description="Score a baseline predictions.jsonl")
+parser.add_argument("--predictions", type=Path, default=None,
+                    help="predictions.jsonl to score (default results/initial_zero_shot/predictions.jsonl)")
+parser.add_argument("--figures-dir", type=Path, default=Path("results"),
+                    help="folder for the confusion matrix images (default results)")
+args = parser.parse_args()
+args.figures_dir.mkdir(parents=True, exist_ok=True)
+
 # Reading the predictions
 predictions = []
-prediction_file = Path("results/initial_zero_shot/predictions.jsonl")
+prediction_file = args.predictions or Path("results/initial_zero_shot/predictions.jsonl")
 
-if not prediction_file.exists():
+if args.predictions is None and not prediction_file.exists():
     prediction_file = Path("member2_predictions.jsonl")
 
 with open(prediction_file, "r") as file:
@@ -141,7 +151,7 @@ for condition in conditions:
 
     plt.title("Confusion Matrix - " + condition)
     plt.tight_layout()
-    plt.savefig("results/confusion_matrix_" + condition + ".png")
+    plt.savefig(args.figures_dir / ("confusion_matrix_" + condition + ".png"))
     plt.close()
 
     print("Confusion matrix image saved for:", condition)

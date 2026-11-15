@@ -54,7 +54,6 @@ def build_messages(request):
 
 class QwenBackend:
     name = "qwen"
-    experiment_prefix = "qwen25omni3b"
     real_model = True
     model_class = "Qwen2_5OmniThinkerForConditionalGeneration"
 
@@ -72,6 +71,11 @@ class QwenBackend:
         self._processor = self._model = None
         self._stop_ids, self._pad_id = None, None
         self._info = {}
+
+    @property
+    def experiment_prefix(self):
+        """``Qwen/Qwen2.5-Omni-3B`` -> ``qwen25omni3b``; ``Qwen/Qwen2.5-Omni-7B`` -> ``qwen25omni7b``."""
+        return "".join(ch for ch in self.model_id.rsplit("/", 1)[-1].lower() if ch.isalnum())
 
     def describe(self):
         return {"backend": self.name, "real_model": self.real_model,
