@@ -5,7 +5,7 @@
 # Normally submitted by scripts/sol/submit.sh. Every step skips work already done.
 #SBATCH --job-name=prosody-prepare
 #SBATCH --partition=htc
-#SBATCH --qos=public
+#SBATCH --qos=class
 #SBATCH --account=class_cse57669240fall2026
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=32G

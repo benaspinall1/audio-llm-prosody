@@ -7,7 +7,7 @@
 # A different GPU type: sbatch --gres=gpu:h100:1 scripts/sol/train.sbatch
 #SBATCH --job-name=prosody-train
 #SBATCH --partition=public
-#SBATCH --qos=public
+#SBATCH --qos=class
 #SBATCH --account=class_cse57669240fall2026
 #SBATCH --gres=gpu:a100:1
 #SBATCH --cpus-per-task=8
