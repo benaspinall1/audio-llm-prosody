@@ -90,6 +90,11 @@ class QwenBackend:
     def experiment_prefix(self, value):
         self._experiment_prefix = value
 
+    @property
+    def experiment_prefix(self):
+        """``Qwen/Qwen2.5-Omni-3B`` -> ``qwen25omni3b``; ``Qwen/Qwen2.5-Omni-7B`` -> ``qwen25omni7b``."""
+        return "".join(ch for ch in self.model_id.rsplit("/", 1)[-1].lower() if ch.isalnum())
+
     def describe(self):
         return {"backend": self.name, "real_model": self.real_model,
                 "injected_loader": not self.real_model, "model_id": self.model_id,
