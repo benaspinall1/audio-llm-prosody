@@ -13,10 +13,16 @@ import argparse
 import fnmatch
 import re
 import sys
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
 BASE_URL = "https://groups.inf.ed.ac.uk/maptask/signals/dialogues/"
+PAUSE = 3.0  # seconds between downloads
+RETRIES = 6
+BACKOFF = 15.0  # seconds before the first retry; doubles each time (15s .. 8 min)
+RETRY_CODES = {403, 429, 500, 502, 503, 504}
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUT = ROOT / "hcrcmaptask.nxtformatv2-1/maptaskv2-1/Data/signals"
 
@@ -53,14 +59,25 @@ def download(filename, out_dir, overwrite):
             "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
         )},
     )
-    with urllib.request.urlopen(request) as resp, open(tmp, "wb") as f:
-        total = int(resp.headers.get("Content-Length", 0))
-        done = 0
-        while chunk := resp.read(1 << 16):
-            f.write(chunk)
-            done += len(chunk)
-            if total:
-                print(f"\r{filename}: {done / total:6.1%} of {total / 1e6:.1f} MB", end="", flush=True)
+    # The server answers rapid back-to-back requests with 403/429, so those are retried with backoff.
+    for attempt in range(RETRIES + 1):
+        try:
+            with urllib.request.urlopen(request, timeout=120) as resp, open(tmp, "wb") as f:
+                total = int(resp.headers.get("Content-Length", 0))
+                done = 0
+                while chunk := resp.read(1 << 16):
+                    f.write(chunk)
+                    done += len(chunk)
+                    if total:
+                        print(f"\r{filename}: {done / total:6.1%} of {total / 1e6:.1f} MB", end="", flush=True)
+            break
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, ConnectionError) as error:
+            code = getattr(error, "code", None)
+            if attempt == RETRIES or (code is not None and code not in RETRY_CODES):
+                raise
+            wait = BACKOFF * 2 ** attempt
+            print(f"\n{filename}: {error}; retry {attempt + 1}/{RETRIES} in {wait:.0f}s", flush=True)
+            time.sleep(wait)
     tmp.rename(dest)
     print(f"\r{filename}: done ({done / 1e6:.1f} MB)          ")
 
@@ -87,8 +104,19 @@ def main():
         sys.exit("nothing to download")
 
     args.out.mkdir(parents=True, exist_ok=True)
-    for filename in selected:
-        download(filename, args.out, args.overwrite)
+    failed = []
+    for index, filename in enumerate(selected):
+        existed = (args.out / filename).exists() and not args.overwrite
+        try:
+            download(filename, args.out, args.overwrite)
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, ConnectionError) as error:
+            print(f"\n{filename}: giving up ({error})", flush=True)
+            failed.append(filename)
+        if not existed and index + 1 < len(selected):
+            time.sleep(PAUSE)
+    if failed:
+        sys.exit(f"{len(failed)} of {len(selected)} files failed; run the same command again to fetch them: "
+                 + " ".join(failed))
 
 
 if __name__ == "__main__":
