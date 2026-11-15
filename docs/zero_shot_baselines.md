@@ -4,8 +4,9 @@ The baselines run on the clips and split files from `data_loader.py`. They ask
 Qwen2.5-Omni-3B for the dialogue-act label of each clip under four conditions.
 First results are in `results/initial_zero_shot/`.
 
-The label set, context length, sample IDs, and prediction format are proposals
-until the team agrees on them.
+Sample IDs, true labels, class indices, and the prediction row are the shared
+ones from `data_loader.py` and `data_writer.py`. The label set and context
+length are proposals until the team agrees on them.
 
 ## Commands
 
@@ -32,18 +33,20 @@ python -m baselines --backend fake --exports exports \
 ```
 
 `--output` has to be a new folder. `--limit N` takes the first N examples.
-`--splits-dir` points `--split` at another folder of split files.
+`--splits-dir` points `--split` at another folder of split files. A `--split`
+run ends by passing its `predictions.jsonl` to `DataLoader.check_predictions`
+and exits with an error if the file is rejected.
 
 From Python:
 
 ```python
-from baselines.data import load_examples, split_directories
+from baselines.data import load_examples, split_records
 from baselines.prompts import load_config
 from baselines.backends import FakeBackend
 from baselines.runner import run_experiment
 
 config = load_config("baselines/configs/hcrc_native_proposed_v1.json")
-examples, inputs = load_examples(split_directories("test"),
+examples, inputs = load_examples(split_records("test"),
                                  context_words=config["context_policy"]["before"])
 run_experiment(examples, config, FakeBackend(), "runs/demo", inputs_provenance=inputs)
 ```
@@ -73,19 +76,19 @@ audio (`before/N.wav`) includes the target.
 
 `baselines/data.py` reads the instance folders written by `download_instances`:
 `<tag>/conversations/.../<conversation>/instance_N/instance_N.json`. Instances
-come from the split files (`--split`) or a folder scan (`--exports`).
+come from the rows of `DataLoader.load_splits` (`--split`) or a folder scan
+(`--exports`).
 
 An instance is rejected if its record is missing or unreadable, has no `move`,
-is a context window, does not match the corpus annotation, or duplicates
-another target.
+has no `tag/move/target/0` sample ID, is a context window, does not match the
+corpus annotation, disagrees with its split row, or duplicates another target.
 
-**True labels.** The export stores the true label in the clip `sample_id`, the
-folder path, `instance_N.txt`, and the record's `true_label` field. None of
-these go into a prompt or an output file.
+**Sample IDs.** Predictions are keyed by the clip `sample_id` in the split
+files, for example `acknowledge/q2nc1.f.move.76/target/0`.
 
-**Sample IDs.** Predictions are keyed by `corpus:conversation:move`, for
-example `hcrc:q5ec1:q5ec1.f.move.2`. To join with the export, match the part
-after the second colon to the record's `move`.
+**True labels.** The sample ID starts with the true tag, and the prediction
+row has `true_label`. Neither goes into a prompt. A backend is given the move
+key `corpus:conversation:move` in place of the sample ID.
 
 **Audio.** `audio_input.py` opens `instance_N.wav`, checks its length against
 the record's `start` and `end`, and crops to the move. If the clip is missing
@@ -95,25 +98,32 @@ the row is `missing_audio`.
 ## Outputs
 
 - `predictions.jsonl` has one row per `(sample_id, experiment_id)`, including
-  failures: `sample_id`, `experiment_id`, `condition`, `predicted_label`,
-  `status`.
-- `diagnostics.jsonl` has the same keys plus the raw output, error detail, and
-  audio bounds.
+  failures. Each row is written with `DataWriter.append_prediction` and has
+  `sample_id`, `experiment_id`, `true_label`, `prediction_label`, `status`.
+  `prediction_label` is the class index from `hcrc/label_index.json` on an
+  `ok` row and null otherwise.
+- `diagnostics.jsonl` has one row per prediction with the condition, the label
+  as text, the reason for a failure, the raw output, and audio bounds.
 - `metadata.json` describes the run: config, prompt version, backend, input
-  hashes, and status counts. Its `status` is `complete` only when every row
-  was written.
+  hashes, class indices, and status counts. Its `status` is `complete` only
+  when every row was written.
 
 Experiment IDs are `<backend>_<condition>_<prompt_version>`, for example
 `qwen25omni3b_audio_context_zs_prompt_v2`. Fixture runs are prefixed
-`fixture_`.
+`fixture_`. The condition is not a column in `predictions.jsonl`. It is in the
+experiment ID and in `metadata.json` under `experiments`.
 
-| Status | Meaning |
-|---|---|
-| `ok` | the response was one allowed label |
-| `invalid_output` | the response was not exactly `{"label": <allowed>}` |
-| `missing_audio` | audio condition with no local clip or recording |
-| `input_error` | bad timing, target outside the clip, or an unreadable WAV |
-| `inference_error` | the backend raised an error |
+| Status | Reason in `diagnostics.jsonl` | Meaning |
+|---|---|---|
+| `ok` | `ok` | the response was one allowed label |
+| `invalid` | `invalid_output` | the response was not exactly `{"label": <allowed>}` |
+| `error` | `missing_audio` | audio condition with no local clip or recording |
+| `error` | `input_error` | bad timing, target outside the clip, or an unreadable WAV |
+| `error` | `inference_error` | the backend raised an error |
+
+`python -m baselines.convert_legacy <old> <new>` rewrites a predictions file
+from before this format (keyed by `corpus:conversation:move`, with
+`predicted_label` as text) into these rows without rerunning the model.
 
 ## Fixture
 
@@ -125,7 +135,7 @@ the fake backend's labels are made up.
 
 ## What has been run
 
-- 104 tests pass, with system Python and in the Qwen environment.
 - All 8,353 clips from `download_all(top_n=10)`, four conditions, local Qwen.
   The only failures are the audio rows of 115 clips from `q6ec2`, whose source
-  recording is incomplete.
+  recording is incomplete. That run predates the shared row format. Its rows
+  were converted, not rerun: see `results/initial_zero_shot/`.

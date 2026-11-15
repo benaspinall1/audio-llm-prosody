@@ -14,7 +14,7 @@ import tempfile
 from pathlib import Path
 
 from . import CONDITIONS
-from .data import ManifestError, instance_directories, load_examples, split_directories
+from .data import ManifestError, instance_directories, load_examples, split_records
 from .prompts import ConfigError, load_config
 
 CONFIGS = Path(__file__).resolve().parent / "configs"
@@ -56,7 +56,7 @@ def main(argv=None):
     parser.add_argument("--splits-dir", type=Path, help="with --split: directory of train/eval/test.json "
                                                         "(default exports/splits)")
     parser.add_argument("--config", type=Path, help="baseline config JSON")
-    parser.add_argument("--limit", type=int, help="first N examples by sorted sample_id (smoke tests)")
+    parser.add_argument("--limit", type=int, help="first N examples by conversation and move (smoke tests)")
     parser.add_argument("--force-fail", action="append", metavar="SAMPLE[@CONDITION]:BEHAVIOUR",
                         help="fake backend only: malformed|unknown_label|empty|raise|duplicate_key|extra_key")
     parser.add_argument("--no-default-fixture-failures", action="store_true")
@@ -87,7 +87,7 @@ def main(argv=None):
                     parser.error("--split and --exports runs require an explicit --config")
                 config = load_config(args.config)
                 if args.split:
-                    directories = split_directories(args.split, args.splits_dir)
+                    directories = split_records(args.split, args.splits_dir)
                     inputs_source = {"source": "split", "split": args.split}
                 else:
                     directories = instance_directories(args.exports)
@@ -98,7 +98,7 @@ def main(argv=None):
                 forced = {}
             forced.update(_forced(args.force_fail))
             if args.limit is not None:
-                examples = sorted(examples, key=lambda e: e.sample_id)[:args.limit]
+                examples = sorted(examples, key=lambda e: e.key)[:args.limit]
                 notes["limit"] = args.limit
                 inputs["selected_example_count"] = len(examples)
                 inputs["selected_sample_ids_sha256"] = hashlib.sha256(
@@ -120,6 +120,16 @@ def main(argv=None):
     for entry in metadata["experiments"]:
         print(f"  {entry['experiment_id']}: {entry['status_counts']}")
     print(f"research use: {metadata['research_use']}")
+    if args.split:
+        # The rows have to be the ones Member 4's preflight accepts.
+        import data_loader
+        try:
+            accepted = data_loader.DataLoader().check_predictions(args.output / "predictions.jsonl",
+                                                                  args.splits_dir)
+        except ValueError as error:
+            print(f"check_predictions rejected the run: {str(error)[:300]}")
+            return 1
+        print(f"check_predictions: {len(accepted)} rows accepted")
     return 0 if metadata["status"] == "complete" else 1
 
 
