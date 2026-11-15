@@ -5,7 +5,7 @@
 #   sbatch scripts/sol/run_qwen7b.sbatch              # full run (~33k rows)
 # Check the Sol docs for the partition and QOS your account can use.
 #SBATCH --job-name=qwen7b-baseline
-#SBATCH --partition=general
+#SBATCH --partition=public
 #SBATCH --qos=public
 #SBATCH --gres=gpu:a100:1
 #SBATCH --cpus-per-task=8

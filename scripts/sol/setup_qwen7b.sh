@@ -1,7 +1,7 @@
 #!/bin/bash
 # One-time setup on ASU Sol for the Qwen2.5-Omni-7B baseline.
 # Run it from the repository root on a GPU compute node, not a login node:
-#   interactive -p general -q public -G a100:1 -t 0-2
+#   interactive -p public -q public -G a100:1 -t 0-2
 #   bash scripts/sol/setup_qwen7b.sh
 #
 # It downloads everything it needs (packages, model weights, HCRC audio), so nothing
