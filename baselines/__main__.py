@@ -44,7 +44,10 @@ def _forced(values):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--backend", choices=["fake", "qwen"], required=True)
+    parser.add_argument("--backend", choices=["fake", "qwen", "finetuned"], required=True)
+    parser.add_argument("--checkpoint", type=Path, help="finetuned: checkpoint directory from finetune.train")
+    parser.add_argument("--audio-variant", help="use instance_N/variants/<name>.wav as the target audio, "
+                                                "e.g. pitch_flat_v1 or transplant_v1")
     parser.add_argument("--output", type=Path, required=True, help="new run directory (must not exist)")
     parser.add_argument("--conditions", type=_conditions, default=list(CONDITIONS))
     source = parser.add_mutually_exclusive_group(required=True)
@@ -69,6 +72,8 @@ def main(argv=None):
         parser.error(f"output exists; choose a new directory: {args.output}")
     if args.force_fail and args.backend != "fake":
         parser.error("--force-fail applies only to the fake backend")
+    if (args.backend == "finetuned") != (args.checkpoint is not None):
+        parser.error("--checkpoint goes with --backend finetuned, and it needs one")
 
     try:
         notes = {}
@@ -103,14 +108,25 @@ def main(argv=None):
                 inputs["selected_example_count"] = len(examples)
                 inputs["selected_sample_ids_sha256"] = hashlib.sha256(
                     "\n".join(sorted(e.sample_id for e in examples)).encode("utf-8")).hexdigest()
+            if args.audio_variant:
+                from .data import with_variant
+                examples = [with_variant(e, args.audio_variant) for e in examples]
+                notes["audio_variant"] = args.audio_variant
+                inputs["audio_variant"] = args.audio_variant
             if args.backend == "fake":
                 from .backends import FakeBackend
                 backend = FakeBackend(forced)
+            elif args.backend == "finetuned":
+                from finetune.backend import FinetunedBackend
+                backend = FinetunedBackend(args.checkpoint, device=args.device, dtype=args.dtype)
             else:
                 from .qwen_backend import QwenBackend
                 backend = QwenBackend(**{k: v for k, v in {"model_id": args.model_id, "revision": args.revision,
                                                            "device": args.device, "dtype": args.dtype}.items()
                                           if v is not None})
+            if args.audio_variant:
+                prefix = getattr(backend, "experiment_prefix", backend.name)
+                backend.experiment_prefix = f"{prefix}_{args.audio_variant}"
             from .runner import run_experiment
             metadata = run_experiment(examples, config, backend, args.output, args.conditions,
                                       inputs_provenance=inputs, run_notes=notes)

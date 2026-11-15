@@ -11,3 +11,13 @@ __pycache__/
 
 # Cut clips sit next to the slim JSON. The audio is too large to commit.
 exports/**/*.wav
+
+# Sol job logs and training/evaluation run folders
+logs/
+runs/
+
+# Prosody variants written by finetune.prepare (regenerated on Sol)
+exports/**/variants/
+exports/**/variants.json
+exports/prosody/
+exports/counterfactuals/
