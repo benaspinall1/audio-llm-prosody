@@ -1,6 +1,6 @@
 #!/bin/bash
 # Fine-tune Qwen2.5-Omni-3B on one GPU: SFT -> flip-consistency DPO -> test-split evaluation.
-# One array task per seed (0, 1, 2). Run scripts/sol/setup.sbatch first (submit.sh chains them).
+# One array task per seed (0, 1, 2). Run scripts/sol/prepare.sbatch first (submit.sh chains them).
 #   sbatch scripts/sol/train.sbatch                                  # full model, 3 seeds
 #   sbatch --array=0 --export=ALL,SMOKE=1 scripts/sol/train.sbatch   # few-minute smoke test
 #   NAME=b3 SFT_ARGS="--no-prosody --no-twins --no-matched" SKIP_DPO=1 sbatch scripts/sol/train.sbatch
@@ -18,8 +18,6 @@
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
 
-ENV_DIR=${ENV_DIR:-/scratch/$USER/envs/prosody}
-export HF_HOME=${HF_HOME:-/scratch/$USER/hf}
 export HF_HUB_OFFLINE=1
 export MPLBACKEND=Agg
 CONFIG=${CONFIG:-baselines/configs/hcrc_native_proposed_v1.json}
@@ -27,8 +25,7 @@ SEED=${SLURM_ARRAY_TASK_ID:-0}
 NAME=${NAME:-full}
 RUN=runs/${NAME}-seed${SEED}-${SLURM_ARRAY_JOB_ID:-$SLURM_JOB_ID}
 
-module load mamba/latest
-source activate "$ENV_DIR"
+source scripts/sol/env.sh
 nvidia-smi --query-gpu=name,memory.total --format=csv
 
 SMOKE_TRAIN=() SMOKE_EVAL=()
