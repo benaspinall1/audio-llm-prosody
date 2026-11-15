@@ -5,7 +5,7 @@
 #   bash scripts/sol/setup_qwen7b.sh
 #
 # It downloads everything it needs (packages, model weights, HCRC audio), so nothing
-# has to be uploaded. Rerunning it skips the parts that are already done.
+# has to be uploaded. On a rerun, weights and audio already present are not downloaded again.
 set -euo pipefail
 
 ENV_DIR=${ENV_DIR:-/scratch/$USER/envs/qwen}
