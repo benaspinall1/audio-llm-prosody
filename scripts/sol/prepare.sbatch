@@ -6,6 +6,7 @@
 #SBATCH --job-name=prosody-prepare
 #SBATCH --partition=htc
 #SBATCH --qos=public
+#SBATCH --account=class_cse57669240fall2026
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=32G
 #SBATCH --time=0-04:00:00
