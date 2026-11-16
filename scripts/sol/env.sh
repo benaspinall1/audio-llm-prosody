@@ -13,8 +13,13 @@ mkdir -p "$CONDA_PKGS_DIRS" "$PIP_CACHE_DIR" "$HF_HOME"
 export PYTHONNOUSERSITE=1
 set +u   # module and activate scripts read unset variables
 module load mamba/latest
-if [ ! -d "$ENV_DIR" ]; then
-    mamba create -y -p "$ENV_DIR" python=3.12
+if [ ! -x "$ENV_DIR/bin/python" ]; then
+    mamba create -y -p "$ENV_DIR" python=3.12 pip
 fi
+# If the env is already active (a shell that sourced this before, or a job that inherited the
+# login shell's environment), `source activate` does nothing while `module load` has just put
+# mamba's own python first on PATH. So put the env's bin first explicitly.
 source activate "$ENV_DIR"
+export PATH="$ENV_DIR/bin:$PATH"
+hash -r
 set -u
