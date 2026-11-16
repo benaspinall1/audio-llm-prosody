@@ -31,8 +31,15 @@ if sum(counts.values()) < 1000:
 EOF
 
 echo "== packages ($ENV_DIR)"
-python -c "import torch" 2>/dev/null || pip install torch torchvision --index-url "$TORCH_INDEX"
-pip install -q -r finetune/requirements-sol.txt
+# `python -m pip`, never bare `pip`: on Sol a bare pip can resolve to the read-only mamba module's
+# own pip (/packages/apps/mamba/...) instead of this env's.
+case "$(command -v python)" in
+    "$ENV_DIR"/*) echo "python: $(command -v python)" ;;
+    *) echo "the env is not active: python is $(command -v python), expected $ENV_DIR/bin/python" >&2; exit 1 ;;
+esac
+python -m pip --version >/dev/null 2>&1 || mamba install -y -p "$ENV_DIR" pip
+python -c "import torch" 2>/dev/null || python -m pip install torch torchvision --index-url "$TORCH_INDEX"
+python -m pip install -q -r finetune/requirements-sol.txt
 python -c "import torch, transformers, peft, parselmouth; print('torch', torch.__version__, '| transformers', transformers.__version__, '| peft', peft.__version__)"
 
 echo "== model weights ($HF_HOME)"
