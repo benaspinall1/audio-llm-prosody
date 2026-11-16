@@ -20,7 +20,14 @@ df -h "$PWD" | tail -n 1
 
 echo "== HCRC Map Task recordings -> hcrcmaptask.nxtformatv2-1/maptaskv2-1/Data/signals"
 # Kept on disk: the clip export below would otherwise fetch and delete each recording once per word.
-python -m hcrc.download_maptask --all
+# Skipped when all 128 are already there (e.g. copied from a teammate), so the job needs no internet.
+SIGNALS=hcrcmaptask.nxtformatv2-1/maptaskv2-1/Data/signals
+HAVE=$(find "$SIGNALS" -maxdepth 1 -name '*.wav' 2>/dev/null | wc -l)
+if [ "$HAVE" -ge 128 ]; then
+    echo "all $HAVE recordings present, skipping download"
+else
+    python -m hcrc.download_maptask --all
+fi
 
 echo "== clips for the top 10 short phrases -> exports/"
 python -c "from data_loader import DataLoader; print(DataLoader().download_all(top_n=10), 'new clips')"
