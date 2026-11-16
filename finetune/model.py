@@ -164,8 +164,9 @@ def load(model_id=DEFAULT_MODEL_ID, revision=DEFAULT_REVISION, *, use_prosody=Tr
 
     adapter = injector = None
     if use_prosody:
-        tokenizer.add_special_tokens({"additional_special_tokens": [PROSODY_TOKEN]},
-                                     replace_additional_special_tokens=False)
+        # add_tokens(special_tokens=True) keeps the tokenizer's existing special tokens on every
+        # transformers version; add_special_tokens' replace_* keyword was removed in 5.x.
+        tokenizer.add_tokens([PROSODY_TOKEN], special_tokens=True)
         token_id = tokenizer.convert_tokens_to_ids(PROSODY_TOKEN)
         embedding = model.get_input_embeddings()
         if token_id >= embedding.num_embeddings:
@@ -259,13 +260,15 @@ def encode(bundle, requests, labels=None):
     if responses is None:
         return inputs, None
     target = torch.zeros_like(inputs["input_ids"], dtype=torch.bool)
-    lengths = inputs["attention_mask"].sum(dim=1).tolist()
-    for row, (length, response) in enumerate(zip(lengths, responses)):
+    # The Omni processor pads on the left whatever the tokenizer says, so find each row's last
+    # real token from the attention mask rather than assuming right padding.
+    for row, response in enumerate(responses):
         ids = processor.tokenizer(response, add_special_tokens=False)["input_ids"]
-        actual = inputs["input_ids"][row, length - len(ids):length].tolist()
+        end = int(inputs["attention_mask"][row].nonzero().max()) + 1
+        actual = inputs["input_ids"][row, end - len(ids):end].tolist()
         if actual != ids:
             raise RuntimeError("the response did not tokenize the same inside the prompt")
-        target[row, length - len(ids):length] = True
+        target[row, end - len(ids):end] = True
     return inputs, target
 
 
