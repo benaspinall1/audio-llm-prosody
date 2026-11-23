@@ -77,7 +77,13 @@ class HCRCAdapter:
                        for p in (self.data_dir / "moves").glob("*.moves.xml")})
 
     def audio_source(self, conversation_id):
-        return AudioSource("main", self.data_dir / "signals" / f"{conversation_id}.mix.wav")
+        # Channel 0 is the giver and channel 1 is the follower. Measured on
+        # q1ec1, q2nc1, q5ec8, and q8nc4. The same map held in every solo span.
+        return AudioSource(
+            "main",
+            self.data_dir / "signals" / f"{conversation_id}.mix.wav",
+            speaker_channels={"g": 0, "f": 1},
+        )
 
     def load_conversation(self, conversation_id):
         moves = []
