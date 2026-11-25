@@ -16,6 +16,7 @@ No command-line interface. From the repository root::
 import enum
 import json
 import re
+import wave
 import xml.etree.ElementTree as ET
 from collections import Counter
 from dataclasses import dataclass
@@ -26,7 +27,7 @@ from urllib.parse import unquote
 from dialogue_data.adapters.hcrc import DATA_DIR, HCRCAdapter, LABELS_FILE
 from dialogue_data.labels import class_index, load_label_descriptions, load_label_index
 from dialogue_data.export import (
-    CONTEXT_DIRECTIONS, ORIGINAL_VARIANT, conversation_directory, safe_name, shared_fields,
+    CONTEXT_DIRECTIONS, CONTEXT_WIDTHS, ORIGINAL_VARIANT, conversation_directory, safe_name, shared_fields,
 )
 from dialogue_data.short_utterances import (
     DEFAULT_RATIOS, DEFAULT_SEED, assign_splits, lexical_tokens, summarize_short,
@@ -303,6 +304,208 @@ def load_splits(split_dir=None):
     return loaded
 
 
+def _target_rows(export_root):
+    """Target clip records under ``export_root``, with the JSON path."""
+    rows = []
+    export_root = Path(export_root)
+    if not export_root.is_dir():
+        raise FileNotFoundError(f"export directory does not exist: {export_root}")
+    for path in sorted(export_root.rglob("*.json")):
+        if path.parent.name in {*CONTEXT_DIRECTIONS, "variants"} or "splits" in path.parts:
+            continue
+        row = json.loads(path.read_text())
+        if not isinstance(row, dict) or row.get("context_words", 0) != 0:
+            continue
+        if not row.get("sample_id") or not row.get("move"):
+            continue
+        rows.append((path, row))
+    return rows
+
+
+def _number_pair(row, start_key, end_key):
+    start, end = row.get(start_key), row.get(end_key)
+    if isinstance(start, bool) or isinstance(end, bool):
+        return None
+    if not isinstance(start, (int, float)) or not isinstance(end, (int, float)):
+        return None
+    return start, end
+
+
+def summarize_dataset(export_root, split_dir=None, predictions=None, labels=None):
+    """Check an export and count clips by split, word, label, duration, and overlap.
+
+    The checks cover conversation-disjoint splits, unique sample ids, known
+    labels, target timestamps, readable wav files, context windows, and
+    incomplete recordings. ``labels`` defaults to the HCRC dialogue-act tags.
+    ``predictions`` is an optional JSONL path passed to ``check_predictions``.
+    ``partner_overlap`` counts annotation overlap. It does not measure channel bleed.
+    """
+    if labels is None:
+        labels = set(load_label_descriptions(LABELS_FILE))
+    else:
+        labels = set(labels)
+    targets = _target_rows(export_root)
+    problems = []
+    ids = [row["sample_id"] for _, row in targets]
+    by_word = Counter()
+    by_label = Counter()
+    by_overlap = Counter()
+    durations = []
+    audio_counts = Counter()
+    context_counts = Counter()
+    seen_ids = set()
+    for path, row in targets:
+        sample_id = row["sample_id"]
+        if sample_id in seen_ids:
+            problems.append(f"{sample_id} is repeated")
+        seen_ids.add(sample_id)
+        word = " ".join(tokens(row.get("text") or ""))
+        by_word[word] += 1
+        label = row.get("true_label")
+        by_label[str(label)] += 1
+        if label not in labels:
+            problems.append(f"{sample_id} has unknown label {label!r}")
+        interval = _number_pair(row, "start", "end")
+        if interval is None or interval[0] >= interval[1]:
+            problems.append(f"{sample_id} has invalid target timestamps")
+        else:
+            durations.append(interval[1] - interval[0])
+        if "audio_start" in row or "audio_end" in row:
+            audio_interval = _number_pair(row, "audio_start", "audio_end")
+            if audio_interval is None or audio_interval[0] >= audio_interval[1]:
+                problems.append(f"{sample_id} has invalid audio timestamps")
+        overlap = row.get("partner_overlap")
+        if overlap is True:
+            by_overlap["true"] += 1
+        elif overlap is False:
+            by_overlap["false"] += 1
+        else:
+            by_overlap["missing"] += 1
+        _check_audio(path, row, sample_id, problems, audio_counts)
+        if _context_complete(path, sample_id, problems):
+            context_counts["complete"] += 1
+        else:
+            context_counts["incomplete"] += 1
+    splits, disjoint = _split_report(targets, split_dir, problems)
+    return {
+        "clips": len(targets),
+        "conversation_disjoint": disjoint,
+        "unique_sample_ids": len(ids) == len(set(ids)),
+        "problems": problems,
+        "splits": splits,
+        "by_word": dict(by_word),
+        "by_label": dict(by_label),
+        "by_overlap": dict(by_overlap),
+        "duration_seconds": {
+            "count": len(durations),
+            "total": sum(durations),
+            "min": min(durations) if durations else None,
+            "max": max(durations) if durations else None,
+        },
+        "audio": dict(audio_counts),
+        "context": dict(context_counts),
+        "predictions": _prediction_report(predictions, split_dir, problems),
+    }
+
+
+def _check_audio(path, row, sample_id, problems, audio_counts):
+    audio_name = row.get("audio")
+    audio_path = None if not audio_name else path.parent / audio_name
+    if audio_path is None or not audio_path.is_file():
+        audio_counts["missing"] += 1
+        problems.append(f"{sample_id} is missing audio")
+        return
+    try:
+        with wave.open(str(audio_path), "rb") as audio:
+            if audio.getnframes() < 1 or audio.getsampwidth() < 1:
+                raise wave.Error("empty wav")
+    except (wave.Error, EOFError):
+        audio_counts["unreadable"] += 1
+        problems.append(f"{sample_id} has an unreadable wav")
+    else:
+        audio_counts["readable"] += 1
+
+
+def _context_complete(path, sample_id, problems):
+    complete = True
+    for direction in CONTEXT_DIRECTIONS:
+        context_path = path.parent / direction / path.name
+        if not context_path.is_file():
+            problems.append(f"{sample_id} is missing {direction} context")
+            complete = False
+            continue
+        rows = json.loads(context_path.read_text())
+        widths = [row.get("context_words") for row in rows] if isinstance(rows, list) else []
+        if widths != list(CONTEXT_WIDTHS):
+            problems.append(f"{sample_id} has incomplete {direction} windows")
+            complete = False
+            continue
+        for row in rows:
+            interval = _number_pair(row, "start", "end")
+            speakers = row.get("speakers")
+            if interval is None or interval[0] >= interval[1] or not isinstance(speakers, dict) or not speakers:
+                problems.append(f"{sample_id} has an invalid {direction} window")
+                complete = False
+                break
+    return complete
+
+
+def _split_report(targets, split_dir, problems):
+    directory = Path(split_dir) if split_dir is not None else None
+    if directory is None or not directory.is_dir():
+        return {}, True
+    try:
+        loaded = load_splits(directory)
+    except (OSError, ValueError, json.JSONDecodeError) as exc:
+        problems.append(f"splits could not be read: {exc}")
+        return {}, False
+    by_id = {}
+    by_conversation = {}
+    reported = set()
+    counts = {}
+    for name, rows in loaded.items():
+        conversations = set()
+        counts[name] = {"clips": 0, "conversations": 0}
+        for row in rows:
+            if not isinstance(row, dict):
+                problems.append(f"{name} has a row that is not an object")
+                continue
+            counts[name]["clips"] += 1
+            sample_id = row.get("sample_id")
+            conversation_id = row.get("conversation_id")
+            if conversation_id:
+                conversations.add(conversation_id)
+            if sample_id in by_id and sample_id not in reported:
+                problems.append(f"{sample_id} is in more than one split")
+                reported.add(sample_id)
+            by_id[sample_id] = name
+            if not conversation_id:
+                continue
+            previous = by_conversation.setdefault(conversation_id, name)
+            if previous != name and conversation_id not in reported:
+                problems.append(f"{conversation_id} is in more than one split")
+                reported.add(conversation_id)
+        counts[name]["conversations"] = len(conversations)
+    known = {row["sample_id"] for _, row in targets}
+    for sample_id in sorted(sample_id for sample_id in set(by_id) - known if sample_id):
+        problems.append(f"{sample_id} is in a split but not in the export")
+    for sample_id in sorted(known - {sample_id for sample_id in by_id if sample_id}):
+        problems.append(f"{sample_id} is not in a split")
+    disjoint = not any(problem.endswith("is in more than one split") for problem in problems)
+    return counts, disjoint
+
+
+def _prediction_report(predictions, split_dir, problems):
+    if predictions is None:
+        return None
+    try:
+        rows = check_predictions(predictions, split_dir)
+    except (OSError, ValueError, json.JSONDecodeError) as exc:
+        problems.append(f"predictions are not compatible: {exc}")
+        return {"ok": False, "rows": 0}
+    return {"ok": True, "rows": len(rows)}
+
+
 _PREDICTION_STATUSES = {"ok", "invalid", "error"}
 
 
@@ -490,25 +693,52 @@ class SelectShort:
         return [row["form"] for row in report["forms"]]
 
 
-def top_short_phrases(top_n=10, min_conversations=10, max_tokens=1):
-    """Print the most common short forms, pooled across every dialogue-act tag.
+def _rank_short_forms(forms_by_label, top_n):
+    """Keep forms that occur under at least two dialogue-act tags.
 
-    Runs ``SelectShort`` once per native tag and adds each form's utterance
-    counts. ``top_n`` is how many forms to keep. ``min_conversations`` is how
-    many conversations a whole form must appear in before that tag keeps it.
-    ``max_tokens`` is passed straight to ``SelectShort`` and defaults to 1.
-    The default, 10, prints ``top 10 across all dialogue act tags``.
+    ``forms_by_label`` maps a tag to ``(form, utterance_count)`` pairs. Each
+    pair already meets the conversation cutoff for that tag. A repeated tag
+    for the same form counts once. Rank kept forms by total utterance count.
+    Return at most ``top_n`` ``(form, total)`` pairs.
+    """
+    if isinstance(top_n, bool) or not isinstance(top_n, int) or top_n < 1:
+        raise ValueError("top_n must be a positive integer")
+    totals = Counter()
+    labels_for_form = {}
+    for label, pairs in forms_by_label.items():
+        for form, count in pairs:
+            seen = labels_for_form.setdefault(form, set())
+            if label in seen:
+                continue
+            seen.add(label)
+            totals[form] += count
+    ranked = [
+        (form, total)
+        for form, total in totals.most_common()
+        if len(labels_for_form[form]) >= 2
+    ]
+    return ranked[:top_n]
+
+
+def top_short_phrases(top_n=10, min_conversations=10, max_tokens=1):
+    """Return the most common short forms that qualify under two or more tags.
+
+    Runs ``SelectShort`` once per native tag. A tag contributes a form only
+    when that whole form occurs in at least ``min_conversations`` conversations
+    under that tag. A form stays in the result only when at least two tags
+    contribute it. ``top_n`` is applied after that filter. ``max_tokens`` is
+    passed straight to ``SelectShort`` and defaults to 1. The default, 10,
+    returns the top 10 forms and their utterance totals.
     """
     if isinstance(top_n, bool) or not isinstance(top_n, int) or top_n < 1:
         raise ValueError("top_n must be a positive integer")
     tags = sorted(load_label_descriptions(LABELS_FILE))
     selector = SelectShort()
-    totals = Counter()
+    forms_by_label = {}
     for tag in tags:
-        for form in selector(tag, min_conversations=min_conversations, max_tokens=max_tokens):
-            totals[form] += selector.utterance_counts[form]
-    ranked = totals.most_common(top_n)
-    return ranked
+        forms = selector(tag, min_conversations=min_conversations, max_tokens=max_tokens)
+        forms_by_label[tag] = [(form, selector.utterance_counts[form]) for form in forms]
+    return _rank_short_forms(forms_by_label, top_n)
 
 
 def show_act_tags(word):
@@ -682,7 +912,8 @@ def _clip_record(directory, row):
     when it has them. Otherwise a Map Task move id fills the conversation and
     speaker, and the tag on ``sample_id`` is ``true_label``.
     ``prediction_label`` stays null unless the row already carries one.
-    ``variant_id`` is ``original`` for an unaltered clip.
+    ``variant_id`` is ``original`` for an unaltered clip. ``audio_start``,
+    ``audio_end``, and ``padding`` are copied when the row stores a padded cut.
     """
     audio = row.get("audio")
     audio_path = (directory / audio).resolve() if audio else None
@@ -713,6 +944,9 @@ def _clip_record(directory, row):
     }
     if "speakers" in row:
         record["speakers"] = row["speakers"]
+    for key in ("audio_start", "audio_end", "padding", "partner_overlap"):
+        if key in row:
+            record[key] = row[key]
     return record
 
 
@@ -914,6 +1148,10 @@ class DataLoader:
 
     def check_predictions(self, path, split_dir=None):
         return check_predictions(path, split_dir)
+
+    def summarize_dataset(self, export_root=None, split_dir=None, predictions=None, labels=None):
+        root = self.exports if export_root is None else export_root
+        return summarize_dataset(root, split_dir, predictions, labels)
 
     def download_instances(self, word, dialogue_act, min_conversations=None):
         if min_conversations is None:
