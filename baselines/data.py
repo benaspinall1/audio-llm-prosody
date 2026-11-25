@@ -250,6 +250,21 @@ def _parse_instance(source, number, context_words, conversations):
     ), sha256_file(directory / f"{name}.json")
 
 
+def with_variant(example, variant_id):
+    """The same example, with its target audio swapped for ``variants/<variant_id>.wav``.
+
+    Variants are written by ``DataWriter.write_variant`` (for example
+    ``pitch_flat_v1``) and keep the original clip's length, so the usual
+    crop still applies. The full-recording fallback is removed: a missing
+    variant becomes ``missing_audio`` instead of quietly using the original.
+    """
+    from dataclasses import replace
+    clip = example.audio.clip_path
+    variant = clip.parent / "variants" / f"{variant_id}.wav" if clip is not None else None
+    return replace(example, audio=replace(example.audio, clip_path=variant, source_path=None),
+                   provenance={**example.provenance, "audio_variant": variant_id})
+
+
 def load_examples(directories, *, context_words=8, conversations=None):
     """Load exported instance folders into ``BaselineExample`` objects.
 

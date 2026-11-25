@@ -302,6 +302,7 @@ def write_instance_splits(output_dir=None):
         raise FileNotFoundError(f"export directory does not exist: {export_root}")
     rows = []
     for path in sorted(export_root.rglob("*.json")):
+        # variants/ holds altered copies of a clip (write_variant), not new instances.
         if path.parent.name in {*CONTEXT_DIRECTIONS, "variants"} or "splits" in path.parts:
             continue
         row = json.loads(path.read_text())

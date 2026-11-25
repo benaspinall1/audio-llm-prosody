@@ -1,0 +1,12 @@
+# Fine-tuning environment on ASU Sol (Linux, A100). Installed by scripts/sol/prepare.sbatch.
+# torch/torchvision come from the PyTorch CUDA 12.6 wheel index; the rest from PyPI.
+# Transformers/accelerate match baselines/requirements-qwen.txt so zero-shot and fine-tuned runs share a stack.
+transformers==5.20.2
+accelerate==1.12.0
+peft>=0.17
+praat-parselmouth>=0.4.5
+numpy
+pillow
+huggingface_hub
+scikit-learn
+matplotlib
