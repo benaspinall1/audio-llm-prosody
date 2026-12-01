@@ -1,13 +1,15 @@
 """Score baseline-format predictions: python -m finetune.score --help
 
 Truth is the split record's ``true_label``, joined on the move id in
-``sample_id`` (``corpus:conversation:move``). For a run on ``transplant_v1``
+``sample_id``. Both row formats are read (``baselines/rows.py``): shared rows
+with a class index and ``<tag>/<move>/target/0`` ids, and older rows with the
+tag as text and ``corpus:conversation:move`` ids. For a run on ``transplant_v1``
 audio (``--truth twin``) the truth is the twin's label from the manifest, and
 only accepted twins count. ``--compare`` takes the same model's predictions on
 the original audio and adds the flip rate: the share of twins whose answer
 changed when only the intonation changed.
 
-Failed rows (``predicted_label`` null) count as wrong.
+Failed rows (status not ok) count as wrong.
 """
 
 import argparse
@@ -50,11 +52,11 @@ def flip_metrics(original, twin, twin_truth):
 
 
 def _read(path):
+    """{experiment_id: {move: tag or None}} from either predictions row format."""
+    from baselines.rows import read_rows
     by_experiment = defaultdict(dict)
-    for line in Path(path).read_text().splitlines():
-        if line.strip():
-            row = json.loads(line)
-            by_experiment[row["experiment_id"]][row["sample_id"].split(":", 2)[-1]] = row["predicted_label"]
+    for row in read_rows(path):
+        by_experiment[row["experiment_id"]][row["move"]] = row["predicted_label"]
     return by_experiment
 
 

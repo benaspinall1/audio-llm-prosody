@@ -140,6 +140,25 @@ class ScoreTests(unittest.TestCase):
         self.assertAlmostEqual(result["follows_twin_label"], 1 / 3)
 
 
+class ScoreReadsRunnerOutputTests(unittest.TestCase):
+    def test_score_and_plots_read_what_the_runner_writes(self):
+        from finetune.plots import _read_predictions
+        from finetune.score import _read
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "run"
+            self.assertEqual(baselines_main(["--backend", "fake", "--fixture", "--conditions", "all",
+                                             "--output", str(out)]), 0)
+            diagnostics = [json.loads(line) for line in (out / "diagnostics.jsonl").read_text().splitlines()]
+            scored = _read(out / "predictions.jsonl")
+            plotted = _read_predictions(out / "predictions.jsonl")
+            self.assertEqual(sum(len(rows) for rows in scored.values()), len(diagnostics))
+            for row in diagnostics:
+                move = row["sample_id"].split("/")[1]
+                expected = row["predicted_label"] if row["status"] == "ok" else None
+                self.assertEqual(scored[row["experiment_id"]][move], expected)
+                self.assertEqual(plotted[row["condition"]][move], expected)
+
+
 class VariantTests(unittest.TestCase):
     def test_variant_audio_has_no_fallback(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -161,7 +180,10 @@ class VariantTests(unittest.TestCase):
             self.assertEqual(code, 0)  # every row written; the fixture has no variants, so all are missing_audio
             rows = [json.loads(line) for line in (out / "predictions.jsonl").read_text().splitlines()]
             self.assertTrue(rows)
-            self.assertEqual({r["status"] for r in rows}, {"missing_audio"})
+            # Shared rows say "error"; the reason is in diagnostics.jsonl.
+            self.assertEqual({r["status"] for r in rows}, {"error"})
+            reasons = [json.loads(line)["reason"] for line in (out / "diagnostics.jsonl").read_text().splitlines()]
+            self.assertEqual(set(reasons), {"missing_audio"})
             self.assertEqual({r["experiment_id"] for r in rows},
                              {"fixture_fake_pitch_flat_v1_audio_only_zs_prompt_v2"})
 

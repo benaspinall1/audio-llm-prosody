@@ -125,6 +125,13 @@ experiment ID and in `metadata.json` under `experiments`.
 from before this format (keyed by `corpus:conversation:move`, with
 `predicted_label` as text) into these rows without rerunning the model.
 
+Scorers read either format through `baselines/rows.py` (`read_rows`), which
+adds `move`, `conversation_id`, `condition` and `predicted_label` (the tag as
+text on an `ok` row) to each row. Class indices are decoded with the run's own
+table in `metadata.json` when it is next to the predictions, otherwise with
+`hcrc/label_index.json`. `evaluation.py`, `finetune.score` and
+`finetune.plots` all use it, so a new run is scored with no conversion step.
+
 ## Fixture
 
 `baselines/fixtures.py` builds a small synthetic conversation with

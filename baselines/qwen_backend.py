@@ -74,8 +74,18 @@ class QwenBackend:
 
     @property
     def experiment_prefix(self):
-        """``Qwen/Qwen2.5-Omni-3B`` -> ``qwen25omni3b``; ``Qwen/Qwen2.5-Omni-7B`` -> ``qwen25omni7b``."""
+        """``Qwen/Qwen2.5-Omni-3B`` -> ``qwen25omni3b``; ``Qwen/Qwen2.5-Omni-7B`` -> ``qwen25omni7b``.
+
+        ``--audio-variant`` sets it (e.g. ``qwen25omni3b_pitch_flat_v1``), so it needs a setter.
+        """
+        override = getattr(self, "_experiment_prefix", None)
+        if override:
+            return override
         return "".join(ch for ch in self.model_id.rsplit("/", 1)[-1].lower() if ch.isalnum())
+
+    @experiment_prefix.setter
+    def experiment_prefix(self, value):
+        self._experiment_prefix = value
 
     def describe(self):
         return {"backend": self.name, "real_model": self.real_model,

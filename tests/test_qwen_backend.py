@@ -116,6 +116,14 @@ class QwenBackendMockTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             QwenBackend(revision="main")
 
+    def test_experiment_prefix_follows_the_model_and_can_be_set(self):
+        # baselines.__main__ sets it for --audio-variant; it used to raise AttributeError.
+        self.assertEqual(self.backend.experiment_prefix, "qwen25omni3b")
+        self.assertEqual(QwenBackend(model_id="Qwen/Qwen2.5-Omni-7B").experiment_prefix, "qwen25omni7b")
+        prefix = self.backend.experiment_prefix
+        self.backend.experiment_prefix = f"{prefix}_pitch_flat_v1"
+        self.assertEqual(self.backend.experiment_prefix, "qwen25omni3b_pitch_flat_v1")
+
     def test_text_request(self):
         self.assertEqual(self.backend.generate(_request()), '{"label": "agree"}')
         self.backend.generate(_request())
