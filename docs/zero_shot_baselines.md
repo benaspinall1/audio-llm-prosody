@@ -27,10 +27,23 @@ python -m baselines --backend fake --split test \
 <qwen-venv>/Scripts/python -m baselines --backend qwen --split test \
   --config baselines/configs/hcrc_native_proposed_v1.json --conditions all --output <new-dir>
 
+# Local Qwen, scoring the six tags that occur for these words instead of generating
+<qwen-venv>/Scripts/python -m baselines --backend qwen --split test   --config baselines/configs/hcrc_native_six_v1.json --score-labels --conditions all --output <new-dir>
+
 # Every exported instance under a folder
 python -m baselines --backend fake --exports exports \
   --config baselines/configs/hcrc_native_proposed_v1.json --output <new-dir>
 ```
+
+`--score-labels` (Qwen only) does not decode. For each allowed label it
+teacher-forces the answer `{"label": "<label>"}<|im_end|>` after the prompt and
+sums the answer tokens' log-probs; the prompt and audio run once and their KV
+cache is shared by the candidates. The answer is the argmax, so every row is
+`ok` unless the input failed, and the per-label log-probs go to
+`diagnostics.jsonl` as `label_logprobs` for calibration
+(`scripts/zero_shot/calibrate.py`). Experiment IDs get `_scored` after the
+model name. `hcrc_native_six_v1.json` keeps the six tags that occur for the ten
+target words in the training split.
 
 `--output` has to be a new folder. `--limit N` takes the first N examples.
 `--splits-dir` points `--split` at another folder of split files. A `--split`
@@ -103,7 +116,8 @@ the row is `missing_audio`.
   `prediction_label` is the class index from `hcrc/label_index.json` on an
   `ok` row and null otherwise.
 - `diagnostics.jsonl` has one row per prediction with the condition, the label
-  as text, the reason for a failure, the raw output, and audio bounds.
+  as text, the reason for a failure, the raw output, audio bounds, and with
+  `--score-labels` the log-prob of every allowed answer (`label_logprobs`).
 - `metadata.json` describes the run: config, prompt version, backend, input
   hashes, class indices, and status counts. Its `status` is `complete` only
   when every row was written.

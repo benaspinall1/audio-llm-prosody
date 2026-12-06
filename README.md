@@ -73,3 +73,30 @@ Use Python 3.10 or newer from the repository root. The loader uses the
 standard library plus the corpus files already in the checkout. Mix
 recordings are read from `hcrcmaptask.nxtformatv2-1/maptaskv2-1/Data/signals`
 under that root.
+
+## Zero-shot baselines and listening test
+
+`python -m baselines` runs Qwen2.5-Omni-3B on the exported clips under four input
+conditions (text only, text + context, audio only, audio + context). Usage, the
+prompt, and the prediction format are in `docs/zero_shot_baselines.md`; the model's
+Python dependencies are in `baselines/requirements-qwen.txt`.
+
+The final zero-shot numbers and figures are in `results/zero_shot_test/`. They can be
+recomputed from the committed prediction files without audio or a GPU:
+
+```bash
+pip install numpy scikit-learn matplotlib
+python scripts/zero_shot/score_test_split.py
+python scripts/zero_shot/score_listening.py
+python scripts/zero_shot/plot_figures.py
+```
+
+`results/zero_shot_test/README.md` describes each file, the split, and how the
+pitch-flattened and pitch-transplanted clips were made.
+
+`results/zero_shot_scored/` reruns the same model with `--score-labels`: it scores the
+six tags that occur for these words by likelihood instead of generating, and divides out
+the model's mean preference over the training clips (rule chosen on the eval split).
+Macro-F1 on test rises from 0.12-0.26 to 0.32-0.40. Its README lists the commands;
+`scripts/zero_shot/export_logprobs.py` copies the scores out of the run folders and
+`scripts/zero_shot/calibrate.py` does the rest without a GPU.

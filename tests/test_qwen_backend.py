@@ -3,6 +3,7 @@ real Qwen execution."""
 
 import importlib.util
 import io
+import json
 import math
 import struct
 import sys
@@ -16,6 +17,7 @@ from baselines.prompts import Request
 from baselines.qwen_backend import MODEL_SAMPLE_RATE, QwenBackend, build_messages, wav_to_mono_float
 
 HAS_NUMPY = importlib.util.find_spec("numpy") is not None
+HAS_TORCH = importlib.util.find_spec("torch") is not None
 
 
 def _wav(rate=20000, seconds=0.5, channels=2):
@@ -186,6 +188,154 @@ class QwenBackendMockTests(unittest.TestCase):
             self.assertIn("no real model executed (fake or mocked backend)", metadata["benchmark_blockers"])
             self.assertTrue(all(e["experiment_id"].startswith("fixture_qwen25omni3b_")
                                 for e in metadata["experiments"]))
+
+
+class _ScoringTokenizer:
+    """Characters are tokens: id = ord(ch) % 50 + 10. <|im_end|> is 7, pad 3."""
+    pad_token_id = 3
+    unk_token_id = None
+
+    def convert_tokens_to_ids(self, token):
+        return {"<|im_end|>": 7}[token]
+
+    def encode(self, text, add_special_tokens=False):
+        return [ord(ch) % 50 + 10 for ch in text]
+
+
+class _ScoringProcessor:
+    def __init__(self, with_audio):
+        self.tokenizer, self.with_audio = _ScoringTokenizer(), with_audio
+
+    def apply_chat_template(self, messages, **kwargs):
+        return "RENDERED"
+
+    def __call__(self, **kwargs):
+        import torch
+
+        class Inputs(dict):
+            def to(self, device):
+                return self
+        inputs = Inputs(input_ids=torch.tensor([[11, 12, 13, 14]]))
+        if self.with_audio:
+            inputs["input_features"] = torch.ones(1, 2, 6)
+            inputs["feature_attention_mask"] = torch.ones(1, 6, dtype=torch.long)
+        return inputs
+
+
+class _Cache:
+    def __init__(self):
+        self.repeats = None
+
+    def batch_repeat_interleave(self, repeats):
+        self.repeats = repeats
+
+
+class _BigramModel:
+    """Logits at each position depend only on that position's token, so padding after
+    an answer cannot change its score, and the expected score is easy to compute."""
+    device, dtype = "cpu", None
+
+    def __init__(self):
+        import torch
+        self.table = torch.randn(64, 64, generator=torch.Generator().manual_seed(0))
+        self.rope_deltas = torch.tensor([[-2]])
+        self.calls, self.caches = [], []
+
+    def __call__(self, **kwargs):
+        self.calls.append(kwargs)
+
+        class Out:
+            pass
+        out = Out()
+        out.logits = self.table[kwargs["input_ids"]]
+        out.past_key_values = _Cache()
+        self.caches.append(out.past_key_values)
+        return out
+
+
+@unittest.skipUnless(HAS_TORCH and HAS_NUMPY, "torch required (model environment)")
+class LabelScoringTests(unittest.TestCase):
+    LABELS = ("ready", "reply_y", "reply_n", "acknowledge")
+
+    def _backend(self, with_audio=False):
+        processor, model = _ScoringProcessor(with_audio), _BigramModel()
+        return QwenBackend(loader=lambda: (processor, model)), model
+
+    def _request(self):
+        return Request("k", "text_only", "SYSTEM", "USER PROMPT", self.LABELS, None, {})
+
+    def test_scores_are_summed_answer_logprobs(self):
+        import torch
+        backend, model = self._backend()
+        scores = backend.score_labels(self._request())
+        self.assertEqual(list(scores), list(self.LABELS))
+        logprobs = torch.log_softmax(model.table, dim=-1)
+        for label in self.LABELS:
+            answer = backend._processor.tokenizer.encode(json.dumps({"label": label})) + [7]
+            previous, expected = 14, 0.0  # the last prompt token predicts the first answer token
+            for token in answer:
+                expected += float(logprobs[previous, token])
+                previous = token
+            self.assertAlmostEqual(scores[label], expected, places=4)
+        prefill, answers = model.calls
+        self.assertEqual(tuple(prefill["input_ids"].shape), (1, 4))  # the prompt runs once
+        self.assertEqual(model.caches[0].repeats, len(self.LABELS))
+        self.assertIs(answers["past_key_values"], model.caches[0])
+        n, width = answers["input_ids"].shape
+        self.assertEqual(n, len(self.LABELS))
+        self.assertEqual(tuple(answers["attention_mask"].shape), (n, 4 + width))
+        self.assertTrue(bool((answers["attention_mask"][:, :4] == 1).all()))
+        # Answer positions continue after the 4 prompt tokens, shifted by rope_deltas (-2).
+        self.assertEqual(tuple(answers["position_ids"].shape), (3, n, width))
+        self.assertEqual(answers["position_ids"][0, 0, :3].tolist(), [2, 3, 4])
+
+    def test_audio_is_encoded_once(self):
+        backend, model = self._backend(with_audio=True)
+        backend.score_labels(self._request())
+        prefill, answers = model.calls
+        self.assertEqual(tuple(prefill["input_features"].shape), (1, 2, 6))  # audio encoded once
+        self.assertNotIn("input_features", answers)
+
+    def test_describe_reports_the_decoding_mode(self):
+        backend, _ = self._backend()
+        self.assertIn("greedy", backend.describe()["decoding"])
+        backend.label_scoring = True
+        self.assertIn("label likelihood", backend.describe()["decoding"])
+
+
+class _ScoredFake:
+    """Runner-side contract of a scoring backend, without torch."""
+    name, real_model, label_scoring = "scoredfake", False, True
+
+    def describe(self):
+        return {"backend": self.name}
+
+    def generate(self, request):
+        raise AssertionError("generate must not be called when label_scoring is set")
+
+    def score_labels(self, request):
+        return {label: -float(i + 1) for i, label in enumerate(reversed(request.allowed_labels))}
+
+
+class RunnerRecordsLabelScoresTests(unittest.TestCase):
+    def test_argmax_is_written_and_logprobs_are_kept(self):
+        from baselines.data import load_examples
+        from baselines.fixtures import build_fixture
+        from baselines.prompts import load_config
+        from baselines.runner import run_experiment
+        with tempfile.TemporaryDirectory() as tmp:
+            fixture = build_fixture(Path(tmp) / "fx")
+            examples, inputs = load_examples(fixture["directories"], conversations=fixture["conversations"])
+            config = load_config(Path(__file__).resolve().parents[1] / "baselines" / "configs" / "fixture_v1.json")
+            run_experiment(examples, config, _ScoredFake(), Path(tmp) / "run", ["text_only"],
+                           inputs_provenance=inputs)
+            rows = [json.loads(line) for line in (Path(tmp) / "run" / "diagnostics.jsonl").open()]
+            labels = list(config["label_policy"]["labels"])
+            self.assertTrue(rows)
+            for row in rows:
+                self.assertEqual(row["status"], "ok")
+                self.assertEqual(row["predicted_label"], labels[-1])
+                self.assertEqual(set(row["label_logprobs"]), set(labels))
 
 
 if __name__ == "__main__":
