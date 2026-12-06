@@ -28,7 +28,8 @@ python -m baselines --backend fake --split test \
   --config baselines/configs/hcrc_native_proposed_v1.json --conditions all --output <new-dir>
 
 # Local Qwen, scoring the six tags that occur for these words instead of generating
-<qwen-venv>/Scripts/python -m baselines --backend qwen --split test   --config baselines/configs/hcrc_native_six_v1.json --score-labels --conditions all --output <new-dir>
+<qwen-venv>/Scripts/python -m baselines --backend qwen --split test \
+  --config baselines/configs/hcrc_native_six_v1.json --score-labels --conditions all --output <new-dir>
 
 # Every exported instance under a folder
 python -m baselines --backend fake --exports exports \
@@ -156,7 +157,7 @@ the fake backend's labels are made up.
 
 ## What has been run
 
-- All 8,353 clips from `download_all(top_n=10)`, four conditions, local Qwen.
+- All 8,353 clips from the original top-10 export, four conditions, local Qwen.
   The only failures are the audio rows of 115 clips from `q6ec2`, whose source
   recording is incomplete. That run predates the shared row format. Its rows
   were converted, not rerun: see `results/initial_zero_shot/`.

@@ -94,5 +94,5 @@ bf16 scores move by up to about 0.1 nats across batch shapes, which can flip nea
 
 - `meannorm` uses the model's average output on the training clips but no training labels;
   the six-tag list itself was read off the training labels.
-- One model size (3B), one prompt template.
+- This directory contains the 3B run. The [7B comparison](../zero_shot_scored_7b/README.md) uses the same clips and prompt template.
 - No listener validation that a transplant changes a clip's intent.

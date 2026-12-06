@@ -1,0 +1,350 @@
+{
+  "description": "Paired 7B - 3B differences on the original test audio, scored six-tag predictions",
+  "delta": "7B minus 3B; accuracy in percentage points, macro-F1 in F1 units",
+  "bootstrap": {
+    "resamples": 2000,
+    "seed": 576,
+    "unit": "conversation",
+    "paired": true,
+    "interval": "percentile 2.5/97.5",
+    "draws": "np.random.default_rng(576).choice per draw, as scripts/zero_shot/compare_to_greedy.py"
+  },
+  "failures": "status != ok scored as wrong (predicted '__failed__')",
+  "macro_f1_labels": [
+    "acknowledge",
+    "align",
+    "check",
+    "ready",
+    "reply_n",
+    "reply_y"
+  ],
+  "n_test_clips": 2779,
+  "n_test_conversations": 42,
+  "test_label_counts": {
+    "acknowledge": 1163,
+    "align": 280,
+    "check": 4,
+    "ready": 426,
+    "reply_n": 164,
+    "reply_y": 742
+  },
+  "eval_selected_rules": {
+    "3b": "meannorm",
+    "7b": "meannorm_prior"
+  },
+  "provenance": {
+    "script": "scripts/zero_shot/compare_model_sizes.py",
+    "test_split": "results/zero_shot_test/split/test.json",
+    "test_split_sha256_lf": "77776105a31c9beaef9bc955f30296aadf2ec1650ea2eb7a7d703f830d4eb197",
+    "sha256_note": "SHA-256 of file bytes with CRLF normalized to LF",
+    "python": "3.13.14",
+    "numpy": "2.5.4"
+  },
+  "validation": {
+    "inputs": {
+      "3b_meannorm": {
+        "file": "results/zero_shot_scored/predictions_meannorm.jsonl",
+        "sha256_lf": "62e5775dd6ce9dbdd5f716c4fadd199e1c842310fc45ac510586f49c96e62fce",
+        "rows_in_file": 11116,
+        "test_rows_per_condition": {
+          "text_only": 2779,
+          "text_context": 2779,
+          "audio_only": 2779,
+          "audio_context": 2779
+        },
+        "duplicates": 0,
+        "sample_id_tag_vs_split_truth_mismatches": 0
+      },
+      "7b_meannorm": {
+        "file": "results/zero_shot_scored_7b/predictions_meannorm.jsonl",
+        "sha256_lf": "c219fbc2b2dd5e8d3f9c4d5abc3a44baa9ecbbee80122c1f760c45199ff1997d",
+        "rows_in_file": 11116,
+        "test_rows_per_condition": {
+          "text_only": 2779,
+          "text_context": 2779,
+          "audio_only": 2779,
+          "audio_context": 2779
+        },
+        "duplicates": 0,
+        "sample_id_tag_vs_split_truth_mismatches": 0
+      },
+      "7b_meannorm_prior": {
+        "file": "results/zero_shot_scored_7b/predictions_meannorm_prior.jsonl",
+        "sha256_lf": "9b90c1fd17a06ad8433820dc926f86d115a75424d77555b4114cbe1b845128a3",
+        "rows_in_file": 11116,
+        "test_rows_per_condition": {
+          "text_only": 2779,
+          "text_context": 2779,
+          "audio_only": 2779,
+          "audio_context": 2779
+        },
+        "duplicates": 0,
+        "sample_id_tag_vs_split_truth_mismatches": 0
+      }
+    },
+    "all_test_moves_joined_in_every_file_and_condition": true,
+    "recomputed_vs_saved_summary_max_abs_diff": 0.0
+  },
+  "pairs": {
+    "eval_selected": {
+      "3b_rule": "meannorm",
+      "7b_rule": "meannorm_prior",
+      "conditions": {
+        "text_only": {
+          "3b": {
+            "accuracy": 0.4102,
+            "macro_f1": 0.3808,
+            "status": {
+              "ok": 2779
+            }
+          },
+          "7b": {
+            "accuracy": 0.3947,
+            "macro_f1": 0.3472,
+            "status": {
+              "ok": 2779
+            }
+          },
+          "accuracy_pp": -1.55,
+          "accuracy_pp_ci95": [
+            -4.36,
+            1.08
+          ],
+          "macro_f1_delta": -0.0335,
+          "macro_f1_delta_ci95": [
+            -0.0531,
+            -0.0126
+          ],
+          "share_of_draws_delta_gt_0": {
+            "accuracy": 0.132,
+            "macro_f1": 0.002
+          }
+        },
+        "text_context": {
+          "3b": {
+            "accuracy": 0.4113,
+            "macro_f1": 0.4033,
+            "status": {
+              "ok": 2779
+            }
+          },
+          "7b": {
+            "accuracy": 0.4883,
+            "macro_f1": 0.4039,
+            "status": {
+              "ok": 2779
+            }
+          },
+          "accuracy_pp": 7.7,
+          "accuracy_pp_ci95": [
+            5.04,
+            10.36
+          ],
+          "macro_f1_delta": 0.0006,
+          "macro_f1_delta_ci95": [
+            -0.0127,
+            0.0151
+          ],
+          "share_of_draws_delta_gt_0": {
+            "accuracy": 1.0,
+            "macro_f1": 0.5535
+          }
+        },
+        "audio_only": {
+          "3b": {
+            "accuracy": 0.3944,
+            "macro_f1": 0.3746,
+            "status": {
+              "ok": 2664,
+              "error": 115
+            }
+          },
+          "7b": {
+            "accuracy": 0.4887,
+            "macro_f1": 0.2865,
+            "status": {
+              "ok": 2664,
+              "error": 115
+            }
+          },
+          "accuracy_pp": 9.43,
+          "accuracy_pp_ci95": [
+            5.4,
+            14.1
+          ],
+          "macro_f1_delta": -0.0881,
+          "macro_f1_delta_ci95": [
+            -0.1162,
+            -0.0566
+          ],
+          "share_of_draws_delta_gt_0": {
+            "accuracy": 1.0,
+            "macro_f1": 0.0
+          }
+        },
+        "audio_context": {
+          "3b": {
+            "accuracy": 0.3469,
+            "macro_f1": 0.3221,
+            "status": {
+              "ok": 2664,
+              "error": 115
+            }
+          },
+          "7b": {
+            "accuracy": 0.4901,
+            "macro_f1": 0.3059,
+            "status": {
+              "ok": 2664,
+              "error": 115
+            }
+          },
+          "accuracy_pp": 14.32,
+          "accuracy_pp_ci95": [
+            10.73,
+            18.27
+          ],
+          "macro_f1_delta": -0.0162,
+          "macro_f1_delta_ci95": [
+            -0.0418,
+            0.0077
+          ],
+          "share_of_draws_delta_gt_0": {
+            "accuracy": 1.0,
+            "macro_f1": 0.109
+          }
+        }
+      }
+    },
+    "fixed_meannorm": {
+      "3b_rule": "meannorm",
+      "7b_rule": "meannorm",
+      "conditions": {
+        "text_only": {
+          "3b": {
+            "accuracy": 0.4102,
+            "macro_f1": 0.3808,
+            "status": {
+              "ok": 2779
+            }
+          },
+          "7b": {
+            "accuracy": 0.3411,
+            "macro_f1": 0.3197,
+            "status": {
+              "ok": 2779
+            }
+          },
+          "accuracy_pp": -6.91,
+          "accuracy_pp_ci95": [
+            -10.74,
+            -2.88
+          ],
+          "macro_f1_delta": -0.0611,
+          "macro_f1_delta_ci95": [
+            -0.0826,
+            -0.0367
+          ],
+          "share_of_draws_delta_gt_0": {
+            "accuracy": 0.0,
+            "macro_f1": 0.0
+          }
+        },
+        "text_context": {
+          "3b": {
+            "accuracy": 0.4113,
+            "macro_f1": 0.4033,
+            "status": {
+              "ok": 2779
+            }
+          },
+          "7b": {
+            "accuracy": 0.4221,
+            "macro_f1": 0.3933,
+            "status": {
+              "ok": 2779
+            }
+          },
+          "accuracy_pp": 1.08,
+          "accuracy_pp_ci95": [
+            -0.78,
+            3.08
+          ],
+          "macro_f1_delta": -0.01,
+          "macro_f1_delta_ci95": [
+            -0.0236,
+            0.0044
+          ],
+          "share_of_draws_delta_gt_0": {
+            "accuracy": 0.8705,
+            "macro_f1": 0.0925
+          }
+        },
+        "audio_only": {
+          "3b": {
+            "accuracy": 0.3944,
+            "macro_f1": 0.3746,
+            "status": {
+              "ok": 2664,
+              "error": 115
+            }
+          },
+          "7b": {
+            "accuracy": 0.2857,
+            "macro_f1": 0.2967,
+            "status": {
+              "ok": 2664,
+              "error": 115
+            }
+          },
+          "accuracy_pp": -10.87,
+          "accuracy_pp_ci95": [
+            -13.65,
+            -8.23
+          ],
+          "macro_f1_delta": -0.0779,
+          "macro_f1_delta_ci95": [
+            -0.101,
+            -0.0551
+          ],
+          "share_of_draws_delta_gt_0": {
+            "accuracy": 0.0,
+            "macro_f1": 0.0
+          }
+        },
+        "audio_context": {
+          "3b": {
+            "accuracy": 0.3469,
+            "macro_f1": 0.3221,
+            "status": {
+              "ok": 2664,
+              "error": 115
+            }
+          },
+          "7b": {
+            "accuracy": 0.2987,
+            "macro_f1": 0.295,
+            "status": {
+              "ok": 2664,
+              "error": 115
+            }
+          },
+          "accuracy_pp": -4.82,
+          "accuracy_pp_ci95": [
+            -7.76,
+            -2.1
+          ],
+          "macro_f1_delta": -0.0271,
+          "macro_f1_delta_ci95": [
+            -0.0533,
+            -0.0027
+          ],
+          "share_of_draws_delta_gt_0": {
+            "accuracy": 0.0005,
+            "macro_f1": 0.015
+          }
+        }
+      }
+    }
+  }
+}

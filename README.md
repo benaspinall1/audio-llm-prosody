@@ -81,7 +81,7 @@ conditions (text only, text + context, audio only, audio + context). Usage, the
 prompt, and the prediction format are in `docs/zero_shot_baselines.md`; the model's
 Python dependencies are in `baselines/requirements-qwen.txt`.
 
-The final zero-shot numbers and figures are in `results/zero_shot_test/`. They can be
+The greedy 3B scores and figures are in `results/zero_shot_test/`. They can be
 recomputed from the committed prediction files without audio or a GPU:
 
 ```bash
@@ -100,3 +100,7 @@ the model's mean preference over the training clips (rule chosen on the eval spl
 Macro-F1 on test rises from 0.12-0.26 to 0.32-0.40. Its README lists the commands;
 `scripts/zero_shot/export_logprobs.py` copies the scores out of the run folders and
 `scripts/zero_shot/calibrate.py` does the rest without a GPU.
+
+For the [7B results and paired comparison with 3B](results/zero_shot_scored_7b/README.md),
+both models used the frozen 8,353-clip cohort from `results/initial_zero_shot/`.
+A fresh top-10 export uses a different word-selection rule and is not a substitute for this split.
