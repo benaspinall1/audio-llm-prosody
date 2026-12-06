@@ -52,4 +52,4 @@ On q5ec1 instance 1 the follower is talking on channel 1. Channel 0 is quieter. 
 
 On q4nc4 instance 1 the giver is talking on channel 0. Channel 0 is the quieter channel, so channel 1 has more energy. The peak correlation between the two channels is 0.233 at 3.25 ms (65 samples). The correlation at lag zero is −0.052. The boundary check flags this span. The span is not solo: the partner's words overlap it. The result does not support bleed.
 
-These two peaks are both weak. The other channel is not a strong copy of the talking voice. On q4nc4 the extra energy on channel 1 can be the partner's own voice.
+These two peaks are both weak. The other channel is not a strong copy of the talking voice. On q4nc4 the extra energy on channel 1 can be the partner's own voice or other background noise in general.
