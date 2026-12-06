@@ -14,7 +14,18 @@
     "context_words": 1,
     "speakers": {
       "f": "aye le--"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec1.g.move.14.9",
+        "speaker": "g",
+        "id": "q5ec1g.85",
+        "text": "go",
+        "start": 25.9557,
+        "end": 26.2818
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec1.f.move.15/after/2",
@@ -31,7 +42,18 @@
     "context_words": 2,
     "speakers": {
       "f": "aye le-- i'm"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec1.g.move.14.9",
+        "speaker": "g",
+        "id": "q5ec1g.85",
+        "text": "go",
+        "start": 25.9557,
+        "end": 26.2818
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec1.f.move.15/after/3",
@@ -48,7 +70,18 @@
     "context_words": 3,
     "speakers": {
       "f": "aye le-- i'm going"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec1.g.move.14.9",
+        "speaker": "g",
+        "id": "q5ec1g.85",
+        "text": "go",
+        "start": 25.9557,
+        "end": 26.2818
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec1.f.move.15/after/4",
@@ -65,7 +98,18 @@
     "context_words": 4,
     "speakers": {
       "f": "aye le-- i'm going back"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec1.g.move.14.9",
+        "speaker": "g",
+        "id": "q5ec1g.85",
+        "text": "go",
+        "start": 25.9557,
+        "end": 26.2818
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec1.f.move.15/after/5",
@@ -82,7 +126,18 @@
     "context_words": 5,
     "speakers": {
       "f": "aye le-- i'm going back down"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec1.g.move.14.9",
+        "speaker": "g",
+        "id": "q5ec1g.85",
+        "text": "go",
+        "start": 25.9557,
+        "end": 26.2818
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec1.f.move.15/after/6",
@@ -99,7 +154,42 @@
     "context_words": 6,
     "speakers": {
       "f": "aye le-- i'm going back down south"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec1.g.move.14.9",
+        "speaker": "g",
+        "id": "q5ec1g.85",
+        "text": "go",
+        "start": 25.9557,
+        "end": 26.2818
+      },
+      {
+        "utterance_id": "q5ec1.g.move.17",
+        "speaker": "g",
+        "id": "q5ec1g.89",
+        "text": "you're",
+        "start": 27.4874,
+        "end": 27.5944
+      },
+      {
+        "utterance_id": "q5ec1.g.move.17",
+        "speaker": "g",
+        "id": "q5ec1g.91",
+        "text": "coming",
+        "start": 27.5944,
+        "end": 27.7607
+      },
+      {
+        "utterance_id": "q5ec1.g.move.17",
+        "speaker": "g",
+        "id": "q5ec1g.92",
+        "text": "you're",
+        "start": 27.7607,
+        "end": 27.8694
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec1.f.move.15/after/7",
@@ -117,7 +207,42 @@
     "speakers": {
       "f": "aye le-- i'm going back down south",
       "g": "you're"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec1.g.move.14.9",
+        "speaker": "g",
+        "id": "q5ec1g.85",
+        "text": "go",
+        "start": 25.9557,
+        "end": 26.2818
+      },
+      {
+        "utterance_id": "q5ec1.g.move.17",
+        "speaker": "g",
+        "id": "q5ec1g.89",
+        "text": "you're",
+        "start": 27.4874,
+        "end": 27.5944
+      },
+      {
+        "utterance_id": "q5ec1.g.move.17",
+        "speaker": "g",
+        "id": "q5ec1g.91",
+        "text": "coming",
+        "start": 27.5944,
+        "end": 27.7607
+      },
+      {
+        "utterance_id": "q5ec1.g.move.17",
+        "speaker": "g",
+        "id": "q5ec1g.92",
+        "text": "you're",
+        "start": 27.7607,
+        "end": 27.8694
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec1.f.move.15/after/8",
@@ -135,6 +260,41 @@
     "speakers": {
       "f": "aye le-- i'm going back down south",
       "g": "you're coming"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec1.g.move.14.9",
+        "speaker": "g",
+        "id": "q5ec1g.85",
+        "text": "go",
+        "start": 25.9557,
+        "end": 26.2818
+      },
+      {
+        "utterance_id": "q5ec1.g.move.17",
+        "speaker": "g",
+        "id": "q5ec1g.89",
+        "text": "you're",
+        "start": 27.4874,
+        "end": 27.5944
+      },
+      {
+        "utterance_id": "q5ec1.g.move.17",
+        "speaker": "g",
+        "id": "q5ec1g.91",
+        "text": "coming",
+        "start": 27.5944,
+        "end": 27.7607
+      },
+      {
+        "utterance_id": "q5ec1.g.move.17",
+        "speaker": "g",
+        "id": "q5ec1g.92",
+        "text": "you're",
+        "start": 27.7607,
+        "end": 27.8694
+      }
+    ]
   }
 ]

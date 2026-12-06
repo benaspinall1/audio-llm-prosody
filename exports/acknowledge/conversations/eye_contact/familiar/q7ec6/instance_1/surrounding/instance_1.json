@@ -15,7 +15,26 @@
     "speakers": {
       "g": "truck you've",
       "f": "aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q7ec6.g.move.371",
+        "speaker": "g",
+        "id": "q7ec6g.2436",
+        "text": "truck",
+        "start": 745.0809,
+        "end": 745.3192
+      },
+      {
+        "utterance_id": "q7ec6.g.move.373",
+        "speaker": "g",
+        "id": "q7ec6g.2440",
+        "text": "you've",
+        "start": 745.768,
+        "end": 745.9176
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q7ec6.f.move.372/surrounding/2",
@@ -33,7 +52,42 @@
     "speakers": {
       "g": "abandoned truck you've went",
       "f": "aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q7ec6.g.move.371",
+        "speaker": "g",
+        "id": "q7ec6g.2435",
+        "text": "abandoned",
+        "start": 744.6875,
+        "end": 745.0809
+      },
+      {
+        "utterance_id": "q7ec6.g.move.371",
+        "speaker": "g",
+        "id": "q7ec6g.2436",
+        "text": "truck",
+        "start": 745.0809,
+        "end": 745.3192
+      },
+      {
+        "utterance_id": "q7ec6.g.move.373",
+        "speaker": "g",
+        "id": "q7ec6g.2440",
+        "text": "you've",
+        "start": 745.768,
+        "end": 745.9176
+      },
+      {
+        "utterance_id": "q7ec6.g.move.373",
+        "speaker": "g",
+        "id": "q7ec6g.2442",
+        "text": "went",
+        "start": 745.9176,
+        "end": 746.1669
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q7ec6.f.move.372/surrounding/3",
@@ -51,7 +105,58 @@
     "speakers": {
       "g": "of abandoned truck you've went down",
       "f": "aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q7ec6.g.move.371",
+        "speaker": "g",
+        "id": "q7ec6g.2434",
+        "text": "of",
+        "start": 744.5712,
+        "end": 744.6875
+      },
+      {
+        "utterance_id": "q7ec6.g.move.371",
+        "speaker": "g",
+        "id": "q7ec6g.2435",
+        "text": "abandoned",
+        "start": 744.6875,
+        "end": 745.0809
+      },
+      {
+        "utterance_id": "q7ec6.g.move.371",
+        "speaker": "g",
+        "id": "q7ec6g.2436",
+        "text": "truck",
+        "start": 745.0809,
+        "end": 745.3192
+      },
+      {
+        "utterance_id": "q7ec6.g.move.373",
+        "speaker": "g",
+        "id": "q7ec6g.2440",
+        "text": "you've",
+        "start": 745.768,
+        "end": 745.9176
+      },
+      {
+        "utterance_id": "q7ec6.g.move.373",
+        "speaker": "g",
+        "id": "q7ec6g.2442",
+        "text": "went",
+        "start": 745.9176,
+        "end": 746.1669
+      },
+      {
+        "utterance_id": "q7ec6.g.move.373",
+        "speaker": "g",
+        "id": "q7ec6g.2443",
+        "text": "down",
+        "start": 746.1669,
+        "end": 746.4927
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q7ec6.f.move.372/surrounding/4",
@@ -69,7 +174,66 @@
     "speakers": {
       "g": "\"a\" of abandoned truck you've went down",
       "f": "aye uh-huh"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q7ec6.g.move.371",
+        "speaker": "g",
+        "id": "q7ec6g.2433",
+        "text": "\"a\"",
+        "start": 744.2653,
+        "end": 744.5712
+      },
+      {
+        "utterance_id": "q7ec6.g.move.371",
+        "speaker": "g",
+        "id": "q7ec6g.2434",
+        "text": "of",
+        "start": 744.5712,
+        "end": 744.6875
+      },
+      {
+        "utterance_id": "q7ec6.g.move.371",
+        "speaker": "g",
+        "id": "q7ec6g.2435",
+        "text": "abandoned",
+        "start": 744.6875,
+        "end": 745.0809
+      },
+      {
+        "utterance_id": "q7ec6.g.move.371",
+        "speaker": "g",
+        "id": "q7ec6g.2436",
+        "text": "truck",
+        "start": 745.0809,
+        "end": 745.3192
+      },
+      {
+        "utterance_id": "q7ec6.g.move.373",
+        "speaker": "g",
+        "id": "q7ec6g.2440",
+        "text": "you've",
+        "start": 745.768,
+        "end": 745.9176
+      },
+      {
+        "utterance_id": "q7ec6.g.move.373",
+        "speaker": "g",
+        "id": "q7ec6g.2442",
+        "text": "went",
+        "start": 745.9176,
+        "end": 746.1669
+      },
+      {
+        "utterance_id": "q7ec6.g.move.373",
+        "speaker": "g",
+        "id": "q7ec6g.2443",
+        "text": "down",
+        "start": 746.1669,
+        "end": 746.4927
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q7ec6.f.move.372/surrounding/5",
@@ -87,7 +251,82 @@
     "speakers": {
       "g": "the \"a\" of abandoned truck you've went down and",
       "f": "aye uh-huh"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q7ec6.g.move.371",
+        "speaker": "g",
+        "id": "q7ec6g.2431",
+        "text": "the",
+        "start": 744.1523,
+        "end": 744.2121
+      },
+      {
+        "utterance_id": "q7ec6.g.move.371",
+        "speaker": "g",
+        "id": "q7ec6g.2433",
+        "text": "\"a\"",
+        "start": 744.2653,
+        "end": 744.5712
+      },
+      {
+        "utterance_id": "q7ec6.g.move.371",
+        "speaker": "g",
+        "id": "q7ec6g.2434",
+        "text": "of",
+        "start": 744.5712,
+        "end": 744.6875
+      },
+      {
+        "utterance_id": "q7ec6.g.move.371",
+        "speaker": "g",
+        "id": "q7ec6g.2435",
+        "text": "abandoned",
+        "start": 744.6875,
+        "end": 745.0809
+      },
+      {
+        "utterance_id": "q7ec6.g.move.371",
+        "speaker": "g",
+        "id": "q7ec6g.2436",
+        "text": "truck",
+        "start": 745.0809,
+        "end": 745.3192
+      },
+      {
+        "utterance_id": "q7ec6.g.move.373",
+        "speaker": "g",
+        "id": "q7ec6g.2440",
+        "text": "you've",
+        "start": 745.768,
+        "end": 745.9176
+      },
+      {
+        "utterance_id": "q7ec6.g.move.373",
+        "speaker": "g",
+        "id": "q7ec6g.2442",
+        "text": "went",
+        "start": 745.9176,
+        "end": 746.1669
+      },
+      {
+        "utterance_id": "q7ec6.g.move.373",
+        "speaker": "g",
+        "id": "q7ec6g.2443",
+        "text": "down",
+        "start": 746.1669,
+        "end": 746.4927
+      },
+      {
+        "utterance_id": "q7ec6.g.move.375",
+        "speaker": "g",
+        "id": "q7ec6g.2448",
+        "text": "and",
+        "start": 747.5067,
+        "end": 747.6696
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q7ec6.f.move.372/surrounding/6",
@@ -105,7 +344,98 @@
     "speakers": {
       "g": "from the \"a\" of abandoned truck you've went down and then",
       "f": "aye uh-huh"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q7ec6.g.move.371",
+        "speaker": "g",
+        "id": "q7ec6g.2430",
+        "text": "from",
+        "start": 743.8464,
+        "end": 744.1523
+      },
+      {
+        "utterance_id": "q7ec6.g.move.371",
+        "speaker": "g",
+        "id": "q7ec6g.2431",
+        "text": "the",
+        "start": 744.1523,
+        "end": 744.2121
+      },
+      {
+        "utterance_id": "q7ec6.g.move.371",
+        "speaker": "g",
+        "id": "q7ec6g.2433",
+        "text": "\"a\"",
+        "start": 744.2653,
+        "end": 744.5712
+      },
+      {
+        "utterance_id": "q7ec6.g.move.371",
+        "speaker": "g",
+        "id": "q7ec6g.2434",
+        "text": "of",
+        "start": 744.5712,
+        "end": 744.6875
+      },
+      {
+        "utterance_id": "q7ec6.g.move.371",
+        "speaker": "g",
+        "id": "q7ec6g.2435",
+        "text": "abandoned",
+        "start": 744.6875,
+        "end": 745.0809
+      },
+      {
+        "utterance_id": "q7ec6.g.move.371",
+        "speaker": "g",
+        "id": "q7ec6g.2436",
+        "text": "truck",
+        "start": 745.0809,
+        "end": 745.3192
+      },
+      {
+        "utterance_id": "q7ec6.g.move.373",
+        "speaker": "g",
+        "id": "q7ec6g.2440",
+        "text": "you've",
+        "start": 745.768,
+        "end": 745.9176
+      },
+      {
+        "utterance_id": "q7ec6.g.move.373",
+        "speaker": "g",
+        "id": "q7ec6g.2442",
+        "text": "went",
+        "start": 745.9176,
+        "end": 746.1669
+      },
+      {
+        "utterance_id": "q7ec6.g.move.373",
+        "speaker": "g",
+        "id": "q7ec6g.2443",
+        "text": "down",
+        "start": 746.1669,
+        "end": 746.4927
+      },
+      {
+        "utterance_id": "q7ec6.g.move.375",
+        "speaker": "g",
+        "id": "q7ec6g.2448",
+        "text": "and",
+        "start": 747.5067,
+        "end": 747.6696
+      },
+      {
+        "utterance_id": "q7ec6.g.move.375",
+        "speaker": "g",
+        "id": "q7ec6g.2449",
+        "text": "then",
+        "start": 747.6696,
+        "end": 747.8425
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q7ec6.f.move.372/surrounding/7",
@@ -123,7 +453,114 @@
     "speakers": {
       "g": "right from the \"a\" of abandoned truck you've went down and then along",
       "f": "aye uh-huh"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q7ec6.g.move.370",
+        "speaker": "g",
+        "id": "q7ec6g.2427",
+        "text": "right",
+        "start": 743.2015,
+        "end": 743.4143
+      },
+      {
+        "utterance_id": "q7ec6.g.move.371",
+        "speaker": "g",
+        "id": "q7ec6g.2430",
+        "text": "from",
+        "start": 743.8464,
+        "end": 744.1523
+      },
+      {
+        "utterance_id": "q7ec6.g.move.371",
+        "speaker": "g",
+        "id": "q7ec6g.2431",
+        "text": "the",
+        "start": 744.1523,
+        "end": 744.2121
+      },
+      {
+        "utterance_id": "q7ec6.g.move.371",
+        "speaker": "g",
+        "id": "q7ec6g.2433",
+        "text": "\"a\"",
+        "start": 744.2653,
+        "end": 744.5712
+      },
+      {
+        "utterance_id": "q7ec6.g.move.371",
+        "speaker": "g",
+        "id": "q7ec6g.2434",
+        "text": "of",
+        "start": 744.5712,
+        "end": 744.6875
+      },
+      {
+        "utterance_id": "q7ec6.g.move.371",
+        "speaker": "g",
+        "id": "q7ec6g.2435",
+        "text": "abandoned",
+        "start": 744.6875,
+        "end": 745.0809
+      },
+      {
+        "utterance_id": "q7ec6.g.move.371",
+        "speaker": "g",
+        "id": "q7ec6g.2436",
+        "text": "truck",
+        "start": 745.0809,
+        "end": 745.3192
+      },
+      {
+        "utterance_id": "q7ec6.g.move.373",
+        "speaker": "g",
+        "id": "q7ec6g.2440",
+        "text": "you've",
+        "start": 745.768,
+        "end": 745.9176
+      },
+      {
+        "utterance_id": "q7ec6.g.move.373",
+        "speaker": "g",
+        "id": "q7ec6g.2442",
+        "text": "went",
+        "start": 745.9176,
+        "end": 746.1669
+      },
+      {
+        "utterance_id": "q7ec6.g.move.373",
+        "speaker": "g",
+        "id": "q7ec6g.2443",
+        "text": "down",
+        "start": 746.1669,
+        "end": 746.4927
+      },
+      {
+        "utterance_id": "q7ec6.g.move.375",
+        "speaker": "g",
+        "id": "q7ec6g.2448",
+        "text": "and",
+        "start": 747.5067,
+        "end": 747.6696
+      },
+      {
+        "utterance_id": "q7ec6.g.move.375",
+        "speaker": "g",
+        "id": "q7ec6g.2449",
+        "text": "then",
+        "start": 747.6696,
+        "end": 747.8425
+      },
+      {
+        "utterance_id": "q7ec6.g.move.375",
+        "speaker": "g",
+        "id": "q7ec6g.2450",
+        "text": "along",
+        "start": 747.8425,
+        "end": 748.3111
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q7ec6.f.move.372/surrounding/8",
@@ -141,6 +578,121 @@
     "speakers": {
       "f": "truck aye uh-huh yeah",
       "g": "right from the \"a\" of abandoned truck you've went down and then along"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q7ec6.g.move.369",
+        "speaker": "g",
+        "id": "q7ec6g.2422",
+        "text": "uh-huh",
+        "start": 742.4568,
+        "end": 742.8059
+      },
+      {
+        "utterance_id": "q7ec6.g.move.370",
+        "speaker": "g",
+        "id": "q7ec6g.2427",
+        "text": "right",
+        "start": 743.2015,
+        "end": 743.4143
+      },
+      {
+        "utterance_id": "q7ec6.g.move.371",
+        "speaker": "g",
+        "id": "q7ec6g.2430",
+        "text": "from",
+        "start": 743.8464,
+        "end": 744.1523
+      },
+      {
+        "utterance_id": "q7ec6.g.move.371",
+        "speaker": "g",
+        "id": "q7ec6g.2431",
+        "text": "the",
+        "start": 744.1523,
+        "end": 744.2121
+      },
+      {
+        "utterance_id": "q7ec6.g.move.371",
+        "speaker": "g",
+        "id": "q7ec6g.2433",
+        "text": "\"a\"",
+        "start": 744.2653,
+        "end": 744.5712
+      },
+      {
+        "utterance_id": "q7ec6.g.move.371",
+        "speaker": "g",
+        "id": "q7ec6g.2434",
+        "text": "of",
+        "start": 744.5712,
+        "end": 744.6875
+      },
+      {
+        "utterance_id": "q7ec6.g.move.371",
+        "speaker": "g",
+        "id": "q7ec6g.2435",
+        "text": "abandoned",
+        "start": 744.6875,
+        "end": 745.0809
+      },
+      {
+        "utterance_id": "q7ec6.g.move.371",
+        "speaker": "g",
+        "id": "q7ec6g.2436",
+        "text": "truck",
+        "start": 745.0809,
+        "end": 745.3192
+      },
+      {
+        "utterance_id": "q7ec6.g.move.373",
+        "speaker": "g",
+        "id": "q7ec6g.2440",
+        "text": "you've",
+        "start": 745.768,
+        "end": 745.9176
+      },
+      {
+        "utterance_id": "q7ec6.g.move.373",
+        "speaker": "g",
+        "id": "q7ec6g.2442",
+        "text": "went",
+        "start": 745.9176,
+        "end": 746.1669
+      },
+      {
+        "utterance_id": "q7ec6.g.move.373",
+        "speaker": "g",
+        "id": "q7ec6g.2443",
+        "text": "down",
+        "start": 746.1669,
+        "end": 746.4927
+      },
+      {
+        "utterance_id": "q7ec6.g.move.375",
+        "speaker": "g",
+        "id": "q7ec6g.2448",
+        "text": "and",
+        "start": 747.5067,
+        "end": 747.6696
+      },
+      {
+        "utterance_id": "q7ec6.g.move.375",
+        "speaker": "g",
+        "id": "q7ec6g.2449",
+        "text": "then",
+        "start": 747.6696,
+        "end": 747.8425
+      },
+      {
+        "utterance_id": "q7ec6.g.move.375",
+        "speaker": "g",
+        "id": "q7ec6g.2450",
+        "text": "along",
+        "start": 747.8425,
+        "end": 748.3111
+      }
+    ]
   }
 ]

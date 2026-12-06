@@ -15,7 +15,18 @@
     "speakers": {
       "f": "them",
       "g": "aye well"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q8nc1.f.move.44",
+        "speaker": "f",
+        "id": "q8nc1f.164",
+        "text": "them",
+        "start": 98.4766,
+        "end": 98.7005
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q8nc1.g.move.45/surrounding/2",
@@ -33,7 +44,26 @@
     "speakers": {
       "f": "of them",
       "g": "aye well imagine"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q8nc1.f.move.44",
+        "speaker": "f",
+        "id": "q8nc1f.163",
+        "text": "of",
+        "start": 98.3728,
+        "end": 98.4766
+      },
+      {
+        "utterance_id": "q8nc1.f.move.44",
+        "speaker": "f",
+        "id": "q8nc1f.164",
+        "text": "them",
+        "start": 98.4766,
+        "end": 98.7005
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q8nc1.g.move.45/surrounding/3",
@@ -51,7 +81,34 @@
     "speakers": {
       "f": "one of them",
       "g": "aye well imagine it's"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q8nc1.f.move.44",
+        "speaker": "f",
+        "id": "q8nc1f.162",
+        "text": "one",
+        "start": 98.2658,
+        "end": 98.3727
+      },
+      {
+        "utterance_id": "q8nc1.f.move.44",
+        "speaker": "f",
+        "id": "q8nc1f.163",
+        "text": "of",
+        "start": 98.3728,
+        "end": 98.4766
+      },
+      {
+        "utterance_id": "q8nc1.f.move.44",
+        "speaker": "f",
+        "id": "q8nc1f.164",
+        "text": "them",
+        "start": 98.4766,
+        "end": 98.7005
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q8nc1.g.move.45/surrounding/4",
@@ -69,7 +126,42 @@
     "speakers": {
       "f": "have one of them",
       "g": "aye well imagine it's there"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q8nc1.f.move.44",
+        "speaker": "f",
+        "id": "q8nc1f.161",
+        "text": "have",
+        "start": 98.0385,
+        "end": 98.2658
+      },
+      {
+        "utterance_id": "q8nc1.f.move.44",
+        "speaker": "f",
+        "id": "q8nc1f.162",
+        "text": "one",
+        "start": 98.2658,
+        "end": 98.3727
+      },
+      {
+        "utterance_id": "q8nc1.f.move.44",
+        "speaker": "f",
+        "id": "q8nc1f.163",
+        "text": "of",
+        "start": 98.3728,
+        "end": 98.4766
+      },
+      {
+        "utterance_id": "q8nc1.f.move.44",
+        "speaker": "f",
+        "id": "q8nc1f.164",
+        "text": "them",
+        "start": 98.4766,
+        "end": 98.7005
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q8nc1.g.move.45/surrounding/5",
@@ -87,7 +179,66 @@
     "speakers": {
       "f": "don't have one of them mm-mm",
       "g": "aye well imagine it's there"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q8nc1.f.move.44",
+        "speaker": "f",
+        "id": "q8nc1f.159",
+        "text": "i",
+        "start": 97.7568,
+        "end": 97.8688
+      },
+      {
+        "utterance_id": "q8nc1.f.move.44",
+        "speaker": "f",
+        "id": "q8nc1f.160",
+        "text": "don't",
+        "start": 97.8688,
+        "end": 98.0384
+      },
+      {
+        "utterance_id": "q8nc1.f.move.44",
+        "speaker": "f",
+        "id": "q8nc1f.161",
+        "text": "have",
+        "start": 98.0385,
+        "end": 98.2658
+      },
+      {
+        "utterance_id": "q8nc1.f.move.44",
+        "speaker": "f",
+        "id": "q8nc1f.162",
+        "text": "one",
+        "start": 98.2658,
+        "end": 98.3727
+      },
+      {
+        "utterance_id": "q8nc1.f.move.44",
+        "speaker": "f",
+        "id": "q8nc1f.163",
+        "text": "of",
+        "start": 98.3728,
+        "end": 98.4766
+      },
+      {
+        "utterance_id": "q8nc1.f.move.44",
+        "speaker": "f",
+        "id": "q8nc1f.164",
+        "text": "them",
+        "start": 98.4766,
+        "end": 98.7005
+      },
+      {
+        "utterance_id": "q8nc1.f.move.47",
+        "speaker": "f",
+        "id": "q8nc1f.167",
+        "text": "mm-mm",
+        "start": 100.746,
+        "end": 100.9502
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q8nc1.g.move.45/surrounding/6",
@@ -105,7 +256,74 @@
     "speakers": {
       "f": "i don't have one of them mm-mm right",
       "g": "aye well imagine it's there"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q8nc1.f.move.44",
+        "speaker": "f",
+        "id": "q8nc1f.159",
+        "text": "i",
+        "start": 97.7568,
+        "end": 97.8688
+      },
+      {
+        "utterance_id": "q8nc1.f.move.44",
+        "speaker": "f",
+        "id": "q8nc1f.160",
+        "text": "don't",
+        "start": 97.8688,
+        "end": 98.0384
+      },
+      {
+        "utterance_id": "q8nc1.f.move.44",
+        "speaker": "f",
+        "id": "q8nc1f.161",
+        "text": "have",
+        "start": 98.0385,
+        "end": 98.2658
+      },
+      {
+        "utterance_id": "q8nc1.f.move.44",
+        "speaker": "f",
+        "id": "q8nc1f.162",
+        "text": "one",
+        "start": 98.2658,
+        "end": 98.3727
+      },
+      {
+        "utterance_id": "q8nc1.f.move.44",
+        "speaker": "f",
+        "id": "q8nc1f.163",
+        "text": "of",
+        "start": 98.3728,
+        "end": 98.4766
+      },
+      {
+        "utterance_id": "q8nc1.f.move.44",
+        "speaker": "f",
+        "id": "q8nc1f.164",
+        "text": "them",
+        "start": 98.4766,
+        "end": 98.7005
+      },
+      {
+        "utterance_id": "q8nc1.f.move.47",
+        "speaker": "f",
+        "id": "q8nc1f.167",
+        "text": "mm-mm",
+        "start": 100.746,
+        "end": 100.9502
+      },
+      {
+        "utterance_id": "q8nc1.f.move.47",
+        "speaker": "f",
+        "id": "q8nc1f.168",
+        "text": "right",
+        "start": 100.9502,
+        "end": 101.156
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q8nc1.g.move.45/surrounding/7",
@@ -123,7 +341,90 @@
     "speakers": {
       "f": "but i don't have one of them mm-mm right have",
       "g": "aye well imagine it's there"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q8nc1.f.move.44",
+        "speaker": "f",
+        "id": "q8nc1f.158",
+        "text": "but",
+        "start": 97.6553,
+        "end": 97.7568
+      },
+      {
+        "utterance_id": "q8nc1.f.move.44",
+        "speaker": "f",
+        "id": "q8nc1f.159",
+        "text": "i",
+        "start": 97.7568,
+        "end": 97.8688
+      },
+      {
+        "utterance_id": "q8nc1.f.move.44",
+        "speaker": "f",
+        "id": "q8nc1f.160",
+        "text": "don't",
+        "start": 97.8688,
+        "end": 98.0384
+      },
+      {
+        "utterance_id": "q8nc1.f.move.44",
+        "speaker": "f",
+        "id": "q8nc1f.161",
+        "text": "have",
+        "start": 98.0385,
+        "end": 98.2658
+      },
+      {
+        "utterance_id": "q8nc1.f.move.44",
+        "speaker": "f",
+        "id": "q8nc1f.162",
+        "text": "one",
+        "start": 98.2658,
+        "end": 98.3727
+      },
+      {
+        "utterance_id": "q8nc1.f.move.44",
+        "speaker": "f",
+        "id": "q8nc1f.163",
+        "text": "of",
+        "start": 98.3728,
+        "end": 98.4766
+      },
+      {
+        "utterance_id": "q8nc1.f.move.44",
+        "speaker": "f",
+        "id": "q8nc1f.164",
+        "text": "them",
+        "start": 98.4766,
+        "end": 98.7005
+      },
+      {
+        "utterance_id": "q8nc1.f.move.47",
+        "speaker": "f",
+        "id": "q8nc1f.167",
+        "text": "mm-mm",
+        "start": 100.746,
+        "end": 100.9502
+      },
+      {
+        "utterance_id": "q8nc1.f.move.47",
+        "speaker": "f",
+        "id": "q8nc1f.168",
+        "text": "right",
+        "start": 100.9502,
+        "end": 101.156
+      },
+      {
+        "utterance_id": "q8nc1.f.move.48",
+        "speaker": "f",
+        "id": "q8nc1f.170",
+        "text": "have",
+        "start": 101.1561,
+        "end": 101.2417
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q8nc1.g.move.45/surrounding/8",
@@ -141,6 +442,105 @@
     "speakers": {
       "f": "know but i don't have one of them mm-mm right have you",
       "g": "aye well imagine it's there"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q8nc1.f.move.43",
+        "speaker": "f",
+        "id": "q8nc1f.157",
+        "text": "know",
+        "start": 97.5164,
+        "end": 97.6553
+      },
+      {
+        "utterance_id": "q8nc1.f.move.44",
+        "speaker": "f",
+        "id": "q8nc1f.158",
+        "text": "but",
+        "start": 97.6553,
+        "end": 97.7568
+      },
+      {
+        "utterance_id": "q8nc1.f.move.44",
+        "speaker": "f",
+        "id": "q8nc1f.159",
+        "text": "i",
+        "start": 97.7568,
+        "end": 97.8688
+      },
+      {
+        "utterance_id": "q8nc1.f.move.44",
+        "speaker": "f",
+        "id": "q8nc1f.160",
+        "text": "don't",
+        "start": 97.8688,
+        "end": 98.0384
+      },
+      {
+        "utterance_id": "q8nc1.f.move.44",
+        "speaker": "f",
+        "id": "q8nc1f.161",
+        "text": "have",
+        "start": 98.0385,
+        "end": 98.2658
+      },
+      {
+        "utterance_id": "q8nc1.f.move.44",
+        "speaker": "f",
+        "id": "q8nc1f.162",
+        "text": "one",
+        "start": 98.2658,
+        "end": 98.3727
+      },
+      {
+        "utterance_id": "q8nc1.f.move.44",
+        "speaker": "f",
+        "id": "q8nc1f.163",
+        "text": "of",
+        "start": 98.3728,
+        "end": 98.4766
+      },
+      {
+        "utterance_id": "q8nc1.f.move.44",
+        "speaker": "f",
+        "id": "q8nc1f.164",
+        "text": "them",
+        "start": 98.4766,
+        "end": 98.7005
+      },
+      {
+        "utterance_id": "q8nc1.f.move.47",
+        "speaker": "f",
+        "id": "q8nc1f.167",
+        "text": "mm-mm",
+        "start": 100.746,
+        "end": 100.9502
+      },
+      {
+        "utterance_id": "q8nc1.f.move.47",
+        "speaker": "f",
+        "id": "q8nc1f.168",
+        "text": "right",
+        "start": 100.9502,
+        "end": 101.156
+      },
+      {
+        "utterance_id": "q8nc1.f.move.48",
+        "speaker": "f",
+        "id": "q8nc1f.170",
+        "text": "have",
+        "start": 101.1561,
+        "end": 101.2417
+      },
+      {
+        "utterance_id": "q8nc1.f.move.48",
+        "speaker": "f",
+        "id": "q8nc1f.171",
+        "text": "you",
+        "start": 101.2417,
+        "end": 101.3273
+      }
+    ]
   }
 ]

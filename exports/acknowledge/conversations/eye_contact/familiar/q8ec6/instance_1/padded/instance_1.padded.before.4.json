@@ -1,0 +1,51 @@
+{
+  "clip_type": "before",
+  "width": 4,
+  "speaker": "f",
+  "channel": 1,
+  "partner_overlap": true,
+  "full_pad": true,
+  "requested_padding": 0.15,
+  "pad_before": 0.14999999999997726,
+  "pad_after": 0.1500000000000341,
+  "start": 358.21520000000004,
+  "end": 360.8099,
+  "interval_start": 358.3652,
+  "interval_end": 360.6599,
+  "boundary_matches": true,
+  "boundary_mismatches": [],
+  "partner_words": [
+    {
+      "utterance_id": "q8ec6.g.move.209",
+      "speaker": "g",
+      "id": "q8ec6g.1112",
+      "text": "two",
+      "start": 358.3652,
+      "end": 358.5881
+    },
+    {
+      "utterance_id": "q8ec6.g.move.209",
+      "speaker": "g",
+      "id": "q8ec6g.1113",
+      "text": "centimetres",
+      "start": 358.5882,
+      "end": 359.2288
+    },
+    {
+      "utterance_id": "q8ec6.g.move.209",
+      "speaker": "g",
+      "id": "q8ec6g.1115",
+      "text": "three",
+      "start": 359.2288,
+      "end": 359.374
+    },
+    {
+      "utterance_id": "q8ec6.g.move.209",
+      "speaker": "g",
+      "id": "q8ec6g.1116",
+      "text": "centimetres",
+      "start": 359.374,
+      "end": 360.0224
+    }
+  ]
+}

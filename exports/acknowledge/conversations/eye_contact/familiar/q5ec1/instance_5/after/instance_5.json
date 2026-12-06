@@ -15,7 +15,18 @@
     "speakers": {
       "f": "aye",
       "g": "okay"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec1.g.move.199",
+        "speaker": "g",
+        "id": "q5ec1g.939",
+        "text": "okay",
+        "start": 339.221,
+        "end": 339.3738
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec1.f.move.198/after/2",
@@ -33,7 +44,26 @@
     "speakers": {
       "f": "aye",
       "g": "okay you"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec1.g.move.199",
+        "speaker": "g",
+        "id": "q5ec1g.939",
+        "text": "okay",
+        "start": 339.221,
+        "end": 339.3738
+      },
+      {
+        "utterance_id": "q5ec1.g.move.199",
+        "speaker": "g",
+        "id": "q5ec1g.941",
+        "text": "you",
+        "start": 339.3738,
+        "end": 339.4351
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec1.f.move.198/after/3",
@@ -51,7 +81,34 @@
     "speakers": {
       "f": "aye",
       "g": "okay you got"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec1.g.move.199",
+        "speaker": "g",
+        "id": "q5ec1g.939",
+        "text": "okay",
+        "start": 339.221,
+        "end": 339.3738
+      },
+      {
+        "utterance_id": "q5ec1.g.move.199",
+        "speaker": "g",
+        "id": "q5ec1g.941",
+        "text": "you",
+        "start": 339.3738,
+        "end": 339.4351
+      },
+      {
+        "utterance_id": "q5ec1.g.move.199",
+        "speaker": "g",
+        "id": "q5ec1g.942",
+        "text": "got",
+        "start": 339.4351,
+        "end": 339.5866
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec1.f.move.198/after/4",
@@ -69,7 +126,42 @@
     "speakers": {
       "f": "aye",
       "g": "okay you got that"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec1.g.move.199",
+        "speaker": "g",
+        "id": "q5ec1g.939",
+        "text": "okay",
+        "start": 339.221,
+        "end": 339.3738
+      },
+      {
+        "utterance_id": "q5ec1.g.move.199",
+        "speaker": "g",
+        "id": "q5ec1g.941",
+        "text": "you",
+        "start": 339.3738,
+        "end": 339.4351
+      },
+      {
+        "utterance_id": "q5ec1.g.move.199",
+        "speaker": "g",
+        "id": "q5ec1g.942",
+        "text": "got",
+        "start": 339.4351,
+        "end": 339.5866
+      },
+      {
+        "utterance_id": "q5ec1.g.move.199",
+        "speaker": "g",
+        "id": "q5ec1g.943",
+        "text": "that",
+        "start": 339.5866,
+        "end": 339.7496
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec1.f.move.198/after/5",
@@ -87,7 +179,50 @@
     "speakers": {
       "f": "aye",
       "g": "okay you got that much"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec1.g.move.199",
+        "speaker": "g",
+        "id": "q5ec1g.939",
+        "text": "okay",
+        "start": 339.221,
+        "end": 339.3738
+      },
+      {
+        "utterance_id": "q5ec1.g.move.199",
+        "speaker": "g",
+        "id": "q5ec1g.941",
+        "text": "you",
+        "start": 339.3738,
+        "end": 339.4351
+      },
+      {
+        "utterance_id": "q5ec1.g.move.199",
+        "speaker": "g",
+        "id": "q5ec1g.942",
+        "text": "got",
+        "start": 339.4351,
+        "end": 339.5866
+      },
+      {
+        "utterance_id": "q5ec1.g.move.199",
+        "speaker": "g",
+        "id": "q5ec1g.943",
+        "text": "that",
+        "start": 339.5866,
+        "end": 339.7496
+      },
+      {
+        "utterance_id": "q5ec1.g.move.199",
+        "speaker": "g",
+        "id": "q5ec1g.944",
+        "text": "much",
+        "start": 339.7496,
+        "end": 340.0757
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec1.f.move.198/after/6",
@@ -105,7 +240,50 @@
     "speakers": {
       "f": "aye mmhmm",
       "g": "okay you got that much"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec1.g.move.199",
+        "speaker": "g",
+        "id": "q5ec1g.939",
+        "text": "okay",
+        "start": 339.221,
+        "end": 339.3738
+      },
+      {
+        "utterance_id": "q5ec1.g.move.199",
+        "speaker": "g",
+        "id": "q5ec1g.941",
+        "text": "you",
+        "start": 339.3738,
+        "end": 339.4351
+      },
+      {
+        "utterance_id": "q5ec1.g.move.199",
+        "speaker": "g",
+        "id": "q5ec1g.942",
+        "text": "got",
+        "start": 339.4351,
+        "end": 339.5866
+      },
+      {
+        "utterance_id": "q5ec1.g.move.199",
+        "speaker": "g",
+        "id": "q5ec1g.943",
+        "text": "that",
+        "start": 339.5866,
+        "end": 339.7496
+      },
+      {
+        "utterance_id": "q5ec1.g.move.199",
+        "speaker": "g",
+        "id": "q5ec1g.944",
+        "text": "much",
+        "start": 339.7496,
+        "end": 340.0757
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec1.f.move.198/after/7",
@@ -123,7 +301,58 @@
     "speakers": {
       "f": "aye mmhmm",
       "g": "okay you got that much now"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec1.g.move.199",
+        "speaker": "g",
+        "id": "q5ec1g.939",
+        "text": "okay",
+        "start": 339.221,
+        "end": 339.3738
+      },
+      {
+        "utterance_id": "q5ec1.g.move.199",
+        "speaker": "g",
+        "id": "q5ec1g.941",
+        "text": "you",
+        "start": 339.3738,
+        "end": 339.4351
+      },
+      {
+        "utterance_id": "q5ec1.g.move.199",
+        "speaker": "g",
+        "id": "q5ec1g.942",
+        "text": "got",
+        "start": 339.4351,
+        "end": 339.5866
+      },
+      {
+        "utterance_id": "q5ec1.g.move.199",
+        "speaker": "g",
+        "id": "q5ec1g.943",
+        "text": "that",
+        "start": 339.5866,
+        "end": 339.7496
+      },
+      {
+        "utterance_id": "q5ec1.g.move.199",
+        "speaker": "g",
+        "id": "q5ec1g.944",
+        "text": "much",
+        "start": 339.7496,
+        "end": 340.0757
+      },
+      {
+        "utterance_id": "q5ec1.g.move.201",
+        "speaker": "g",
+        "id": "q5ec1g.947",
+        "text": "now",
+        "start": 340.7707,
+        "end": 341.077
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec1.f.move.198/after/8",
@@ -141,6 +370,65 @@
     "speakers": {
       "f": "aye mmhmm",
       "g": "okay you got that much now you"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec1.g.move.199",
+        "speaker": "g",
+        "id": "q5ec1g.939",
+        "text": "okay",
+        "start": 339.221,
+        "end": 339.3738
+      },
+      {
+        "utterance_id": "q5ec1.g.move.199",
+        "speaker": "g",
+        "id": "q5ec1g.941",
+        "text": "you",
+        "start": 339.3738,
+        "end": 339.4351
+      },
+      {
+        "utterance_id": "q5ec1.g.move.199",
+        "speaker": "g",
+        "id": "q5ec1g.942",
+        "text": "got",
+        "start": 339.4351,
+        "end": 339.5866
+      },
+      {
+        "utterance_id": "q5ec1.g.move.199",
+        "speaker": "g",
+        "id": "q5ec1g.943",
+        "text": "that",
+        "start": 339.5866,
+        "end": 339.7496
+      },
+      {
+        "utterance_id": "q5ec1.g.move.199",
+        "speaker": "g",
+        "id": "q5ec1g.944",
+        "text": "much",
+        "start": 339.7496,
+        "end": 340.0757
+      },
+      {
+        "utterance_id": "q5ec1.g.move.201",
+        "speaker": "g",
+        "id": "q5ec1g.947",
+        "text": "now",
+        "start": 340.7707,
+        "end": 341.077
+      },
+      {
+        "utterance_id": "q5ec1.g.move.201",
+        "speaker": "g",
+        "id": "q5ec1g.950",
+        "text": "you",
+        "start": 341.217,
+        "end": 341.2928
+      }
+    ]
   }
 ]

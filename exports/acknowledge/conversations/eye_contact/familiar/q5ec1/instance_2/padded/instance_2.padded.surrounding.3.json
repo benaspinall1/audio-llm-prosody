@@ -1,0 +1,45 @@
+{
+  "clip_type": "surrounding",
+  "width": 3,
+  "speaker": "f",
+  "channel": 1,
+  "partner_overlap": true,
+  "full_pad": true,
+  "requested_padding": 0.15,
+  "pad_before": 0.15000000000000213,
+  "pad_after": 0.14999999999999858,
+  "start": 23.04875,
+  "end": 27.201999999999998,
+  "interval_start": 23.19875,
+  "interval_end": 27.052,
+  "boundary_matches": false,
+  "boundary_mismatches": [
+    "speaker channel is not the louder channel"
+  ],
+  "partner_words": [
+    {
+      "utterance_id": "q5ec1.g.move.14",
+      "speaker": "g",
+      "id": "q5ec1g.82",
+      "text": "turn",
+      "start": 23.1988,
+      "end": 23.5331
+    },
+    {
+      "utterance_id": "q5ec1.g.move.14",
+      "speaker": "g",
+      "id": "q5ec1g.83",
+      "text": "left",
+      "start": 23.5331,
+      "end": 24.2157
+    },
+    {
+      "utterance_id": "q5ec1.g.move.14.9",
+      "speaker": "g",
+      "id": "q5ec1g.85",
+      "text": "go",
+      "start": 25.9557,
+      "end": 26.2818
+    }
+  ]
+}

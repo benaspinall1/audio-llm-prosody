@@ -15,7 +15,18 @@
     "speakers": {
       "g": "lake",
       "f": "aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5nc1.g.move.118",
+        "speaker": "g",
+        "id": "q5nc1g.622",
+        "text": "lake",
+        "start": 234.9865,
+        "end": 235.3155
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5nc1.f.move.119/before/2",
@@ -33,7 +44,26 @@
     "speakers": {
       "g": "west lake",
       "f": "aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5nc1.g.move.118",
+        "speaker": "g",
+        "id": "q5nc1g.621",
+        "text": "west",
+        "start": 234.6791,
+        "end": 234.9865
+      },
+      {
+        "utterance_id": "q5nc1.g.move.118",
+        "speaker": "g",
+        "id": "q5nc1g.622",
+        "text": "lake",
+        "start": 234.9865,
+        "end": 235.3155
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5nc1.f.move.119/before/3",
@@ -51,7 +81,34 @@
     "speakers": {
       "g": "towards west lake",
       "f": "aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5nc1.g.move.118",
+        "speaker": "g",
+        "id": "q5nc1g.620",
+        "text": "towards",
+        "start": 234.1127,
+        "end": 234.679
+      },
+      {
+        "utterance_id": "q5nc1.g.move.118",
+        "speaker": "g",
+        "id": "q5nc1g.621",
+        "text": "west",
+        "start": 234.6791,
+        "end": 234.9865
+      },
+      {
+        "utterance_id": "q5nc1.g.move.118",
+        "speaker": "g",
+        "id": "q5nc1g.622",
+        "text": "lake",
+        "start": 234.9865,
+        "end": 235.3155
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5nc1.f.move.119/before/4",
@@ -69,7 +126,42 @@
     "speakers": {
       "g": "up towards west lake",
       "f": "aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5nc1.g.move.118",
+        "speaker": "g",
+        "id": "q5nc1g.619",
+        "text": "up",
+        "start": 233.9077,
+        "end": 234.1127
+      },
+      {
+        "utterance_id": "q5nc1.g.move.118",
+        "speaker": "g",
+        "id": "q5nc1g.620",
+        "text": "towards",
+        "start": 234.1127,
+        "end": 234.679
+      },
+      {
+        "utterance_id": "q5nc1.g.move.118",
+        "speaker": "g",
+        "id": "q5nc1g.621",
+        "text": "west",
+        "start": 234.6791,
+        "end": 234.9865
+      },
+      {
+        "utterance_id": "q5nc1.g.move.118",
+        "speaker": "g",
+        "id": "q5nc1g.622",
+        "text": "lake",
+        "start": 234.9865,
+        "end": 235.3155
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5nc1.f.move.119/before/5",
@@ -87,7 +179,50 @@
     "speakers": {
       "g": "head up towards west lake",
       "f": "aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5nc1.g.move.118",
+        "speaker": "g",
+        "id": "q5nc1g.618",
+        "text": "head",
+        "start": 233.6543,
+        "end": 233.9077
+      },
+      {
+        "utterance_id": "q5nc1.g.move.118",
+        "speaker": "g",
+        "id": "q5nc1g.619",
+        "text": "up",
+        "start": 233.9077,
+        "end": 234.1127
+      },
+      {
+        "utterance_id": "q5nc1.g.move.118",
+        "speaker": "g",
+        "id": "q5nc1g.620",
+        "text": "towards",
+        "start": 234.1127,
+        "end": 234.679
+      },
+      {
+        "utterance_id": "q5nc1.g.move.118",
+        "speaker": "g",
+        "id": "q5nc1g.621",
+        "text": "west",
+        "start": 234.6791,
+        "end": 234.9865
+      },
+      {
+        "utterance_id": "q5nc1.g.move.118",
+        "speaker": "g",
+        "id": "q5nc1g.622",
+        "text": "lake",
+        "start": 234.9865,
+        "end": 235.3155
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5nc1.f.move.119/before/6",
@@ -105,7 +240,58 @@
     "speakers": {
       "f": "aye aye",
       "g": "head up towards west lake"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5nc1.g.move.116",
+        "speaker": "g",
+        "id": "q5nc1g.615",
+        "text": "lake",
+        "start": 231.917,
+        "end": 232.5
+      },
+      {
+        "utterance_id": "q5nc1.g.move.118",
+        "speaker": "g",
+        "id": "q5nc1g.618",
+        "text": "head",
+        "start": 233.6543,
+        "end": 233.9077
+      },
+      {
+        "utterance_id": "q5nc1.g.move.118",
+        "speaker": "g",
+        "id": "q5nc1g.619",
+        "text": "up",
+        "start": 233.9077,
+        "end": 234.1127
+      },
+      {
+        "utterance_id": "q5nc1.g.move.118",
+        "speaker": "g",
+        "id": "q5nc1g.620",
+        "text": "towards",
+        "start": 234.1127,
+        "end": 234.679
+      },
+      {
+        "utterance_id": "q5nc1.g.move.118",
+        "speaker": "g",
+        "id": "q5nc1g.621",
+        "text": "west",
+        "start": 234.6791,
+        "end": 234.9865
+      },
+      {
+        "utterance_id": "q5nc1.g.move.118",
+        "speaker": "g",
+        "id": "q5nc1g.622",
+        "text": "lake",
+        "start": 234.9865,
+        "end": 235.3155
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5nc1.f.move.119/before/7",
@@ -123,7 +309,58 @@
     "speakers": {
       "g": "lake head up towards west lake",
       "f": "aye aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5nc1.g.move.116",
+        "speaker": "g",
+        "id": "q5nc1g.615",
+        "text": "lake",
+        "start": 231.917,
+        "end": 232.5
+      },
+      {
+        "utterance_id": "q5nc1.g.move.118",
+        "speaker": "g",
+        "id": "q5nc1g.618",
+        "text": "head",
+        "start": 233.6543,
+        "end": 233.9077
+      },
+      {
+        "utterance_id": "q5nc1.g.move.118",
+        "speaker": "g",
+        "id": "q5nc1g.619",
+        "text": "up",
+        "start": 233.9077,
+        "end": 234.1127
+      },
+      {
+        "utterance_id": "q5nc1.g.move.118",
+        "speaker": "g",
+        "id": "q5nc1g.620",
+        "text": "towards",
+        "start": 234.1127,
+        "end": 234.679
+      },
+      {
+        "utterance_id": "q5nc1.g.move.118",
+        "speaker": "g",
+        "id": "q5nc1g.621",
+        "text": "west",
+        "start": 234.6791,
+        "end": 234.9865
+      },
+      {
+        "utterance_id": "q5nc1.g.move.118",
+        "speaker": "g",
+        "id": "q5nc1g.622",
+        "text": "lake",
+        "start": 234.9865,
+        "end": 235.3155
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5nc1.f.move.119/before/8",
@@ -141,6 +378,65 @@
     "speakers": {
       "g": "west lake head up towards west lake",
       "f": "aye aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5nc1.g.move.116",
+        "speaker": "g",
+        "id": "q5nc1g.614",
+        "text": "west",
+        "start": 231.4691,
+        "end": 231.917
+      },
+      {
+        "utterance_id": "q5nc1.g.move.116",
+        "speaker": "g",
+        "id": "q5nc1g.615",
+        "text": "lake",
+        "start": 231.917,
+        "end": 232.5
+      },
+      {
+        "utterance_id": "q5nc1.g.move.118",
+        "speaker": "g",
+        "id": "q5nc1g.618",
+        "text": "head",
+        "start": 233.6543,
+        "end": 233.9077
+      },
+      {
+        "utterance_id": "q5nc1.g.move.118",
+        "speaker": "g",
+        "id": "q5nc1g.619",
+        "text": "up",
+        "start": 233.9077,
+        "end": 234.1127
+      },
+      {
+        "utterance_id": "q5nc1.g.move.118",
+        "speaker": "g",
+        "id": "q5nc1g.620",
+        "text": "towards",
+        "start": 234.1127,
+        "end": 234.679
+      },
+      {
+        "utterance_id": "q5nc1.g.move.118",
+        "speaker": "g",
+        "id": "q5nc1g.621",
+        "text": "west",
+        "start": 234.6791,
+        "end": 234.9865
+      },
+      {
+        "utterance_id": "q5nc1.g.move.118",
+        "speaker": "g",
+        "id": "q5nc1g.622",
+        "text": "lake",
+        "start": 234.9865,
+        "end": 235.3155
+      }
+    ]
   }
 ]

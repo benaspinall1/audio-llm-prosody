@@ -1,0 +1,51 @@
+{
+  "clip_type": "before",
+  "width": 2,
+  "speaker": "f",
+  "channel": 1,
+  "partner_overlap": true,
+  "full_pad": true,
+  "requested_padding": 0.15,
+  "pad_before": 0.14999999999999858,
+  "pad_after": 0.15000000000000213,
+  "start": 21.04885,
+  "end": 22.5726,
+  "interval_start": 21.19885,
+  "interval_end": 22.4226,
+  "boundary_matches": true,
+  "boundary_mismatches": [],
+  "partner_words": [
+    {
+      "utterance_id": "q5ec2.g.move.12",
+      "speaker": "g",
+      "id": "q5ec2g.55",
+      "text": "centimetre",
+      "start": 20.6291,
+      "end": 21.166
+    },
+    {
+      "utterance_id": "q5ec2.g.move.12",
+      "speaker": "g",
+      "id": "q5ec2g.56",
+      "text": "and",
+      "start": 21.166,
+      "end": 21.1989
+    },
+    {
+      "utterance_id": "q5ec2.g.move.12",
+      "speaker": "g",
+      "id": "q5ec2g.57",
+      "text": "a",
+      "start": 21.1989,
+      "end": 21.2681
+    },
+    {
+      "utterance_id": "q5ec2.g.move.12",
+      "speaker": "g",
+      "id": "q5ec2g.58",
+      "text": "half",
+      "start": 21.2681,
+      "end": 21.5349
+    }
+  ]
+}

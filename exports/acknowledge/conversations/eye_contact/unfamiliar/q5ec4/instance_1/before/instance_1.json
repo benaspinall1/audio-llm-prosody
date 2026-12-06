@@ -15,7 +15,18 @@
     "speakers": {
       "g": "loop",
       "f": "aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec4.g.move.24",
+        "speaker": "g",
+        "id": "q5ec4g.169",
+        "text": "loop",
+        "start": 51.2846,
+        "end": 51.7754
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec4.f.move.27/before/2",
@@ -33,7 +44,26 @@
     "speakers": {
       "f": "outs-- aye",
       "g": "loop"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec4.g.move.24",
+        "speaker": "g",
+        "id": "q5ec4g.168",
+        "text": "pretend",
+        "start": 50.8663,
+        "end": 51.2846
+      },
+      {
+        "utterance_id": "q5ec4.g.move.24",
+        "speaker": "g",
+        "id": "q5ec4g.169",
+        "text": "loop",
+        "start": 51.2846,
+        "end": 51.7754
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec4.f.move.27/before/3",
@@ -51,7 +81,26 @@
     "speakers": {
       "f": "the outs-- aye",
       "g": "loop"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec4.g.move.24",
+        "speaker": "g",
+        "id": "q5ec4g.168",
+        "text": "pretend",
+        "start": 50.8663,
+        "end": 51.2846
+      },
+      {
+        "utterance_id": "q5ec4.g.move.24",
+        "speaker": "g",
+        "id": "q5ec4g.169",
+        "text": "loop",
+        "start": 51.2846,
+        "end": 51.7754
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec4.f.move.27/before/4",
@@ -69,7 +118,26 @@
     "speakers": {
       "f": "or the outs-- aye",
       "g": "loop"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec4.g.move.24",
+        "speaker": "g",
+        "id": "q5ec4g.168",
+        "text": "pretend",
+        "start": 50.8663,
+        "end": 51.2846
+      },
+      {
+        "utterance_id": "q5ec4.g.move.24",
+        "speaker": "g",
+        "id": "q5ec4g.169",
+        "text": "loop",
+        "start": 51.2846,
+        "end": 51.7754
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec4.f.move.27/before/5",
@@ -87,7 +155,26 @@
     "speakers": {
       "g": "pretend loop",
       "f": "or the outs-- aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec4.g.move.24",
+        "speaker": "g",
+        "id": "q5ec4g.168",
+        "text": "pretend",
+        "start": 50.8663,
+        "end": 51.2846
+      },
+      {
+        "utterance_id": "q5ec4.g.move.24",
+        "speaker": "g",
+        "id": "q5ec4g.169",
+        "text": "loop",
+        "start": 51.2846,
+        "end": 51.7754
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec4.f.move.27/before/6",
@@ -105,7 +192,34 @@
     "speakers": {
       "g": "a pretend loop",
       "f": "or the outs-- aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec4.g.move.24",
+        "speaker": "g",
+        "id": "q5ec4g.167",
+        "text": "a",
+        "start": 50.7905,
+        "end": 50.8663
+      },
+      {
+        "utterance_id": "q5ec4.g.move.24",
+        "speaker": "g",
+        "id": "q5ec4g.168",
+        "text": "pretend",
+        "start": 50.8663,
+        "end": 51.2846
+      },
+      {
+        "utterance_id": "q5ec4.g.move.24",
+        "speaker": "g",
+        "id": "q5ec4g.169",
+        "text": "loop",
+        "start": 51.2846,
+        "end": 51.7754
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec4.f.move.27/before/7",
@@ -123,7 +237,42 @@
     "speakers": {
       "g": "know a pretend loop",
       "f": "or the outs-- aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec4.g.move.24",
+        "speaker": "g",
+        "id": "q5ec4g.166",
+        "text": "know",
+        "start": 50.5501,
+        "end": 50.7905
+      },
+      {
+        "utterance_id": "q5ec4.g.move.24",
+        "speaker": "g",
+        "id": "q5ec4g.167",
+        "text": "a",
+        "start": 50.7905,
+        "end": 50.8663
+      },
+      {
+        "utterance_id": "q5ec4.g.move.24",
+        "speaker": "g",
+        "id": "q5ec4g.168",
+        "text": "pretend",
+        "start": 50.8663,
+        "end": 51.2846
+      },
+      {
+        "utterance_id": "q5ec4.g.move.24",
+        "speaker": "g",
+        "id": "q5ec4g.169",
+        "text": "loop",
+        "start": 51.2846,
+        "end": 51.7754
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec4.f.move.27/before/8",
@@ -141,6 +290,49 @@
     "speakers": {
       "f": "inside or the outs-- aye",
       "g": "know a pretend loop"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec4.g.move.24",
+        "speaker": "g",
+        "id": "q5ec4g.165",
+        "text": "you",
+        "start": 50.4496,
+        "end": 50.5501
+      },
+      {
+        "utterance_id": "q5ec4.g.move.24",
+        "speaker": "g",
+        "id": "q5ec4g.166",
+        "text": "know",
+        "start": 50.5501,
+        "end": 50.7905
+      },
+      {
+        "utterance_id": "q5ec4.g.move.24",
+        "speaker": "g",
+        "id": "q5ec4g.167",
+        "text": "a",
+        "start": 50.7905,
+        "end": 50.8663
+      },
+      {
+        "utterance_id": "q5ec4.g.move.24",
+        "speaker": "g",
+        "id": "q5ec4g.168",
+        "text": "pretend",
+        "start": 50.8663,
+        "end": 51.2846
+      },
+      {
+        "utterance_id": "q5ec4.g.move.24",
+        "speaker": "g",
+        "id": "q5ec4g.169",
+        "text": "loop",
+        "start": 51.2846,
+        "end": 51.7754
+      }
+    ]
   }
 ]

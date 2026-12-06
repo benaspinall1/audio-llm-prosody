@@ -15,7 +15,18 @@
     "speakers": {
       "f": "aye",
       "g": "now"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5nc1.g.move.120",
+        "speaker": "g",
+        "id": "q5nc1g.626",
+        "text": "now",
+        "start": 237.7009,
+        "end": 237.8919
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5nc1.f.move.119/after/2",
@@ -33,7 +44,26 @@
     "speakers": {
       "f": "aye",
       "g": "now when"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5nc1.g.move.120",
+        "speaker": "g",
+        "id": "q5nc1g.626",
+        "text": "now",
+        "start": 237.7009,
+        "end": 237.8919
+      },
+      {
+        "utterance_id": "q5nc1.g.move.121",
+        "speaker": "g",
+        "id": "q5nc1g.627",
+        "text": "when",
+        "start": 237.892,
+        "end": 238.0172
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5nc1.f.move.119/after/3",
@@ -51,7 +81,34 @@
     "speakers": {
       "f": "aye",
       "g": "now when you"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5nc1.g.move.120",
+        "speaker": "g",
+        "id": "q5nc1g.626",
+        "text": "now",
+        "start": 237.7009,
+        "end": 237.8919
+      },
+      {
+        "utterance_id": "q5nc1.g.move.121",
+        "speaker": "g",
+        "id": "q5nc1g.627",
+        "text": "when",
+        "start": 237.892,
+        "end": 238.0172
+      },
+      {
+        "utterance_id": "q5nc1.g.move.121",
+        "speaker": "g",
+        "id": "q5nc1g.628",
+        "text": "you",
+        "start": 238.0172,
+        "end": 238.0962
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5nc1.f.move.119/after/4",
@@ -69,7 +126,42 @@
     "speakers": {
       "f": "aye",
       "g": "now when you get"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5nc1.g.move.120",
+        "speaker": "g",
+        "id": "q5nc1g.626",
+        "text": "now",
+        "start": 237.7009,
+        "end": 237.8919
+      },
+      {
+        "utterance_id": "q5nc1.g.move.121",
+        "speaker": "g",
+        "id": "q5nc1g.627",
+        "text": "when",
+        "start": 237.892,
+        "end": 238.0172
+      },
+      {
+        "utterance_id": "q5nc1.g.move.121",
+        "speaker": "g",
+        "id": "q5nc1g.628",
+        "text": "you",
+        "start": 238.0172,
+        "end": 238.0962
+      },
+      {
+        "utterance_id": "q5nc1.g.move.121",
+        "speaker": "g",
+        "id": "q5nc1g.629",
+        "text": "get",
+        "start": 238.0962,
+        "end": 238.2543
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5nc1.f.move.119/after/5",
@@ -87,7 +179,50 @@
     "speakers": {
       "f": "aye",
       "g": "now when you get there"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5nc1.g.move.120",
+        "speaker": "g",
+        "id": "q5nc1g.626",
+        "text": "now",
+        "start": 237.7009,
+        "end": 237.8919
+      },
+      {
+        "utterance_id": "q5nc1.g.move.121",
+        "speaker": "g",
+        "id": "q5nc1g.627",
+        "text": "when",
+        "start": 237.892,
+        "end": 238.0172
+      },
+      {
+        "utterance_id": "q5nc1.g.move.121",
+        "speaker": "g",
+        "id": "q5nc1g.628",
+        "text": "you",
+        "start": 238.0172,
+        "end": 238.0962
+      },
+      {
+        "utterance_id": "q5nc1.g.move.121",
+        "speaker": "g",
+        "id": "q5nc1g.629",
+        "text": "get",
+        "start": 238.0962,
+        "end": 238.2543
+      },
+      {
+        "utterance_id": "q5nc1.g.move.121",
+        "speaker": "g",
+        "id": "q5nc1g.630",
+        "text": "there",
+        "start": 238.2543,
+        "end": 238.5442
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5nc1.f.move.119/after/6",
@@ -105,7 +240,58 @@
     "speakers": {
       "f": "aye",
       "g": "now when you get there you're"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5nc1.g.move.120",
+        "speaker": "g",
+        "id": "q5nc1g.626",
+        "text": "now",
+        "start": 237.7009,
+        "end": 237.8919
+      },
+      {
+        "utterance_id": "q5nc1.g.move.121",
+        "speaker": "g",
+        "id": "q5nc1g.627",
+        "text": "when",
+        "start": 237.892,
+        "end": 238.0172
+      },
+      {
+        "utterance_id": "q5nc1.g.move.121",
+        "speaker": "g",
+        "id": "q5nc1g.628",
+        "text": "you",
+        "start": 238.0172,
+        "end": 238.0962
+      },
+      {
+        "utterance_id": "q5nc1.g.move.121",
+        "speaker": "g",
+        "id": "q5nc1g.629",
+        "text": "get",
+        "start": 238.0962,
+        "end": 238.2543
+      },
+      {
+        "utterance_id": "q5nc1.g.move.121",
+        "speaker": "g",
+        "id": "q5nc1g.630",
+        "text": "there",
+        "start": 238.2543,
+        "end": 238.5442
+      },
+      {
+        "utterance_id": "q5nc1.g.move.121",
+        "speaker": "g",
+        "id": "q5nc1g.631",
+        "text": "you're",
+        "start": 238.5442,
+        "end": 238.6297
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5nc1.f.move.119/after/7",
@@ -123,7 +309,66 @@
     "speakers": {
       "f": "aye",
       "g": "now when you get there you're going to"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5nc1.g.move.120",
+        "speaker": "g",
+        "id": "q5nc1g.626",
+        "text": "now",
+        "start": 237.7009,
+        "end": 237.8919
+      },
+      {
+        "utterance_id": "q5nc1.g.move.121",
+        "speaker": "g",
+        "id": "q5nc1g.627",
+        "text": "when",
+        "start": 237.892,
+        "end": 238.0172
+      },
+      {
+        "utterance_id": "q5nc1.g.move.121",
+        "speaker": "g",
+        "id": "q5nc1g.628",
+        "text": "you",
+        "start": 238.0172,
+        "end": 238.0962
+      },
+      {
+        "utterance_id": "q5nc1.g.move.121",
+        "speaker": "g",
+        "id": "q5nc1g.629",
+        "text": "get",
+        "start": 238.0962,
+        "end": 238.2543
+      },
+      {
+        "utterance_id": "q5nc1.g.move.121",
+        "speaker": "g",
+        "id": "q5nc1g.630",
+        "text": "there",
+        "start": 238.2543,
+        "end": 238.5442
+      },
+      {
+        "utterance_id": "q5nc1.g.move.121",
+        "speaker": "g",
+        "id": "q5nc1g.631",
+        "text": "you're",
+        "start": 238.5442,
+        "end": 238.6297
+      },
+      {
+        "utterance_id": "q5nc1.g.move.121",
+        "speaker": "g",
+        "id": "q5nc1g.633",
+        "text": "going to",
+        "start": 238.6298,
+        "end": 238.7813
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5nc1.f.move.119/after/8",
@@ -141,6 +386,73 @@
     "speakers": {
       "f": "aye",
       "g": "now when you get there you're going to have"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5nc1.g.move.120",
+        "speaker": "g",
+        "id": "q5nc1g.626",
+        "text": "now",
+        "start": 237.7009,
+        "end": 237.8919
+      },
+      {
+        "utterance_id": "q5nc1.g.move.121",
+        "speaker": "g",
+        "id": "q5nc1g.627",
+        "text": "when",
+        "start": 237.892,
+        "end": 238.0172
+      },
+      {
+        "utterance_id": "q5nc1.g.move.121",
+        "speaker": "g",
+        "id": "q5nc1g.628",
+        "text": "you",
+        "start": 238.0172,
+        "end": 238.0962
+      },
+      {
+        "utterance_id": "q5nc1.g.move.121",
+        "speaker": "g",
+        "id": "q5nc1g.629",
+        "text": "get",
+        "start": 238.0962,
+        "end": 238.2543
+      },
+      {
+        "utterance_id": "q5nc1.g.move.121",
+        "speaker": "g",
+        "id": "q5nc1g.630",
+        "text": "there",
+        "start": 238.2543,
+        "end": 238.5442
+      },
+      {
+        "utterance_id": "q5nc1.g.move.121",
+        "speaker": "g",
+        "id": "q5nc1g.631",
+        "text": "you're",
+        "start": 238.5442,
+        "end": 238.6297
+      },
+      {
+        "utterance_id": "q5nc1.g.move.121",
+        "speaker": "g",
+        "id": "q5nc1g.633",
+        "text": "going to",
+        "start": 238.6298,
+        "end": 238.7813
+      },
+      {
+        "utterance_id": "q5nc1.g.move.121",
+        "speaker": "g",
+        "id": "q5nc1g.634",
+        "text": "have",
+        "start": 238.7813,
+        "end": 238.9921
+      }
+    ]
   }
 ]

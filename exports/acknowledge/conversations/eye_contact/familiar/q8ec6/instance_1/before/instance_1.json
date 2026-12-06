@@ -15,7 +15,18 @@
     "speakers": {
       "g": "centimetres",
       "f": "aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q8ec6.g.move.209",
+        "speaker": "g",
+        "id": "q8ec6g.1116",
+        "text": "centimetres",
+        "start": 359.374,
+        "end": 360.0224
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q8ec6.f.move.210/before/2",
@@ -33,7 +44,26 @@
     "speakers": {
       "g": "three centimetres",
       "f": "aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q8ec6.g.move.209",
+        "speaker": "g",
+        "id": "q8ec6g.1115",
+        "text": "three",
+        "start": 359.2288,
+        "end": 359.374
+      },
+      {
+        "utterance_id": "q8ec6.g.move.209",
+        "speaker": "g",
+        "id": "q8ec6g.1116",
+        "text": "centimetres",
+        "start": 359.374,
+        "end": 360.0224
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q8ec6.f.move.210/before/3",
@@ -51,7 +81,34 @@
     "speakers": {
       "g": "centimetres three centimetres",
       "f": "aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q8ec6.g.move.209",
+        "speaker": "g",
+        "id": "q8ec6g.1113",
+        "text": "centimetres",
+        "start": 358.5882,
+        "end": 359.2288
+      },
+      {
+        "utterance_id": "q8ec6.g.move.209",
+        "speaker": "g",
+        "id": "q8ec6g.1115",
+        "text": "three",
+        "start": 359.2288,
+        "end": 359.374
+      },
+      {
+        "utterance_id": "q8ec6.g.move.209",
+        "speaker": "g",
+        "id": "q8ec6g.1116",
+        "text": "centimetres",
+        "start": 359.374,
+        "end": 360.0224
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q8ec6.f.move.210/before/4",
@@ -69,7 +126,42 @@
     "speakers": {
       "g": "two centimetres three centimetres",
       "f": "aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q8ec6.g.move.209",
+        "speaker": "g",
+        "id": "q8ec6g.1112",
+        "text": "two",
+        "start": 358.3652,
+        "end": 358.5881
+      },
+      {
+        "utterance_id": "q8ec6.g.move.209",
+        "speaker": "g",
+        "id": "q8ec6g.1113",
+        "text": "centimetres",
+        "start": 358.5882,
+        "end": 359.2288
+      },
+      {
+        "utterance_id": "q8ec6.g.move.209",
+        "speaker": "g",
+        "id": "q8ec6g.1115",
+        "text": "three",
+        "start": 359.2288,
+        "end": 359.374
+      },
+      {
+        "utterance_id": "q8ec6.g.move.209",
+        "speaker": "g",
+        "id": "q8ec6g.1116",
+        "text": "centimetres",
+        "start": 359.374,
+        "end": 360.0224
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q8ec6.f.move.210/before/5",
@@ -87,7 +179,50 @@
     "speakers": {
       "g": "about two centimetres three centimetres",
       "f": "aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q8ec6.g.move.209",
+        "speaker": "g",
+        "id": "q8ec6g.1110",
+        "text": "about",
+        "start": 357.6772,
+        "end": 358.0797
+      },
+      {
+        "utterance_id": "q8ec6.g.move.209",
+        "speaker": "g",
+        "id": "q8ec6g.1112",
+        "text": "two",
+        "start": 358.3652,
+        "end": 358.5881
+      },
+      {
+        "utterance_id": "q8ec6.g.move.209",
+        "speaker": "g",
+        "id": "q8ec6g.1113",
+        "text": "centimetres",
+        "start": 358.5882,
+        "end": 359.2288
+      },
+      {
+        "utterance_id": "q8ec6.g.move.209",
+        "speaker": "g",
+        "id": "q8ec6g.1115",
+        "text": "three",
+        "start": 359.2288,
+        "end": 359.374
+      },
+      {
+        "utterance_id": "q8ec6.g.move.209",
+        "speaker": "g",
+        "id": "q8ec6g.1116",
+        "text": "centimetres",
+        "start": 359.374,
+        "end": 360.0224
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q8ec6.f.move.210/before/6",
@@ -105,7 +240,58 @@
     "speakers": {
       "g": "left about two centimetres three centimetres",
       "f": "aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q8ec6.g.move.209",
+        "speaker": "g",
+        "id": "q8ec6g.1109",
+        "text": "left",
+        "start": 357.229,
+        "end": 357.6772
+      },
+      {
+        "utterance_id": "q8ec6.g.move.209",
+        "speaker": "g",
+        "id": "q8ec6g.1110",
+        "text": "about",
+        "start": 357.6772,
+        "end": 358.0797
+      },
+      {
+        "utterance_id": "q8ec6.g.move.209",
+        "speaker": "g",
+        "id": "q8ec6g.1112",
+        "text": "two",
+        "start": 358.3652,
+        "end": 358.5881
+      },
+      {
+        "utterance_id": "q8ec6.g.move.209",
+        "speaker": "g",
+        "id": "q8ec6g.1113",
+        "text": "centimetres",
+        "start": 358.5882,
+        "end": 359.2288
+      },
+      {
+        "utterance_id": "q8ec6.g.move.209",
+        "speaker": "g",
+        "id": "q8ec6g.1115",
+        "text": "three",
+        "start": 359.2288,
+        "end": 359.374
+      },
+      {
+        "utterance_id": "q8ec6.g.move.209",
+        "speaker": "g",
+        "id": "q8ec6g.1116",
+        "text": "centimetres",
+        "start": 359.374,
+        "end": 360.0224
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q8ec6.f.move.210/before/7",
@@ -123,7 +309,66 @@
     "speakers": {
       "g": "your left about two centimetres three centimetres",
       "f": "aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q8ec6.g.move.209",
+        "speaker": "g",
+        "id": "q8ec6g.1108",
+        "text": "your",
+        "start": 357.0681,
+        "end": 357.229
+      },
+      {
+        "utterance_id": "q8ec6.g.move.209",
+        "speaker": "g",
+        "id": "q8ec6g.1109",
+        "text": "left",
+        "start": 357.229,
+        "end": 357.6772
+      },
+      {
+        "utterance_id": "q8ec6.g.move.209",
+        "speaker": "g",
+        "id": "q8ec6g.1110",
+        "text": "about",
+        "start": 357.6772,
+        "end": 358.0797
+      },
+      {
+        "utterance_id": "q8ec6.g.move.209",
+        "speaker": "g",
+        "id": "q8ec6g.1112",
+        "text": "two",
+        "start": 358.3652,
+        "end": 358.5881
+      },
+      {
+        "utterance_id": "q8ec6.g.move.209",
+        "speaker": "g",
+        "id": "q8ec6g.1113",
+        "text": "centimetres",
+        "start": 358.5882,
+        "end": 359.2288
+      },
+      {
+        "utterance_id": "q8ec6.g.move.209",
+        "speaker": "g",
+        "id": "q8ec6g.1115",
+        "text": "three",
+        "start": 359.2288,
+        "end": 359.374
+      },
+      {
+        "utterance_id": "q8ec6.g.move.209",
+        "speaker": "g",
+        "id": "q8ec6g.1116",
+        "text": "centimetres",
+        "start": 359.374,
+        "end": 360.0224
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q8ec6.f.move.210/before/8",
@@ -141,6 +386,73 @@
     "speakers": {
       "g": "to your left about two centimetres three centimetres",
       "f": "aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q8ec6.g.move.209",
+        "speaker": "g",
+        "id": "q8ec6g.1107",
+        "text": "to",
+        "start": 357.0205,
+        "end": 357.0681
+      },
+      {
+        "utterance_id": "q8ec6.g.move.209",
+        "speaker": "g",
+        "id": "q8ec6g.1108",
+        "text": "your",
+        "start": 357.0681,
+        "end": 357.229
+      },
+      {
+        "utterance_id": "q8ec6.g.move.209",
+        "speaker": "g",
+        "id": "q8ec6g.1109",
+        "text": "left",
+        "start": 357.229,
+        "end": 357.6772
+      },
+      {
+        "utterance_id": "q8ec6.g.move.209",
+        "speaker": "g",
+        "id": "q8ec6g.1110",
+        "text": "about",
+        "start": 357.6772,
+        "end": 358.0797
+      },
+      {
+        "utterance_id": "q8ec6.g.move.209",
+        "speaker": "g",
+        "id": "q8ec6g.1112",
+        "text": "two",
+        "start": 358.3652,
+        "end": 358.5881
+      },
+      {
+        "utterance_id": "q8ec6.g.move.209",
+        "speaker": "g",
+        "id": "q8ec6g.1113",
+        "text": "centimetres",
+        "start": 358.5882,
+        "end": 359.2288
+      },
+      {
+        "utterance_id": "q8ec6.g.move.209",
+        "speaker": "g",
+        "id": "q8ec6g.1115",
+        "text": "three",
+        "start": 359.2288,
+        "end": 359.374
+      },
+      {
+        "utterance_id": "q8ec6.g.move.209",
+        "speaker": "g",
+        "id": "q8ec6g.1116",
+        "text": "centimetres",
+        "start": 359.374,
+        "end": 360.0224
+      }
+    ]
   }
 ]

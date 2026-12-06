@@ -15,7 +15,26 @@
     "speakers": {
       "g": "start to",
       "f": "aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec8.g.move.28",
+        "speaker": "g",
+        "id": "q5ec8g.194",
+        "text": "start",
+        "start": 49.1403,
+        "end": 49.4861
+      },
+      {
+        "utterance_id": "q5ec8.g.move.30",
+        "speaker": "g",
+        "id": "q5ec8g.196",
+        "text": "to",
+        "start": 50.1483,
+        "end": 50.2734
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec8.f.move.29/surrounding/2",
@@ -33,7 +52,42 @@
     "speakers": {
       "g": "the start to the",
       "f": "aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec8.g.move.28",
+        "speaker": "g",
+        "id": "q5ec8g.193",
+        "text": "the",
+        "start": 49.0712,
+        "end": 49.1403
+      },
+      {
+        "utterance_id": "q5ec8.g.move.28",
+        "speaker": "g",
+        "id": "q5ec8g.194",
+        "text": "start",
+        "start": 49.1403,
+        "end": 49.4861
+      },
+      {
+        "utterance_id": "q5ec8.g.move.30",
+        "speaker": "g",
+        "id": "q5ec8g.196",
+        "text": "to",
+        "start": 50.1483,
+        "end": 50.2734
+      },
+      {
+        "utterance_id": "q5ec8.g.move.30",
+        "speaker": "g",
+        "id": "q5ec8g.197",
+        "text": "the",
+        "start": 50.2734,
+        "end": 50.3755
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec8.f.move.29/surrounding/3",
@@ -51,7 +105,58 @@
     "speakers": {
       "g": "from the start to the left",
       "f": "aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec8.g.move.28",
+        "speaker": "g",
+        "id": "q5ec8g.192",
+        "text": "from",
+        "start": 48.9493,
+        "end": 49.0712
+      },
+      {
+        "utterance_id": "q5ec8.g.move.28",
+        "speaker": "g",
+        "id": "q5ec8g.193",
+        "text": "the",
+        "start": 49.0712,
+        "end": 49.1403
+      },
+      {
+        "utterance_id": "q5ec8.g.move.28",
+        "speaker": "g",
+        "id": "q5ec8g.194",
+        "text": "start",
+        "start": 49.1403,
+        "end": 49.4861
+      },
+      {
+        "utterance_id": "q5ec8.g.move.30",
+        "speaker": "g",
+        "id": "q5ec8g.196",
+        "text": "to",
+        "start": 50.1483,
+        "end": 50.2734
+      },
+      {
+        "utterance_id": "q5ec8.g.move.30",
+        "speaker": "g",
+        "id": "q5ec8g.197",
+        "text": "the",
+        "start": 50.2734,
+        "end": 50.3755
+      },
+      {
+        "utterance_id": "q5ec8.g.move.30",
+        "speaker": "g",
+        "id": "q5ec8g.198",
+        "text": "left",
+        "start": 50.3755,
+        "end": 50.6917
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec8.f.move.29/surrounding/4",
@@ -69,7 +174,74 @@
     "speakers": {
       "g": "bit from the start to the left right",
       "f": "aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec8.g.move.28",
+        "speaker": "g",
+        "id": "q5ec8g.191",
+        "text": "bit",
+        "start": 48.8076,
+        "end": 48.9492
+      },
+      {
+        "utterance_id": "q5ec8.g.move.28",
+        "speaker": "g",
+        "id": "q5ec8g.192",
+        "text": "from",
+        "start": 48.9493,
+        "end": 49.0712
+      },
+      {
+        "utterance_id": "q5ec8.g.move.28",
+        "speaker": "g",
+        "id": "q5ec8g.193",
+        "text": "the",
+        "start": 49.0712,
+        "end": 49.1403
+      },
+      {
+        "utterance_id": "q5ec8.g.move.28",
+        "speaker": "g",
+        "id": "q5ec8g.194",
+        "text": "start",
+        "start": 49.1403,
+        "end": 49.4861
+      },
+      {
+        "utterance_id": "q5ec8.g.move.30",
+        "speaker": "g",
+        "id": "q5ec8g.196",
+        "text": "to",
+        "start": 50.1483,
+        "end": 50.2734
+      },
+      {
+        "utterance_id": "q5ec8.g.move.30",
+        "speaker": "g",
+        "id": "q5ec8g.197",
+        "text": "the",
+        "start": 50.2734,
+        "end": 50.3755
+      },
+      {
+        "utterance_id": "q5ec8.g.move.30",
+        "speaker": "g",
+        "id": "q5ec8g.198",
+        "text": "left",
+        "start": 50.3755,
+        "end": 50.6917
+      },
+      {
+        "utterance_id": "q5ec8.g.move.30.2",
+        "speaker": "g",
+        "id": "q5ec8g.200",
+        "text": "right",
+        "start": 50.6917,
+        "end": 50.9058
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec8.f.move.29/surrounding/5",
@@ -87,7 +259,98 @@
     "speakers": {
       "g": "wee bit from the start to the left right and then",
       "f": "aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec8.g.move.28",
+        "speaker": "g",
+        "id": "q5ec8g.189",
+        "text": "a",
+        "start": 48.6693,
+        "end": 48.7088
+      },
+      {
+        "utterance_id": "q5ec8.g.move.28",
+        "speaker": "g",
+        "id": "q5ec8g.190",
+        "text": "wee",
+        "start": 48.7088,
+        "end": 48.8076
+      },
+      {
+        "utterance_id": "q5ec8.g.move.28",
+        "speaker": "g",
+        "id": "q5ec8g.191",
+        "text": "bit",
+        "start": 48.8076,
+        "end": 48.9492
+      },
+      {
+        "utterance_id": "q5ec8.g.move.28",
+        "speaker": "g",
+        "id": "q5ec8g.192",
+        "text": "from",
+        "start": 48.9493,
+        "end": 49.0712
+      },
+      {
+        "utterance_id": "q5ec8.g.move.28",
+        "speaker": "g",
+        "id": "q5ec8g.193",
+        "text": "the",
+        "start": 49.0712,
+        "end": 49.1403
+      },
+      {
+        "utterance_id": "q5ec8.g.move.28",
+        "speaker": "g",
+        "id": "q5ec8g.194",
+        "text": "start",
+        "start": 49.1403,
+        "end": 49.4861
+      },
+      {
+        "utterance_id": "q5ec8.g.move.30",
+        "speaker": "g",
+        "id": "q5ec8g.196",
+        "text": "to",
+        "start": 50.1483,
+        "end": 50.2734
+      },
+      {
+        "utterance_id": "q5ec8.g.move.30",
+        "speaker": "g",
+        "id": "q5ec8g.197",
+        "text": "the",
+        "start": 50.2734,
+        "end": 50.3755
+      },
+      {
+        "utterance_id": "q5ec8.g.move.30",
+        "speaker": "g",
+        "id": "q5ec8g.198",
+        "text": "left",
+        "start": 50.3755,
+        "end": 50.6917
+      },
+      {
+        "utterance_id": "q5ec8.g.move.30.2",
+        "speaker": "g",
+        "id": "q5ec8g.200",
+        "text": "right",
+        "start": 50.6917,
+        "end": 50.9058
+      },
+      {
+        "utterance_id": "q5ec8.g.move.30.9",
+        "speaker": "g",
+        "id": "q5ec8g.205",
+        "text": "and then",
+        "start": 51.3109,
+        "end": 51.4822
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec8.f.move.29/surrounding/6",
@@ -105,7 +368,106 @@
     "speakers": {
       "g": "a wee bit from the start to the left right and then go",
       "f": "aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec8.g.move.28",
+        "speaker": "g",
+        "id": "q5ec8g.189",
+        "text": "a",
+        "start": 48.6693,
+        "end": 48.7088
+      },
+      {
+        "utterance_id": "q5ec8.g.move.28",
+        "speaker": "g",
+        "id": "q5ec8g.190",
+        "text": "wee",
+        "start": 48.7088,
+        "end": 48.8076
+      },
+      {
+        "utterance_id": "q5ec8.g.move.28",
+        "speaker": "g",
+        "id": "q5ec8g.191",
+        "text": "bit",
+        "start": 48.8076,
+        "end": 48.9492
+      },
+      {
+        "utterance_id": "q5ec8.g.move.28",
+        "speaker": "g",
+        "id": "q5ec8g.192",
+        "text": "from",
+        "start": 48.9493,
+        "end": 49.0712
+      },
+      {
+        "utterance_id": "q5ec8.g.move.28",
+        "speaker": "g",
+        "id": "q5ec8g.193",
+        "text": "the",
+        "start": 49.0712,
+        "end": 49.1403
+      },
+      {
+        "utterance_id": "q5ec8.g.move.28",
+        "speaker": "g",
+        "id": "q5ec8g.194",
+        "text": "start",
+        "start": 49.1403,
+        "end": 49.4861
+      },
+      {
+        "utterance_id": "q5ec8.g.move.30",
+        "speaker": "g",
+        "id": "q5ec8g.196",
+        "text": "to",
+        "start": 50.1483,
+        "end": 50.2734
+      },
+      {
+        "utterance_id": "q5ec8.g.move.30",
+        "speaker": "g",
+        "id": "q5ec8g.197",
+        "text": "the",
+        "start": 50.2734,
+        "end": 50.3755
+      },
+      {
+        "utterance_id": "q5ec8.g.move.30",
+        "speaker": "g",
+        "id": "q5ec8g.198",
+        "text": "left",
+        "start": 50.3755,
+        "end": 50.6917
+      },
+      {
+        "utterance_id": "q5ec8.g.move.30.2",
+        "speaker": "g",
+        "id": "q5ec8g.200",
+        "text": "right",
+        "start": 50.6917,
+        "end": 50.9058
+      },
+      {
+        "utterance_id": "q5ec8.g.move.30.9",
+        "speaker": "g",
+        "id": "q5ec8g.205",
+        "text": "and then",
+        "start": 51.3109,
+        "end": 51.4822
+      },
+      {
+        "utterance_id": "q5ec8.g.move.30.9",
+        "speaker": "g",
+        "id": "q5ec8g.207",
+        "text": "go",
+        "start": 51.4822,
+        "end": 51.581
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec8.f.move.29/surrounding/7",
@@ -123,7 +485,122 @@
     "speakers": {
       "g": "forward a wee bit from the start to the left right and then go down",
       "f": "aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec8.g.move.28",
+        "speaker": "g",
+        "id": "q5ec8g.188",
+        "text": "forward",
+        "start": 48.3432,
+        "end": 48.6693
+      },
+      {
+        "utterance_id": "q5ec8.g.move.28",
+        "speaker": "g",
+        "id": "q5ec8g.189",
+        "text": "a",
+        "start": 48.6693,
+        "end": 48.7088
+      },
+      {
+        "utterance_id": "q5ec8.g.move.28",
+        "speaker": "g",
+        "id": "q5ec8g.190",
+        "text": "wee",
+        "start": 48.7088,
+        "end": 48.8076
+      },
+      {
+        "utterance_id": "q5ec8.g.move.28",
+        "speaker": "g",
+        "id": "q5ec8g.191",
+        "text": "bit",
+        "start": 48.8076,
+        "end": 48.9492
+      },
+      {
+        "utterance_id": "q5ec8.g.move.28",
+        "speaker": "g",
+        "id": "q5ec8g.192",
+        "text": "from",
+        "start": 48.9493,
+        "end": 49.0712
+      },
+      {
+        "utterance_id": "q5ec8.g.move.28",
+        "speaker": "g",
+        "id": "q5ec8g.193",
+        "text": "the",
+        "start": 49.0712,
+        "end": 49.1403
+      },
+      {
+        "utterance_id": "q5ec8.g.move.28",
+        "speaker": "g",
+        "id": "q5ec8g.194",
+        "text": "start",
+        "start": 49.1403,
+        "end": 49.4861
+      },
+      {
+        "utterance_id": "q5ec8.g.move.30",
+        "speaker": "g",
+        "id": "q5ec8g.196",
+        "text": "to",
+        "start": 50.1483,
+        "end": 50.2734
+      },
+      {
+        "utterance_id": "q5ec8.g.move.30",
+        "speaker": "g",
+        "id": "q5ec8g.197",
+        "text": "the",
+        "start": 50.2734,
+        "end": 50.3755
+      },
+      {
+        "utterance_id": "q5ec8.g.move.30",
+        "speaker": "g",
+        "id": "q5ec8g.198",
+        "text": "left",
+        "start": 50.3755,
+        "end": 50.6917
+      },
+      {
+        "utterance_id": "q5ec8.g.move.30.2",
+        "speaker": "g",
+        "id": "q5ec8g.200",
+        "text": "right",
+        "start": 50.6917,
+        "end": 50.9058
+      },
+      {
+        "utterance_id": "q5ec8.g.move.30.9",
+        "speaker": "g",
+        "id": "q5ec8g.205",
+        "text": "and then",
+        "start": 51.3109,
+        "end": 51.4822
+      },
+      {
+        "utterance_id": "q5ec8.g.move.30.9",
+        "speaker": "g",
+        "id": "q5ec8g.207",
+        "text": "go",
+        "start": 51.4822,
+        "end": 51.581
+      },
+      {
+        "utterance_id": "q5ec8.g.move.30.9",
+        "speaker": "g",
+        "id": "q5ec8g.209",
+        "text": "down",
+        "start": 51.6173,
+        "end": 51.9796
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec8.f.move.29/surrounding/8",
@@ -141,6 +618,137 @@
     "speakers": {
       "g": "go forward a wee bit from the start to the left right and then go down to",
       "f": "aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec8.g.move.28",
+        "speaker": "g",
+        "id": "q5ec8g.187",
+        "text": "go",
+        "start": 48.2708,
+        "end": 48.3432
+      },
+      {
+        "utterance_id": "q5ec8.g.move.28",
+        "speaker": "g",
+        "id": "q5ec8g.188",
+        "text": "forward",
+        "start": 48.3432,
+        "end": 48.6693
+      },
+      {
+        "utterance_id": "q5ec8.g.move.28",
+        "speaker": "g",
+        "id": "q5ec8g.189",
+        "text": "a",
+        "start": 48.6693,
+        "end": 48.7088
+      },
+      {
+        "utterance_id": "q5ec8.g.move.28",
+        "speaker": "g",
+        "id": "q5ec8g.190",
+        "text": "wee",
+        "start": 48.7088,
+        "end": 48.8076
+      },
+      {
+        "utterance_id": "q5ec8.g.move.28",
+        "speaker": "g",
+        "id": "q5ec8g.191",
+        "text": "bit",
+        "start": 48.8076,
+        "end": 48.9492
+      },
+      {
+        "utterance_id": "q5ec8.g.move.28",
+        "speaker": "g",
+        "id": "q5ec8g.192",
+        "text": "from",
+        "start": 48.9493,
+        "end": 49.0712
+      },
+      {
+        "utterance_id": "q5ec8.g.move.28",
+        "speaker": "g",
+        "id": "q5ec8g.193",
+        "text": "the",
+        "start": 49.0712,
+        "end": 49.1403
+      },
+      {
+        "utterance_id": "q5ec8.g.move.28",
+        "speaker": "g",
+        "id": "q5ec8g.194",
+        "text": "start",
+        "start": 49.1403,
+        "end": 49.4861
+      },
+      {
+        "utterance_id": "q5ec8.g.move.30",
+        "speaker": "g",
+        "id": "q5ec8g.196",
+        "text": "to",
+        "start": 50.1483,
+        "end": 50.2734
+      },
+      {
+        "utterance_id": "q5ec8.g.move.30",
+        "speaker": "g",
+        "id": "q5ec8g.197",
+        "text": "the",
+        "start": 50.2734,
+        "end": 50.3755
+      },
+      {
+        "utterance_id": "q5ec8.g.move.30",
+        "speaker": "g",
+        "id": "q5ec8g.198",
+        "text": "left",
+        "start": 50.3755,
+        "end": 50.6917
+      },
+      {
+        "utterance_id": "q5ec8.g.move.30.2",
+        "speaker": "g",
+        "id": "q5ec8g.200",
+        "text": "right",
+        "start": 50.6917,
+        "end": 50.9058
+      },
+      {
+        "utterance_id": "q5ec8.g.move.30.9",
+        "speaker": "g",
+        "id": "q5ec8g.205",
+        "text": "and then",
+        "start": 51.3109,
+        "end": 51.4822
+      },
+      {
+        "utterance_id": "q5ec8.g.move.30.9",
+        "speaker": "g",
+        "id": "q5ec8g.207",
+        "text": "go",
+        "start": 51.4822,
+        "end": 51.581
+      },
+      {
+        "utterance_id": "q5ec8.g.move.30.9",
+        "speaker": "g",
+        "id": "q5ec8g.209",
+        "text": "down",
+        "start": 51.6173,
+        "end": 51.9796
+      },
+      {
+        "utterance_id": "q5ec8.g.move.30.9",
+        "speaker": "g",
+        "id": "q5ec8g.212",
+        "text": "to",
+        "start": 53.3399,
+        "end": 53.4091
+      }
+    ]
   }
 ]

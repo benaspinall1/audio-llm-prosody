@@ -15,7 +15,18 @@
     "speakers": {
       "f": "right",
       "g": "aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q4nc4.f.move.77",
+        "speaker": "f",
+        "id": "q4nc4f.270",
+        "text": "right",
+        "start": 100.047,
+        "end": 100.3054
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q4nc4.g.move.78/before/2",
@@ -33,7 +44,18 @@
     "speakers": {
       "g": "yes aye",
       "f": "right"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q4nc4.f.move.77",
+        "speaker": "f",
+        "id": "q4nc4f.270",
+        "text": "right",
+        "start": 100.047,
+        "end": 100.3054
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q4nc4.g.move.78/before/3",
@@ -51,7 +73,26 @@
     "speakers": {
       "f": "it right",
       "g": "yes aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q4nc4.f.move.75",
+        "speaker": "f",
+        "id": "q4nc4f.267",
+        "text": "it",
+        "start": 99.0461,
+        "end": 99.1189
+      },
+      {
+        "utterance_id": "q4nc4.f.move.77",
+        "speaker": "f",
+        "id": "q4nc4f.270",
+        "text": "right",
+        "start": 100.047,
+        "end": 100.3054
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q4nc4.g.move.78/before/4",
@@ -69,7 +110,34 @@
     "speakers": {
       "f": "miss it right",
       "g": "yes aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q4nc4.f.move.75",
+        "speaker": "f",
+        "id": "q4nc4f.266",
+        "text": "miss",
+        "start": 98.844,
+        "end": 99.0461
+      },
+      {
+        "utterance_id": "q4nc4.f.move.75",
+        "speaker": "f",
+        "id": "q4nc4f.267",
+        "text": "it",
+        "start": 99.0461,
+        "end": 99.1189
+      },
+      {
+        "utterance_id": "q4nc4.f.move.77",
+        "speaker": "f",
+        "id": "q4nc4f.270",
+        "text": "right",
+        "start": 100.047,
+        "end": 100.3054
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q4nc4.g.move.78/before/5",
@@ -87,7 +155,42 @@
     "speakers": {
       "f": "i miss it right",
       "g": "yes aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q4nc4.f.move.75",
+        "speaker": "f",
+        "id": "q4nc4f.265",
+        "text": "i",
+        "start": 98.7758,
+        "end": 98.8439
+      },
+      {
+        "utterance_id": "q4nc4.f.move.75",
+        "speaker": "f",
+        "id": "q4nc4f.266",
+        "text": "miss",
+        "start": 98.844,
+        "end": 99.0461
+      },
+      {
+        "utterance_id": "q4nc4.f.move.75",
+        "speaker": "f",
+        "id": "q4nc4f.267",
+        "text": "it",
+        "start": 99.0461,
+        "end": 99.1189
+      },
+      {
+        "utterance_id": "q4nc4.f.move.77",
+        "speaker": "f",
+        "id": "q4nc4f.270",
+        "text": "right",
+        "start": 100.047,
+        "end": 100.3054
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q4nc4.g.move.78/before/6",
@@ -105,7 +208,50 @@
     "speakers": {
       "f": "will i miss it right",
       "g": "yes aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q4nc4.f.move.75",
+        "speaker": "f",
+        "id": "q4nc4f.264",
+        "text": "will",
+        "start": 98.6889,
+        "end": 98.7758
+      },
+      {
+        "utterance_id": "q4nc4.f.move.75",
+        "speaker": "f",
+        "id": "q4nc4f.265",
+        "text": "i",
+        "start": 98.7758,
+        "end": 98.8439
+      },
+      {
+        "utterance_id": "q4nc4.f.move.75",
+        "speaker": "f",
+        "id": "q4nc4f.266",
+        "text": "miss",
+        "start": 98.844,
+        "end": 99.0461
+      },
+      {
+        "utterance_id": "q4nc4.f.move.75",
+        "speaker": "f",
+        "id": "q4nc4f.267",
+        "text": "it",
+        "start": 99.0461,
+        "end": 99.1189
+      },
+      {
+        "utterance_id": "q4nc4.f.move.77",
+        "speaker": "f",
+        "id": "q4nc4f.270",
+        "text": "right",
+        "start": 100.047,
+        "end": 100.3054
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q4nc4.g.move.78/before/7",
@@ -123,7 +269,58 @@
     "speakers": {
       "f": "right will i miss it right",
       "g": "yes aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q4nc4.f.move.75",
+        "speaker": "f",
+        "id": "q4nc4f.263",
+        "text": "right",
+        "start": 98.5221,
+        "end": 98.6889
+      },
+      {
+        "utterance_id": "q4nc4.f.move.75",
+        "speaker": "f",
+        "id": "q4nc4f.264",
+        "text": "will",
+        "start": 98.6889,
+        "end": 98.7758
+      },
+      {
+        "utterance_id": "q4nc4.f.move.75",
+        "speaker": "f",
+        "id": "q4nc4f.265",
+        "text": "i",
+        "start": 98.7758,
+        "end": 98.8439
+      },
+      {
+        "utterance_id": "q4nc4.f.move.75",
+        "speaker": "f",
+        "id": "q4nc4f.266",
+        "text": "miss",
+        "start": 98.844,
+        "end": 99.0461
+      },
+      {
+        "utterance_id": "q4nc4.f.move.75",
+        "speaker": "f",
+        "id": "q4nc4f.267",
+        "text": "it",
+        "start": 99.0461,
+        "end": 99.1189
+      },
+      {
+        "utterance_id": "q4nc4.f.move.77",
+        "speaker": "f",
+        "id": "q4nc4f.270",
+        "text": "right",
+        "start": 100.047,
+        "end": 100.3054
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q4nc4.g.move.78/before/8",
@@ -141,6 +338,65 @@
     "speakers": {
       "f": "turn right will i miss it right",
       "g": "yes aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q4nc4.f.move.75",
+        "speaker": "f",
+        "id": "q4nc4f.262",
+        "text": "turn",
+        "start": 98.2998,
+        "end": 98.522
+      },
+      {
+        "utterance_id": "q4nc4.f.move.75",
+        "speaker": "f",
+        "id": "q4nc4f.263",
+        "text": "right",
+        "start": 98.5221,
+        "end": 98.6889
+      },
+      {
+        "utterance_id": "q4nc4.f.move.75",
+        "speaker": "f",
+        "id": "q4nc4f.264",
+        "text": "will",
+        "start": 98.6889,
+        "end": 98.7758
+      },
+      {
+        "utterance_id": "q4nc4.f.move.75",
+        "speaker": "f",
+        "id": "q4nc4f.265",
+        "text": "i",
+        "start": 98.7758,
+        "end": 98.8439
+      },
+      {
+        "utterance_id": "q4nc4.f.move.75",
+        "speaker": "f",
+        "id": "q4nc4f.266",
+        "text": "miss",
+        "start": 98.844,
+        "end": 99.0461
+      },
+      {
+        "utterance_id": "q4nc4.f.move.75",
+        "speaker": "f",
+        "id": "q4nc4f.267",
+        "text": "it",
+        "start": 99.0461,
+        "end": 99.1189
+      },
+      {
+        "utterance_id": "q4nc4.f.move.77",
+        "speaker": "f",
+        "id": "q4nc4f.270",
+        "text": "right",
+        "start": 100.047,
+        "end": 100.3054
+      }
+    ]
   }
 ]

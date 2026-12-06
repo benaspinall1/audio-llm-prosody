@@ -1,0 +1,51 @@
+{
+  "clip_type": "after",
+  "width": 5,
+  "speaker": "f",
+  "channel": 1,
+  "partner_overlap": true,
+  "full_pad": true,
+  "requested_padding": 0.15,
+  "pad_before": 0.1500499999999647,
+  "pad_after": 0.1500000000000341,
+  "start": 360.17245,
+  "end": 362.9096,
+  "interval_start": 360.3225,
+  "interval_end": 362.7596,
+  "boundary_matches": true,
+  "boundary_mismatches": [],
+  "partner_words": [
+    {
+      "utterance_id": "q8ec6.g.move.211",
+      "speaker": "g",
+      "id": "q8ec6g.1119",
+      "text": "and",
+      "start": 361.0512,
+      "end": 361.3144
+    },
+    {
+      "utterance_id": "q8ec6.g.move.213",
+      "speaker": "g",
+      "id": "q8ec6g.1121",
+      "text": "that's",
+      "start": 362.5406,
+      "end": 362.7596
+    },
+    {
+      "utterance_id": "q8ec6.g.move.213",
+      "speaker": "g",
+      "id": "q8ec6g.1123",
+      "text": "how",
+      "start": 362.7596,
+      "end": 362.8801
+    },
+    {
+      "utterance_id": "q8ec6.g.move.213",
+      "speaker": "g",
+      "id": "q8ec6g.1124",
+      "text": "far",
+      "start": 362.8801,
+      "end": 363.0888
+    }
+  ]
+}

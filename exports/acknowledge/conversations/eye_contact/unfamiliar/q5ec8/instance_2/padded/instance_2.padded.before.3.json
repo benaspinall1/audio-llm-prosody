@@ -1,0 +1,43 @@
+{
+  "clip_type": "before",
+  "width": 3,
+  "speaker": "f",
+  "channel": 1,
+  "partner_overlap": true,
+  "full_pad": true,
+  "requested_padding": 0.15,
+  "pad_before": 0.15004999999999313,
+  "pad_after": 0.15000000000000568,
+  "start": 200.96695,
+  "end": 202.0084,
+  "interval_start": 201.117,
+  "interval_end": 201.8584,
+  "boundary_matches": true,
+  "boundary_mismatches": [],
+  "partner_words": [
+    {
+      "utterance_id": "q5ec8.g.move.123",
+      "speaker": "g",
+      "id": "q5ec8g.668",
+      "text": "right",
+      "start": 200.9915,
+      "end": 201.1462
+    },
+    {
+      "utterance_id": "q5ec8.g.move.123",
+      "speaker": "g",
+      "id": "q5ec8g.670",
+      "text": "that'll",
+      "start": 201.1462,
+      "end": 201.3537
+    },
+    {
+      "utterance_id": "q5ec8.g.move.123",
+      "speaker": "g",
+      "id": "q5ec8g.673",
+      "text": "do",
+      "start": 201.3769,
+      "end": 201.5645
+    }
+  ]
+}

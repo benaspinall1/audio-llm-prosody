@@ -1,0 +1,59 @@
+{
+  "clip_type": "surrounding",
+  "width": 1,
+  "speaker": "f",
+  "channel": 1,
+  "partner_overlap": true,
+  "full_pad": true,
+  "requested_padding": 0.15,
+  "pad_before": 0.15000000000000568,
+  "pad_after": 0.15004999999999313,
+  "start": 234.8365,
+  "end": 238.04194999999999,
+  "interval_start": 234.9865,
+  "interval_end": 237.8919,
+  "boundary_matches": true,
+  "boundary_mismatches": [],
+  "partner_words": [
+    {
+      "utterance_id": "q5nc1.g.move.118",
+      "speaker": "g",
+      "id": "q5nc1g.621",
+      "text": "west",
+      "start": 234.6791,
+      "end": 234.9865
+    },
+    {
+      "utterance_id": "q5nc1.g.move.118",
+      "speaker": "g",
+      "id": "q5nc1g.622",
+      "text": "lake",
+      "start": 234.9865,
+      "end": 235.3155
+    },
+    {
+      "utterance_id": "q5nc1.g.move.120",
+      "speaker": "g",
+      "id": "q5nc1g.626",
+      "text": "now",
+      "start": 237.7009,
+      "end": 237.8919
+    },
+    {
+      "utterance_id": "q5nc1.g.move.121",
+      "speaker": "g",
+      "id": "q5nc1g.627",
+      "text": "when",
+      "start": 237.892,
+      "end": 238.0172
+    },
+    {
+      "utterance_id": "q5nc1.g.move.121",
+      "speaker": "g",
+      "id": "q5nc1g.628",
+      "text": "you",
+      "start": 238.0172,
+      "end": 238.0962
+    }
+  ]
+}

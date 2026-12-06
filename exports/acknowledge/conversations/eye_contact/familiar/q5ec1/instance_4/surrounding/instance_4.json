@@ -15,7 +15,34 @@
     "speakers": {
       "f": "different so",
       "g": "aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec1.f.move.126",
+        "speaker": "f",
+        "id": "q5ec1f.389",
+        "text": "different",
+        "start": 211.9272,
+        "end": 212.2451
+      },
+      {
+        "utterance_id": "q5ec1.f.move.128",
+        "speaker": "f",
+        "id": "q5ec1f.391",
+        "text": "so",
+        "start": 212.3637,
+        "end": 212.5019
+      },
+      {
+        "utterance_id": "q5ec1.f.move.128",
+        "speaker": "f",
+        "id": "q5ec1f.392",
+        "text": "there's",
+        "start": 212.502,
+        "end": 212.6535
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec1.g.move.127/surrounding/2",
@@ -33,7 +60,42 @@
     "speakers": {
       "f": "are different so there's",
       "g": "aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec1.f.move.126",
+        "speaker": "f",
+        "id": "q5ec1f.388",
+        "text": "are",
+        "start": 211.835,
+        "end": 211.9272
+      },
+      {
+        "utterance_id": "q5ec1.f.move.126",
+        "speaker": "f",
+        "id": "q5ec1f.389",
+        "text": "different",
+        "start": 211.9272,
+        "end": 212.2451
+      },
+      {
+        "utterance_id": "q5ec1.f.move.128",
+        "speaker": "f",
+        "id": "q5ec1f.391",
+        "text": "so",
+        "start": 212.3637,
+        "end": 212.5019
+      },
+      {
+        "utterance_id": "q5ec1.f.move.128",
+        "speaker": "f",
+        "id": "q5ec1f.392",
+        "text": "there's",
+        "start": 212.502,
+        "end": 212.6535
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec1.g.move.127/surrounding/3",
@@ -51,7 +113,58 @@
     "speakers": {
       "f": "maps are different so there's nae",
       "g": "aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec1.f.move.126",
+        "speaker": "f",
+        "id": "q5ec1f.387",
+        "text": "maps",
+        "start": 211.5731,
+        "end": 211.835
+      },
+      {
+        "utterance_id": "q5ec1.f.move.126",
+        "speaker": "f",
+        "id": "q5ec1f.388",
+        "text": "are",
+        "start": 211.835,
+        "end": 211.9272
+      },
+      {
+        "utterance_id": "q5ec1.f.move.126",
+        "speaker": "f",
+        "id": "q5ec1f.389",
+        "text": "different",
+        "start": 211.9272,
+        "end": 212.2451
+      },
+      {
+        "utterance_id": "q5ec1.f.move.128",
+        "speaker": "f",
+        "id": "q5ec1f.391",
+        "text": "so",
+        "start": 212.3637,
+        "end": 212.5019
+      },
+      {
+        "utterance_id": "q5ec1.f.move.128",
+        "speaker": "f",
+        "id": "q5ec1f.392",
+        "text": "there's",
+        "start": 212.502,
+        "end": 212.6535
+      },
+      {
+        "utterance_id": "q5ec1.f.move.128",
+        "speaker": "f",
+        "id": "q5ec1f.394",
+        "text": "nae",
+        "start": 212.6535,
+        "end": 212.8627
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec1.g.move.127/surrounding/4",
@@ -69,7 +182,74 @@
     "speakers": {
       "f": "the maps are different so there's nae fenced",
       "g": "aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec1.f.move.126",
+        "speaker": "f",
+        "id": "q5ec1f.386",
+        "text": "the",
+        "start": 211.5024,
+        "end": 211.5731
+      },
+      {
+        "utterance_id": "q5ec1.f.move.126",
+        "speaker": "f",
+        "id": "q5ec1f.387",
+        "text": "maps",
+        "start": 211.5731,
+        "end": 211.835
+      },
+      {
+        "utterance_id": "q5ec1.f.move.126",
+        "speaker": "f",
+        "id": "q5ec1f.388",
+        "text": "are",
+        "start": 211.835,
+        "end": 211.9272
+      },
+      {
+        "utterance_id": "q5ec1.f.move.126",
+        "speaker": "f",
+        "id": "q5ec1f.389",
+        "text": "different",
+        "start": 211.9272,
+        "end": 212.2451
+      },
+      {
+        "utterance_id": "q5ec1.f.move.128",
+        "speaker": "f",
+        "id": "q5ec1f.391",
+        "text": "so",
+        "start": 212.3637,
+        "end": 212.5019
+      },
+      {
+        "utterance_id": "q5ec1.f.move.128",
+        "speaker": "f",
+        "id": "q5ec1f.392",
+        "text": "there's",
+        "start": 212.502,
+        "end": 212.6535
+      },
+      {
+        "utterance_id": "q5ec1.f.move.128",
+        "speaker": "f",
+        "id": "q5ec1f.394",
+        "text": "nae",
+        "start": 212.6535,
+        "end": 212.8627
+      },
+      {
+        "utterance_id": "q5ec1.f.move.128",
+        "speaker": "f",
+        "id": "q5ec1f.395",
+        "text": "fenced",
+        "start": 212.8627,
+        "end": 213.1904
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec1.g.move.127/surrounding/5",
@@ -87,7 +267,90 @@
     "speakers": {
       "f": "the the maps are different so there's nae fenced meadow",
       "g": "aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec1.f.move.126",
+        "speaker": "f",
+        "id": "q5ec1f.385",
+        "text": "the",
+        "start": 211.2372,
+        "end": 211.5024
+      },
+      {
+        "utterance_id": "q5ec1.f.move.126",
+        "speaker": "f",
+        "id": "q5ec1f.386",
+        "text": "the",
+        "start": 211.5024,
+        "end": 211.5731
+      },
+      {
+        "utterance_id": "q5ec1.f.move.126",
+        "speaker": "f",
+        "id": "q5ec1f.387",
+        "text": "maps",
+        "start": 211.5731,
+        "end": 211.835
+      },
+      {
+        "utterance_id": "q5ec1.f.move.126",
+        "speaker": "f",
+        "id": "q5ec1f.388",
+        "text": "are",
+        "start": 211.835,
+        "end": 211.9272
+      },
+      {
+        "utterance_id": "q5ec1.f.move.126",
+        "speaker": "f",
+        "id": "q5ec1f.389",
+        "text": "different",
+        "start": 211.9272,
+        "end": 212.2451
+      },
+      {
+        "utterance_id": "q5ec1.f.move.128",
+        "speaker": "f",
+        "id": "q5ec1f.391",
+        "text": "so",
+        "start": 212.3637,
+        "end": 212.5019
+      },
+      {
+        "utterance_id": "q5ec1.f.move.128",
+        "speaker": "f",
+        "id": "q5ec1f.392",
+        "text": "there's",
+        "start": 212.502,
+        "end": 212.6535
+      },
+      {
+        "utterance_id": "q5ec1.f.move.128",
+        "speaker": "f",
+        "id": "q5ec1f.394",
+        "text": "nae",
+        "start": 212.6535,
+        "end": 212.8627
+      },
+      {
+        "utterance_id": "q5ec1.f.move.128",
+        "speaker": "f",
+        "id": "q5ec1f.395",
+        "text": "fenced",
+        "start": 212.8627,
+        "end": 213.1904
+      },
+      {
+        "utterance_id": "q5ec1.f.move.128",
+        "speaker": "f",
+        "id": "q5ec1f.396",
+        "text": "meadow",
+        "start": 213.1904,
+        "end": 213.4835
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec1.g.move.127/surrounding/6",
@@ -105,7 +368,106 @@
     "speakers": {
       "f": "uh the the maps are different so there's nae fenced meadow",
       "g": "aye no"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec1.f.move.126",
+        "speaker": "f",
+        "id": "q5ec1f.383",
+        "text": "uh",
+        "start": 210.8683,
+        "end": 211.0198
+      },
+      {
+        "utterance_id": "q5ec1.f.move.126",
+        "speaker": "f",
+        "id": "q5ec1f.385",
+        "text": "the",
+        "start": 211.2372,
+        "end": 211.5024
+      },
+      {
+        "utterance_id": "q5ec1.f.move.126",
+        "speaker": "f",
+        "id": "q5ec1f.386",
+        "text": "the",
+        "start": 211.5024,
+        "end": 211.5731
+      },
+      {
+        "utterance_id": "q5ec1.f.move.126",
+        "speaker": "f",
+        "id": "q5ec1f.387",
+        "text": "maps",
+        "start": 211.5731,
+        "end": 211.835
+      },
+      {
+        "utterance_id": "q5ec1.f.move.126",
+        "speaker": "f",
+        "id": "q5ec1f.388",
+        "text": "are",
+        "start": 211.835,
+        "end": 211.9272
+      },
+      {
+        "utterance_id": "q5ec1.f.move.126",
+        "speaker": "f",
+        "id": "q5ec1f.389",
+        "text": "different",
+        "start": 211.9272,
+        "end": 212.2451
+      },
+      {
+        "utterance_id": "q5ec1.f.move.128",
+        "speaker": "f",
+        "id": "q5ec1f.391",
+        "text": "so",
+        "start": 212.3637,
+        "end": 212.5019
+      },
+      {
+        "utterance_id": "q5ec1.f.move.128",
+        "speaker": "f",
+        "id": "q5ec1f.392",
+        "text": "there's",
+        "start": 212.502,
+        "end": 212.6535
+      },
+      {
+        "utterance_id": "q5ec1.f.move.128",
+        "speaker": "f",
+        "id": "q5ec1f.394",
+        "text": "nae",
+        "start": 212.6535,
+        "end": 212.8627
+      },
+      {
+        "utterance_id": "q5ec1.f.move.128",
+        "speaker": "f",
+        "id": "q5ec1f.395",
+        "text": "fenced",
+        "start": 212.8627,
+        "end": 213.1904
+      },
+      {
+        "utterance_id": "q5ec1.f.move.128",
+        "speaker": "f",
+        "id": "q5ec1f.396",
+        "text": "meadow",
+        "start": 213.1904,
+        "end": 213.4835
+      },
+      {
+        "utterance_id": "q5ec1.f.move.128",
+        "speaker": "f",
+        "id": "q5ec1f.398",
+        "text": "right",
+        "start": 213.4835,
+        "end": 213.6712
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec1.g.move.127/surrounding/7",
@@ -123,7 +485,114 @@
     "speakers": {
       "f": "because uh the the maps are different so there's nae fenced meadow right",
       "g": "aye no"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec1.f.move.126",
+        "speaker": "f",
+        "id": "q5ec1f.382",
+        "text": "because",
+        "start": 210.5389,
+        "end": 210.8683
+      },
+      {
+        "utterance_id": "q5ec1.f.move.126",
+        "speaker": "f",
+        "id": "q5ec1f.383",
+        "text": "uh",
+        "start": 210.8683,
+        "end": 211.0198
+      },
+      {
+        "utterance_id": "q5ec1.f.move.126",
+        "speaker": "f",
+        "id": "q5ec1f.385",
+        "text": "the",
+        "start": 211.2372,
+        "end": 211.5024
+      },
+      {
+        "utterance_id": "q5ec1.f.move.126",
+        "speaker": "f",
+        "id": "q5ec1f.386",
+        "text": "the",
+        "start": 211.5024,
+        "end": 211.5731
+      },
+      {
+        "utterance_id": "q5ec1.f.move.126",
+        "speaker": "f",
+        "id": "q5ec1f.387",
+        "text": "maps",
+        "start": 211.5731,
+        "end": 211.835
+      },
+      {
+        "utterance_id": "q5ec1.f.move.126",
+        "speaker": "f",
+        "id": "q5ec1f.388",
+        "text": "are",
+        "start": 211.835,
+        "end": 211.9272
+      },
+      {
+        "utterance_id": "q5ec1.f.move.126",
+        "speaker": "f",
+        "id": "q5ec1f.389",
+        "text": "different",
+        "start": 211.9272,
+        "end": 212.2451
+      },
+      {
+        "utterance_id": "q5ec1.f.move.128",
+        "speaker": "f",
+        "id": "q5ec1f.391",
+        "text": "so",
+        "start": 212.3637,
+        "end": 212.5019
+      },
+      {
+        "utterance_id": "q5ec1.f.move.128",
+        "speaker": "f",
+        "id": "q5ec1f.392",
+        "text": "there's",
+        "start": 212.502,
+        "end": 212.6535
+      },
+      {
+        "utterance_id": "q5ec1.f.move.128",
+        "speaker": "f",
+        "id": "q5ec1f.394",
+        "text": "nae",
+        "start": 212.6535,
+        "end": 212.8627
+      },
+      {
+        "utterance_id": "q5ec1.f.move.128",
+        "speaker": "f",
+        "id": "q5ec1f.395",
+        "text": "fenced",
+        "start": 212.8627,
+        "end": 213.1904
+      },
+      {
+        "utterance_id": "q5ec1.f.move.128",
+        "speaker": "f",
+        "id": "q5ec1f.396",
+        "text": "meadow",
+        "start": 213.1904,
+        "end": 213.4835
+      },
+      {
+        "utterance_id": "q5ec1.f.move.128",
+        "speaker": "f",
+        "id": "q5ec1f.398",
+        "text": "right",
+        "start": 213.4835,
+        "end": 213.6712
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec1.g.move.127/surrounding/8",
@@ -141,6 +610,121 @@
     "speakers": {
       "g": "yes aye no fenced",
       "f": "because uh the the maps are different so there's nae fenced meadow right"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec1.f.move.124",
+        "speaker": "f",
+        "id": "q5ec1f.378",
+        "text": "forest",
+        "start": 208.5923,
+        "end": 209.1588
+      },
+      {
+        "utterance_id": "q5ec1.f.move.126",
+        "speaker": "f",
+        "id": "q5ec1f.382",
+        "text": "because",
+        "start": 210.5389,
+        "end": 210.8683
+      },
+      {
+        "utterance_id": "q5ec1.f.move.126",
+        "speaker": "f",
+        "id": "q5ec1f.383",
+        "text": "uh",
+        "start": 210.8683,
+        "end": 211.0198
+      },
+      {
+        "utterance_id": "q5ec1.f.move.126",
+        "speaker": "f",
+        "id": "q5ec1f.385",
+        "text": "the",
+        "start": 211.2372,
+        "end": 211.5024
+      },
+      {
+        "utterance_id": "q5ec1.f.move.126",
+        "speaker": "f",
+        "id": "q5ec1f.386",
+        "text": "the",
+        "start": 211.5024,
+        "end": 211.5731
+      },
+      {
+        "utterance_id": "q5ec1.f.move.126",
+        "speaker": "f",
+        "id": "q5ec1f.387",
+        "text": "maps",
+        "start": 211.5731,
+        "end": 211.835
+      },
+      {
+        "utterance_id": "q5ec1.f.move.126",
+        "speaker": "f",
+        "id": "q5ec1f.388",
+        "text": "are",
+        "start": 211.835,
+        "end": 211.9272
+      },
+      {
+        "utterance_id": "q5ec1.f.move.126",
+        "speaker": "f",
+        "id": "q5ec1f.389",
+        "text": "different",
+        "start": 211.9272,
+        "end": 212.2451
+      },
+      {
+        "utterance_id": "q5ec1.f.move.128",
+        "speaker": "f",
+        "id": "q5ec1f.391",
+        "text": "so",
+        "start": 212.3637,
+        "end": 212.5019
+      },
+      {
+        "utterance_id": "q5ec1.f.move.128",
+        "speaker": "f",
+        "id": "q5ec1f.392",
+        "text": "there's",
+        "start": 212.502,
+        "end": 212.6535
+      },
+      {
+        "utterance_id": "q5ec1.f.move.128",
+        "speaker": "f",
+        "id": "q5ec1f.394",
+        "text": "nae",
+        "start": 212.6535,
+        "end": 212.8627
+      },
+      {
+        "utterance_id": "q5ec1.f.move.128",
+        "speaker": "f",
+        "id": "q5ec1f.395",
+        "text": "fenced",
+        "start": 212.8627,
+        "end": 213.1904
+      },
+      {
+        "utterance_id": "q5ec1.f.move.128",
+        "speaker": "f",
+        "id": "q5ec1f.396",
+        "text": "meadow",
+        "start": 213.1904,
+        "end": 213.4835
+      },
+      {
+        "utterance_id": "q5ec1.f.move.128",
+        "speaker": "f",
+        "id": "q5ec1f.398",
+        "text": "right",
+        "start": 213.4835,
+        "end": 213.6712
+      }
+    ]
   }
 ]

@@ -15,7 +15,18 @@
     "speakers": {
       "g": "do",
       "f": "aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec8.g.move.123",
+        "speaker": "g",
+        "id": "q5ec8g.673",
+        "text": "do",
+        "start": 201.3769,
+        "end": 201.5645
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec8.f.move.124/before/2",
@@ -33,7 +44,26 @@
     "speakers": {
       "g": "that'll do",
       "f": "aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec8.g.move.123",
+        "speaker": "g",
+        "id": "q5ec8g.670",
+        "text": "that'll",
+        "start": 201.1462,
+        "end": 201.3537
+      },
+      {
+        "utterance_id": "q5ec8.g.move.123",
+        "speaker": "g",
+        "id": "q5ec8g.673",
+        "text": "do",
+        "start": 201.3769,
+        "end": 201.5645
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec8.f.move.124/before/3",
@@ -51,7 +81,34 @@
     "speakers": {
       "f": "anyway aye",
       "g": "that'll do"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec8.g.move.123",
+        "speaker": "g",
+        "id": "q5ec8g.668",
+        "text": "right",
+        "start": 200.9915,
+        "end": 201.1462
+      },
+      {
+        "utterance_id": "q5ec8.g.move.123",
+        "speaker": "g",
+        "id": "q5ec8g.670",
+        "text": "that'll",
+        "start": 201.1462,
+        "end": 201.3537
+      },
+      {
+        "utterance_id": "q5ec8.g.move.123",
+        "speaker": "g",
+        "id": "q5ec8g.673",
+        "text": "do",
+        "start": 201.3769,
+        "end": 201.5645
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec8.f.move.124/before/4",
@@ -69,7 +126,34 @@
     "speakers": {
       "g": "right that'll do",
       "f": "anyway aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec8.g.move.123",
+        "speaker": "g",
+        "id": "q5ec8g.668",
+        "text": "right",
+        "start": 200.9915,
+        "end": 201.1462
+      },
+      {
+        "utterance_id": "q5ec8.g.move.123",
+        "speaker": "g",
+        "id": "q5ec8g.670",
+        "text": "that'll",
+        "start": 201.1462,
+        "end": 201.3537
+      },
+      {
+        "utterance_id": "q5ec8.g.move.123",
+        "speaker": "g",
+        "id": "q5ec8g.673",
+        "text": "do",
+        "start": 201.3769,
+        "end": 201.5645
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec8.f.move.124/before/5",
@@ -87,7 +171,34 @@
     "speakers": {
       "f": "easy anyway aye",
       "g": "right that'll do"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec8.g.move.123",
+        "speaker": "g",
+        "id": "q5ec8g.668",
+        "text": "right",
+        "start": 200.9915,
+        "end": 201.1462
+      },
+      {
+        "utterance_id": "q5ec8.g.move.123",
+        "speaker": "g",
+        "id": "q5ec8g.670",
+        "text": "that'll",
+        "start": 201.1462,
+        "end": 201.3537
+      },
+      {
+        "utterance_id": "q5ec8.g.move.123",
+        "speaker": "g",
+        "id": "q5ec8g.673",
+        "text": "do",
+        "start": 201.3769,
+        "end": 201.5645
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec8.f.move.124/before/6",
@@ -105,7 +216,34 @@
     "speakers": {
       "f": "it's easy anyway aye",
       "g": "right that'll do"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec8.g.move.123",
+        "speaker": "g",
+        "id": "q5ec8g.668",
+        "text": "right",
+        "start": 200.9915,
+        "end": 201.1462
+      },
+      {
+        "utterance_id": "q5ec8.g.move.123",
+        "speaker": "g",
+        "id": "q5ec8g.670",
+        "text": "that'll",
+        "start": 201.1462,
+        "end": 201.3537
+      },
+      {
+        "utterance_id": "q5ec8.g.move.123",
+        "speaker": "g",
+        "id": "q5ec8g.673",
+        "text": "do",
+        "start": 201.3769,
+        "end": 201.5645
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec8.f.move.124/before/7",
@@ -123,7 +261,42 @@
     "speakers": {
       "f": "um it's easy anyway aye",
       "g": "right that'll do"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec8.g.move.121",
+        "speaker": "g",
+        "id": "q5ec8g.664",
+        "text": "about",
+        "start": 200.5336,
+        "end": 200.6851
+      },
+      {
+        "utterance_id": "q5ec8.g.move.123",
+        "speaker": "g",
+        "id": "q5ec8g.668",
+        "text": "right",
+        "start": 200.9915,
+        "end": 201.1462
+      },
+      {
+        "utterance_id": "q5ec8.g.move.123",
+        "speaker": "g",
+        "id": "q5ec8g.670",
+        "text": "that'll",
+        "start": 201.1462,
+        "end": 201.3537
+      },
+      {
+        "utterance_id": "q5ec8.g.move.123",
+        "speaker": "g",
+        "id": "q5ec8g.673",
+        "text": "do",
+        "start": 201.3769,
+        "end": 201.5645
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec8.f.move.124/before/8",
@@ -141,6 +314,41 @@
     "speakers": {
       "g": "about right that'll do",
       "f": "um it's easy anyway aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec8.g.move.121",
+        "speaker": "g",
+        "id": "q5ec8g.664",
+        "text": "about",
+        "start": 200.5336,
+        "end": 200.6851
+      },
+      {
+        "utterance_id": "q5ec8.g.move.123",
+        "speaker": "g",
+        "id": "q5ec8g.668",
+        "text": "right",
+        "start": 200.9915,
+        "end": 201.1462
+      },
+      {
+        "utterance_id": "q5ec8.g.move.123",
+        "speaker": "g",
+        "id": "q5ec8g.670",
+        "text": "that'll",
+        "start": 201.1462,
+        "end": 201.3537
+      },
+      {
+        "utterance_id": "q5ec8.g.move.123",
+        "speaker": "g",
+        "id": "q5ec8g.673",
+        "text": "do",
+        "start": 201.3769,
+        "end": 201.5645
+      }
+    ]
   }
 ]

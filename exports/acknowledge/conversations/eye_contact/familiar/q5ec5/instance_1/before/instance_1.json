@@ -14,7 +14,9 @@
     "context_words": 1,
     "speakers": {
       "f": "just aye"
-    }
+    },
+    "partner_overlap": false,
+    "partner_words": []
   },
   {
     "sample_id": "acknowledge/q5ec5.f.move.31.9/before/2",
@@ -31,7 +33,9 @@
     "context_words": 2,
     "speakers": {
       "f": "i'm just aye"
-    }
+    },
+    "partner_overlap": false,
+    "partner_words": []
   },
   {
     "sample_id": "acknowledge/q5ec5.f.move.31.9/before/3",
@@ -48,7 +52,18 @@
     "context_words": 3,
     "speakers": {
       "f": "so i'm just aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec5.g.move.30",
+        "speaker": "g",
+        "id": "q5ec5g.193",
+        "text": "it",
+        "start": 59.1338,
+        "end": 59.3698
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec5.f.move.31.9/before/4",
@@ -66,7 +81,18 @@
     "speakers": {
       "g": "it",
       "f": "so i'm just aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec5.g.move.30",
+        "speaker": "g",
+        "id": "q5ec5g.193",
+        "text": "it",
+        "start": 59.1338,
+        "end": 59.3698
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec5.f.move.31.9/before/5",
@@ -84,7 +110,26 @@
     "speakers": {
       "g": "below it",
       "f": "so i'm just aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec5.g.move.30",
+        "speaker": "g",
+        "id": "q5ec5g.192",
+        "text": "below",
+        "start": 58.9024,
+        "end": 59.1338
+      },
+      {
+        "utterance_id": "q5ec5.g.move.30",
+        "speaker": "g",
+        "id": "q5ec5g.193",
+        "text": "it",
+        "start": 59.1338,
+        "end": 59.3698
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec5.f.move.31.9/before/6",
@@ -102,7 +147,34 @@
     "speakers": {
       "g": "directly below it",
       "f": "so i'm just aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec5.g.move.30",
+        "speaker": "g",
+        "id": "q5ec5g.191",
+        "text": "directly",
+        "start": 58.3937,
+        "end": 58.9024
+      },
+      {
+        "utterance_id": "q5ec5.g.move.30",
+        "speaker": "g",
+        "id": "q5ec5g.192",
+        "text": "below",
+        "start": 58.9024,
+        "end": 59.1338
+      },
+      {
+        "utterance_id": "q5ec5.g.move.30",
+        "speaker": "g",
+        "id": "q5ec5g.193",
+        "text": "it",
+        "start": 59.1338,
+        "end": 59.3698
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec5.f.move.31.9/before/7",
@@ -120,7 +192,42 @@
     "speakers": {
       "g": "diet directly below it",
       "f": "so i'm just aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec5.g.move.30",
+        "speaker": "g",
+        "id": "q5ec5g.190",
+        "text": "diet",
+        "start": 57.9537,
+        "end": 58.3937
+      },
+      {
+        "utterance_id": "q5ec5.g.move.30",
+        "speaker": "g",
+        "id": "q5ec5g.191",
+        "text": "directly",
+        "start": 58.3937,
+        "end": 58.9024
+      },
+      {
+        "utterance_id": "q5ec5.g.move.30",
+        "speaker": "g",
+        "id": "q5ec5g.192",
+        "text": "below",
+        "start": 58.9024,
+        "end": 59.1338
+      },
+      {
+        "utterance_id": "q5ec5.g.move.30",
+        "speaker": "g",
+        "id": "q5ec5g.193",
+        "text": "it",
+        "start": 59.1338,
+        "end": 59.3698
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q5ec5.f.move.31.9/before/8",
@@ -138,6 +245,49 @@
     "speakers": {
       "g": "no diet directly below it",
       "f": "so i'm just aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q5ec5.g.move.30",
+        "speaker": "g",
+        "id": "q5ec5g.189",
+        "text": "no",
+        "start": 57.61,
+        "end": 57.9537
+      },
+      {
+        "utterance_id": "q5ec5.g.move.30",
+        "speaker": "g",
+        "id": "q5ec5g.190",
+        "text": "diet",
+        "start": 57.9537,
+        "end": 58.3937
+      },
+      {
+        "utterance_id": "q5ec5.g.move.30",
+        "speaker": "g",
+        "id": "q5ec5g.191",
+        "text": "directly",
+        "start": 58.3937,
+        "end": 58.9024
+      },
+      {
+        "utterance_id": "q5ec5.g.move.30",
+        "speaker": "g",
+        "id": "q5ec5g.192",
+        "text": "below",
+        "start": 58.9024,
+        "end": 59.1338
+      },
+      {
+        "utterance_id": "q5ec5.g.move.30",
+        "speaker": "g",
+        "id": "q5ec5g.193",
+        "text": "it",
+        "start": 59.1338,
+        "end": 59.3698
+      }
+    ]
   }
 ]

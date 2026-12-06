@@ -15,7 +15,18 @@
     "speakers": {
       "f": "aye",
       "g": "and"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q8ec6.g.move.211",
+        "speaker": "g",
+        "id": "q8ec6g.1119",
+        "text": "and",
+        "start": 361.0512,
+        "end": 361.3144
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q8ec6.f.move.210/after/2",
@@ -33,7 +44,18 @@
     "speakers": {
       "f": "aye go",
       "g": "and"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q8ec6.g.move.211",
+        "speaker": "g",
+        "id": "q8ec6g.1119",
+        "text": "and",
+        "start": 361.0512,
+        "end": 361.3144
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q8ec6.f.move.210/after/3",
@@ -51,7 +73,18 @@
     "speakers": {
       "f": "aye go straight",
       "g": "and"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q8ec6.g.move.211",
+        "speaker": "g",
+        "id": "q8ec6g.1119",
+        "text": "and",
+        "start": 361.0512,
+        "end": 361.3144
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q8ec6.f.move.210/after/4",
@@ -69,7 +102,18 @@
     "speakers": {
       "f": "aye go straight up",
       "g": "and"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q8ec6.g.move.211",
+        "speaker": "g",
+        "id": "q8ec6g.1119",
+        "text": "and",
+        "start": 361.0512,
+        "end": 361.3144
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q8ec6.f.move.210/after/5",
@@ -87,7 +131,26 @@
     "speakers": {
       "f": "aye go straight up",
       "g": "and that's"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q8ec6.g.move.211",
+        "speaker": "g",
+        "id": "q8ec6g.1119",
+        "text": "and",
+        "start": 361.0512,
+        "end": 361.3144
+      },
+      {
+        "utterance_id": "q8ec6.g.move.213",
+        "speaker": "g",
+        "id": "q8ec6g.1121",
+        "text": "that's",
+        "start": 362.5406,
+        "end": 362.7596
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q8ec6.f.move.210/after/6",
@@ -105,7 +168,34 @@
     "speakers": {
       "f": "aye go straight up",
       "g": "and that's how"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q8ec6.g.move.211",
+        "speaker": "g",
+        "id": "q8ec6g.1119",
+        "text": "and",
+        "start": 361.0512,
+        "end": 361.3144
+      },
+      {
+        "utterance_id": "q8ec6.g.move.213",
+        "speaker": "g",
+        "id": "q8ec6g.1121",
+        "text": "that's",
+        "start": 362.5406,
+        "end": 362.7596
+      },
+      {
+        "utterance_id": "q8ec6.g.move.213",
+        "speaker": "g",
+        "id": "q8ec6g.1123",
+        "text": "how",
+        "start": 362.7596,
+        "end": 362.8801
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q8ec6.f.move.210/after/7",
@@ -123,7 +213,42 @@
     "speakers": {
       "f": "aye go straight up",
       "g": "and that's how far"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q8ec6.g.move.211",
+        "speaker": "g",
+        "id": "q8ec6g.1119",
+        "text": "and",
+        "start": 361.0512,
+        "end": 361.3144
+      },
+      {
+        "utterance_id": "q8ec6.g.move.213",
+        "speaker": "g",
+        "id": "q8ec6g.1121",
+        "text": "that's",
+        "start": 362.5406,
+        "end": 362.7596
+      },
+      {
+        "utterance_id": "q8ec6.g.move.213",
+        "speaker": "g",
+        "id": "q8ec6g.1123",
+        "text": "how",
+        "start": 362.7596,
+        "end": 362.8801
+      },
+      {
+        "utterance_id": "q8ec6.g.move.213",
+        "speaker": "g",
+        "id": "q8ec6g.1124",
+        "text": "far",
+        "start": 362.8801,
+        "end": 363.0888
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q8ec6.f.move.210/after/8",
@@ -141,6 +266,49 @@
     "speakers": {
       "f": "aye go straight up",
       "g": "and that's how far down"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q8ec6.g.move.211",
+        "speaker": "g",
+        "id": "q8ec6g.1119",
+        "text": "and",
+        "start": 361.0512,
+        "end": 361.3144
+      },
+      {
+        "utterance_id": "q8ec6.g.move.213",
+        "speaker": "g",
+        "id": "q8ec6g.1121",
+        "text": "that's",
+        "start": 362.5406,
+        "end": 362.7596
+      },
+      {
+        "utterance_id": "q8ec6.g.move.213",
+        "speaker": "g",
+        "id": "q8ec6g.1123",
+        "text": "how",
+        "start": 362.7596,
+        "end": 362.8801
+      },
+      {
+        "utterance_id": "q8ec6.g.move.213",
+        "speaker": "g",
+        "id": "q8ec6g.1124",
+        "text": "far",
+        "start": 362.8801,
+        "end": 363.0888
+      },
+      {
+        "utterance_id": "q8ec6.g.move.213",
+        "speaker": "g",
+        "id": "q8ec6g.1125",
+        "text": "down",
+        "start": 363.0888,
+        "end": 363.3563
+      }
+    ]
   }
 ]

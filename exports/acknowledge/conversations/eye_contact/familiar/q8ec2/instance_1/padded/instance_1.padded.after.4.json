@@ -1,0 +1,61 @@
+{
+  "clip_type": "after",
+  "width": 4,
+  "speaker": "g",
+  "channel": 0,
+  "partner_overlap": true,
+  "full_pad": true,
+  "requested_padding": 0.15,
+  "pad_before": 0.15000000000000568,
+  "pad_after": 0.15004999999999313,
+  "start": 171.4956,
+  "end": 172.8859,
+  "interval_start": 171.6456,
+  "interval_end": 172.73585,
+  "boundary_matches": false,
+  "boundary_mismatches": [
+    "speaker channel is not the louder channel"
+  ],
+  "partner_words": [
+    {
+      "utterance_id": "q8ec2.f.move.97",
+      "speaker": "f",
+      "id": "q8ec2f.227",
+      "text": "a",
+      "start": 171.4805,
+      "end": 171.554
+    },
+    {
+      "utterance_id": "q8ec2.f.move.97",
+      "speaker": "f",
+      "id": "q8ec2f.228",
+      "text": "wee",
+      "start": 171.554,
+      "end": 171.6901
+    },
+    {
+      "utterance_id": "q8ec2.f.move.97",
+      "speaker": "f",
+      "id": "q8ec2f.229",
+      "text": "bit",
+      "start": 171.6901,
+      "end": 172.0223
+    },
+    {
+      "utterance_id": "q8ec2.f.move.99",
+      "speaker": "f",
+      "id": "q8ec2f.232",
+      "text": "so",
+      "start": 172.0223,
+      "end": 172.2097
+    },
+    {
+      "utterance_id": "q8ec2.f.move.99",
+      "speaker": "f",
+      "id": "q8ec2f.233",
+      "text": "that's",
+      "start": 172.2097,
+      "end": 172.7359
+    }
+  ]
+}

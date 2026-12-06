@@ -1,0 +1,29 @@
+{
+  "clip_type": "before",
+  "width": 1,
+  "speaker": "f",
+  "channel": 1,
+  "partner_overlap": true,
+  "full_pad": true,
+  "requested_padding": 0.15,
+  "pad_before": 0.14999999999999858,
+  "pad_after": 0.15000000000000213,
+  "start": 25.8057,
+  "end": 26.431800000000003,
+  "interval_start": 25.9557,
+  "interval_end": 26.2818,
+  "boundary_matches": false,
+  "boundary_mismatches": [
+    "speaker channel is not the louder channel"
+  ],
+  "partner_words": [
+    {
+      "utterance_id": "q5ec1.g.move.14.9",
+      "speaker": "g",
+      "id": "q5ec1g.85",
+      "text": "go",
+      "start": 25.9557,
+      "end": 26.2818
+    }
+  ]
+}

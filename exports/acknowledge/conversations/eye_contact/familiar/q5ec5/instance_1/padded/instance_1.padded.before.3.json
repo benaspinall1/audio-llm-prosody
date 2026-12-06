@@ -1,0 +1,35 @@
+{
+  "clip_type": "before",
+  "width": 3,
+  "speaker": "f",
+  "channel": 1,
+  "partner_overlap": true,
+  "full_pad": true,
+  "requested_padding": 0.15,
+  "pad_before": 0.15005000000000024,
+  "pad_after": 0.15000000000000568,
+  "start": 59.11275,
+  "end": 61.8464,
+  "interval_start": 59.2628,
+  "interval_end": 61.6964,
+  "boundary_matches": true,
+  "boundary_mismatches": [],
+  "partner_words": [
+    {
+      "utterance_id": "q5ec5.g.move.30",
+      "speaker": "g",
+      "id": "q5ec5g.192",
+      "text": "below",
+      "start": 58.9024,
+      "end": 59.1338
+    },
+    {
+      "utterance_id": "q5ec5.g.move.30",
+      "speaker": "g",
+      "id": "q5ec5g.193",
+      "text": "it",
+      "start": 59.1338,
+      "end": 59.3698
+    }
+  ]
+}

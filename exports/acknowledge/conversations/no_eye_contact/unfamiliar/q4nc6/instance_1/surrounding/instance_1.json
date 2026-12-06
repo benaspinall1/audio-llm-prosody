@@ -15,7 +15,18 @@
     "speakers": {
       "f": "moved",
       "g": "aye he"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q4nc6.f.move.210",
+        "speaker": "f",
+        "id": "q4nc6f.769",
+        "text": "moved",
+        "start": 303.6551,
+        "end": 304.0013
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q4nc6.g.move.211/surrounding/2",
@@ -33,7 +44,34 @@
     "speakers": {
       "f": "it's moved",
       "g": "aye he doesn't"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q4nc6.f.move.210",
+        "speaker": "f",
+        "id": "q4nc6f.767",
+        "text": "it's",
+        "start": 303.4912,
+        "end": 303.6551
+      },
+      {
+        "utterance_id": "q4nc6.f.move.210",
+        "speaker": "f",
+        "id": "q4nc6f.769",
+        "text": "moved",
+        "start": 303.6551,
+        "end": 304.0013
+      },
+      {
+        "utterance_id": "q4nc6.f.move.212",
+        "speaker": "f",
+        "id": "q4nc6f.774",
+        "text": "right",
+        "start": 304.5031,
+        "end": 304.7182
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q4nc6.g.move.211/surrounding/3",
@@ -51,7 +89,42 @@
     "speakers": {
       "f": "god it's moved right",
       "g": "aye he doesn't"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q4nc6.f.move.210",
+        "speaker": "f",
+        "id": "q4nc6f.766",
+        "text": "god",
+        "start": 303.3744,
+        "end": 303.4912
+      },
+      {
+        "utterance_id": "q4nc6.f.move.210",
+        "speaker": "f",
+        "id": "q4nc6f.767",
+        "text": "it's",
+        "start": 303.4912,
+        "end": 303.6551
+      },
+      {
+        "utterance_id": "q4nc6.f.move.210",
+        "speaker": "f",
+        "id": "q4nc6f.769",
+        "text": "moved",
+        "start": 303.6551,
+        "end": 304.0013
+      },
+      {
+        "utterance_id": "q4nc6.f.move.212",
+        "speaker": "f",
+        "id": "q4nc6f.774",
+        "text": "right",
+        "start": 304.5031,
+        "end": 304.7182
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q4nc6.g.move.211/surrounding/4",
@@ -69,7 +142,50 @@
     "speakers": {
       "f": "oh god it's moved right",
       "g": "aye he doesn't he"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q4nc6.f.move.210",
+        "speaker": "f",
+        "id": "q4nc6f.765",
+        "text": "oh",
+        "start": 303.1532,
+        "end": 303.3744
+      },
+      {
+        "utterance_id": "q4nc6.f.move.210",
+        "speaker": "f",
+        "id": "q4nc6f.766",
+        "text": "god",
+        "start": 303.3744,
+        "end": 303.4912
+      },
+      {
+        "utterance_id": "q4nc6.f.move.210",
+        "speaker": "f",
+        "id": "q4nc6f.767",
+        "text": "it's",
+        "start": 303.4912,
+        "end": 303.6551
+      },
+      {
+        "utterance_id": "q4nc6.f.move.210",
+        "speaker": "f",
+        "id": "q4nc6f.769",
+        "text": "moved",
+        "start": 303.6551,
+        "end": 304.0013
+      },
+      {
+        "utterance_id": "q4nc6.f.move.212",
+        "speaker": "f",
+        "id": "q4nc6f.774",
+        "text": "right",
+        "start": 304.5031,
+        "end": 304.7182
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q4nc6.g.move.211/surrounding/5",
@@ -87,7 +203,50 @@
     "speakers": {
       "g": "nothing aye he doesn't he doesn't",
       "f": "oh god it's moved right"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q4nc6.f.move.210",
+        "speaker": "f",
+        "id": "q4nc6f.765",
+        "text": "oh",
+        "start": 303.1532,
+        "end": 303.3744
+      },
+      {
+        "utterance_id": "q4nc6.f.move.210",
+        "speaker": "f",
+        "id": "q4nc6f.766",
+        "text": "god",
+        "start": 303.3744,
+        "end": 303.4912
+      },
+      {
+        "utterance_id": "q4nc6.f.move.210",
+        "speaker": "f",
+        "id": "q4nc6f.767",
+        "text": "it's",
+        "start": 303.4912,
+        "end": 303.6551
+      },
+      {
+        "utterance_id": "q4nc6.f.move.210",
+        "speaker": "f",
+        "id": "q4nc6f.769",
+        "text": "moved",
+        "start": 303.6551,
+        "end": 304.0013
+      },
+      {
+        "utterance_id": "q4nc6.f.move.212",
+        "speaker": "f",
+        "id": "q4nc6f.774",
+        "text": "right",
+        "start": 304.5031,
+        "end": 304.7182
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q4nc6.g.move.211/surrounding/6",
@@ -105,7 +264,50 @@
     "speakers": {
       "g": "got nothing aye he doesn't he doesn't go",
       "f": "oh god it's moved right"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q4nc6.f.move.210",
+        "speaker": "f",
+        "id": "q4nc6f.765",
+        "text": "oh",
+        "start": 303.1532,
+        "end": 303.3744
+      },
+      {
+        "utterance_id": "q4nc6.f.move.210",
+        "speaker": "f",
+        "id": "q4nc6f.766",
+        "text": "god",
+        "start": 303.3744,
+        "end": 303.4912
+      },
+      {
+        "utterance_id": "q4nc6.f.move.210",
+        "speaker": "f",
+        "id": "q4nc6f.767",
+        "text": "it's",
+        "start": 303.4912,
+        "end": 303.6551
+      },
+      {
+        "utterance_id": "q4nc6.f.move.210",
+        "speaker": "f",
+        "id": "q4nc6f.769",
+        "text": "moved",
+        "start": 303.6551,
+        "end": 304.0013
+      },
+      {
+        "utterance_id": "q4nc6.f.move.212",
+        "speaker": "f",
+        "id": "q4nc6f.774",
+        "text": "right",
+        "start": 304.5031,
+        "end": 304.7182
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q4nc6.g.move.211/surrounding/7",
@@ -123,7 +325,50 @@
     "speakers": {
       "g": "van's got nothing aye he doesn't he doesn't go anywhere",
       "f": "oh god it's moved right"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q4nc6.f.move.210",
+        "speaker": "f",
+        "id": "q4nc6f.765",
+        "text": "oh",
+        "start": 303.1532,
+        "end": 303.3744
+      },
+      {
+        "utterance_id": "q4nc6.f.move.210",
+        "speaker": "f",
+        "id": "q4nc6f.766",
+        "text": "god",
+        "start": 303.3744,
+        "end": 303.4912
+      },
+      {
+        "utterance_id": "q4nc6.f.move.210",
+        "speaker": "f",
+        "id": "q4nc6f.767",
+        "text": "it's",
+        "start": 303.4912,
+        "end": 303.6551
+      },
+      {
+        "utterance_id": "q4nc6.f.move.210",
+        "speaker": "f",
+        "id": "q4nc6f.769",
+        "text": "moved",
+        "start": 303.6551,
+        "end": 304.0013
+      },
+      {
+        "utterance_id": "q4nc6.f.move.212",
+        "speaker": "f",
+        "id": "q4nc6f.774",
+        "text": "right",
+        "start": 304.5031,
+        "end": 304.7182
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q4nc6.g.move.211/surrounding/8",
@@ -141,6 +386,49 @@
     "speakers": {
       "g": "parked van's got nothing aye he doesn't he doesn't go anywhere your",
       "f": "oh god it's moved right"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q4nc6.f.move.210",
+        "speaker": "f",
+        "id": "q4nc6f.765",
+        "text": "oh",
+        "start": 303.1532,
+        "end": 303.3744
+      },
+      {
+        "utterance_id": "q4nc6.f.move.210",
+        "speaker": "f",
+        "id": "q4nc6f.766",
+        "text": "god",
+        "start": 303.3744,
+        "end": 303.4912
+      },
+      {
+        "utterance_id": "q4nc6.f.move.210",
+        "speaker": "f",
+        "id": "q4nc6f.767",
+        "text": "it's",
+        "start": 303.4912,
+        "end": 303.6551
+      },
+      {
+        "utterance_id": "q4nc6.f.move.210",
+        "speaker": "f",
+        "id": "q4nc6f.769",
+        "text": "moved",
+        "start": 303.6551,
+        "end": 304.0013
+      },
+      {
+        "utterance_id": "q4nc6.f.move.212",
+        "speaker": "f",
+        "id": "q4nc6f.774",
+        "text": "right",
+        "start": 304.5031,
+        "end": 304.7182
+      }
+    ]
   }
 ]

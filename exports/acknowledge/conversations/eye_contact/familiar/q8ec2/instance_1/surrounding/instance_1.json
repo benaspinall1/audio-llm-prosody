@@ -15,7 +15,26 @@
     "speakers": {
       "f": "wee bit",
       "g": "aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q8ec2.f.move.97",
+        "speaker": "f",
+        "id": "q8ec2f.228",
+        "text": "wee",
+        "start": 171.554,
+        "end": 171.6901
+      },
+      {
+        "utterance_id": "q8ec2.f.move.97",
+        "speaker": "f",
+        "id": "q8ec2f.229",
+        "text": "bit",
+        "start": 171.6901,
+        "end": 172.0223
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q8ec2.g.move.98/surrounding/2",
@@ -33,7 +52,42 @@
     "speakers": {
       "f": "a wee bit so",
       "g": "aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q8ec2.f.move.97",
+        "speaker": "f",
+        "id": "q8ec2f.227",
+        "text": "a",
+        "start": 171.4805,
+        "end": 171.554
+      },
+      {
+        "utterance_id": "q8ec2.f.move.97",
+        "speaker": "f",
+        "id": "q8ec2f.228",
+        "text": "wee",
+        "start": 171.554,
+        "end": 171.6901
+      },
+      {
+        "utterance_id": "q8ec2.f.move.97",
+        "speaker": "f",
+        "id": "q8ec2f.229",
+        "text": "bit",
+        "start": 171.6901,
+        "end": 172.0223
+      },
+      {
+        "utterance_id": "q8ec2.f.move.99",
+        "speaker": "f",
+        "id": "q8ec2f.232",
+        "text": "so",
+        "start": 172.0223,
+        "end": 172.2097
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q8ec2.g.move.98/surrounding/3",
@@ -51,7 +105,58 @@
     "speakers": {
       "f": "northeast a wee bit so that's",
       "g": "aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q8ec2.f.move.97",
+        "speaker": "f",
+        "id": "q8ec2f.226",
+        "text": "northeast",
+        "start": 170.9577,
+        "end": 171.4805
+      },
+      {
+        "utterance_id": "q8ec2.f.move.97",
+        "speaker": "f",
+        "id": "q8ec2f.227",
+        "text": "a",
+        "start": 171.4805,
+        "end": 171.554
+      },
+      {
+        "utterance_id": "q8ec2.f.move.97",
+        "speaker": "f",
+        "id": "q8ec2f.228",
+        "text": "wee",
+        "start": 171.554,
+        "end": 171.6901
+      },
+      {
+        "utterance_id": "q8ec2.f.move.97",
+        "speaker": "f",
+        "id": "q8ec2f.229",
+        "text": "bit",
+        "start": 171.6901,
+        "end": 172.0223
+      },
+      {
+        "utterance_id": "q8ec2.f.move.99",
+        "speaker": "f",
+        "id": "q8ec2f.232",
+        "text": "so",
+        "start": 172.0223,
+        "end": 172.2097
+      },
+      {
+        "utterance_id": "q8ec2.f.move.99",
+        "speaker": "f",
+        "id": "q8ec2f.233",
+        "text": "that's",
+        "start": 172.2097,
+        "end": 172.7359
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q8ec2.g.move.98/surrounding/4",
@@ -69,7 +174,58 @@
     "speakers": {
       "g": "bit aye but",
       "f": "northeast a wee bit so that's"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q8ec2.f.move.97",
+        "speaker": "f",
+        "id": "q8ec2f.226",
+        "text": "northeast",
+        "start": 170.9577,
+        "end": 171.4805
+      },
+      {
+        "utterance_id": "q8ec2.f.move.97",
+        "speaker": "f",
+        "id": "q8ec2f.227",
+        "text": "a",
+        "start": 171.4805,
+        "end": 171.554
+      },
+      {
+        "utterance_id": "q8ec2.f.move.97",
+        "speaker": "f",
+        "id": "q8ec2f.228",
+        "text": "wee",
+        "start": 171.554,
+        "end": 171.6901
+      },
+      {
+        "utterance_id": "q8ec2.f.move.97",
+        "speaker": "f",
+        "id": "q8ec2f.229",
+        "text": "bit",
+        "start": 171.6901,
+        "end": 172.0223
+      },
+      {
+        "utterance_id": "q8ec2.f.move.99",
+        "speaker": "f",
+        "id": "q8ec2f.232",
+        "text": "so",
+        "start": 172.0223,
+        "end": 172.2097
+      },
+      {
+        "utterance_id": "q8ec2.f.move.99",
+        "speaker": "f",
+        "id": "q8ec2f.233",
+        "text": "that's",
+        "start": 172.2097,
+        "end": 172.7359
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q8ec2.g.move.98/surrounding/5",
@@ -87,7 +243,58 @@
     "speakers": {
       "g": "wee bit aye but you'll",
       "f": "northeast a wee bit so that's"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q8ec2.f.move.97",
+        "speaker": "f",
+        "id": "q8ec2f.226",
+        "text": "northeast",
+        "start": 170.9577,
+        "end": 171.4805
+      },
+      {
+        "utterance_id": "q8ec2.f.move.97",
+        "speaker": "f",
+        "id": "q8ec2f.227",
+        "text": "a",
+        "start": 171.4805,
+        "end": 171.554
+      },
+      {
+        "utterance_id": "q8ec2.f.move.97",
+        "speaker": "f",
+        "id": "q8ec2f.228",
+        "text": "wee",
+        "start": 171.554,
+        "end": 171.6901
+      },
+      {
+        "utterance_id": "q8ec2.f.move.97",
+        "speaker": "f",
+        "id": "q8ec2f.229",
+        "text": "bit",
+        "start": 171.6901,
+        "end": 172.0223
+      },
+      {
+        "utterance_id": "q8ec2.f.move.99",
+        "speaker": "f",
+        "id": "q8ec2f.232",
+        "text": "so",
+        "start": 172.0223,
+        "end": 172.2097
+      },
+      {
+        "utterance_id": "q8ec2.f.move.99",
+        "speaker": "f",
+        "id": "q8ec2f.233",
+        "text": "that's",
+        "start": 172.2097,
+        "end": 172.7359
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q8ec2.g.move.98/surrounding/6",
@@ -105,7 +312,58 @@
     "speakers": {
       "g": "a wee bit aye but you'll need",
       "f": "northeast a wee bit so that's"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q8ec2.f.move.97",
+        "speaker": "f",
+        "id": "q8ec2f.226",
+        "text": "northeast",
+        "start": 170.9577,
+        "end": 171.4805
+      },
+      {
+        "utterance_id": "q8ec2.f.move.97",
+        "speaker": "f",
+        "id": "q8ec2f.227",
+        "text": "a",
+        "start": 171.4805,
+        "end": 171.554
+      },
+      {
+        "utterance_id": "q8ec2.f.move.97",
+        "speaker": "f",
+        "id": "q8ec2f.228",
+        "text": "wee",
+        "start": 171.554,
+        "end": 171.6901
+      },
+      {
+        "utterance_id": "q8ec2.f.move.97",
+        "speaker": "f",
+        "id": "q8ec2f.229",
+        "text": "bit",
+        "start": 171.6901,
+        "end": 172.0223
+      },
+      {
+        "utterance_id": "q8ec2.f.move.99",
+        "speaker": "f",
+        "id": "q8ec2f.232",
+        "text": "so",
+        "start": 172.0223,
+        "end": 172.2097
+      },
+      {
+        "utterance_id": "q8ec2.f.move.99",
+        "speaker": "f",
+        "id": "q8ec2f.233",
+        "text": "that's",
+        "start": 172.2097,
+        "end": 172.7359
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q8ec2.g.move.98/surrounding/7",
@@ -123,7 +381,58 @@
     "speakers": {
       "g": "northeast a wee bit aye but you'll need to",
       "f": "northeast a wee bit so that's"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q8ec2.f.move.97",
+        "speaker": "f",
+        "id": "q8ec2f.226",
+        "text": "northeast",
+        "start": 170.9577,
+        "end": 171.4805
+      },
+      {
+        "utterance_id": "q8ec2.f.move.97",
+        "speaker": "f",
+        "id": "q8ec2f.227",
+        "text": "a",
+        "start": 171.4805,
+        "end": 171.554
+      },
+      {
+        "utterance_id": "q8ec2.f.move.97",
+        "speaker": "f",
+        "id": "q8ec2f.228",
+        "text": "wee",
+        "start": 171.554,
+        "end": 171.6901
+      },
+      {
+        "utterance_id": "q8ec2.f.move.97",
+        "speaker": "f",
+        "id": "q8ec2f.229",
+        "text": "bit",
+        "start": 171.6901,
+        "end": 172.0223
+      },
+      {
+        "utterance_id": "q8ec2.f.move.99",
+        "speaker": "f",
+        "id": "q8ec2f.232",
+        "text": "so",
+        "start": 172.0223,
+        "end": 172.2097
+      },
+      {
+        "utterance_id": "q8ec2.f.move.99",
+        "speaker": "f",
+        "id": "q8ec2f.233",
+        "text": "that's",
+        "start": 172.2097,
+        "end": 172.7359
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q8ec2.g.move.98/surrounding/8",
@@ -141,6 +450,65 @@
     "speakers": {
       "f": "there northeast a wee bit so that's",
       "g": "northeast a wee bit aye but you'll need to sort"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q8ec2.f.move.95",
+        "speaker": "f",
+        "id": "q8ec2f.222",
+        "text": "there",
+        "start": 168.8133,
+        "end": 169.0291
+      },
+      {
+        "utterance_id": "q8ec2.f.move.97",
+        "speaker": "f",
+        "id": "q8ec2f.226",
+        "text": "northeast",
+        "start": 170.9577,
+        "end": 171.4805
+      },
+      {
+        "utterance_id": "q8ec2.f.move.97",
+        "speaker": "f",
+        "id": "q8ec2f.227",
+        "text": "a",
+        "start": 171.4805,
+        "end": 171.554
+      },
+      {
+        "utterance_id": "q8ec2.f.move.97",
+        "speaker": "f",
+        "id": "q8ec2f.228",
+        "text": "wee",
+        "start": 171.554,
+        "end": 171.6901
+      },
+      {
+        "utterance_id": "q8ec2.f.move.97",
+        "speaker": "f",
+        "id": "q8ec2f.229",
+        "text": "bit",
+        "start": 171.6901,
+        "end": 172.0223
+      },
+      {
+        "utterance_id": "q8ec2.f.move.99",
+        "speaker": "f",
+        "id": "q8ec2f.232",
+        "text": "so",
+        "start": 172.0223,
+        "end": 172.2097
+      },
+      {
+        "utterance_id": "q8ec2.f.move.99",
+        "speaker": "f",
+        "id": "q8ec2f.233",
+        "text": "that's",
+        "start": 172.2097,
+        "end": 172.7359
+      }
+    ]
   }
 ]

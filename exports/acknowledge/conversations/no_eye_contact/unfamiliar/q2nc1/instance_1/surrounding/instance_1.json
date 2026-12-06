@@ -15,7 +15,18 @@
     "speakers": {
       "g": "aye",
       "f": "aye where"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q2nc1.g.move.75",
+        "speaker": "g",
+        "id": "q2nc1g.496",
+        "text": "aye",
+        "start": 192.5947,
+        "end": 192.8723
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q2nc1.f.move.76/surrounding/2",
@@ -33,7 +44,26 @@
     "speakers": {
       "g": "sorry aye",
       "f": "aye where in"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q2nc1.g.move.75",
+        "speaker": "g",
+        "id": "q2nc1g.491",
+        "text": "sorry",
+        "start": 191.3015,
+        "end": 191.604
+      },
+      {
+        "utterance_id": "q2nc1.g.move.75",
+        "speaker": "g",
+        "id": "q2nc1g.496",
+        "text": "aye",
+        "start": 192.5947,
+        "end": 192.8723
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q2nc1.f.move.76/surrounding/3",
@@ -51,7 +81,34 @@
     "speakers": {
       "g": "do sorry aye",
       "f": "aye where in relation"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q2nc1.g.move.75",
+        "speaker": "g",
+        "id": "q2nc1g.489",
+        "text": "do",
+        "start": 191.1602,
+        "end": 191.3015
+      },
+      {
+        "utterance_id": "q2nc1.g.move.75",
+        "speaker": "g",
+        "id": "q2nc1g.491",
+        "text": "sorry",
+        "start": 191.3015,
+        "end": 191.604
+      },
+      {
+        "utterance_id": "q2nc1.g.move.75",
+        "speaker": "g",
+        "id": "q2nc1g.496",
+        "text": "aye",
+        "start": 192.5947,
+        "end": 192.8723
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q2nc1.f.move.76/surrounding/4",
@@ -69,7 +126,42 @@
     "speakers": {
       "g": "i do sorry aye",
       "f": "aye where in relation to"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q2nc1.g.move.75",
+        "speaker": "g",
+        "id": "q2nc1g.488",
+        "text": "i",
+        "start": 191.0738,
+        "end": 191.1602
+      },
+      {
+        "utterance_id": "q2nc1.g.move.75",
+        "speaker": "g",
+        "id": "q2nc1g.489",
+        "text": "do",
+        "start": 191.1602,
+        "end": 191.3015
+      },
+      {
+        "utterance_id": "q2nc1.g.move.75",
+        "speaker": "g",
+        "id": "q2nc1g.491",
+        "text": "sorry",
+        "start": 191.3015,
+        "end": 191.604
+      },
+      {
+        "utterance_id": "q2nc1.g.move.75",
+        "speaker": "g",
+        "id": "q2nc1g.496",
+        "text": "aye",
+        "start": 192.5947,
+        "end": 192.8723
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q2nc1.f.move.76/surrounding/5",
@@ -87,7 +179,50 @@
     "speakers": {
       "g": "yeah i do sorry aye",
       "f": "aye where in relation to the"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q2nc1.g.move.75",
+        "speaker": "g",
+        "id": "q2nc1g.486",
+        "text": "yeah",
+        "start": 190.9873,
+        "end": 191.0737
+      },
+      {
+        "utterance_id": "q2nc1.g.move.75",
+        "speaker": "g",
+        "id": "q2nc1g.488",
+        "text": "i",
+        "start": 191.0738,
+        "end": 191.1602
+      },
+      {
+        "utterance_id": "q2nc1.g.move.75",
+        "speaker": "g",
+        "id": "q2nc1g.489",
+        "text": "do",
+        "start": 191.1602,
+        "end": 191.3015
+      },
+      {
+        "utterance_id": "q2nc1.g.move.75",
+        "speaker": "g",
+        "id": "q2nc1g.491",
+        "text": "sorry",
+        "start": 191.3015,
+        "end": 191.604
+      },
+      {
+        "utterance_id": "q2nc1.g.move.75",
+        "speaker": "g",
+        "id": "q2nc1g.496",
+        "text": "aye",
+        "start": 192.5947,
+        "end": 192.8723
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q2nc1.f.move.76/surrounding/6",
@@ -105,7 +240,58 @@
     "speakers": {
       "g": "oh yeah i do sorry aye",
       "f": "aye where in relation to the the"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q2nc1.g.move.75",
+        "speaker": "g",
+        "id": "q2nc1g.485",
+        "text": "oh",
+        "start": 190.8644,
+        "end": 190.9873
+      },
+      {
+        "utterance_id": "q2nc1.g.move.75",
+        "speaker": "g",
+        "id": "q2nc1g.486",
+        "text": "yeah",
+        "start": 190.9873,
+        "end": 191.0737
+      },
+      {
+        "utterance_id": "q2nc1.g.move.75",
+        "speaker": "g",
+        "id": "q2nc1g.488",
+        "text": "i",
+        "start": 191.0738,
+        "end": 191.1602
+      },
+      {
+        "utterance_id": "q2nc1.g.move.75",
+        "speaker": "g",
+        "id": "q2nc1g.489",
+        "text": "do",
+        "start": 191.1602,
+        "end": 191.3015
+      },
+      {
+        "utterance_id": "q2nc1.g.move.75",
+        "speaker": "g",
+        "id": "q2nc1g.491",
+        "text": "sorry",
+        "start": 191.3015,
+        "end": 191.604
+      },
+      {
+        "utterance_id": "q2nc1.g.move.75",
+        "speaker": "g",
+        "id": "q2nc1g.496",
+        "text": "aye",
+        "start": 192.5947,
+        "end": 192.8723
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q2nc1.f.move.76/surrounding/7",
@@ -123,7 +309,66 @@
     "speakers": {
       "g": "no oh yeah i do sorry aye",
       "f": "aye where in relation to the the top"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q2nc1.g.move.75",
+        "speaker": "g",
+        "id": "q2nc1g.482",
+        "text": "no",
+        "start": 190.3408,
+        "end": 190.4969
+      },
+      {
+        "utterance_id": "q2nc1.g.move.75",
+        "speaker": "g",
+        "id": "q2nc1g.485",
+        "text": "oh",
+        "start": 190.8644,
+        "end": 190.9873
+      },
+      {
+        "utterance_id": "q2nc1.g.move.75",
+        "speaker": "g",
+        "id": "q2nc1g.486",
+        "text": "yeah",
+        "start": 190.9873,
+        "end": 191.0737
+      },
+      {
+        "utterance_id": "q2nc1.g.move.75",
+        "speaker": "g",
+        "id": "q2nc1g.488",
+        "text": "i",
+        "start": 191.0738,
+        "end": 191.1602
+      },
+      {
+        "utterance_id": "q2nc1.g.move.75",
+        "speaker": "g",
+        "id": "q2nc1g.489",
+        "text": "do",
+        "start": 191.1602,
+        "end": 191.3015
+      },
+      {
+        "utterance_id": "q2nc1.g.move.75",
+        "speaker": "g",
+        "id": "q2nc1g.491",
+        "text": "sorry",
+        "start": 191.3015,
+        "end": 191.604
+      },
+      {
+        "utterance_id": "q2nc1.g.move.75",
+        "speaker": "g",
+        "id": "q2nc1g.496",
+        "text": "aye",
+        "start": 192.5947,
+        "end": 192.8723
+      }
+    ]
   },
   {
     "sample_id": "acknowledge/q2nc1.f.move.76/surrounding/8",
@@ -141,6 +386,65 @@
     "speakers": {
       "f": "all aye where in relation to the the top or",
       "g": "no oh yeah i do sorry aye"
-    }
+    },
+    "partner_overlap": true,
+    "partner_words": [
+      {
+        "utterance_id": "q2nc1.g.move.75",
+        "speaker": "g",
+        "id": "q2nc1g.482",
+        "text": "no",
+        "start": 190.3408,
+        "end": 190.4969
+      },
+      {
+        "utterance_id": "q2nc1.g.move.75",
+        "speaker": "g",
+        "id": "q2nc1g.485",
+        "text": "oh",
+        "start": 190.8644,
+        "end": 190.9873
+      },
+      {
+        "utterance_id": "q2nc1.g.move.75",
+        "speaker": "g",
+        "id": "q2nc1g.486",
+        "text": "yeah",
+        "start": 190.9873,
+        "end": 191.0737
+      },
+      {
+        "utterance_id": "q2nc1.g.move.75",
+        "speaker": "g",
+        "id": "q2nc1g.488",
+        "text": "i",
+        "start": 191.0738,
+        "end": 191.1602
+      },
+      {
+        "utterance_id": "q2nc1.g.move.75",
+        "speaker": "g",
+        "id": "q2nc1g.489",
+        "text": "do",
+        "start": 191.1602,
+        "end": 191.3015
+      },
+      {
+        "utterance_id": "q2nc1.g.move.75",
+        "speaker": "g",
+        "id": "q2nc1g.491",
+        "text": "sorry",
+        "start": 191.3015,
+        "end": 191.604
+      },
+      {
+        "utterance_id": "q2nc1.g.move.75",
+        "speaker": "g",
+        "id": "q2nc1g.496",
+        "text": "aye",
+        "start": 192.5947,
+        "end": 192.8723
+      }
+    ]
   }
 ]

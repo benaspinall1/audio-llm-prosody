@@ -1,0 +1,61 @@
+{
+  "clip_type": "before",
+  "width": 4,
+  "speaker": "f",
+  "channel": 1,
+  "partner_overlap": true,
+  "full_pad": true,
+  "requested_padding": 0.15,
+  "pad_before": 0.15004999999999669,
+  "pad_after": 0.15000000000000213,
+  "start": 22.766350000000003,
+  "end": 26.431800000000003,
+  "interval_start": 22.9164,
+  "interval_end": 26.2818,
+  "boundary_matches": false,
+  "boundary_mismatches": [
+    "speaker channel is not the louder channel"
+  ],
+  "partner_words": [
+    {
+      "utterance_id": "q5ec1.g.move.14",
+      "speaker": "g",
+      "id": "q5ec1g.79",
+      "text": "then",
+      "start": 22.7097,
+      "end": 22.9164
+    },
+    {
+      "utterance_id": "q5ec1.g.move.14",
+      "speaker": "g",
+      "id": "q5ec1g.80",
+      "text": "you",
+      "start": 22.9164,
+      "end": 22.9625
+    },
+    {
+      "utterance_id": "q5ec1.g.move.14",
+      "speaker": "g",
+      "id": "q5ec1g.82",
+      "text": "turn",
+      "start": 23.1988,
+      "end": 23.5331
+    },
+    {
+      "utterance_id": "q5ec1.g.move.14",
+      "speaker": "g",
+      "id": "q5ec1g.83",
+      "text": "left",
+      "start": 23.5331,
+      "end": 24.2157
+    },
+    {
+      "utterance_id": "q5ec1.g.move.14.9",
+      "speaker": "g",
+      "id": "q5ec1g.85",
+      "text": "go",
+      "start": 25.9557,
+      "end": 26.2818
+    }
+  ]
+}

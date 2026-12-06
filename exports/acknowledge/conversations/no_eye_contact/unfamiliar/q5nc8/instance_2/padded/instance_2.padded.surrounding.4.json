@@ -1,0 +1,109 @@
+{
+  "clip_type": "surrounding",
+  "width": 4,
+  "speaker": "f",
+  "channel": 1,
+  "partner_overlap": true,
+  "full_pad": true,
+  "requested_padding": 0.15,
+  "pad_before": 0.15004999999999313,
+  "pad_after": 0.15004999999999313,
+  "start": 176.17245,
+  "end": 178.57065,
+  "interval_start": 176.3225,
+  "interval_end": 178.4206,
+  "boundary_matches": false,
+  "boundary_mismatches": [
+    "speaker channel is not the louder channel"
+  ],
+  "partner_words": [
+    {
+      "utterance_id": "q5nc8.g.move.68",
+      "speaker": "g",
+      "id": "q5nc8g.654",
+      "text": "steeper",
+      "start": 175.8119,
+      "end": 176.1973
+    },
+    {
+      "utterance_id": "q5nc8.g.move.68",
+      "speaker": "g",
+      "id": "q5nc8g.655",
+      "text": "than",
+      "start": 176.1973,
+      "end": 176.3225
+    },
+    {
+      "utterance_id": "q5nc8.g.move.68",
+      "speaker": "g",
+      "id": "q5nc8g.656",
+      "text": "forty-five",
+      "start": 176.3225,
+      "end": 176.7392
+    },
+    {
+      "utterance_id": "q5nc8.g.move.68",
+      "speaker": "g",
+      "id": "q5nc8g.657",
+      "text": "degree",
+      "start": 176.7392,
+      "end": 176.9697
+    },
+    {
+      "utterance_id": "q5nc8.g.move.68",
+      "speaker": "g",
+      "id": "q5nc8g.658",
+      "text": "line",
+      "start": 176.9697,
+      "end": 177.1789
+    },
+    {
+      "utterance_id": "q5nc8.g.move.70",
+      "speaker": "g",
+      "id": "q5nc8g.661",
+      "text": "forty-five",
+      "start": 177.3502,
+      "end": 177.8393
+    },
+    {
+      "utterance_id": "q5nc8.g.move.70",
+      "speaker": "g",
+      "id": "q5nc8g.662",
+      "text": "degrees",
+      "start": 177.8393,
+      "end": 178.1325
+    },
+    {
+      "utterance_id": "q5nc8.g.move.70",
+      "speaker": "g",
+      "id": "q5nc8g.663",
+      "text": "for",
+      "start": 178.1325,
+      "end": 178.2246
+    },
+    {
+      "utterance_id": "q5nc8.g.move.70",
+      "speaker": "g",
+      "id": "q5nc8g.664",
+      "text": "about",
+      "start": 178.2246,
+      "end": 178.3102
+    },
+    {
+      "utterance_id": "q5nc8.g.move.70",
+      "speaker": "g",
+      "id": "q5nc8g.665",
+      "text": "an",
+      "start": 178.3103,
+      "end": 178.4206
+    },
+    {
+      "utterance_id": "q5nc8.g.move.70",
+      "speaker": "g",
+      "id": "q5nc8g.666",
+      "text": "inch",
+      "start": 178.4206,
+      "end": 178.8439
+    }
+  ]
+}
