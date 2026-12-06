@@ -239,6 +239,14 @@ def save_export_overlap(export_root, load_conversation):
     return {"recorded": recorded, "skipped": skipped}
 
 
+class ClipDurationMismatch(ValueError):
+    """The stereo wav length does not match the JSON start and end."""
+
+    def __init__(self, path):
+        self.path = Path(path)
+        super().__init__("clip duration does not match source_start and source_end")
+
+
 def build_speaker_clip(wav_path, speaker, source_start, source_end, target_start, target_end,
                        partner_intervals=(), padding=DEFAULT_PAD_SECONDS, channel_map=None):
     """Cut one channel from a stereo clip and keep up to ``padding`` seconds each side.
@@ -263,7 +271,7 @@ def build_speaker_clip(wav_path, speaker, source_start, source_end, target_start
         raise ValueError(f"channel for {speaker} must be 0 or 1")
     duration = (len(samples) // 2) / rate
     if abs(duration - (source_end - source_start)) > 1.5 / rate:
-        raise ValueError("clip duration does not match source_start and source_end")
+        raise ClipDurationMismatch(path)
 
     nframes = len(samples) // 2
     first = max(0, int((target_start - padding - source_start) * rate))
@@ -318,10 +326,13 @@ def select_covering_window(rows, target_start, target_end, padding):
 def build_instance_speaker_clip(instance_dir, conversation, padding=DEFAULT_PAD_SECONDS,
                                 channel_map=None):
     """Cut the padded target clip. This function does not write a file."""
-    for clip_type, _width, clip in build_instance_padded_clips(
-            instance_dir, conversation, padding, channel_map):
+    built, rejected = build_instance_padded_clips(
+        instance_dir, conversation, padding, channel_map)
+    for clip_type, _width, clip in built:
         if clip_type == "target":
             return clip
+    if rejected:
+        raise ClipDurationMismatch(rejected[0])
     raise ValueError("instance has no target clip")
 
 
@@ -329,10 +340,12 @@ def build_instance_padded_clips(instance_dir, conversation, padding=DEFAULT_PAD_
                                 channel_map=None):
     """Cut padded target, before, after, and surrounding clips.
 
-    Each item is ``(clip_type, width, SpeakerClip)``. ``width`` is ``None`` on
-    the target and the context width on the other types. The pad comes from a
-    surrounding stereo wav. A partner word inside the padded span sets
-    ``partner_overlap``. This function does not write a file.
+    Return ``(clips, rejected_paths)``. Each clip is ``(clip_type, width,
+    SpeakerClip)``. ``width`` is ``None`` on the target and the context width
+    on the other types. The pad comes from a surrounding stereo wav. A partner
+    word inside the padded span sets ``partner_overlap``. A surrounding wav
+    whose length does not match its JSON start and end is left out, and its
+    path is returned in ``rejected_paths``. This function does not write a file.
     """
     instance_dir = Path(instance_dir)
     name = instance_dir.name
@@ -347,6 +360,7 @@ def build_instance_padded_clips(instance_dir, conversation, padding=DEFAULT_PAD_
         for row in _context_rows(instance_dir, clip_type):
             jobs.append((clip_type, row["context_words"], row["start"], row["end"]))
     built = []
+    rejected = []
     seen = set()
     for clip_type, width, start, end in jobs:
         key = (clip_type, width)
@@ -356,19 +370,25 @@ def build_instance_padded_clips(instance_dir, conversation, padding=DEFAULT_PAD_
         window = select_covering_window(windows, start, end, padding)
         if window is None:
             raise ValueError(f"no surrounding clip covers {record['move']} {clip_type}")
-        clip = build_speaker_clip(
-            instance_dir / "surrounding" / window["audio"],
-            target.speaker,
-            window["start"],
-            window["end"],
-            start,
-            end,
-            intervals,
-            padding,
-            channel_map,
-        )
+        source = instance_dir / "surrounding" / window["audio"]
+        try:
+            clip = build_speaker_clip(
+                source,
+                target.speaker,
+                window["start"],
+                window["end"],
+                start,
+                end,
+                intervals,
+                padding,
+                channel_map,
+            )
+        except ClipDurationMismatch:
+            if source not in rejected:
+                rejected.append(source)
+            continue
         built.append((clip_type, width, clip))
-    return built
+    return built, rejected
 
 
 def _context_rows(instance_dir, clip_type):
@@ -529,16 +549,19 @@ def save_instance_speaker_clip(instance_dir, conversation, padding=DEFAULT_PAD_S
                                channel_map=None):
     """Write padded clips and a JSON sidecar under ``padded/``.
 
-    Return ``(saved_paths, skipped_paths)``. A wav that already exists is left
-    in place. A missing sidecar is written. Original wavs outside ``padded/``
-    are not opened for writing.
+    Return ``(saved_paths, skipped_paths, rejected_paths)``. A wav that already
+    exists is left in place. A missing sidecar is written. A surrounding wav
+    whose length does not match its JSON start and end is listed in
+    ``rejected_paths`` and the other windows continue. Original wavs outside
+    ``padded/`` are not opened for writing.
     """
     instance_dir = Path(instance_dir)
     save_instance_overlap(instance_dir, conversation)
     boundary = check_instance_boundaries(instance_dir, conversation)
     saved, skipped = [], []
-    for clip_type, width, clip in build_instance_padded_clips(
-            instance_dir, conversation, padding, channel_map):
+    built, rejected = build_instance_padded_clips(
+        instance_dir, conversation, padding, channel_map)
+    for clip_type, width, clip in built:
         dest = padded_clip_path(instance_dir, clip_type, width)
         sidecar = dest.with_suffix(".json")
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -552,27 +575,30 @@ def save_instance_speaker_clip(instance_dir, conversation, padding=DEFAULT_PAD_S
             payload["partner_words"] = overlapping_partner_words(
                 conversation, clip.speaker, clip.start, clip.end)
             _write_json(sidecar, payload)
-    return saved, skipped
+    return saved, skipped, rejected
 
 
 def save_export_speaker_clips(export_root, load_conversation, padding=DEFAULT_PAD_SECONDS):
     """Save padded clips for every instance folder under ``export_root``.
 
     ``load_conversation`` takes a conversation id and returns the conversation.
-    Each id is loaded once. Return ``(saved_paths, skipped_paths)``.
+    Each id is loaded once. Return ``(saved_paths, skipped_paths,
+    rejected_paths)``. A rejected path is a surrounding wav whose length does
+    not match its JSON start and end. The batch continues after that wav.
     """
-    saved, skipped = [], []
+    saved, skipped, rejected = [], [], []
     cache = {}
     for folder in instance_directories(export_root):
         record = json.loads((folder / f"{folder.name}.json").read_text())
         conversation_id = record["conversation_id"]
         if conversation_id not in cache:
             cache[conversation_id] = load_conversation(conversation_id)
-        new_saved, new_skipped = save_instance_speaker_clip(
+        new_saved, new_skipped, new_rejected = save_instance_speaker_clip(
             folder, cache[conversation_id], padding=padding)
         saved.extend(new_saved)
         skipped.extend(new_skipped)
-    return saved, skipped
+        rejected.extend(new_rejected)
+    return saved, skipped, rejected
 
 
 def main(argv=None):
@@ -601,9 +627,11 @@ def main(argv=None):
         for item in result["skipped"]:
             print(f"skipped {item['status']}: {item['path']}")
         return 0
-    saved, skipped = save_export_speaker_clips(
+    saved, skipped, rejected = save_export_speaker_clips(
         args.export_root, load, padding=args.padding)
     print(f"saved {len(saved)} padded clips, left {len(skipped)} existing files")
+    for path in rejected:
+        print(f"skipped duration: {path}")
     return 0
 
 

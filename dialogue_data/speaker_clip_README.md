@@ -37,7 +37,7 @@ instance_1/
     instance_1.padded.surrounding.1.json
 ```
 
-The JSON sidecar stores `partner_overlap`, `full_pad`, `pad_before`, `pad_after`, and `boundary_mismatches`. Read the sidecar. You do not need to recompute the flag. The command does not change the original wavs. A second run leaves a padded wav that is already present. It writes a sidecar that is missing.
+The JSON sidecar stores `partner_overlap`, `full_pad`, `pad_before`, `pad_after`, and `boundary_mismatches`. Read the sidecar. You do not need to recompute the flag. The command does not change the original wavs. A second run leaves a padded wav that is already present. It writes a sidecar that is missing. A surrounding wav whose length does not match its JSON `start` and `end` is skipped. The command prints `skipped duration:` and that wav path, then continues with the next window.
 
 ## Overlap record
 

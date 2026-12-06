@@ -210,9 +210,10 @@ class SaveTests(unittest.TestCase):
             calls.append(conversation_id)
             return self.conversation
 
-        saved, skipped = save_export_speaker_clips(self.root, load, padding=0.2)
+        saved, skipped, rejected = save_export_speaker_clips(self.root, load, padding=0.2)
         self.assertEqual(calls, ["demo"])
         self.assertEqual(skipped, [])
+        self.assertEqual(rejected, [])
         self.assertEqual(saved, _expected(first) + _expected(second))
         self.assertEqual((first / "instance_1.wav").read_bytes(), b"original-one")
         self.assertEqual((second / "instance_2.wav").read_bytes(), b"original-two")
@@ -225,20 +226,24 @@ class SaveTests(unittest.TestCase):
         self.assertTrue(sidecar["partner_overlap"])
         self.assertTrue(sidecar["full_pad"])
         self.assertIn("boundary_mismatches", sidecar)
-        again, skipped_again = save_export_speaker_clips(self.root, load, padding=0.2)
+        again, skipped_again, rejected_again = save_export_speaker_clips(
+            self.root, load, padding=0.2)
         self.assertEqual(again, [])
         self.assertEqual(skipped_again, saved)
+        self.assertEqual(rejected_again, [])
         self.assertEqual((first / "instance_1.wav").read_bytes(), b"original-one")
         self.assertEqual(
             save_instance_speaker_clip(first, self.conversation, padding=0.2),
-            ([], _expected(first)))
+            ([], _expected(first), []))
 
     def test_context_clips_use_the_speaker_channel_and_the_overlap_flag(self):
         folder = _instance(self.root, "instance_1", "target-a")
+        built_clips, rejected = build_instance_padded_clips(
+            folder, self.conversation, padding=0.2)
+        self.assertEqual(rejected, [])
         built = {
             (clip_type, width): clip
-            for clip_type, width, clip in build_instance_padded_clips(
-                folder, self.conversation, padding=0.2)
+            for clip_type, width, clip in built_clips
         }
         self.assertEqual(set(built), {
             ("target", None), ("before", 1), ("after", 1), ("surrounding", 1)})
@@ -247,6 +252,24 @@ class SaveTests(unittest.TestCase):
         self.assertTrue(built[("after", 1)].partner_overlap)
         self.assertTrue(built[("surrounding", 1)].partner_overlap)
         self.assertFalse((folder / "padded").exists())
+
+    def test_duration_mismatch_skips_that_window_and_continues(self):
+        bad = _instance(self.root, "instance_1", "target-a")
+        good = _instance(self.root, "instance_2", "target-b")
+        surrounding = bad / "surrounding" / "instance_1.json"
+        rows = json.loads(surrounding.read_text())
+        rows[0]["end"] = 5.0
+        surrounding.write_text(json.dumps(rows))
+
+        def load(_conversation_id):
+            return self.conversation
+
+        saved, skipped, rejected = save_export_speaker_clips(self.root, load, padding=0.2)
+        self.assertEqual(saved, _expected(good))
+        self.assertEqual(skipped, [])
+        self.assertEqual(rejected, [bad / "surrounding" / "1.wav"])
+        self.assertFalse((bad / "padded").exists())
+        self.assertTrue((good / "padded" / "instance_2.padded.target.wav").is_file())
 
     def test_boundary_check_flags_word_time_and_channel_mismatches(self):
         folder = _instance(self.root, "instance_9", "target-a", b"original-wav")
