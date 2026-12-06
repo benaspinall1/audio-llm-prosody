@@ -6,7 +6,7 @@ from pathlib import Path
 
 from dialogue_data.adapters.hcrc import HCRCAdapter
 from dialogue_data.channel_map import (
-    ASSUMED_SPEAKER_CHANNELS, check_speaker_channels, solo_intervals,
+    ASSUMED_SPEAKER_CHANNELS, check_available_mixes, check_speaker_channels, solo_intervals,
 )
 from dialogue_data.models import Conversation, Utterance, Word
 
@@ -101,6 +101,19 @@ class ChannelMapTests(unittest.TestCase):
         self.assertEqual(report.status, "insufficient_solo_speech")
         self.assertFalse(report.examined)
         self.assertIsNone(report.agrees)
+
+    def test_available_mixes_reports_every_file_present(self):
+        signals = self.root / "signals"
+        signals.mkdir()
+        _wav(signals / "one.mix.wav", 2, [(1000, 100)] * 5 + [(0, 0)] * 5 + [(100, 1000)] * 5)
+        _wav(signals / "two.mix.wav", 2, [(100, 1000)] * 5 + [(0, 0)] * 5 + [(1000, 100)] * 5)
+        one, two = _conversation(), _conversation()
+        one.id, two.id = "one", "two"
+        reports = check_available_mixes(
+            signals, {"one": one, "two": two}.get, min_solo_seconds=0.4)
+        self.assertEqual([report.conversation_id for report in reports], ["one", "two"])
+        self.assertEqual([report.agrees for report in reports], [True, False])
+        self.assertEqual(check_available_mixes(self.root / "empty", {}.get), [])
 
     def test_duplicate_channel_is_rejected(self):
         path = self.root / "unused.wav"

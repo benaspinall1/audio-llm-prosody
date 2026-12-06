@@ -119,22 +119,55 @@ def format_report(report):
     return "\n".join(lines)
 
 
+def available_mix_paths(signals_dir):
+    """Mix files present in ``signals_dir``, named ``<dialogue>.mix.wav``."""
+    return sorted(Path(signals_dir).glob("*.mix.wav"))
+
+
+def check_available_mixes(signals_dir, load_conversation, margin=DEFAULT_MARGIN,
+                          min_solo_seconds=DEFAULT_MIN_SOLO_SECONDS):
+    """Run ``check_speaker_channels`` on every mix file in ``signals_dir``.
+
+    Return one report per file, in filename order. A dialogue with no mix file
+    is left out.
+    """
+    reports = []
+    for path in available_mix_paths(signals_dir):
+        conversation_id = path.name.removesuffix(".mix.wav")
+        reports.append(check_speaker_channels(
+            load_conversation(conversation_id), path,
+            margin=margin, min_solo_seconds=min_solo_seconds))
+    return reports
+
+
 def main(argv=None):
-    """Compare one or more HCRC mix files with the assumed channel map."""
+    """Compare HCRC mix files with the assumed channel map."""
     parser = argparse.ArgumentParser(description="Compare HCRC mix channels with solo word energy.")
-    parser.add_argument("conversations", nargs="+", help="dialogue ids, such as q1ec1")
+    parser.add_argument("conversations", nargs="*", help="dialogue ids, such as q1ec1")
+    parser.add_argument("--available", action="store_true",
+                        help="check every mix file present in the signals directory")
     parser.add_argument("--signals", type=Path, help="directory of <id>.mix.wav files")
     parser.add_argument("--margin", type=float, default=DEFAULT_MARGIN)
     parser.add_argument("--min-solo-seconds", type=float, default=DEFAULT_MIN_SOLO_SECONDS)
     args = parser.parse_args(argv)
+    if not args.available and not args.conversations:
+        parser.error("give dialogue ids or --available")
 
     from dialogue_data.adapters.hcrc import HCRCAdapter
     adapter = HCRCAdapter()
+    if args.available:
+        signals = args.signals or (adapter.data_dir / "signals")
+        conversation_ids = [path.name.removesuffix(".mix.wav") for path in available_mix_paths(signals)]
+    else:
+        signals = args.signals
+        conversation_ids = list(args.conversations)
     failed = False
-    for conversation_id in args.conversations:
+    for conversation_id in conversation_ids:
         conversation = adapter.load_conversation(conversation_id)
-        source = adapter.audio_source(conversation_id)
-        path = args.signals / f"{conversation_id}.mix.wav" if args.signals else source.path
+        if signals is not None:
+            path = signals / f"{conversation_id}.mix.wav"
+        else:
+            path = adapter.audio_source(conversation_id).path
         report = check_speaker_channels(
             conversation, path, margin=args.margin, min_solo_seconds=args.min_solo_seconds)
         print(format_report(report))
