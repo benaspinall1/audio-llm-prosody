@@ -73,3 +73,7 @@ Use Python 3.10 or newer from the repository root. The loader uses the
 standard library plus the corpus files already in the checkout. Mix
 recordings are read from `hcrcmaptask.nxtformatv2-1/maptaskv2-1/Data/signals`
 under that root.
+
+Each mix file is stereo. The pipeline uses channel 0 for the giver and
+channel 1 for the follower. `docs/hcrc_channels.md` describes the check
+that reads a mix file before it reports agreement.
