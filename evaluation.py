@@ -1,8 +1,8 @@
 import argparse
-import json
 import random
 import numpy as np
 from pathlib import Path
+from baselines.rows import conversation_of, read_rows
 from dialogue_data.adapters.hcrc import HCRCAdapter
 from sklearn.metrics import classification_report, confusion_matrix
 import matplotlib.pyplot as plt
@@ -18,16 +18,14 @@ args = parser.parse_args()
 args.figures_dir.mkdir(parents=True, exist_ok=True)
 
 # Reading the predictions
-predictions = []
+# read_rows accepts both the shared row format and the older one, and adds
+# move, conversation_id, condition and predicted_label (tag text) to every row
 prediction_file = args.predictions or Path("results/initial_zero_shot/predictions.jsonl")
 
 if args.predictions is None and not prediction_file.exists():
     prediction_file = Path("member2_predictions.jsonl")
 
-with open(prediction_file, "r") as file:
-    for line in file:
-        if line.strip():
-            predictions.append(json.loads(line))
+predictions = read_rows(prediction_file)
 
 # Checking how many predictions we have loaded
 print("Total predictions loaded:", len(predictions))
@@ -39,8 +37,7 @@ adapter = HCRCAdapter()
 conversation_ids = set()
 
 for prediction in predictions:
-    conversation_id = prediction["sample_id"].split(":")[1]
-    conversation_ids.add(conversation_id)
+    conversation_ids.add(prediction["conversation_id"])
 
 # Storing the correct labels and utterance information
 true_labels = {}
@@ -65,7 +62,7 @@ for conversation_id in conversation_ids:
 matched = 0
 
 for prediction in predictions:
-    move_id = prediction["sample_id"].split(":")[2]
+    move_id = prediction["move"]
 
     if move_id in true_labels:
         matched = matched + 1
@@ -75,11 +72,13 @@ print("Predictions missing labels:", len(predictions) - matched)
 
 # Checking if the model's prediction is correct
 def is_correct(prediction):
-    move_id = prediction["sample_id"].split(":")[2]
+    move_id = prediction["move"]
     return prediction["status"] == "ok" and prediction["predicted_label"] == true_labels[move_id]
 
 # Calculating the accuracy for each condition
+# Only the conditions that are in the file (a pitch-variant run has only the audio ones)
 conditions = ["text_only", "text_context", "audio_only", "audio_context"]
+conditions = [c for c in conditions if any(p["condition"] == c for p in predictions)]
 
 for condition in conditions:
     total = 0
@@ -101,7 +100,7 @@ for condition in conditions:
 label_names = set()
 
 for prediction in predictions:
-    move_id = prediction["sample_id"].split(":")[2]
+    move_id = prediction["move"]
     label_names.add(true_labels[move_id])
 
 label_names = sorted(label_names)
@@ -112,7 +111,7 @@ for condition in conditions:
 
     for prediction in predictions:
         if prediction["condition"] == condition:
-            move_id = prediction["sample_id"].split(":")[2]
+            move_id = prediction["move"]
 
             actual_labels.append(true_labels[move_id])
 
@@ -163,7 +162,7 @@ for condition in conditions:
 
     for prediction in predictions:
         if prediction["condition"] == condition:
-            move_id = prediction["sample_id"].split(":")[2]
+            move_id = prediction["move"]
             word = utterance_info[move_id]["word"].strip().lower()
 
             if word not in word_counts:
@@ -189,7 +188,7 @@ for condition in conditions:
 
     for prediction in predictions:
         if prediction["condition"] == condition:
-            move_id = prediction["sample_id"].split(":")[2]
+            move_id = prediction["move"]
             duration = utterance_info[move_id]["duration"]
 
             # Skip clips with missing or invalid durations
@@ -222,7 +221,8 @@ for condition in conditions:
 samples = {}
 
 for prediction in predictions:
-    sample_id = prediction["sample_id"]
+    # Keyed by move id, which is the same in both row formats
+    sample_id = prediction["move"]
 
     if sample_id not in samples:
         samples[sample_id] = {}
@@ -244,6 +244,9 @@ def compare_conditions(first_condition, second_condition, title, first_name, sec
     first_only = 0
     second_only = 0
     both_wrong = 0
+
+    if first_condition not in conditions or second_condition not in conditions:
+        return
 
     for sample_id in samples:
         
@@ -281,7 +284,7 @@ compare_conditions("audio_only", "audio_context", "Audio-only vs Audio-context c
 conversation_samples = {}
 
 for sample_id in samples:
-    conversation_id = sample_id.split(":")[1]
+    conversation_id = conversation_of(sample_id)
 
     if conversation_id not in conversation_samples:
         conversation_samples[conversation_id] = []
@@ -345,6 +348,7 @@ comparisons = [
     ("Text-context vs Text-only", "text_context", "text_only"),
     ("Audio-context vs Audio-only", "audio_context", "audio_only")
 ]
+comparisons = [c for c in comparisons if c[1] in conditions and c[2] in conditions]
 
 random.seed(42)
 
