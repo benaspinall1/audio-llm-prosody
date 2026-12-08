@@ -26,6 +26,7 @@ from urllib.parse import unquote
 
 from dialogue_data.adapters.hcrc import DATA_DIR, HCRCAdapter, LABELS_FILE
 from dialogue_data.labels import class_index, load_label_descriptions, load_label_index
+from dialogue_data.speaker_clip import padded_clip_path
 from dialogue_data.export import (
     CONTEXT_DIRECTIONS, CONTEXT_WIDTHS, ORIGINAL_VARIANT, conversation_directory, safe_name, shared_fields,
 )
@@ -593,6 +594,32 @@ def load_samples(query=None, *, eye_contact=None, familiar=None, word=None,
     return samples
 
 
+def load_padded_clip(sample):
+    """Return the saved padded wav for one sample id.
+
+    ``sample`` is a ``tag/move/direction/width`` id. The wav under
+    ``padded/`` is the whole clip. The result is that clip's sidecar, and
+    ``audio`` is the wav path. A missing wav raises ``FileNotFoundError``.
+    """
+    text = str(sample)
+    if not _is_sample_id(text):
+        raise KeyError(f"no exported sample {sample!r}")
+    direction = text.split("/")[-2]
+    width = int(text.split("/")[-1])
+    directory, row = _locate_sample(text)
+    sample_dir = _sample_dir(directory, row)
+    path = padded_clip_path(sample_dir, direction, None if direction == "target" else width)
+    if not path.is_file():
+        raise FileNotFoundError(path)
+    sidecar = path.with_suffix(".json")
+    record = json.loads(sidecar.read_text()) if sidecar.is_file() else {}
+    if not isinstance(record, dict):
+        raise ValueError(f"{sidecar} is not a clip record")
+    record["sample_id"] = text
+    record["audio"] = str(path.resolve())
+    return record
+
+
 def label_diverse_words(query=None, *, eye_contact=None, familiar=None, word=None,
                         adapter=None, index=None, limit=None):
     """Rank words by how many distinct dialogue-act labels they occur under.
@@ -1106,6 +1133,9 @@ class DataLoader:
 
     def load_sample(self, sample):
         return load_sample(sample)
+
+    def load_padded_clip(self, sample):
+        return load_padded_clip(sample)
 
     def load_before(self, sample_id):
         return load_before(sample_id)

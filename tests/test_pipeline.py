@@ -10,8 +10,8 @@ from scripts.analyze_move_lengths import load_moves, print_summary
 from dialogue_data.__main__ import main
 from data_loader import (Familiarity, SampleQuery, SelectShort, _rank_short_forms,
                         ambiguous_words, check_predictions, label_diverse_words,
-                        load_conversation_index, load_sample, load_samples, load_variant,
-                        summarize_dataset, top_short_phrases)
+                        load_conversation_index, load_padded_clip, load_sample, load_samples,
+                        load_variant, summarize_dataset, top_short_phrases)
 from data_writer import (
     append_prediction, export_conversation, export_conversation_clips, write_example, write_variant,
 )
@@ -502,9 +502,9 @@ class PipelineTests(unittest.TestCase):
             samples = struct.unpack("<" + "h" * (len(frames) // 2), frames)
             self.assertEqual(samples[0::2], tuple(range(8, 22)))
 
-            export_conversation(self.conversation, root / "out", labels=["answer"],
+            export_conversation(self.conversation, root / "answer", labels=["answer"],
                                 save_audio=True, save_text=False, padding=0.2)
-            context_wav = next((root / "out").rglob("before/1.wav"))
+            context_wav = next((root / "answer").rglob("before/1.wav"))
             with wave.open(str(context_wav), "rb") as audio:
                 self.assertEqual(struct.unpack("<hh", audio.readframes(1)), (5, -5))
             loaded = load_sample(context_wav.parents[1])
@@ -513,6 +513,20 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual((loaded["audio_start"], loaded["audio_end"]), (0.8, 2.2))
             self.assertEqual(loaded["padding"], 0.2)
             self.assertNotIn("padding", loaded["before"][0])
+            from dialogue_data.speaker_clip import padded_clip_path
+            dest = padded_clip_path(Path(loaded["audio"]).parent)
+            dest.parent.mkdir()
+            dest.write_bytes(Path(loaded["audio"]).read_bytes())
+            dest.with_suffix(".json").write_text(json.dumps({"start": 0.8, "end": 2.2}))
+            import data_loader
+            previous = data_loader.EXPORT_ROOT
+            data_loader.EXPORT_ROOT = root / "marker"
+            try:
+                padded = load_padded_clip(loaded["sample_id"])
+            finally:
+                data_loader.EXPORT_ROOT = previous
+            self.assertEqual(padded["audio"], str(dest.resolve()))
+            self.assertEqual((padded["start"], padded["end"]), (0.8, 2.2))
 
     def test_target_padding_clamps_to_the_recording(self):
         import struct

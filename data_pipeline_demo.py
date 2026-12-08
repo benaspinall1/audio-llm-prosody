@@ -31,6 +31,9 @@ Who wants which section:
     10       Member 5. Word-window context. Member 2 uses the same windows.
     11       Member 3. A variant next to the original wav.
     12       Member 4. Preflight before scoring.
+
+The last section loads padded target clips. Member 5 uses it.
+start and end stay the word times.
 """
 
 import json
@@ -85,7 +88,7 @@ def demo():
         "Whole group. Commented out. Run download_all on ASU Sol.",
     )
     print(f"loader.download_all(top_n=10, min_conversations={loader.min_conversations})")
-    loader.download_all(top_n=10)
+    # loader.download_all(top_n=10)
 
     # NOTE: This demos a reverse lookup of the instances indexed on the word and dialogue act tag. sample_id is tag/move/direction/width.
     # The first 8 are printed so the console stays readable.
@@ -155,14 +158,18 @@ def demo():
         held_out = loader.load_sample(loader.eval[0]["sample_id"])
         print(f"fake eval: {held_out['text']!r}  {held_out['sample_id']}  fake_score=0.500")
 
-    # NOTE: This call appends one ok row to fixtures/predictions.jsonl.
-    # prediction_label is the class index. Running the demo again appends another line.
+    # NOTE: This call writes one ok row for the first training clip.
+    # prediction_label is the class index. The file is replaced on each run
+    # so it matches the splits from section 6. fixtures/predictions.jsonl
+    # stays the fixed example and is not part of this run.
+    demo_predictions = Path("fixtures/demo_predictions.jsonl")
     if loader.train:
         record = loader.train[0]
         predicted = loader.class_index(record["true_label"])
-        print("  row = append_prediction('fixtures/predictions.jsonl', sample_id, true_label, prediction_label)")
+        demo_predictions.unlink(missing_ok=True)
+        print(f"  row = append_prediction({str(demo_predictions)!r}, sample_id, true_label, prediction_label)")
         row = writer.append_prediction(
-            "fixtures/predictions.jsonl",
+            demo_predictions,
             record["sample_id"],
             record["true_label"],
             predicted,
@@ -249,16 +256,32 @@ def demo():
     reloaded = loader.load_variant(context_id, "pitch_flat_v1")
     print(f"  load_variant -> {reloaded['variant_id']}  {Path(reloaded['audio']).name}")
 
-    # NOTE: This call checks every prediction row's sample id is in the splits before anyone scores them.
-    # It raises if one is missing, including the row appended above.
+    # NOTE: This call checks that the row written above is in the splits.
+    # It raises when a sample id is missing. fixtures/predictions.jsonl still
+    # names clips from an older export, so this run does not check that file.
     section(
-        "11. Check fixture predictions against the splits (only for demo purposes to verify the pipeline is working)",
+        "11. Check the demo prediction against the splits",
         "Member 4. Run this before scoring.",
     )
-    print("  rows = check_predictions('fixtures/predictions.jsonl')")
-    predictions = loader.check_predictions("fixtures/predictions.jsonl")
+    print(f"  rows = check_predictions({str(demo_predictions)!r})")
+    predictions = loader.check_predictions(demo_predictions)
     for row in predictions:
         print(f"  {row['status']:<8} {row['prediction_label']!r:<16} {row['sample_id']}")
+
+    # NOTE: This call loads one saved padded wav by sample id.
+    # The file under padded/ is the whole clip. It does not take a padding amount.
+    section(
+        "12. Load one padded clip by sample id",
+        "Member 5. The whole padded wav for this id.",
+    )
+    print(f"  clip = loader.load_padded_clip({context_id!r})")
+    try:
+        clip = loader.load_padded_clip(context_id)
+    except FileNotFoundError as missing:
+        print(f"  no padded wav: {missing}")
+    else:
+        print(f"  sample_id  {clip['sample_id']}")
+        print(f"  audio      {clip['audio']}")
 
 
 # --- Helper functions (not important for understanding usage) ---
