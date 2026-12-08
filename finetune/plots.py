@@ -24,7 +24,11 @@ from pathlib import Path
 from .score import macro_f1
 
 REPO = Path(__file__).resolve().parents[1]
-ZERO_SHOT = REPO / "results" / "initial_zero_shot" / "predictions.jsonl"
+# The matching zero-shot baseline: Qwen2.5-Omni-3B on the same updated split, padded clips and
+# seven tags, label-scored with meannorm calibration chosen on eval (Tyler, PR #7). Its macro-F1
+# recomputed with finetune.score.macro_f1 equals results/zero_shot_padded_top10/3b/report.md.
+ZERO_SHOT = REPO / "results" / "zero_shot_padded_top10" / "3b" / "test_predictions_meannorm.jsonl"
+ZERO_SHOT_NAME = "Zero-shot Qwen2.5-Omni-3B (calibrated)"
 CONDITIONS = ("text_only", "text_context", "audio_only", "audio_context")
 AUDIO_CONDITIONS = ("audio_only", "audio_context")
 NICE = {"text_only": "Text only", "text_context": "Text + context",
@@ -148,7 +152,7 @@ def test_vs_zero_shot(plt, run, out, truth):
         return
     zero = _read_predictions(ZERO_SHOT)
     conditions = [c for c in CONDITIONS if c in tuned]
-    series = [("Zero-shot Qwen2.5-Omni-3B", [(_f1(zero.get(c, {}), truth)) for c in conditions])]
+    series = [(ZERO_SHOT_NAME, [(_f1(zero.get(c, {}), truth)) for c in conditions])]
     series.append(("Fine-tuned (this run)", [_f1(tuned[c], truth) for c in conditions]))
     labels = [l for l in truth.values()]
     majority = Counter(labels).most_common(1)[0][0]
@@ -269,7 +273,7 @@ def seeds_summary(plt, runs, out, truth):
     width = 0.38
     zs = [_f1(zero.get(c, {}), truth) for c in conditions]
     bars = ax.bar([k - width / 2 for k in range(len(conditions))], [v or 0 for v in zs], width - 0.03,
-                  color=SERIES[1], label="Zero-shot Qwen2.5-Omni-3B")
+                  color=SERIES[1], label=ZERO_SHOT_NAME)
     _bar_labels(ax, bars, zs)
     means = [statistics.mean(per_condition[c]) for c in conditions]
     sds = [statistics.stdev(per_condition[c]) if len(per_condition[c]) > 1 else 0 for c in conditions]
