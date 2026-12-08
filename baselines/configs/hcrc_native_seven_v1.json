@@ -1,5 +1,5 @@
 {
-  "config_id": "hcrc_native_seven_padded_v1",
+  "config_id": "hcrc_native_seven_v1",
   "fixture_only": false,
   "status": "proposed: the label set and context policy are not final",
   "prompt_version": "zs_prompt_v2",
@@ -8,7 +8,7 @@
     "name": "hcrc-moves-native",
     "version": "seven-1",
     "status": "proposed",
-    "source": "hcrc/maptask_move_labels.json descriptions (native HCRC move labels, unmapped); the seven tags that occur for the updated top-ten words (right, okay, uh-huh, yeah, mmhmm, no, yes, aye, ehm, mm): hcrc_native_six_v1 plus uncodable, as in results/zero_shot_padded_top10",
+    "source": "hcrc/maptask_move_labels.json descriptions (native HCRC move labels, unmapped); the seven tags that occur for the updated top-10 words in the updated-top10-sol-v1 split files (acknowledge, reply_y, ready, align, reply_n, uncodable, check). Same order and descriptions as hcrc_native_six_v1 with uncodable added; read from the split files, not from model outputs.",
     "labels": {
       "check": "Asks to confirm something the speaker thinks they already know",
       "align": "Checks that the partner is following or ready",
@@ -18,7 +18,7 @@
       "ready": "Marks the speaker as ready to start a new exchange",
       "uncodable": "Couldn't be classified"
     },
-    "uncodable_policy": "uncodable is an allowed output and stays in the splits (the updated top ten includes ehm, whose moves are uncodable)"
+    "uncodable_policy": "uncodable is an allowed output and a scored tag (the updated cohort adds ehm/mm, whose moves are mostly uncodable)"
   },
   "context_policy": {
     "name": "preceding_words_v1",
@@ -29,10 +29,9 @@
     "status": "proposed"
   },
   "audio_policy": {
-    "name": "padded_target_v1",
-    "scope": "target_only",
-    "padding_seconds": 0.15,
-    "source": "<instance>/padded/<instance>.padded.target.wav from dialogue_data.speaker_clip (speaker channel), read whole"
+    "name": "padded_target_full_wav_v1",
+    "scope": "target_plus_0.15s_pad",
+    "note": "audio conditions get the whole <instance>/padded/<instance>.padded.target.wav (speaker channel, mono, 20 kHz, target +/- up to 0.15 s), not cropped; resampled to 16 kHz by the backend"
   },
   "generation": {
     "max_new_tokens": 20,

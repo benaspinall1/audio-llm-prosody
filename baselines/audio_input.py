@@ -85,26 +85,22 @@ def _crop_clip(path, clip_start, clip_end, start, end):
             clip_start + first / rate, clip_start + last / rate)
 
 
-PADDED_TARGET_POLICY = "padded_target_v1"
+# The padded-clip policy of the team's seven-tag runs (hcrc_native_seven_v1, from Tyler's
+# kits/updated-top10-baselines-v1 padded_kit.audio): the whole padded speaker-channel wav.
+PADDED_TARGET_POLICY = "padded_target_full_wav_v1"
 
 
 def _whole_wav(path):
+    """The file's bytes unchanged (no crop, no re-encode), as padded_kit.audio passes them."""
     try:
-        with wave.open(str(path), "rb") as src:
-            channels, width, rate, total = (src.getnchannels(), src.getsampwidth(),
-                                            src.getframerate(), src.getnframes())
-            frames = src.readframes(total)
+        data = path.read_bytes()
+        with wave.open(io.BytesIO(data), "rb") as src:
+            channels, rate, total = src.getnchannels(), src.getframerate(), src.getnframes()
     except (wave.Error, EOFError, OSError):
         raise AudioInputError("input_error", "padded clip is not a readable WAV file") from None
     if total == 0:
         raise AudioInputError("input_error", "padded clip has no audio frames")
-    buffer = io.BytesIO()
-    with wave.open(buffer, "wb") as dst:
-        dst.setnchannels(channels)
-        dst.setsampwidth(width)
-        dst.setframerate(rate)
-        dst.writeframes(frames)
-    return buffer.getvalue(), rate, channels, total
+    return data, rate, channels, total
 
 
 def _padded_target_audio(example, start, end, overlapping):
@@ -138,7 +134,7 @@ def _padded_target_audio(example, start, end, overlapping):
 def prepare_target_audio(example, config=None):
     """Return an ``AudioInput`` containing only the target interval, or raise AudioInputError.
 
-    With ``audio_policy.name == "padded_target_v1"`` in ``config`` the whole padded
+    With ``audio_policy.name == "padded_target_full_wav_v1"`` in ``config`` the whole padded
     speaker-channel clip is returned instead (see ``_padded_target_audio``).
     """
     start, end = example.target_start, example.target_end

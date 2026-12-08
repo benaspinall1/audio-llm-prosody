@@ -24,7 +24,7 @@ export MPLBACKEND=Agg
 # The team's updated split: seven native tags (uncodable included) and the padded speaker-channel
 # target clip, as in results/zero_shot_padded_top10. Test answers are label-scored (--score-labels),
 # like those zero-shot runs.
-CONFIG=${CONFIG:-baselines/configs/hcrc_native_seven_padded_v1.json}
+CONFIG=${CONFIG:-baselines/configs/hcrc_native_seven_v1.json}
 SEED=${SLURM_ARRAY_TASK_ID:-0}
 NAME=${NAME:-full}
 RUN=runs/${NAME}-seed${SEED}-${SLURM_ARRAY_JOB_ID:-$SLURM_JOB_ID}

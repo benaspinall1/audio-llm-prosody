@@ -38,7 +38,7 @@ def _init(stats):
 
 def _clip_path(record):
     """The clip the variants are made from: the padded speaker-channel target by default
-    (``<instance>/padded/<instance>.padded.target.wav``, what the padded_target_v1 config feeds
+    (``<instance>/padded/<instance>.padded.target.wav``, what the hcrc_native_seven_v1 config feeds
     the model), or the original target clip with ``--audio original``. Read from the
     environment so the worker processes see the same choice."""
     directory = REPO / record["directory"]
@@ -128,7 +128,7 @@ def main(argv=None):
     parser.add_argument("--seed", type=int, default=576, help="partner choice")
     parser.add_argument("--audio", choices=["padded", "original"], default="padded",
                         help="make variants from the padded speaker-channel clip (default; matches "
-                             "hcrc_native_seven_padded_v1) or the original target clip")
+                             "hcrc_native_seven_v1) or the original target clip")
     args = parser.parse_args(argv)
     os.environ["FINETUNE_PREPARE_AUDIO"] = args.audio
     print(f"audio: {args.audio} target clips", flush=True)
