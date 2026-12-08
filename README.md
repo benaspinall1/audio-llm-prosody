@@ -74,6 +74,10 @@ standard library plus the corpus files already in the checkout. Mix
 recordings are read from `hcrcmaptask.nxtformatv2-1/maptaskv2-1/Data/signals`
 under that root.
 
+Each mix file is stereo. The pipeline uses channel 0 for the giver and
+channel 1 for the follower. `docs/hcrc_channels.md` describes the check
+that reads a mix file before it reports agreement.
+
 ## Zero-shot baselines and listening test
 
 `python -m baselines` runs Qwen2.5-Omni-3B on the exported clips under four input

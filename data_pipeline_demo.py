@@ -77,7 +77,7 @@ def demo():
         f"3. Download the '{word}' clips tagged '{tag}'",
         "Whole group. This writes the clips the later sections read.",
     )
-    loader.download_instances(word, tag)
+    # loader.download_instances(word, tag)
 
     # NOTE: This call is a full version of the download_instances call above. All occurences of all phrases from section 1 are downloaded.
     section(
@@ -85,7 +85,7 @@ def demo():
         "Whole group. Commented out. Run download_all on ASU Sol.",
     )
     print(f"loader.download_all(top_n=10, min_conversations={loader.min_conversations})")
-    # loader.download_all(top_n=10)
+    loader.download_all(top_n=10)
 
     # NOTE: This demos a reverse lookup of the instances indexed on the word and dialogue act tag. sample_id is tag/move/direction/width.
     # The first 8 are printed so the console stays readable.

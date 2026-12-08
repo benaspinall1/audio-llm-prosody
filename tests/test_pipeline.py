@@ -428,14 +428,15 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(resolve_source_audio(stored), signals_dir() / "q1ec1.mix.wav")
         self.assertNotIn("source_audio", row)
 
-    def test_target_clip_uses_the_verified_speaker_channel(self):
+    def test_target_clip_uses_the_assumed_speaker_channel(self):
         import struct
         import wave
         from dialogue_data.adapters.hcrc import HCRCAdapter
+        from dialogue_data.channel_map import ASSUMED_SPEAKER_CHANNELS
 
         self.assertEqual(
             HCRCAdapter().audio_source("q1ec1").speaker_channels,
-            {"g": 0, "f": 1},
+            ASSUMED_SPEAKER_CHANNELS,
         )
         target = next(utterance for utterance in self.conversation.utterances
                       if utterance.id == "target/yes")
