@@ -21,7 +21,10 @@ cd "$SLURM_SUBMIT_DIR"
 
 export HF_HUB_OFFLINE=1
 export MPLBACKEND=Agg
-CONFIG=${CONFIG:-baselines/configs/hcrc_native_proposed_v1.json}
+# The team's updated split: seven native tags (uncodable included) and the padded speaker-channel
+# target clip, as in results/zero_shot_padded_top10. Test answers are label-scored (--score-labels),
+# like those zero-shot runs.
+CONFIG=${CONFIG:-baselines/configs/hcrc_native_seven_padded_v1.json}
 SEED=${SLURM_ARRAY_TASK_ID:-0}
 NAME=${NAME:-full}
 RUN=runs/${NAME}-seed${SEED}-${SLURM_ARRAY_JOB_ID:-$SLURM_JOB_ID}
@@ -63,19 +66,19 @@ fi
 if [ "$SEED" = 0 ]; then DEFAULT_CONDITIONS=all; else DEFAULT_CONDITIONS=audio_only,audio_context; fi
 TEST_CONDITIONS=${TEST_CONDITIONS:-$DEFAULT_CONDITIONS}
 set +e
-python -m baselines --backend finetuned --checkpoint "$FINAL" --split test --config "$CONFIG" \
+python -m baselines --backend finetuned --checkpoint "$FINAL" --split test --config "$CONFIG" --score-labels \
     --conditions "$TEST_CONDITIONS" --output "$RUN/test" "${SMOKE_EVAL[@]}"
 for VARIANT in pitch_flat_v1 transplant_v1; do
-    python -m baselines --backend finetuned --checkpoint "$FINAL" --split test --config "$CONFIG" \
+    python -m baselines --backend finetuned --checkpoint "$FINAL" --split test --config "$CONFIG" --score-labels \
         --conditions audio_only,audio_context --audio-variant "$VARIANT" \
         --output "$RUN/test_$VARIANT" "${SMOKE_EVAL[@]}"
 done
 # SFT vs. SFT+DPO without another training run: the SFT checkpoint on audio_context, original
 # and transplanted audio.
 if [ -z "${SKIP_DPO:-}" ]; then
-    python -m baselines --backend finetuned --checkpoint "$RUN/sft/best" --split test --config "$CONFIG" \
+    python -m baselines --backend finetuned --checkpoint "$RUN/sft/best" --split test --config "$CONFIG" --score-labels \
         --conditions audio_context --output "$RUN/test_sft" "${SMOKE_EVAL[@]}"
-    python -m baselines --backend finetuned --checkpoint "$RUN/sft/best" --split test --config "$CONFIG" \
+    python -m baselines --backend finetuned --checkpoint "$RUN/sft/best" --split test --config "$CONFIG" --score-labels \
         --conditions audio_context --audio-variant transplant_v1 \
         --output "$RUN/test_sft_transplant_v1" "${SMOKE_EVAL[@]}"
 fi

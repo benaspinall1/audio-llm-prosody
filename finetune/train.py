@@ -28,7 +28,6 @@ from pathlib import Path
 
 from baselines.audio_input import AudioInputError
 from baselines.prompts import build_request, load_config
-from baselines.runner import parse_prediction
 from . import TRANSPLANT_VARIANT
 from .data import REPO, load_items, load_speaker_stats, make_batches
 from .score import macro_f1
@@ -63,8 +62,10 @@ def with_requests(items, condition, config):
 
 
 def evaluate(bundle, pairs, max_new_tokens):
-    """Greedy answers on validation pairs. Macro-F1 on originals; on twins, how often the twin label wins."""
-    from .model import generate
+    """Label-scored answers on validation pairs (the argmax of each allowed answer's log-prob,
+    as the zero-shot --score-labels runs and the test evaluation do). Macro-F1 on originals;
+    on twins, how often the twin label wins. ``max_new_tokens`` is unused (kept for the CLI)."""
+    from .model import score_labels
 
     was_training = bundle.model.training
     bundle.model.eval()
@@ -72,9 +73,8 @@ def evaluate(bundle, pairs, max_new_tokens):
         bundle.adapter.eval()
     answers = {}
     for item, request in pairs:
-        label, _status, _detail = parse_prediction(generate(bundle, request, max_new_tokens),
-                                                   request.allowed_labels)
-        answers[(item.group, item.kind)] = (item, label)
+        scores = score_labels(bundle, request)
+        answers[(item.group, item.kind)] = (item, max(scores, key=scores.get))
     originals = [(i, p) for (_, kind), (i, p) in answers.items() if kind == "original"]
     twins = [(i, p) for (_, kind), (i, p) in answers.items() if kind == "twin"]
     flips = [(p, answers[(i.group, "original")][1]) for i, p in twins if (i.group, "original") in answers]

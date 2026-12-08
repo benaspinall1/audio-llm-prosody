@@ -85,8 +85,62 @@ def _crop_clip(path, clip_start, clip_end, start, end):
             clip_start + first / rate, clip_start + last / rate)
 
 
+PADDED_TARGET_POLICY = "padded_target_v1"
+
+
+def _whole_wav(path):
+    try:
+        with wave.open(str(path), "rb") as src:
+            channels, width, rate, total = (src.getnchannels(), src.getsampwidth(),
+                                            src.getframerate(), src.getnframes())
+            frames = src.readframes(total)
+    except (wave.Error, EOFError, OSError):
+        raise AudioInputError("input_error", "padded clip is not a readable WAV file") from None
+    if total == 0:
+        raise AudioInputError("input_error", "padded clip has no audio frames")
+    buffer = io.BytesIO()
+    with wave.open(buffer, "wb") as dst:
+        dst.setnchannels(channels)
+        dst.setsampwidth(width)
+        dst.setframerate(rate)
+        dst.writeframes(frames)
+    return buffer.getvalue(), rate, channels, total
+
+
+def _padded_target_audio(example, start, end, overlapping):
+    """The whole padded speaker-channel clip (``<instance>/padded/<instance>.padded.target.wav``).
+
+    A pitch variant made from it (``<instance>/variants/<id>.wav``, set by
+    ``baselines.data.with_variant``) is read whole the same way.
+    """
+    import json
+    from dialogue_data.speaker_clip import padded_clip_path
+
+    clip = example.audio.clip_path
+    if clip is None:
+        raise AudioInputError("missing_audio", "no exported clip")
+    path = clip if clip.parent.name == "variants" else padded_clip_path(clip.parent)
+    if not path.is_file():
+        raise AudioInputError("missing_audio", "no padded clip on disk")
+    data, rate, channels, frames = _whole_wav(path)
+    sidecar = padded_clip_path(path.parent.parent if path.parent.name == "variants" else clip.parent)
+    record = {}
+    if sidecar.with_suffix(".json").is_file():
+        try:
+            record = json.loads(sidecar.with_suffix(".json").read_text())
+        except ValueError:
+            record = {}
+    clip_start = record.get("start") if _finite(record.get("start"), 0) else start
+    clip_end = record.get("end") if _finite(record.get("end"), 0) else end
+    return AudioInput(data, rate, channels, frames, clip_start, clip_end, "padded_speaker_clip", overlapping)
+
+
 def prepare_target_audio(example, config=None):
-    """Return an ``AudioInput`` containing only the target interval, or raise AudioInputError."""
+    """Return an ``AudioInput`` containing only the target interval, or raise AudioInputError.
+
+    With ``audio_policy.name == "padded_target_v1"`` in ``config`` the whole padded
+    speaker-channel clip is returned instead (see ``_padded_target_audio``).
+    """
     start, end = example.target_start, example.target_end
     if start is None or end is None:
         raise AudioInputError("input_error", "target has no aligned timing")
@@ -94,6 +148,8 @@ def prepare_target_audio(example, config=None):
         raise AudioInputError("input_error", "target timing is invalid")
     overlapping = sum(1 for c in example.context
                       if c.start is not None and c.end is not None and c.start < end and c.end > start)
+    if ((config or {}).get("audio_policy") or {}).get("name") == PADDED_TARGET_POLICY:
+        return _padded_target_audio(example, start, end, overlapping)
     audio = example.audio
     if audio.clip_path is not None and audio.clip_path.is_file():
         data, rate, channels, frames, actual_start, actual_end = _crop_clip(

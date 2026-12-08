@@ -75,8 +75,8 @@ def main(argv=None):
         parser.error(f"output exists; choose a new directory: {args.output}")
     if args.force_fail and args.backend != "fake":
         parser.error("--force-fail applies only to the fake backend")
-    if args.score_labels and args.backend != "qwen":
-        parser.error("--score-labels applies only to the qwen backend")
+    if args.score_labels and args.backend not in ("qwen", "finetuned"):
+        parser.error("--score-labels applies only to the qwen and finetuned backends")
     if (args.backend == "finetuned") != (args.checkpoint is not None):
         parser.error("--checkpoint goes with --backend finetuned, and it needs one")
 

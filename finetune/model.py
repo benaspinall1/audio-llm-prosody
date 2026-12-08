@@ -295,6 +295,23 @@ def sequence_logps(bundle, inputs, target):
     return sums, mask.sum(dim=1)
 
 
+def score_labels(bundle, request):
+    """{label: log-prob} of each allowed answer, teacher-forced after the prompt.
+
+    The same scoring as ``baselines.qwen_backend.QwenBackend.score_labels``: each
+    candidate is ``{"label": "<label>"}`` followed by ``<|im_end|>`` and its score is
+    the sum of those tokens' log-probs. Here the prompt is run once per candidate in
+    one batch (prosody tokens included); the argmax is the answer.
+    """
+    import torch
+
+    labels = list(request.allowed_labels)
+    inputs, target = encode(bundle, [request] * len(labels), labels)
+    with torch.no_grad():
+        sums, _ = sequence_logps(bundle, inputs, target)
+    return {label: round(float(total), 6) for label, total in zip(labels, sums.tolist())}
+
+
 def generate(bundle, request, max_new_tokens=20):
     """Greedy decoding for one request, as the baseline backend does it."""
     import torch

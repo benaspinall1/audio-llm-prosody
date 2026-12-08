@@ -25,7 +25,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 from . import FLAT_VARIANT, TRANSPLANT_VARIANT
-from .data import (COUNTERFACTUAL_DIR, EXCLUDED_LABELS, REPO, SPEAKER_STATS, all_split_records,
+from .data import (COUNTERFACTUAL_DIR, REPO, SPEAKER_STATS, all_split_records,
                    manifest_path, pair_partners, speaker_key)
 
 _STATS = None
@@ -37,7 +37,14 @@ def _init(stats):
 
 
 def _clip_path(record):
+    """The clip the variants are made from: the padded speaker-channel target by default
+    (``<instance>/padded/<instance>.padded.target.wav``, what the padded_target_v1 config feeds
+    the model), or the original target clip with ``--audio original``. Read from the
+    environment so the worker processes see the same choice."""
     directory = REPO / record["directory"]
+    if os.environ.get("FINETUNE_PREPARE_AUDIO", "padded") == "padded":
+        from dialogue_data.speaker_clip import padded_clip_path
+        return padded_clip_path(directory)
     row = json.loads((directory / f"{directory.name}.json").read_text())
     return directory / (row.get("audio") or f"{directory.name}.wav")
 
@@ -119,12 +126,19 @@ def main(argv=None):
     parser.add_argument("--limit", type=int, help="first N clips per split (smoke test)")
     parser.add_argument("--force", action="store_true", help="redo steps whose output exists")
     parser.add_argument("--seed", type=int, default=576, help="partner choice")
+    parser.add_argument("--audio", choices=["padded", "original"], default="padded",
+                        help="make variants from the padded speaker-channel clip (default; matches "
+                             "hcrc_native_seven_padded_v1) or the original target clip")
     args = parser.parse_args(argv)
+    os.environ["FINETUNE_PREPARE_AUDIO"] = args.audio
+    print(f"audio: {args.audio} target clips", flush=True)
 
     splits = all_split_records(args.splits_dir)
     if args.limit:
         splits = {k: sorted(v, key=lambda r: r["move"])[:args.limit] for k, v in splits.items()}
-    splits = {k: [r for r in v if r.get("true_label") not in EXCLUDED_LABELS] for k, v in splits.items()}
+    # Every clip gets speaker stats and a flattened copy (uncodable is a label in the seven-tag
+    # config, so its clips are evaluated on flattened audio too); EXCLUDED_LABELS only keeps
+    # uncodable out of transplant pairing (data.pair_partners).
     everything = [r for records in splits.values() for r in records]
     print(f"{len(everything)} clips: " + ", ".join(f"{k} {len(v)}" for k, v in splits.items()), flush=True)
 
