@@ -77,3 +77,34 @@ under that root.
 Each mix file is stereo. The pipeline uses channel 0 for the giver and
 channel 1 for the follower. `docs/hcrc_channels.md` describes the check
 that reads a mix file before it reports agreement.
+
+## Zero-shot baselines and listening test
+
+`python -m baselines` runs Qwen2.5-Omni-3B on the exported clips under four input
+conditions (text only, text + context, audio only, audio + context). Usage, the
+prompt, and the prediction format are in `docs/zero_shot_baselines.md`; the model's
+Python dependencies are in `baselines/requirements-qwen.txt`.
+
+The greedy 3B scores and figures are in `results/zero_shot_test/`. They can be
+recomputed from the committed prediction files without audio or a GPU:
+
+```bash
+pip install numpy scikit-learn matplotlib
+python scripts/zero_shot/score_test_split.py
+python scripts/zero_shot/score_listening.py
+python scripts/zero_shot/plot_figures.py
+```
+
+`results/zero_shot_test/README.md` describes each file, the split, and how the
+pitch-flattened and pitch-transplanted clips were made.
+
+`results/zero_shot_scored/` reruns the same model with `--score-labels`: it scores the
+six tags that occur for these words by likelihood instead of generating, and divides out
+the model's mean preference over the training clips (rule chosen on the eval split).
+Macro-F1 on test rises from 0.12-0.26 to 0.32-0.40. Its README lists the commands;
+`scripts/zero_shot/export_logprobs.py` copies the scores out of the run folders and
+`scripts/zero_shot/calibrate.py` does the rest without a GPU.
+
+For the [7B results and paired comparison with 3B](results/zero_shot_scored_7b/README.md),
+both models used the frozen 8,353-clip cohort from `results/initial_zero_shot/`.
+A fresh top-10 export uses a different word-selection rule and is not a substitute for this split.

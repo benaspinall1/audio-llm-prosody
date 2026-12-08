@@ -7,6 +7,7 @@ Weights load with ``local_files_only=True`` by default.
 """
 
 import io
+import json
 import time
 import wave
 
@@ -71,6 +72,8 @@ class QwenBackend:
         self._processor = self._model = None
         self._stop_ids, self._pad_id = None, None
         self._info = {}
+        # When True the runner calls score_labels() instead of generate() (--score-labels).
+        self.label_scoring = False
 
     @property
     def experiment_prefix(self):
@@ -95,8 +98,11 @@ class QwenBackend:
                 "attn_implementation": self.attn_implementation,
                 "local_files_only": self.local_files_only,
                 "audio_preprocessing": f"16-bit PCM -> mono mean -> FFT resample to {MODEL_SAMPLE_RATE} Hz",
-                "decoding": "greedy (do_sample=False); stop at <|im_end|>; new tokens only, "
-                            "special tokens skipped"}
+                "decoding": ("label likelihood: each allowed answer {\"label\": \"<label>\"}<|im_end|> "
+                             "is teacher-forced after the prompt and scored by its summed token "
+                             "log-probs; the answer is the argmax" if self.label_scoring else
+                             "greedy (do_sample=False); stop at <|im_end|>; new tokens only, "
+                             "special tokens skipped")}
 
     def _load(self):
         import torch
@@ -146,11 +152,9 @@ class QwenBackend:
             pass
         return info
 
-    def generate(self, request):
-        self._ensure_loaded()
+    def _inputs(self, request):
+        """Processor inputs for the chat-templated prompt, on the model's device."""
         processor, model = self._processor, self._model
-        generation = dict(request.generation)
-        seed = generation.pop("seed", None)
         text = processor.apply_chat_template(build_messages(request), add_generation_prompt=True,
                                              tokenize=False)
         kwargs = {"text": text, "return_tensors": "pt", "padding": True}
@@ -161,6 +165,14 @@ class QwenBackend:
         inputs = inputs.to(model.device)
         if "input_features" in inputs:
             inputs["input_features"] = inputs["input_features"].to(model.dtype)
+        return inputs
+
+    def generate(self, request):
+        self._ensure_loaded()
+        processor, model = self._processor, self._model
+        generation = dict(request.generation)
+        seed = generation.pop("seed", None)
+        inputs = self._inputs(request)
         if seed is not None and self.real_model:  # injected test loaders need no torch
             import torch
             torch.manual_seed(seed)
@@ -170,3 +182,52 @@ class QwenBackend:
         prompt_length = inputs["input_ids"].shape[1]
         return processor.batch_decode(output[:, prompt_length:], skip_special_tokens=True,
                                       clean_up_tokenization_spaces=False)[0]
+
+    def answer_strings(self, request):
+        """The exact answer text for each allowed label, as the prompt asks for it."""
+        return {label: json.dumps({"label": label}) for label in request.allowed_labels}
+
+    def score_labels(self, request):
+        """Log-probability of each allowed answer, teacher-forced after the prompt.
+
+        Each candidate is ``{"label": "<label>"}`` followed by ``<|im_end|>``, so a
+        label that is a prefix of another is not favoured. The prompt (and audio)
+        runs once; its KV cache is repeated for the candidates, which are scored
+        in one right-padded batch. A score is the sum of the answer tokens'
+        log-probs. Returns {label: log-prob}. Greedy decoding is not run.
+        """
+        import torch
+
+        self._ensure_loaded()
+        processor, model = self._processor, self._model
+        inputs = self._inputs(request)
+        prompt = inputs["input_ids"]
+        if prompt.shape[0] != 1:
+            raise RuntimeError("expected one prompt")
+        tokenizer = processor.tokenizer
+        labels = list(request.allowed_labels)
+        answers = [tokenizer.encode(text, add_special_tokens=False) + [self._stop_ids[0]]
+                   for text in self.answer_strings(request).values()]
+        n, p, width = len(labels), prompt.shape[1], max(len(a) for a in answers)
+        ids = torch.full((n, width), self._pad_id, dtype=prompt.dtype, device=prompt.device)
+        mask = torch.zeros((n, width), dtype=torch.long, device=prompt.device)
+        for row, answer in enumerate(answers):
+            ids[row, :len(answer)] = torch.tensor(answer, dtype=prompt.dtype, device=prompt.device)
+            mask[row, :len(answer)] = 1
+        with torch.inference_mode():
+            prefill = model(**inputs, use_cache=True)
+            first = torch.log_softmax(prefill.logits[0, -1].float(), dim=-1)
+            cache = prefill.past_key_values
+            cache.batch_repeat_interleave(n)
+            # Text after the prompt has the same position on all three M-RoPE axes:
+            # its index plus the offset the prefill computed (audio tokens shift it).
+            delta = model.rope_deltas.reshape(-1)[0]
+            positions = (torch.arange(p, p + width, device=prompt.device) + delta).view(1, 1, width)
+            positions = positions.expand(3, n, width)
+            attention = torch.cat([torch.ones((n, p), dtype=torch.long, device=prompt.device), mask], dim=1)
+            rest = model(input_ids=ids, attention_mask=attention, position_ids=positions,
+                         past_key_values=cache, use_cache=True).logits.float()
+        logprobs = torch.cat([first.expand(n, 1, -1), torch.log_softmax(rest[:, :-1], dim=-1)], dim=1)
+        picked = logprobs.gather(-1, ids.unsqueeze(-1)).squeeze(-1) * mask
+        totals = picked.sum(dim=1).tolist()
+        return {label: round(float(total), 6) for label, total in zip(labels, totals)}

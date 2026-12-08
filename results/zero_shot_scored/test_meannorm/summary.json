@@ -1,0 +1,398 @@
+{
+  "predictions": "results/zero_shot_scored/predictions_meannorm.jsonl",
+  "n_test_clips": 2779,
+  "n_test_conversations": 42,
+  "test_label_counts": {
+    "acknowledge": 1163,
+    "align": 280,
+    "check": 4,
+    "ready": 426,
+    "reply_n": 164,
+    "reply_y": 742
+  },
+  "train_majority_label": "acknowledge",
+  "macro_f1_labels": [
+    "acknowledge",
+    "align",
+    "check",
+    "ready",
+    "reply_n",
+    "reply_y"
+  ],
+  "bootstrap": {
+    "resamples": 2000,
+    "seed": 576,
+    "unit": "conversation"
+  },
+  "systems": {
+    "text_only": {
+      "accuracy": 0.4102,
+      "accuracy_ci95": [
+        0.3712,
+        0.4513
+      ],
+      "macro_f1": 0.3808,
+      "macro_f1_ci95": [
+        0.3505,
+        0.4096
+      ],
+      "status_counts": {
+        "ok": 2779
+      },
+      "predicted_label_share": {
+        "acknowledge": 0.4235,
+        "reply_y": 0.1954,
+        "ready": 0.1573,
+        "align": 0.1501,
+        "reply_n": 0.0738
+      },
+      "per_label_f1": {
+        "acknowledge": 0.5017,
+        "align": 0.3529,
+        "check": 0.0,
+        "ready": 0.387,
+        "reply_n": 0.8889,
+        "reply_y": 0.1541
+      },
+      "accuracy_by_word": {
+        "right": {
+          "n": 915,
+          "accuracy": 0.1956
+        },
+        "okay": {
+          "n": 458,
+          "accuracy": 0.524
+        },
+        "uh-huh": {
+          "n": 379,
+          "accuracy": 0.3984
+        },
+        "yeah": {
+          "n": 295,
+          "accuracy": 0.2508
+        },
+        "mmhmm": {
+          "n": 248,
+          "accuracy": 0.5806
+        },
+        "no": {
+          "n": 205,
+          "accuracy": 0.8
+        },
+        "well": {
+          "n": 102,
+          "accuracy": 1.0
+        },
+        "yes": {
+          "n": 81,
+          "accuracy": 0.5309
+        },
+        "aye": {
+          "n": 53,
+          "accuracy": 0.0
+        },
+        "now": {
+          "n": 43,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "text_context": {
+      "accuracy": 0.4113,
+      "accuracy_ci95": [
+        0.3765,
+        0.4472
+      ],
+      "macro_f1": 0.4033,
+      "macro_f1_ci95": [
+        0.3778,
+        0.4269
+      ],
+      "status_counts": {
+        "ok": 2779
+      },
+      "predicted_label_share": {
+        "acknowledge": 0.3577,
+        "ready": 0.2051,
+        "align": 0.1396,
+        "reply_y": 0.1385,
+        "check": 0.0846,
+        "reply_n": 0.0745
+      },
+      "per_label_f1": {
+        "acknowledge": 0.395,
+        "align": 0.2395,
+        "check": 0.0,
+        "ready": 0.5321,
+        "reply_n": 0.8841,
+        "reply_y": 0.3691
+      },
+      "accuracy_by_word": {
+        "right": {
+          "n": 915,
+          "accuracy": 0.2164
+        },
+        "okay": {
+          "n": 458,
+          "accuracy": 0.2358
+        },
+        "uh-huh": {
+          "n": 379,
+          "accuracy": 0.3958
+        },
+        "yeah": {
+          "n": 295,
+          "accuracy": 0.4407
+        },
+        "mmhmm": {
+          "n": 248,
+          "accuracy": 0.5766
+        },
+        "no": {
+          "n": 205,
+          "accuracy": 0.8
+        },
+        "well": {
+          "n": 102,
+          "accuracy": 1.0
+        },
+        "yes": {
+          "n": 81,
+          "accuracy": 0.9383
+        },
+        "aye": {
+          "n": 53,
+          "accuracy": 0.5472
+        },
+        "now": {
+          "n": 43,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "audio_only": {
+      "accuracy": 0.3944,
+      "accuracy_ci95": [
+        0.3401,
+        0.4426
+      ],
+      "macro_f1": 0.3746,
+      "macro_f1_ci95": [
+        0.3352,
+        0.4105
+      ],
+      "status_counts": {
+        "ok": 2664,
+        "error": 115
+      },
+      "predicted_label_share": {
+        "ready": 0.3055,
+        "acknowledge": 0.2947,
+        "check": 0.1443,
+        "reply_y": 0.0993,
+        "reply_n": 0.0594,
+        "align": 0.0554,
+        "(failed)": 0.0414
+      },
+      "per_label_f1": {
+        "acknowledge": 0.4561,
+        "align": 0.3272,
+        "check": 0.0,
+        "ready": 0.4518,
+        "reply_n": 0.6687,
+        "reply_y": 0.3438
+      },
+      "accuracy_by_word": {
+        "right": {
+          "n": 915,
+          "accuracy": 0.3486
+        },
+        "okay": {
+          "n": 458,
+          "accuracy": 0.4629
+        },
+        "uh-huh": {
+          "n": 379,
+          "accuracy": 0.2137
+        },
+        "yeah": {
+          "n": 295,
+          "accuracy": 0.3966
+        },
+        "mmhmm": {
+          "n": 248,
+          "accuracy": 0.3831
+        },
+        "no": {
+          "n": 205,
+          "accuracy": 0.5463
+        },
+        "well": {
+          "n": 102,
+          "accuracy": 0.6078
+        },
+        "yes": {
+          "n": 81,
+          "accuracy": 0.8765
+        },
+        "aye": {
+          "n": 53,
+          "accuracy": 0.0566
+        },
+        "now": {
+          "n": 43,
+          "accuracy": 0.5581
+        }
+      }
+    },
+    "audio_context": {
+      "accuracy": 0.3469,
+      "accuracy_ci95": [
+        0.3028,
+        0.3856
+      ],
+      "macro_f1": 0.3221,
+      "macro_f1_ci95": [
+        0.294,
+        0.3497
+      ],
+      "status_counts": {
+        "ok": 2664,
+        "error": 115
+      },
+      "predicted_label_share": {
+        "acknowledge": 0.2753,
+        "reply_y": 0.1591,
+        "ready": 0.1508,
+        "align": 0.1321,
+        "check": 0.1292,
+        "reply_n": 0.1123,
+        "(failed)": 0.0414
+      },
+      "per_label_f1": {
+        "acknowledge": 0.4232,
+        "align": 0.4049,
+        "check": 0.0,
+        "ready": 0.2793,
+        "reply_n": 0.5126,
+        "reply_y": 0.3125
+      },
+      "accuracy_by_word": {
+        "right": {
+          "n": 915,
+          "accuracy": 0.2689
+        },
+        "okay": {
+          "n": 458,
+          "accuracy": 0.4585
+        },
+        "uh-huh": {
+          "n": 379,
+          "accuracy": 0.2005
+        },
+        "yeah": {
+          "n": 295,
+          "accuracy": 0.3864
+        },
+        "mmhmm": {
+          "n": 248,
+          "accuracy": 0.3669
+        },
+        "no": {
+          "n": 205,
+          "accuracy": 0.5951
+        },
+        "well": {
+          "n": 102,
+          "accuracy": 0.2353
+        },
+        "yes": {
+          "n": 81,
+          "accuracy": 0.8642
+        },
+        "aye": {
+          "n": 53,
+          "accuracy": 0.1321
+        },
+        "now": {
+          "n": 43,
+          "accuracy": 0.093
+        }
+      }
+    },
+    "majority_label (train)": {
+      "accuracy": 0.4185,
+      "accuracy_ci95": [
+        0.3772,
+        0.4646
+      ],
+      "macro_f1": 0.0983,
+      "macro_f1_ci95": [
+        0.0913,
+        0.1057
+      ]
+    },
+    "word_majority (train)": {
+      "accuracy": 0.6294,
+      "accuracy_ci95": [
+        0.595,
+        0.6645
+      ],
+      "macro_f1": 0.4582,
+      "macro_f1_ci95": [
+        0.4347,
+        0.4782
+      ]
+    }
+  },
+  "paired_differences": {
+    "audio_only - text_only": {
+      "accuracy": -0.0158,
+      "accuracy_ci95": [
+        -0.0826,
+        0.0453
+      ],
+      "macro_f1": -0.0062,
+      "macro_f1_ci95": [
+        -0.0595,
+        0.048
+      ]
+    },
+    "text_context - text_only": {
+      "accuracy": 0.0011,
+      "accuracy_ci95": [
+        -0.0235,
+        0.0283
+      ],
+      "macro_f1": 0.0225,
+      "macro_f1_ci95": [
+        0.0054,
+        0.0439
+      ]
+    },
+    "audio_context - audio_only": {
+      "accuracy": -0.0475,
+      "accuracy_ci95": [
+        -0.0757,
+        -0.0185
+      ],
+      "macro_f1": -0.0525,
+      "macro_f1_ci95": [
+        -0.0778,
+        -0.0233
+      ]
+    },
+    "audio_context - text_context": {
+      "accuracy": -0.0644,
+      "accuracy_ci95": [
+        -0.123,
+        -0.0187
+      ],
+      "macro_f1": -0.0812,
+      "macro_f1_ci95": [
+        -0.1191,
+        -0.0426
+      ]
+    }
+  }
+}

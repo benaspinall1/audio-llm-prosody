@@ -232,7 +232,7 @@ def run_experiment(examples, config, backend, output_dir, conditions=CONDITIONS,
         with open(output_dir / "diagnostics.jsonl", "w", encoding="utf-8") as diagnostics:
             for eid, condition in experiments:
                 for example in examples:
-                    label = raw = detail = audio = None
+                    label = raw = detail = audio = scores = None
                     started = time.perf_counter()
                     try:
                         request = build_request(example, condition, config)
@@ -243,7 +243,11 @@ def run_experiment(examples, config, backend, output_dir, conditions=CONDITIONS,
                         status, detail = "input_error", type(error).__name__
                     else:
                         try:
-                            raw = backend.generate(request)
+                            if getattr(backend, "label_scoring", False):
+                                scores = backend.score_labels(request)
+                                raw = json.dumps({"label": max(scores, key=scores.get)})
+                            else:
+                                raw = backend.generate(request)
                         except Exception as error:
                             status, detail = "inference_error", f"{type(error).__name__}: {str(error)[:300]}"
                         else:
@@ -257,7 +261,7 @@ def run_experiment(examples, config, backend, output_dir, conditions=CONDITIONS,
                         "prediction_label": row["prediction_label"], "detail": detail,
                         "raw_output": raw[:RAW_LIMIT] if isinstance(raw, str) else None,
                         "raw_truncated": isinstance(raw, str) and len(raw) > RAW_LIMIT,
-                        "audio": audio, "seconds": round(time.perf_counter() - started, 4)}) + "\n")
+                        "label_logprobs": scores, "audio": audio, "seconds": round(time.perf_counter() - started, 4)}) + "\n")
                     diagnostics.flush()
                     counters[eid][status] += 1
                     written += 1

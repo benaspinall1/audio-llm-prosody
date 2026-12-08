@@ -1,0 +1,244 @@
+{
+  "metadata_version": 1,
+  "status": "complete",
+  "synthetic_fixture": false,
+  "backend_is_real_model": true,
+  "research_use": "NOT A RESEARCH RESULT: label and context policy are proposed",
+  "benchmark_ready": false,
+  "benchmark_blockers": [
+    "label and context policy are proposed"
+  ],
+  "started_at": "2026-12-01T03:02:51.898996+00:00",
+  "finished_at": "2026-12-01T03:33:24.053071+00:00",
+  "inputs": {
+    "record_formats": [
+      "instance_v1"
+    ],
+    "example_count": 2779,
+    "conversation_count": 42,
+    "corpora": [
+      "hcrc"
+    ],
+    "sample_id_sources": [
+      "export_sample_id"
+    ],
+    "sample_id_convention": "tag/move/target/0, the export's clip id as listed in the split files",
+    "benchmark_ids": true,
+    "context_words": 8,
+    "context_verified_against_export": 2779,
+    "context_without_exported_window": 0,
+    "records_sha256": "0f07bfa9b9cd252baaaf3310921e82bfcc2759b2273506c36d031387dd8e441c",
+    "sample_ids_sha256": "b8bf78c5214fc1d2f3bbf526262ee71200c44aba994250d9d5a14893797cad4b",
+    "source": "split",
+    "split": "test",
+    "audio_variant": "transplant_v1"
+  },
+  "config": {
+    "config_id": "hcrc_native_proposed_v1",
+    "sha256": "ddfa7ed1c55530d8129cd702dfa1e3a73534fb4f8922ef2148555f447f180406",
+    "content": {
+      "config_id": "hcrc_native_proposed_v1",
+      "fixture_only": false,
+      "status": "proposed: the label set and context policy are not final",
+      "prompt_version": "zs_prompt_v2",
+      "task_description": "The following comes from a two-speaker task-oriented conversation: an instruction giver (speaker g) describes a route on a map to an instruction follower (speaker f), who cannot see the giver's map.",
+      "label_policy": {
+        "name": "hcrc-moves-native",
+        "version": "proposed-1",
+        "status": "proposed",
+        "source": "hcrc/maptask_move_labels.json descriptions (native HCRC move labels, unmapped)",
+        "labels": {
+          "instruct": "Tells the partner to do something, like draw part of the route",
+          "explain": "States information the partner didn't ask for",
+          "check": "Asks to confirm something the speaker thinks they already know",
+          "align": "Checks that the partner is following or ready",
+          "query_yn": "Yes/no question",
+          "query_w": "Open question (where, what, etc.)",
+          "acknowledge": "Shows the speaker heard and understood",
+          "reply_y": "Yes-type answer",
+          "clarify": "Answer that repeats or adds detail beyond what was asked",
+          "reply_w": "Answer to an open question",
+          "reply_n": "No-type answer",
+          "ready": "Marks the speaker as ready to start a new exchange"
+        },
+        "uncodable_policy": "uncodable is not an allowed output; uncodable targets should stay out of benchmark splits"
+      },
+      "context_policy": {
+        "name": "preceding_words_v1",
+        "before": 8,
+        "after": 0,
+        "unit": "words before the target's first word, both speakers in time order (the data loader's 'before' window, target words removed)",
+        "speaker_ids": true,
+        "status": "proposed"
+      },
+      "audio_policy": {
+        "name": "target_interval_v1",
+        "scope": "target_only"
+      },
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false,
+        "seed": 0
+      }
+    }
+  },
+  "prompt": {
+    "version": "zs_prompt_v2",
+    "system_prompt": "You are an expert annotator of dialogue acts in spoken conversations.",
+    "template_sha256": "d3301c081e00cd2a572f752e53282f5c258b24c779fb312fd36e97f601992197"
+  },
+  "policies": {
+    "label_policy": {
+      "name": "hcrc-moves-native",
+      "version": "proposed-1",
+      "status": "proposed",
+      "source": "hcrc/maptask_move_labels.json descriptions (native HCRC move labels, unmapped)",
+      "labels": {
+        "instruct": "Tells the partner to do something, like draw part of the route",
+        "explain": "States information the partner didn't ask for",
+        "check": "Asks to confirm something the speaker thinks they already know",
+        "align": "Checks that the partner is following or ready",
+        "query_yn": "Yes/no question",
+        "query_w": "Open question (where, what, etc.)",
+        "acknowledge": "Shows the speaker heard and understood",
+        "reply_y": "Yes-type answer",
+        "clarify": "Answer that repeats or adds detail beyond what was asked",
+        "reply_w": "Answer to an open question",
+        "reply_n": "No-type answer",
+        "ready": "Marks the speaker as ready to start a new exchange"
+      },
+      "uncodable_policy": "uncodable is not an allowed output; uncodable targets should stay out of benchmark splits"
+    },
+    "context_policy": "preceding_words_v1",
+    "context_before": 8,
+    "audio_policy": "target_interval_v1",
+    "audio_conditions_receive_target_text": false
+  },
+  "backend": {
+    "backend": "qwen",
+    "real_model": true,
+    "injected_loader": false,
+    "model_id": "Qwen/Qwen2.5-Omni-3B",
+    "revision": "f75b40e3da2003cdd6e1829b1f420ca70797c34e",
+    "model_class": "Qwen2_5OmniThinkerForConditionalGeneration",
+    "talker_loaded": false,
+    "dtype": "bfloat16",
+    "device": "cuda",
+    "attn_implementation": "sdpa",
+    "local_files_only": true,
+    "audio_preprocessing": "16-bit PCM -> mono mean -> FFT resample to 16000 Hz",
+    "decoding": "greedy (do_sample=False); stop at <|im_end|>; new tokens only, special tokens skipped"
+  },
+  "generation": {
+    "max_new_tokens": 20,
+    "do_sample": false,
+    "seed": 0
+  },
+  "runtime": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.14.1+cu130",
+    "torch_cuda": "13.0",
+    "transformers": "5.20.2",
+    "device_name": "NVIDIA GeForce RTX 5080",
+    "resolved_snapshot_revision": "f75b40e3da2003cdd6e1829b1f420ca70797c34e",
+    "model_load_seconds": 4.34,
+    "eos_token_ids": [
+      151645
+    ],
+    "cuda_max_memory_allocated_gib": 8.975,
+    "cuda_max_memory_reserved_gib": 9.443
+  },
+  "code": {
+    "git_head": null,
+    "git_dirty": null,
+    "git_dirty_entries": 0,
+    "baselines_sha256": "fd80db72d72379283ef07de33848dc9b140e0d8b0abb33b09c67ada52adbfe70"
+  },
+  "prediction_contract": {
+    "writer": "data_writer.append_prediction",
+    "checker": "data_loader.DataLoader.check_predictions",
+    "keys": [
+      "sample_id",
+      "experiment_id",
+      "true_label",
+      "prediction_label",
+      "status"
+    ],
+    "prediction_label": "class index on an ok row, otherwise null",
+    "class_index": {
+      "instruct": 5,
+      "explain": 4,
+      "check": 2,
+      "align": 1,
+      "query_yn": 7,
+      "query_w": 6,
+      "acknowledge": 0,
+      "reply_y": 11,
+      "clarify": 3,
+      "reply_w": 10,
+      "reply_n": 9,
+      "ready": 8
+    },
+    "statuses": [
+      "ok",
+      "invalid",
+      "error"
+    ],
+    "diagnostic_reasons": {
+      "ok": {
+        "status": "ok",
+        "meaning": "output parsed to exactly one allowed label"
+      },
+      "invalid_output": {
+        "status": "invalid",
+        "meaning": "backend responded, but not with exactly one allowed label in the required JSON"
+      },
+      "missing_audio": {
+        "status": "error",
+        "meaning": "audio condition, but no local target audio exists (clip and source absent)"
+      },
+      "input_error": {
+        "status": "error",
+        "meaning": "example could not be turned into a valid request (timing, bounds, corrupt audio)"
+      },
+      "inference_error": {
+        "status": "error",
+        "meaning": "backend raised an exception"
+      }
+    }
+  },
+  "run_notes": {
+    "audio_variant": "transplant_v1"
+  },
+  "expected_records": 5558,
+  "written_records": 5558,
+  "experiments": [
+    {
+      "experiment_id": "qwen25omni3b_transplant_v1_audio_only_zs_prompt_v2",
+      "condition": "audio_only",
+      "attempted": 2779,
+      "status_counts": {
+        "error": 415,
+        "ok": 2364
+      },
+      "reason_counts": {
+        "missing_audio": 415,
+        "ok": 2364
+      }
+    },
+    {
+      "experiment_id": "qwen25omni3b_transplant_v1_audio_context_zs_prompt_v2",
+      "condition": "audio_context",
+      "attempted": 2779,
+      "status_counts": {
+        "error": 415,
+        "ok": 2364
+      },
+      "reason_counts": {
+        "missing_audio": 415,
+        "ok": 2364
+      }
+    }
+  ]
+}
