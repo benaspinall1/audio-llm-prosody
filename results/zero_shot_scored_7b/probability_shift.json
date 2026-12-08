@@ -1,0 +1,140 @@
+{
+  "unit": "change in natural-log probability of the twin's tag (raw p over six tags)",
+  "bootstrap": {
+    "resamples": 2000,
+    "seed": 576,
+    "unit": "conversation"
+  },
+  "results": {
+    "audio_only": {
+      "clips": 2357,
+      "twin_tag_transplant": {
+        "mean": 0.017,
+        "ci95": [
+          0.0012,
+          0.0336
+        ]
+      },
+      "twin_tag_flattened": {
+        "mean": -0.0049,
+        "ci95": [
+          -0.0196,
+          0.0109
+        ]
+      },
+      "twin_tag_transplant_minus_flattened": {
+        "mean": 0.0219,
+        "ci95": [
+          0.0106,
+          0.0344
+        ],
+        "share_positive": 0.5384
+      },
+      "own_tag_transplant": {
+        "mean": -0.0418,
+        "ci95": [
+          -0.0583,
+          -0.0253
+        ]
+      },
+      "own_tag_flattened": {
+        "mean": -0.0485,
+        "ci95": [
+          -0.061,
+          -0.0351
+        ]
+      },
+      "by_twin_tag": {
+        "acknowledge": {
+          "clips": 1017,
+          "transplant_minus_flattened": 0.0293
+        },
+        "reply_y": {
+          "clips": 561,
+          "transplant_minus_flattened": 0.0162
+        },
+        "ready": {
+          "clips": 481,
+          "transplant_minus_flattened": 0.0036
+        },
+        "align": {
+          "clips": 244,
+          "transplant_minus_flattened": 0.0727
+        },
+        "reply_n": {
+          "clips": 40,
+          "transplant_minus_flattened": -0.0798
+        },
+        "check": {
+          "clips": 14,
+          "transplant_minus_flattened": -0.2554
+        }
+      }
+    },
+    "audio_context": {
+      "clips": 2357,
+      "twin_tag_transplant": {
+        "mean": 0.0127,
+        "ci95": [
+          -0.0004,
+          0.027
+        ]
+      },
+      "twin_tag_flattened": {
+        "mean": -0.0076,
+        "ci95": [
+          -0.0194,
+          0.0052
+        ]
+      },
+      "twin_tag_transplant_minus_flattened": {
+        "mean": 0.0203,
+        "ci95": [
+          0.0077,
+          0.0319
+        ],
+        "share_positive": 0.5375
+      },
+      "own_tag_transplant": {
+        "mean": -0.0275,
+        "ci95": [
+          -0.042,
+          -0.0137
+        ]
+      },
+      "own_tag_flattened": {
+        "mean": -0.0336,
+        "ci95": [
+          -0.045,
+          -0.0215
+        ]
+      },
+      "by_twin_tag": {
+        "acknowledge": {
+          "clips": 1017,
+          "transplant_minus_flattened": 0.0163
+        },
+        "reply_y": {
+          "clips": 561,
+          "transplant_minus_flattened": 0.0156
+        },
+        "ready": {
+          "clips": 481,
+          "transplant_minus_flattened": 0.0251
+        },
+        "align": {
+          "clips": 244,
+          "transplant_minus_flattened": 0.0631
+        },
+        "reply_n": {
+          "clips": 40,
+          "transplant_minus_flattened": -0.0119
+        },
+        "check": {
+          "clips": 14,
+          "transplant_minus_flattened": -0.3146
+        }
+      }
+    }
+  }
+}

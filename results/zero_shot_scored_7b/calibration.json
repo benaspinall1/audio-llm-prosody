@@ -1,0 +1,121 @@
+{
+  "tags": [
+    "check",
+    "align",
+    "acknowledge",
+    "reply_y",
+    "reply_n",
+    "ready"
+  ],
+  "train_prior": {
+    "check": 0.0014,
+    "align": 0.096,
+    "acknowledge": 0.4214,
+    "reply_y": 0.2677,
+    "reply_n": 0.0675,
+    "ready": 0.1461
+  },
+  "train_mean_p": {
+    "text_only": {
+      "check": 0.0128,
+      "align": 0.0662,
+      "acknowledge": 0.5656,
+      "reply_y": 0.1696,
+      "reply_n": 0.088,
+      "ready": 0.0978
+    },
+    "text_context": {
+      "check": 0.0246,
+      "align": 0.104,
+      "acknowledge": 0.4983,
+      "reply_y": 0.2092,
+      "reply_n": 0.0874,
+      "ready": 0.0765
+    },
+    "audio_only": {
+      "check": 0.0415,
+      "align": 0.2087,
+      "acknowledge": 0.39,
+      "reply_y": 0.1582,
+      "reply_n": 0.0559,
+      "ready": 0.1457
+    },
+    "audio_context": {
+      "check": 0.0586,
+      "align": 0.3236,
+      "acknowledge": 0.3674,
+      "reply_y": 0.1149,
+      "reply_n": 0.0531,
+      "ready": 0.0825
+    }
+  },
+  "eval": {
+    "raw": {
+      "text_only": {
+        "accuracy": 0.5218,
+        "macro_f1": 0.3232
+      },
+      "text_context": {
+        "accuracy": 0.4568,
+        "macro_f1": 0.3568
+      },
+      "audio_only": {
+        "accuracy": 0.445,
+        "macro_f1": 0.3151
+      },
+      "audio_context": {
+        "accuracy": 0.3455,
+        "macro_f1": 0.2565
+      },
+      "mean_macro_f1": 0.3129
+    },
+    "meannorm": {
+      "text_only": {
+        "accuracy": 0.3351,
+        "macro_f1": 0.3201
+      },
+      "text_context": {
+        "accuracy": 0.4079,
+        "macro_f1": 0.3897
+      },
+      "audio_only": {
+        "accuracy": 0.3258,
+        "macro_f1": 0.3263
+      },
+      "audio_context": {
+        "accuracy": 0.3437,
+        "macro_f1": 0.3316
+      },
+      "mean_macro_f1": 0.3419
+    },
+    "meannorm_prior": {
+      "text_only": {
+        "accuracy": 0.3769,
+        "macro_f1": 0.3499
+      },
+      "text_context": {
+        "accuracy": 0.4729,
+        "macro_f1": 0.3956
+      },
+      "audio_only": {
+        "accuracy": 0.5325,
+        "macro_f1": 0.3172
+      },
+      "audio_context": {
+        "accuracy": 0.5286,
+        "macro_f1": 0.3186
+      },
+      "mean_macro_f1": 0.3453
+    }
+  },
+  "chosen_rule": "meannorm_prior",
+  "choice": "highest mean macro-F1 over the four conditions on the eval split",
+  "eval_macro_f1_labels": [
+    "acknowledge",
+    "align",
+    "check",
+    "ready",
+    "reply_n",
+    "reply_y"
+  ]
+}

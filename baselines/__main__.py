@@ -14,7 +14,7 @@ import tempfile
 from pathlib import Path
 
 from . import CONDITIONS
-from .data import ManifestError, instance_directories, load_examples, split_directories
+from .data import ManifestError, instance_directories, load_examples, split_records
 from .prompts import ConfigError, load_config
 
 CONFIGS = Path(__file__).resolve().parent / "configs"
@@ -59,12 +59,15 @@ def main(argv=None):
     parser.add_argument("--splits-dir", type=Path, help="with --split: directory of train/eval/test.json "
                                                         "(default exports/splits)")
     parser.add_argument("--config", type=Path, help="baseline config JSON")
-    parser.add_argument("--limit", type=int, help="first N examples by sorted sample_id (smoke tests)")
+    parser.add_argument("--limit", type=int, help="first N examples by conversation and move (smoke tests)")
     parser.add_argument("--force-fail", action="append", metavar="SAMPLE[@CONDITION]:BEHAVIOUR",
                         help="fake backend only: malformed|unknown_label|empty|raise|duplicate_key|extra_key")
     parser.add_argument("--no-default-fixture-failures", action="store_true")
     parser.add_argument("--model-id", default=None, help="qwen: Hugging Face repo id")
     parser.add_argument("--revision", default=None, help="qwen: exact commit revision")
+    parser.add_argument("--score-labels", action="store_true",
+                        help="qwen: score every allowed answer by likelihood instead of generating; "
+                             "per-label log-probs go to diagnostics.jsonl")
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--dtype", default="bfloat16")
     args = parser.parse_args(argv)
@@ -72,6 +75,8 @@ def main(argv=None):
         parser.error(f"output exists; choose a new directory: {args.output}")
     if args.force_fail and args.backend != "fake":
         parser.error("--force-fail applies only to the fake backend")
+    if args.score_labels and args.backend != "qwen":
+        parser.error("--score-labels applies only to the qwen backend")
     if (args.backend == "finetuned") != (args.checkpoint is not None):
         parser.error("--checkpoint goes with --backend finetuned, and it needs one")
 
@@ -92,7 +97,7 @@ def main(argv=None):
                     parser.error("--split and --exports runs require an explicit --config")
                 config = load_config(args.config)
                 if args.split:
-                    directories = split_directories(args.split, args.splits_dir)
+                    directories = split_records(args.split, args.splits_dir)
                     inputs_source = {"source": "split", "split": args.split}
                 else:
                     directories = instance_directories(args.exports)
@@ -103,7 +108,7 @@ def main(argv=None):
                 forced = {}
             forced.update(_forced(args.force_fail))
             if args.limit is not None:
-                examples = sorted(examples, key=lambda e: e.sample_id)[:args.limit]
+                examples = sorted(examples, key=lambda e: e.key)[:args.limit]
                 notes["limit"] = args.limit
                 inputs["selected_example_count"] = len(examples)
                 inputs["selected_sample_ids_sha256"] = hashlib.sha256(
@@ -124,6 +129,10 @@ def main(argv=None):
                 backend = QwenBackend(**{k: v for k, v in {"model_id": args.model_id, "revision": args.revision,
                                                            "device": args.device, "dtype": args.dtype}.items()
                                           if v is not None})
+            if args.score_labels:
+                backend.label_scoring = True
+                backend.experiment_prefix = f"{backend.experiment_prefix}_scored"
+                notes["label_scoring"] = True
             if args.audio_variant:
                 prefix = getattr(backend, "experiment_prefix", backend.name)
                 backend.experiment_prefix = f"{prefix}_{args.audio_variant}"
@@ -136,6 +145,16 @@ def main(argv=None):
     for entry in metadata["experiments"]:
         print(f"  {entry['experiment_id']}: {entry['status_counts']}")
     print(f"research use: {metadata['research_use']}")
+    if args.split:
+        # The rows have to be the ones Member 4's preflight accepts.
+        import data_loader
+        try:
+            accepted = data_loader.DataLoader().check_predictions(args.output / "predictions.jsonl",
+                                                                  args.splits_dir)
+        except ValueError as error:
+            print(f"check_predictions rejected the run: {str(error)[:300]}")
+            return 1
+        print(f"check_predictions: {len(accepted)} rows accepted")
     return 0 if metadata["status"] == "complete" else 1
 
 

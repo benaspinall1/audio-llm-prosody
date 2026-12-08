@@ -51,5 +51,43 @@
    "ok": 8238,
    "input_error": 115
   }
+ },
+ "shared_format": {
+  "file": "predictions_shared.jsonl",
+  "rows": 33412,
+  "sha256": "50f86681c75bf6b3b5929368c5c773c2a35b485fd238462dde423e1045296b08",
+  "made_by": "python -m baselines.convert_legacy predictions.jsonl predictions_shared.jsonl (no rerun)",
+  "keys": [
+   "sample_id",
+   "experiment_id",
+   "true_label",
+   "prediction_label",
+   "status"
+  ],
+  "sample_id": "tag/move/target/0, the clip id in the split files",
+  "prediction_label": "class index from hcrc/label_index.json on an ok row, otherwise null",
+  "condition_by_experiment_id": {
+   "qwen25omni3b_text_only_zs_prompt_v2": "text_only",
+   "qwen25omni3b_text_context_zs_prompt_v2": "text_context",
+   "qwen25omni3b_audio_only_zs_prompt_v2": "audio_only",
+   "qwen25omni3b_audio_context_zs_prompt_v2": "audio_context"
+  },
+  "status_counts": {
+   "text_only": {
+    "ok": 8353
+   },
+   "text_context": {
+    "ok": 8353
+   },
+   "audio_only": {
+    "ok": 8238,
+    "error": 115
+   },
+   "audio_context": {
+    "ok": 8238,
+    "error": 115
+   }
+  },
+  "status_note": "input_error rows in predictions.jsonl are error rows here"
  }
 }

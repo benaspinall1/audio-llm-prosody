@@ -5,7 +5,7 @@ from pathlib import Path
 
 from dialogue_data.audio import extract_audio
 from dialogue_data.export import (
-    CONTEXT_DIRECTIONS, CONTEXT_WIDTHS, context_records, conversation_directory,
+    CONTEXT_DIRECTIONS, CONTEXT_WIDTHS, ORIGINAL_VARIANT, context_records, conversation_directory,
     example_record, example_transcript, shared_fields,
 )
 from dialogue_data.selection import select_examples
@@ -100,6 +100,10 @@ def write_example(conversation, example, base, save_audio=False, save_text=True,
     `base` is an output prefix, including any desired experiment/window identifier.
     Requesting unavailable or unaligned audio fails explicitly; metadata-only exports
     work without recordings. Existing files require explicit overwrite.
+    ``padding`` is seconds added on each side of the clip. Zero leaves ``start``
+    and ``end`` as the cut bounds. A positive value keeps those fields as the
+    original target times and records the clamped cut in ``audio_start`` and
+    ``audio_end``.
     """
     base = Path(base)
     paths = {ext: base.with_name(base.name + "." + ext)
@@ -121,8 +125,15 @@ def write_example(conversation, example, base, save_audio=False, save_text=True,
         clip = extract_audio(source, example.clip_start, example.clip_end,
                              padding=padding, mono=mono, rate=rate, channel=channel)
         record["audio"] = paths["wav"].name
-        record["start"] = clip.start
-        record["end"] = clip.end
+        if padding:
+            record["start"] = example.target_start
+            record["end"] = example.target_end
+            record["audio_start"] = clip.start
+            record["audio_end"] = clip.end
+            record["padding"] = padding
+        else:
+            record["start"] = clip.start
+            record["end"] = clip.end
     transcript = example_transcript(conversation, example) if save_text else None
     serialized = json.dumps(record, indent=2) + "\n"
     base.parent.mkdir(parents=True, exist_ok=True)
@@ -144,7 +155,10 @@ def export_conversation(conversation, output_dir, labels=None, before=0, after=0
     export order. That folder also gets ``before``, ``after``, and
     ``surrounding`` word-window files. The move ID stays in the record.
     ``utterance_ids`` limits the export to those targets. Use a distinct output
-    root per experiment.
+    root per experiment. The target wav uses the source speaker map when the
+    caller does not pass ``channel``. Context windows keep the caller's channel,
+    which is every channel when the caller does not pass one. ``padding`` is
+    applied to the target clip only. Context windows stay on their word bounds.
     No acquisition or model calls occur. ``append`` continues numbering after
     instance folders already in the conversation.
     """
@@ -182,7 +196,11 @@ def export_conversation(conversation, output_dir, labels=None, before=0, after=0
                             raise FileExistsError(wav)
     written = 0
     for example, _directory, base in planned:
-        write_example(conversation, example, base, **write_options)
+        write_example(
+            conversation, example, base,
+            **{**write_options, "channel": _speaker_channel(
+                conversation, example, write_options.get("channel"))},
+        )
         source = None
         if write_options.get("save_audio"):
             source = conversation.audio_sources.get(example.audio_source)
@@ -190,12 +208,28 @@ def export_conversation(conversation, output_dir, labels=None, before=0, after=0
                 raise ValueError("audio requires one known source for the selected interval")
         write_context_variants(
             conversation, example.target_id, base.parent, source=source,
-            padding=write_options.get("padding", 0.0),
+            padding=0.0,
             mono=write_options.get("mono", False),
             rate=write_options.get("rate"),
             channel=write_options.get("channel"))
         written += 1
     return written
+
+
+def _speaker_channel(conversation, example, requested):
+    """Return the channel to cut for this target.
+
+    An explicit ``requested`` channel wins. Otherwise use the source map for
+    the target speaker. A missing map keeps every channel.
+    """
+    if requested is not None:
+        return requested
+    source = conversation.audio_sources.get(example.audio_source)
+    if source is None:
+        return None
+    target = next(utterance for utterance in conversation.utterances
+                  if utterance.id == example.target_id)
+    return source.speaker_channels.get(target.speaker)
 
 
 def _highest_instance_number(directory):
@@ -269,10 +303,12 @@ def write_instance_splits(output_dir=None):
     rows = []
     for path in sorted(export_root.rglob("*.json")):
         # variants/ holds altered copies of a clip (write_variant), not new instances.
-        if path.parent.name in CONTEXT_DIRECTIONS or "splits" in path.parts or path.parent.name == "variants":
+        if path.parent.name in {*CONTEXT_DIRECTIONS, "variants"} or "splits" in path.parts:
             continue
         row = json.loads(path.read_text())
         if not isinstance(row, dict) or row.get("context_words", 0) != 0:
+            continue
+        if row.get("variant_id", ORIGINAL_VARIANT) != ORIGINAL_VARIANT:
             continue
         sample_id = row.get("sample_id")
         move = row.get("move")

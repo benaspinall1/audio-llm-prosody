@@ -58,16 +58,13 @@ def _read_log(path):
 
 
 def _read_predictions(path):
-    """{condition: {move: label}} from a baseline-format predictions.jsonl."""
+    """{condition: {move: label}} from a predictions.jsonl in either row format."""
+    from baselines.rows import read_rows
     out = {}
     if not path.is_file():
         return out
-    for line in path.read_text().splitlines():
-        if not line.strip():
-            continue
-        row = json.loads(line)
-        condition = row.get("condition") or next((c for c in CONDITIONS if f"_{c}_" in row["experiment_id"]), None)
-        out.setdefault(condition, {})[row["sample_id"].split(":", 2)[-1]] = row["predicted_label"]
+    for row in read_rows(path):
+        out.setdefault(row["condition"], {})[row["move"]] = row["predicted_label"]
     return out
 
 

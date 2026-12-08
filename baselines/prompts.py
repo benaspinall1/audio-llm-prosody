@@ -31,7 +31,7 @@ class ConfigError(ValueError):
 
 @dataclass(frozen=True)
 class Request:
-    sample_id: str  # for routing only; never placed in prompt text
+    key: str  # label-free move key, for routing only; never placed in prompt text
     condition: str
     system_prompt: str
     user_prompt: str
@@ -132,7 +132,7 @@ def build_user_prompt(example, condition, config):
 def build_request(example, condition, config, audio_loader=prepare_target_audio):
     """Sanitized request. Audio conditions raise AudioInputError if target audio is unusable."""
     audio = audio_loader(example, config) if condition.startswith("audio_") else None
-    return Request(example.sample_id, condition, SYSTEM_PROMPT,
+    return Request(example.move_key, condition, SYSTEM_PROMPT,
                    build_user_prompt(example, condition, config), allowed_labels(config),
                    audio, dict(config.get("generation", {})))
 

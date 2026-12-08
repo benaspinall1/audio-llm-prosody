@@ -1,7 +1,7 @@
 # Initial zero-shot results
 
 First full run of the baselines, 2026-11-10. These are preliminary: the label
-set, context length and sample IDs are still proposals.
+set and context length are still proposals.
 
 ## What was run
 
@@ -25,34 +25,56 @@ set, context length and sample IDs are still proposals.
 Always answering `acknowledge` would score 42.1%. Full counts are in
 `summary.json`.
 
-## Numbers on the 80/10/10 split
+## Numbers on the train/eval/test split
 
-The same predictions, scored inside the split from
-`dialogue_data.short_utterances.assign_splits` (seed 576). The model was not
-rerun.
+The same predictions, scored inside the split that
+`DataWriter.write_instance_splits` makes from these 8,353 clips. The model was
+not rerun.
 
-| Condition | Train (6,727 clips) | Validation (821) | Test (805) |
+| Condition | Train (2,772 clips) | Eval (2,802) | Test (2,779) |
 |---|---|---|---|
-| Text only | 29.0% | 25.6% | 30.2% |
-| Text + context | 38.1% | 38.6% | 38.8% |
-| Audio only | 25.9% | 25.1% | 30.3% |
-| Audio + context | 18.1% | 14.9% | 24.6% |
-| Always `acknowledge` | 41.4% | 46.5% | 43.5% |
+| Text only | 29.6% | 27.6% | 29.1% |
+| Text + context | 38.9% | 37.3% | 38.3% |
+| Audio only | 26.1% | 26.4% | 26.3% |
+| Audio + context | 18.1% | 18.7% | 18.4% |
+| Always `acknowledge` | 42.1% | 42.4% | 41.9% |
 
-The split has 102, 13 and 13 conversations. They are listed in `summary.json`
-under `by_split_80_10_10`. The charts use all clips.
+The split has 42, 44 and 42 conversations. They are listed in `summary.json`
+under `by_split`. The writer chooses the split from the clips on disk, so a
+different export gives different lists. The full split files are not in the
+repository yet. The charts use all clips.
+
+An earlier version of this table used an 80/10/10 split from
+`DataLoader.assign_splits` (seed 576). That is not the split in the split
+files.
 
 ## Predictions
 
-`predictions.jsonl` has every row from the run: 33,412 rows, one per clip per
-condition, with `sample_id`, `experiment_id`, `condition`, `predicted_label`
-and `status`. Failed rows are kept with `predicted_label` set to null.
+`predictions_shared.jsonl` is the file to score. It has every row from the
+run in the shared format: 33,412 rows, one per clip per condition, with
+`sample_id`, `experiment_id`, `true_label`, `prediction_label` and `status`.
 
-`sample_id` is `corpus:conversation:move`, for example
-`hcrc:q5ec1:q5ec1.f.move.2`. The part after the second colon is the `move`
-field in the clip's instance record, which is how to look up the true label.
+- `sample_id` is the clip ID in the split files, for example
+  `acknowledge/q2nc1.f.move.76/target/0`.
+- `prediction_label` is the class index from `hcrc/label_index.json`. It is
+  null on a failed row.
+- `status` is `ok` or `error`. The 230 `error` rows are the audio rows of the
+  `q6ec2` clips.
+- The condition is in `experiment_id`, for example
+  `qwen25omni3b_audio_only_zs_prompt_v2`.
 
-`predictions_metadata.json` has the model, prompt version and status counts.
+`DataLoader.check_predictions` accepts all 33,412 rows when it is given split
+files written from the full export. The split files in `exports/splits` list
+23 clips, so the check has to be pointed at the full ones.
+
+`predictions.jsonl` is the same run as it was first written, keyed by
+`corpus:conversation:move` with `predicted_label` as text. It is kept until
+the evaluation script reads the shared file.
+`python -m baselines.convert_legacy predictions.jsonl predictions_shared.jsonl`
+makes one from the other.
+
+`predictions_metadata.json` has the model, prompt version and status counts
+for both files.
 
 ## Charts
 

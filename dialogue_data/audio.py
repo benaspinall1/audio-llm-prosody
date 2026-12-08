@@ -47,7 +47,7 @@ def extract_audio(source: AudioSource, start, end, padding=0.0, mono=False, rate
     """Return WAV bytes and actual source bounds, clipped to the available recording.
 
     Preserve source channels/rate unless explicitly requested. Channel indices are
-    zero-based; speaker-to-channel associations must come from verified metadata.
+    zero-based. The caller supplies the speaker channel.
     """
     if start is None or end is None:
         raise ValueError("audio extraction requires aligned timestamps")

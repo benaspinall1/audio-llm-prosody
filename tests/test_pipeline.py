@@ -8,9 +8,10 @@ from unittest.mock import patch
 
 from scripts.analyze_move_lengths import load_moves, print_summary
 from dialogue_data.__main__ import main
-from data_loader import (Familiarity, SampleQuery, ambiguous_words, check_predictions,
-                        label_diverse_words, load_conversation_index, load_sample, load_samples,
-                        load_variant)
+from data_loader import (Familiarity, SampleQuery, SelectShort, _rank_short_forms,
+                        ambiguous_words, check_predictions, label_diverse_words,
+                        load_conversation_index, load_padded_clip, load_sample, load_samples,
+                        load_variant, summarize_dataset, top_short_phrases)
 from data_writer import (
     append_prediction, export_conversation, export_conversation_clips, write_example, write_variant,
 )
@@ -64,7 +65,7 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(mapped.metadata["label_mapping"]["version"], "1")
         self.assertEqual(set(example_record(mapped, example)),
                          {"sample_id", "move", "conversation_id", "speaker_id", "true_label", "prediction_label",
-             "variant_id", "audio", "start", "end", "text", "context_words"})
+             "variant_id", "audio", "start", "end", "text", "context_words", "partner_overlap"})
 
     def test_unknown_labels_require_an_explicit_policy(self):
         with self.assertRaisesRegex(ValueError, "unmapped label"):
@@ -114,7 +115,7 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(row["context_words"], 0)
             self.assertIsNone(row["audio"])
             self.assertEqual(set(row), {"sample_id", "move", "conversation_id", "speaker_id", "true_label", "prediction_label",
-             "variant_id", "audio", "start", "end", "text", "context_words"})
+             "variant_id", "audio", "start", "end", "text", "context_words", "partner_overlap"})
             sidecar = json.loads(sidecar_path.read_text())
             self.assertEqual(sidecar["text"], "yes")
             before_path = sidecar_path.parent / "before" / "instance_1.json"
@@ -124,6 +125,7 @@ class PipelineTests(unittest.TestCase):
             identity = "answer/target%2Fyes/target/0"
             self.assertEqual(row["move"], "target/yes")
             self.assertEqual(row["sample_id"], identity)
+            self.assertFalse(row["partner_overlap"])
             self.assertEqual(set(before[0]),
                              {"sample_id", "move", "conversation_id", "speaker_id", "true_label",
                               "prediction_label", "variant_id", "audio", "start", "end", "text", "context_words",
@@ -230,7 +232,7 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(row["text"], "yes")
             self.assertEqual(row["audio"], "instance_1.wav")
             self.assertEqual(set(row), {"sample_id", "move", "conversation_id", "speaker_id", "true_label", "prediction_label",
-             "variant_id", "audio", "start", "end", "text", "context_words"})
+             "variant_id", "audio", "start", "end", "text", "context_words", "partner_overlap"})
             self.assertEqual(row["move"], "target/yes")
             self.assertEqual(row["sample_id"], "answer/target%2Fyes/target/0")
             self.assertTrue((instance.parent / row["audio"]).is_file())
@@ -242,6 +244,7 @@ class PipelineTests(unittest.TestCase):
             before = {window["context_words"]: window for window in loaded["before"]}
             self.assertEqual(before[2]["text"], "are you yes")
             self.assertEqual(loaded["sample_id"], "answer/target%2Fyes/target/0")
+            self.assertFalse(loaded["partner_overlap"])
             after = {window["context_words"]: window for window in loaded["after"]}
             self.assertEqual(after[1]["text"], "yes sure")
             self.assertEqual(after[1]["speakers"], {"B": "yes", "A": "sure"})
@@ -360,6 +363,36 @@ class PipelineTests(unittest.TestCase):
         move = ambiguous_words(move_id="a", adapter=Mini(), index=index)
         self.assertIn("a: right right", move)
 
+    def test_rank_short_forms_drops_a_single_label_word(self):
+        ranked = _rank_short_forms({
+            "ready": [("solo", 20), ("dual", 5)],
+            "acknowledge": [("dual", 7)],
+        }, top_n=10)
+        self.assertEqual(ranked, [("dual", 12)])
+
+    def test_rank_short_forms_orders_by_utterance_total(self):
+        ranked = _rank_short_forms({
+            "ready": [("low", 3), ("high", 9)],
+            "align": [("low", 4), ("high", 8)],
+        }, top_n=10)
+        self.assertEqual(ranked, [("high", 17), ("low", 7)])
+
+    def test_top_short_phrases_require_two_qualifying_labels(self):
+        ranked = top_short_phrases(top_n=10, min_conversations=10, max_tokens=1)
+        forms = [form for form, _total in ranked]
+        self.assertNotIn("well", forms)
+        self.assertNotIn("now", forms)
+        self.assertIn("right", forms)
+        hits = {form: 0 for form in forms}
+        selector = SelectShort()
+        for tag in sorted(load_label_descriptions(LABELS_FILE)):
+            for form in selector(tag, min_conversations=10, max_tokens=1):
+                if form in hits:
+                    hits[form] += 1
+        self.assertTrue(forms)
+        for form, count in hits.items():
+            self.assertGreaterEqual(count, 2, form)
+
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             recording = root / "recording.wav"
@@ -395,6 +428,38 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(resolve_source_audio(stored), signals_dir() / "q1ec1.mix.wav")
         self.assertNotIn("source_audio", row)
 
+    def test_target_clip_uses_the_assumed_speaker_channel(self):
+        import struct
+        import wave
+        from dialogue_data.adapters.hcrc import HCRCAdapter
+        from dialogue_data.channel_map import ASSUMED_SPEAKER_CHANNELS
+
+        self.assertEqual(
+            HCRCAdapter().audio_source("q1ec1").speaker_channels,
+            ASSUMED_SPEAKER_CHANNELS,
+        )
+        target = next(utterance for utterance in self.conversation.utterances
+                      if utterance.id == "target/yes")
+        target.speaker = "g"
+        self.conversation.audio_sources["recording"].speaker_channels = {"g": 0, "f": 1}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            recording = root / "recording.wav"
+            write_wav(recording)
+            self.conversation.audio_sources["recording"].path = recording
+            export_conversation(self.conversation, root / "out", labels=["answer"],
+                                save_audio=True, save_text=False)
+            target_wav = next((root / "out").rglob("instance_1/instance_1.wav"))
+            with wave.open(str(target_wav), "rb") as audio:
+                self.assertEqual(audio.getnchannels(), 1)
+                frames = audio.readframes(audio.getnframes())
+            samples = struct.unpack("<" + "h" * (len(frames) // 2), frames)
+            self.assertEqual(samples, tuple(range(10, 20)))
+            context_wav = target_wav.parent / "before" / "1.wav"
+            with wave.open(str(context_wav), "rb") as audio:
+                self.assertEqual(audio.getnchannels(), 2)
+                self.assertEqual(struct.unpack("<hh", audio.readframes(1)), (5, -5))
+
     def test_audio_export_tracks_actual_bounds_and_scope(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "arbitrary.wav"
@@ -403,14 +468,165 @@ class PipelineTests(unittest.TestCase):
             example, = select_examples(self.conversation, ["answer"], before=1)
             row = write_example(self.conversation, example, Path(tmp) / "context", save_audio=True,
                                 padding=1, mono=True, rate=20)
-            self.assertEqual((row["start"], row["end"]), (0, 4))
+            self.assertEqual((row["start"], row["end"]), (1, 2))
+            self.assertEqual((row["audio_start"], row["audio_end"]), (0, 4))
+            self.assertEqual(row["padding"], 1)
             self.assertEqual(set(row), {"sample_id", "move", "conversation_id", "speaker_id", "true_label", "prediction_label",
-             "variant_id", "audio", "start", "end", "text", "context_words"})
+             "variant_id", "audio", "start", "end", "text", "context_words",
+             "audio_start", "audio_end", "padding", "partner_overlap"})
             self.assertEqual(row["move"], "target/yes")
             import wave
             with wave.open(str(Path(tmp) / "context.wav"), "rb") as audio:
                 self.assertEqual(audio.getnchannels(), 1)
                 self.assertEqual(audio.getframerate(), 20)
+
+    def test_target_padding_keeps_the_original_times_and_frame_index(self):
+        import struct
+        import wave
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            recording = root / "recording.wav"
+            write_wav(recording)
+            self.conversation.audio_sources["recording"].path = recording
+            example, = select_examples(self.conversation, ["answer"])
+            row = write_example(self.conversation, example, root / "pad", save_audio=True,
+                                save_text=False, padding=0.2)
+            self.assertEqual(row["sample_id"], "answer/target%2Fyes/target/0")
+            self.assertEqual((row["start"], row["end"]), (1.0, 2.0))
+            self.assertEqual((row["audio_start"], row["audio_end"]), (0.8, 2.2))
+            self.assertEqual(row["padding"], 0.2)
+            with wave.open(str(root / "pad.wav"), "rb") as audio:
+                self.assertEqual((audio.getnframes(), audio.getframerate()), (14, 10))
+                frames = audio.readframes(audio.getnframes())
+            samples = struct.unpack("<" + "h" * (len(frames) // 2), frames)
+            self.assertEqual(samples[0::2], tuple(range(8, 22)))
+
+            export_conversation(self.conversation, root / "answer", labels=["answer"],
+                                save_audio=True, save_text=False, padding=0.2)
+            context_wav = next((root / "answer").rglob("before/1.wav"))
+            with wave.open(str(context_wav), "rb") as audio:
+                self.assertEqual(struct.unpack("<hh", audio.readframes(1)), (5, -5))
+            loaded = load_sample(context_wav.parents[1])
+            self.assertEqual(loaded["sample_id"], "answer/target%2Fyes/target/0")
+            self.assertEqual((loaded["start"], loaded["end"]), (1.0, 2.0))
+            self.assertEqual((loaded["audio_start"], loaded["audio_end"]), (0.8, 2.2))
+            self.assertEqual(loaded["padding"], 0.2)
+            self.assertNotIn("padding", loaded["before"][0])
+            from dialogue_data.speaker_clip import padded_clip_path
+            dest = padded_clip_path(Path(loaded["audio"]).parent)
+            dest.parent.mkdir()
+            dest.write_bytes(Path(loaded["audio"]).read_bytes())
+            dest.with_suffix(".json").write_text(json.dumps({"start": 0.8, "end": 2.2}))
+            import data_loader
+            previous = data_loader.EXPORT_ROOT
+            data_loader.EXPORT_ROOT = root / "marker"
+            try:
+                padded = load_padded_clip(loaded["sample_id"])
+            finally:
+                data_loader.EXPORT_ROOT = previous
+            self.assertEqual(padded["audio"], str(dest.resolve()))
+            self.assertEqual((padded["start"], padded["end"]), (0.8, 2.2))
+
+    def test_target_padding_clamps_to_the_recording(self):
+        import struct
+        import wave
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            recording = root / "recording.wav"
+            write_wav(recording)
+            self.conversation.audio_sources["recording"].path = recording
+
+            early, = select_examples(self.conversation, ["question"])
+            early_row = write_example(self.conversation, early, root / "early", save_audio=True,
+                                      save_text=False, padding=0.5)
+            self.assertEqual((early_row["start"], early_row["end"]), (0.0, 3.0))
+            self.assertEqual((early_row["audio_start"], early_row["audio_end"]), (0.0, 3.5))
+            with wave.open(str(root / "early.wav"), "rb") as audio:
+                self.assertEqual(audio.getnframes(), 35)
+                self.assertEqual(struct.unpack("<hh", audio.readframes(1)), (0, 0))
+
+            later = next(utterance for utterance in self.conversation.utterances
+                         if utterance.id == "later!")
+            later.start, later.end = 9.0, 10.0
+            late, = select_examples(self.conversation, ["ack"])
+            late_row = write_example(self.conversation, late, root / "late", save_audio=True,
+                                     save_text=False, padding=0.5)
+            self.assertEqual((late_row["start"], late_row["end"]), (9.0, 10.0))
+            self.assertEqual((late_row["audio_start"], late_row["audio_end"]), (8.5, 10.0))
+            with wave.open(str(root / "late.wav"), "rb") as audio:
+                self.assertEqual(audio.getnframes(), 15)
+                frames = audio.readframes(audio.getnframes())
+            samples = struct.unpack("<" + "h" * (len(frames) // 2), frames)
+            self.assertEqual(samples[0::2], tuple(range(85, 100)))
+
+    def test_partner_overlap_follows_annotation_times(self):
+        example, = select_examples(self.conversation, ["answer"])
+        clear = example_record(self.conversation, example)
+        self.assertFalse(clear["partner_overlap"])
+        self.assertEqual(clear["sample_id"], "answer/target%2Fyes/target/0")
+
+        partner = next(utterance for utterance in self.conversation.utterances
+                       if utterance.id == "prior?")
+        partner.words[1].end = 1.4
+        overlapped = example_record(self.conversation, example)
+        self.assertTrue(overlapped["partner_overlap"])
+        self.assertEqual(overlapped["sample_id"], clear["sample_id"])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            recording = root / "recording.wav"
+            write_wav(recording)
+            self.conversation.audio_sources["recording"].path = recording
+            export_conversation(self.conversation, root / "out", labels=["answer"],
+                                save_audio=True, save_text=False)
+            instance = next((root / "out").rglob("instance_1"))
+            loaded = load_sample(instance)
+            self.assertTrue(loaded["partner_overlap"])
+            self.assertEqual(loaded["sample_id"], clear["sample_id"])
+
+    def test_dataset_summary_checks_the_export(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            recording = root / "recording.wav"
+            write_wav(recording)
+            self.conversation.audio_sources["recording"].path = recording
+            export_conversation(self.conversation, root / "out", labels=["answer"],
+                                save_audio=True, save_text=False)
+            instance = next((root / "out").rglob("instance_1/instance_1.json"))
+            row = json.loads(instance.read_text())
+            split_dir = root / "splits"
+            split_dir.mkdir()
+            listed = [{"sample_id": row["sample_id"], "conversation_id": row["conversation_id"]}]
+            (split_dir / "train.json").write_text(json.dumps(listed))
+            (split_dir / "eval.json").write_text("[]")
+            (split_dir / "test.json").write_text("[]")
+            predictions = root / "predictions.jsonl"
+            predictions.write_text(json.dumps({
+                "sample_id": row["sample_id"],
+                "experiment_id": "summary",
+                "true_label": "answer",
+                "prediction_label": 0,
+                "status": "ok",
+            }) + "\n")
+            summary = summarize_dataset(
+                root / "out", split_dir, predictions, labels={"answer"})
+            self.assertEqual(summary["problems"], [])
+            self.assertTrue(summary["conversation_disjoint"])
+            self.assertTrue(summary["unique_sample_ids"])
+            self.assertEqual(summary["by_word"], {"yes": 1})
+            self.assertEqual(summary["by_label"], {"answer": 1})
+            self.assertEqual(summary["by_overlap"], {"false": 1})
+            self.assertEqual(summary["audio"], {"readable": 1})
+            self.assertEqual(summary["context"], {"complete": 1})
+            self.assertEqual(summary["splits"]["train"]["clips"], 1)
+            self.assertEqual(summary["predictions"], {"ok": True, "rows": 1})
+            self.assertGreater(summary["duration_seconds"]["total"], 0)
+            instance.with_suffix(".wav").unlink()
+            broken = summarize_dataset(root / "out", split_dir, labels={"answer"})
+            self.assertTrue(any(problem.endswith("is missing audio") for problem in broken["problems"]))
+            self.assertEqual(broken["audio"], {"missing": 1})
 
     def test_legacy_and_untimed_manifests(self):
         with tempfile.TemporaryDirectory() as tmp:

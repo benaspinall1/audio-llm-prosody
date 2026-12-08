@@ -1,9 +1,16 @@
-"""HCRC NXT XML parsing, adapted from the original maptask_align loader."""
+"""HCRC NXT XML parsing, adapted from the original maptask_align loader.
+
+The mix file is stereo. The pipeline uses channel 0 for the giver and
+channel 1 for the follower. ``audio_source`` copies that map and does not
+open the wav file. Compare a recording with ``dialogue_data.channel_map``.
+See ``docs/hcrc_channels.md``.
+"""
 
 import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+from ..channel_map import ASSUMED_SPEAKER_CHANNELS
 from ..labels import load_label_descriptions
 from ..models import AudioSource, Conversation, Utterance, Word
 
@@ -77,7 +84,16 @@ class HCRCAdapter:
                        for p in (self.data_dir / "moves").glob("*.moves.xml")})
 
     def audio_source(self, conversation_id):
-        return AudioSource("main", self.data_dir / "signals" / f"{conversation_id}.mix.wav")
+        """Return the stereo mix path and the speaker channel map.
+
+        The map sends the giver to channel 0 and the follower to channel 1.
+        This method does not open the wav file.
+        """
+        return AudioSource(
+            "main",
+            self.data_dir / "signals" / f"{conversation_id}.mix.wav",
+            speaker_channels=dict(ASSUMED_SPEAKER_CHANNELS),
+        )
 
     def load_conversation(self, conversation_id):
         moves = []

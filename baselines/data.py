@@ -4,13 +4,12 @@ An exported instance is a folder ``conversations/.../<conversation>/instance_N/`
 It holds ``instance_N.json``, the target clip, and the ``before``, ``after``
 and ``surrounding`` word windows.
 
-The export stores the true label in the clip ``sample_id`` and in the folder
-path. Neither one is copied into a ``BaselineExample``. The baseline key is
-the move key ``corpus:conversation:move``, such as
-``hcrc:q5ec1:q5ec1.f.move.2``. The folder is kept only as
-``audio.clip_path`` so the clip can be opened. It is not written to prompts,
-predictions, diagnostics, metadata, or error messages. Utterance labels from
-the corpus annotations are not read here.
+A ``BaselineExample`` is keyed by the shared clip id the split files list,
+``tag/move/target/0``, such as ``acknowledge/q2nc1.f.move.76/target/0``. It
+also carries ``true_label``. Both go into the prediction row and nowhere
+else: the id starts with the true tag, so prompts and backends get
+``move_key`` (``corpus:conversation:move``) instead. The folder is kept only
+as ``audio.clip_path`` so the clip can be opened.
 
 Context is rebuilt from the corpus annotations with the exporter's
 ``word_window``, keeping only the words before the target. The exported
@@ -25,11 +24,12 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from urllib.parse import unquote
 
+from dialogue_data.export import clip_sample_id
 from dialogue_data.export import sample_id as move_key
 from dialogue_data.selection import word_window
 
 RECORD_FORMAT = "instance_v1"
-ID_SOURCE = "move_key"
+ID_SOURCE = "export_sample_id"
 SPLIT_NAMES = {"train": "train", "eval": "validation", "validation": "validation", "test": "test"}
 
 
@@ -62,7 +62,7 @@ class AudioReference:
 
 @dataclass(frozen=True)
 class BaselineExample:
-    sample_id: str
+    sample_id: str  # shared clip id, tag/move/target/0; starts with the true tag
     sample_id_source: str
     corpus: str
     conversation_id: str
@@ -74,10 +74,16 @@ class BaselineExample:
     context: tuple[ContextUtterance, ...]
     audio: AudioReference
     provenance: dict = field(default_factory=dict, compare=False)
+    true_label: str | None = None  # for the prediction row only; never in a request
 
     @property
     def key(self):
         return (self.corpus, self.conversation_id, self.target_id)
+
+    @property
+    def move_key(self):
+        """Label-free id, ``corpus:conversation:move``. This is what a backend sees."""
+        return move_key(self.corpus, self.conversation_id, self.target_id)
 
 
 def sha256_file(path):
@@ -105,30 +111,34 @@ def instance_directories(export_root):
     return found
 
 
-def split_directories(split, splits_dir=None, repo_root=None):
-    """Return the instance folders listed in one of the data loader's split files.
+def split_records(split, splits_dir=None, repo_root=None):
+    """Return the rows of one of the data loader's split files.
 
-    ``split`` is ``train``, ``eval`` (or ``validation``), or ``test``. Split
-    records store ``directory`` relative to the repository root.
+    ``split`` is ``train``, ``eval`` (or ``validation``), or ``test``. Each row
+    is the split record from ``DataLoader.load_splits`` with ``directory``
+    resolved against the repository root. ``load_examples`` checks the row's
+    ``sample_id``, ``move`` and ``true_label`` against the instance it names.
     """
     if split not in SPLIT_NAMES:
         raise ManifestError(f"unknown split {split!r}; choose train, eval, or test")
     import data_loader
     try:
-        records = data_loader.load_splits(splits_dir)[SPLIT_NAMES[split]]
+        records = data_loader.DataLoader().load_splits(splits_dir)[SPLIT_NAMES[split]]
     except (FileNotFoundError, ValueError):
         raise ManifestError("split files are missing or unreadable; run "
                             "DataWriter.write_instance_splits() first") from None
     # data_loader.py sits at the repository root, which split paths are relative to.
     root = Path(repo_root) if repo_root is not None else Path(data_loader.__file__).resolve().parent
-    directories = []
+    rows = []
     for number, record in enumerate(records, 1):
         if not isinstance(record, dict) or not record.get("directory"):
             raise ManifestError(f"split record {number}: missing 'directory'")
-        directories.append(root / record["directory"])
-    if not directories:
+        if not record.get("sample_id"):
+            raise ManifestError(f"split record {number}: missing 'sample_id'")
+        rows.append({**record, "directory": root / record["directory"]})
+    if not rows:
         raise ManifestError(f"split {split!r} is empty")
-    return directories
+    return rows
 
 
 def _read_json(path, what, number):
@@ -166,8 +176,9 @@ def _preceding_runs(conversation, target, context_words, number):
     return context, " ".join(word.text for word, _move in window)
 
 
-def _parse_instance(directory, number, context_words, conversations):
-    directory = Path(directory)
+def _parse_instance(source, number, context_words, conversations):
+    split_row = source if isinstance(source, dict) else None
+    directory = Path(split_row["directory"] if split_row else source)
     name = directory.name
     record = _read_json(directory / f"{name}.json", "record", number)
     if not isinstance(record, dict):
@@ -187,6 +198,18 @@ def _parse_instance(directory, number, context_words, conversations):
         raise ManifestError(f"instance {number}: move is not in its conversation")
     if (record.get("text") or "") != target.text:
         raise ManifestError(f"instance {number}: record text differs from the annotation")
+    clip_id = record.get("sample_id")
+    tag = clip_id.split("/", 1)[0] if isinstance(clip_id, str) else ""
+    if not tag or clip_id != clip_sample_id(tag, move, "target", 0):
+        raise ManifestError(f"instance {number}: record has no tag/move/target/0 sample_id")
+    true_label = record.get("true_label") or tag
+    if true_label != tag:
+        raise ManifestError(f"instance {number}: sample_id tag differs from true_label")
+    if split_row:
+        for field_name, value in (("sample_id", clip_id), ("move", move), ("true_label", true_label)):
+            if split_row.get(field_name) not in (None, value):
+                raise ManifestError(
+                    f"instance {number}: split row {field_name} differs from the instance record")
 
     context, window_text = _preceding_runs(conversation, target, context_words, number)
     verified = None
@@ -213,8 +236,7 @@ def _parse_instance(directory, number, context_words, conversations):
     source_path = source.path if source is not None and source.available else None
 
     return BaselineExample(
-        sample_id=move_key(conversation.corpus, conversation.id, move),
-        sample_id_source=ID_SOURCE,
+        sample_id=clip_id, sample_id_source=ID_SOURCE, true_label=true_label,
         corpus=str(conversation.corpus), conversation_id=str(conversation.id), target_id=move,
         target_speaker=str(target.speaker), target_text=str(target.text),
         target_start=target.start, target_end=target.end,
@@ -246,13 +268,12 @@ def with_variant(example, variant_id):
 def load_examples(directories, *, context_words=8, conversations=None):
     """Load exported instance folders into ``BaselineExample`` objects.
 
-    ``directories`` are instance folders from ``instance_directories`` or
-    ``split_directories``. ``context_words`` is the number of preceding words
+    ``directories`` are split rows from ``split_records`` or instance folders
+    from ``instance_directories``. ``context_words`` is the number of preceding words
     to rebuild, or 0 for none. ``conversations`` is a callable that returns a
     ``Conversation`` for a conversation id. It defaults to the HCRC adapter.
     Returns ``(examples, inputs_provenance)``. The provenance holds hashes and
-    counts only. Paths and clip sample ids are left out because both contain
-    the true label.
+    counts only, with no paths.
     """
     if isinstance(context_words, bool) or not isinstance(context_words, int) or context_words < 0:
         raise ManifestError("context_words must be a nonnegative integer")
@@ -281,9 +302,8 @@ def load_examples(directories, *, context_words=8, conversations=None):
         "conversation_count": len({e.conversation_id for e in examples}),
         "corpora": sorted({e.corpus for e in examples}),
         "sample_id_sources": [ID_SOURCE],
-        "sample_id_convention": "corpus:conversation:move (label-free; proposed, not the export's "
-                                "tag/move/direction/width clip id)",
-        "benchmark_ids": False,
+        "sample_id_convention": "tag/move/target/0, the export's clip id as listed in the split files",
+        "benchmark_ids": True,
         "context_words": context_words,
         "context_verified_against_export": sum(1 for c in checks if c is True),
         "context_without_exported_window": sum(1 for c in checks if c is False),

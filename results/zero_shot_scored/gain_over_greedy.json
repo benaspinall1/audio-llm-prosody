@@ -1,0 +1,91 @@
+{
+  "greedy": "predictions.jsonl",
+  "scored": "predictions_meannorm.jsonl",
+  "bootstrap": {
+    "resamples": 2000,
+    "seed": 576,
+    "unit": "conversation"
+  },
+  "conditions": {
+    "text_only": {
+      "greedy": {
+        "accuracy": 0.2911,
+        "macro_f1": 0.2255
+      },
+      "scored": {
+        "accuracy": 0.4102,
+        "macro_f1": 0.3808
+      },
+      "accuracy_gain": 0.1191,
+      "accuracy_gain_ci95": [
+        0.0808,
+        0.1576
+      ],
+      "macro_f1_gain": 0.1553,
+      "macro_f1_gain_ci95": [
+        0.1238,
+        0.1828
+      ]
+    },
+    "text_context": {
+      "greedy": {
+        "accuracy": 0.3832,
+        "macro_f1": 0.2629
+      },
+      "scored": {
+        "accuracy": 0.4113,
+        "macro_f1": 0.4033
+      },
+      "accuracy_gain": 0.0281,
+      "accuracy_gain_ci95": [
+        -0.0117,
+        0.0674
+      ],
+      "macro_f1_gain": 0.1404,
+      "macro_f1_gain_ci95": [
+        0.1164,
+        0.1611
+      ]
+    },
+    "audio_only": {
+      "greedy": {
+        "accuracy": 0.263,
+        "macro_f1": 0.1147
+      },
+      "scored": {
+        "accuracy": 0.3944,
+        "macro_f1": 0.3746
+      },
+      "accuracy_gain": 0.1313,
+      "accuracy_gain_ci95": [
+        0.0934,
+        0.1683
+      ],
+      "macro_f1_gain": 0.2599,
+      "macro_f1_gain_ci95": [
+        0.2232,
+        0.2937
+      ]
+    },
+    "audio_context": {
+      "greedy": {
+        "accuracy": 0.1839,
+        "macro_f1": 0.12
+      },
+      "scored": {
+        "accuracy": 0.3469,
+        "macro_f1": 0.3221
+      },
+      "accuracy_gain": 0.163,
+      "accuracy_gain_ci95": [
+        0.1355,
+        0.191
+      ],
+      "macro_f1_gain": 0.2021,
+      "macro_f1_gain_ci95": [
+        0.1779,
+        0.2271
+      ]
+    }
+  }
+}
