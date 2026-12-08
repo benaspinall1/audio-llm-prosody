@@ -71,15 +71,19 @@ def _make_adapter_class():
                 nn.Conv1d(width, width, kernel_size=5, padding=2), nn.GELU())
             self.mlp = nn.Sequential(nn.Linear(width, width), nn.GELU(), nn.Linear(width, hidden_size))
             self.norm = nn.LayerNorm(hidden_size, elementwise_affine=False)
-            # Start at the scale of the text embeddings the language model expects.
-            self.scale = nn.Parameter(torch.tensor(float(embedding_rms)))
+            # Output at the scale of the text embeddings, behind a gate that starts closed: at
+            # step 0 the model sees only the neutral placeholder embedding (ProsodyInjector), so
+            # the untrained adapter cannot push it off its normal answers. Random full-scale
+            # vectors did exactly that in the first smoke run (garbled audio-condition answers).
+            self.register_buffer("rms", torch.tensor(float(embedding_rms)))
+            self.gate = nn.Parameter(torch.zeros(()))
 
         def forward(self, frames, lengths):
             hidden = self.conv(frames.transpose(1, 2))  # (B, width, T)
             pooled = torch.stack([nn.functional.adaptive_avg_pool1d(hidden[i:i + 1, :, :int(n)],
                                                                     self.n_tokens)[0]
                                   for i, n in enumerate(lengths)])  # (B, width, N)
-            return self.norm(self.mlp(pooled.transpose(1, 2))) * self.scale
+            return self.norm(self.mlp(pooled.transpose(1, 2))) * self.rms * torch.tanh(self.gate)
 
     return ProsodyAdapter
 
@@ -94,6 +98,11 @@ class ProsodyInjector:
 
     def __init__(self, embedding, adapter, token_id):
         self.adapter, self.token_id, self.pending = adapter, token_id, None
+        # Neutral base for the placeholders: the mean of the trained vocabulary's embeddings. The
+        # placeholder's own row was never trained, and the row is left untouched because the
+        # input and output embeddings can be tied.
+        with_rows = min(token_id, embedding.num_embeddings)
+        self.base = embedding.weight.detach()[:with_rows].float().mean(dim=0)
         self.handle = embedding.register_forward_hook(self._hook)
 
     def _hook(self, _module, args, output):
@@ -107,9 +116,9 @@ class ProsodyInjector:
         if bool((counts != N_PROSODY_TOKENS).any()):
             raise RuntimeError(f"each row needs {N_PROSODY_TOKENS} prosody placeholders, got {counts.tolist()}")
         frames, lengths = self.pending
-        tokens = self.adapter(frames, lengths).to(output.dtype)
+        tokens = self.adapter(frames, lengths) + self.base.to(frames.device)
         output = output.clone()
-        output[mask] = tokens.reshape(-1, output.shape[-1])
+        output[mask] = tokens.to(output.dtype).reshape(-1, output.shape[-1])
         return output
 
 
