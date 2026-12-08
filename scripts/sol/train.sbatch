@@ -38,29 +38,47 @@ fi
 mkdir -p "$RUN"
 echo "run: $RUN"
 
+# Validation during training answers one clip at a time (~0.75 s each on an A100), so it is capped:
+# the first VAL_LIMIT validation clips by move id (whole conversations, all tags) plus their twins.
+# SMOKE_TRAIN comes after VAL_ARGS on the command line, so the smoke run's smaller cap wins.
+VAL_ARGS=(--val-limit "${VAL_LIMIT:-1000}")
+
 # shellcheck disable=SC2086  # SFT_ARGS is a list of flags
-python -m finetune.train sft --output "$RUN/sft" --config "$CONFIG" --seed "$SEED" "${SMOKE_TRAIN[@]}" ${SFT_ARGS:-}
+python -m finetune.train sft --output "$RUN/sft" --config "$CONFIG" --seed "$SEED" \
+    "${VAL_ARGS[@]}" "${SMOKE_TRAIN[@]}" ${SFT_ARGS:-}
 python -m finetune.plots "$RUN" || echo "plotting failed (training continues)"
 FINAL=$RUN/sft/best
 if [ -z "${SKIP_DPO:-}" ]; then
     python -m finetune.train dpo --init "$RUN/sft/best" --output "$RUN/dpo" --config "$CONFIG" \
-        --seed "$SEED" "${SMOKE_TRAIN[@]}"
+        --seed "$SEED" "${VAL_ARGS[@]}" "${SMOKE_TRAIN[@]}"
     python -m finetune.plots "$RUN" || echo "plotting failed (evaluation continues)"
     FINAL=$RUN/dpo/best
 fi
 
-# Test split, through the baselines runner: original audio (all four conditions), then the
-# pitch-flattened and pitch-transplanted audio (audio conditions). Rows that fail (e.g. the
-# q6ec2 clips with no recording) are kept with a status; an interrupted run should not stop
-# the remaining evaluations, so errors are not fatal here.
+# Test split, through the baselines runner. The model is trained in audio_context, so the audio
+# conditions are evaluated on every run; the text conditions (about 2 more hours) only on seed 0
+# unless TEST_CONDITIONS says otherwise. Then the pitch-flattened and pitch-transplanted audio.
+# Rows that fail (e.g. the q6ec2 clips with no recording) are kept with a status; an interrupted
+# run should not stop the remaining evaluations, so errors are not fatal here.
+if [ "$SEED" = 0 ]; then DEFAULT_CONDITIONS=all; else DEFAULT_CONDITIONS=audio_only,audio_context; fi
+TEST_CONDITIONS=${TEST_CONDITIONS:-$DEFAULT_CONDITIONS}
 set +e
 python -m baselines --backend finetuned --checkpoint "$FINAL" --split test --config "$CONFIG" \
-    --conditions all --output "$RUN/test" "${SMOKE_EVAL[@]}"
+    --conditions "$TEST_CONDITIONS" --output "$RUN/test" "${SMOKE_EVAL[@]}"
 for VARIANT in pitch_flat_v1 transplant_v1; do
     python -m baselines --backend finetuned --checkpoint "$FINAL" --split test --config "$CONFIG" \
         --conditions audio_only,audio_context --audio-variant "$VARIANT" \
         --output "$RUN/test_$VARIANT" "${SMOKE_EVAL[@]}"
 done
+# SFT vs. SFT+DPO without another training run: the SFT checkpoint on audio_context, original
+# and transplanted audio.
+if [ -z "${SKIP_DPO:-}" ]; then
+    python -m baselines --backend finetuned --checkpoint "$RUN/sft/best" --split test --config "$CONFIG" \
+        --conditions audio_context --output "$RUN/test_sft" "${SMOKE_EVAL[@]}"
+    python -m baselines --backend finetuned --checkpoint "$RUN/sft/best" --split test --config "$CONFIG" \
+        --conditions audio_context --audio-variant transplant_v1 \
+        --output "$RUN/test_sft_transplant_v1" "${SMOKE_EVAL[@]}"
+fi
 set -e
 
 python -m finetune.score --predictions "$RUN/test/predictions.jsonl" --split test \
@@ -69,6 +87,13 @@ python -m finetune.score --predictions "$RUN/test_pitch_flat_v1/predictions.json
     --json "$RUN/test_pitch_flat_v1/scores.json"
 python -m finetune.score --predictions "$RUN/test_transplant_v1/predictions.jsonl" --split test \
     --truth twin --compare "$RUN/test/predictions.jsonl" --json "$RUN/test_transplant_v1/scores.json"
+if [ -d "$RUN/test_sft" ]; then
+    python -m finetune.score --predictions "$RUN/test_sft/predictions.jsonl" --split test \
+        --json "$RUN/test_sft/scores.json" || true
+    python -m finetune.score --predictions "$RUN/test_sft_transplant_v1/predictions.jsonl" --split test \
+        --truth twin --compare "$RUN/test_sft/predictions.jsonl" \
+        --json "$RUN/test_sft_transplant_v1/scores.json" || true
+fi
 
 # Charts for this run, plus a summary over every seed of this array job that has finished so far
 # (the last seed to finish writes the complete one).
