@@ -39,14 +39,14 @@ class ChannelMapTests(unittest.TestCase):
 
     def test_assumed_map_is_giver_then_follower(self):
         self.assertEqual(ASSUMED_SPEAKER_CHANNELS, {"g": 0, "f": 1})
-        source = HCRCAdapter().audio_source("q1ec1")
+        source = HCRCAdapter(data_dir=self.root).audio_source("q1ec1")
         self.assertEqual(source.speaker_channels, {"g": 0, "f": 1})
         self.assertFalse(source.available)
 
     def test_missing_mix_leaves_agreement_empty(self):
         adapter = HCRCAdapter()
         conversation = adapter.load_conversation("q1ec1")
-        report = check_speaker_channels(conversation, adapter.audio_source("q1ec1").path)
+        report = check_speaker_channels(conversation, self.root / "missing.mix.wav")
         self.assertEqual(report.status, "audio_missing")
         self.assertFalse(report.examined)
         self.assertIsNone(report.agrees)
