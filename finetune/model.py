@@ -221,7 +221,8 @@ def _frames(bundle, requests):
     tables = []
     for request in requests:
         samples, rate, _ = read_wav(request.audio.wav_bytes)
-        stats = stats_for(bundle.speaker_stats, speaker_key(move_from_sample_id(request.sample_id)))
+        # request.key is the label-free move key, corpus:conversation:move (baselines/prompts.py).
+        stats = stats_for(bundle.speaker_stats, speaker_key(move_from_sample_id(request.key)))
         tables.append(prosody_features(samples, rate, stats))
     lengths = [len(t) for t in tables]
     padded = np.zeros((len(tables), max(lengths), FEATURE_DIM), dtype=np.float32)
