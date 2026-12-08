@@ -236,9 +236,12 @@ def dpo(args):
             reference.extend(zip(sums[:n].tolist(), sums[n:].tolist()))
     log(args.output, event="reference", pairs=len(pairs), seconds=round(time.time() - started, 1))
 
+    # The starting point (the SFT checkpoint) is evaluated for reference only. It is not a DPO
+    # candidate: DPO targets flip consistency, not macro-F1, so letting the start win would make
+    # dpo/best a copy of the SFT model whenever DPO leaves macro-F1 flat.
     scores = evaluate(bundle, val, args.max_new_tokens)
     log(args.output, event="eval", epoch=-1, step=0, **scores)
-    best = _save_if_best(args, bundle, config, "dpo", None, scores, epoch=-1, step=0, init=str(args.init))
+    best = None
 
     groups = [{"params": lora, "lr": args.lr}] + ([{"params": adapter, "lr": args.lr}] if adapter else [])
     optimizer = torch.optim.AdamW(groups, weight_decay=0.0)
