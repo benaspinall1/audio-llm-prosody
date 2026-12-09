@@ -1,8 +1,8 @@
 """RQ2/RQ3 analyses from the outputs of scripts/sol/analysis.sbatch. CPU only.
 
     python scripts/analysis/analyze.py classifier --run RUN_DIR
-    python scripts/analysis/analyze.py probes     --run RUN_DIR
-    python scripts/analysis/analyze.py zeroshot   --run RUN_DIR [--counterfactuals transplant_v1.jsonl]
+    python scripts/analysis/analyze.py probes     --run RUN_DIR --model {3b,7b}
+    python scripts/analysis/analyze.py zeroshot   --run RUN_DIR --model {3b,7b} [--counterfactuals transplant_v1.jsonl]
 
 RUN_DIR is a copy of runs/analysis-<job>/ from Sol. Each command writes
 <command>.md and <command>.json into RUN_DIR.
@@ -12,11 +12,11 @@ classifier: logistic regression on (a) the word, (b) word + pitch/energy/duratio
   (e) prosody alone. Regularization and class weighting are chosen on eval
   macro-F1, the model is fit on train, and test is scored once. The word +
   prosody models are also scored on the test clips' pitch-flattened features.
-probes: the same procedure on Omni-7B hidden states (audio_only prompt), per
+probes: the same procedure on Omni hidden states (audio_only prompt), per
   layer, for the last prompt position and the mean over audio tokens. The
   layer reported as the headline is the one with the best eval macro-F1; the
   probe is scored on original and pitch-flattened test clips.
-zeroshot: Omni-7B label scores on original, flattened and transplanted test
+zeroshot: Omni label scores on original, flattened and transplanted test
   audio, with the label-free meannorm calibration estimated on eval.
 
 Macro-F1 averages over the tags present in the test truth (as in evaluation.py).
@@ -216,9 +216,9 @@ def classifier(run):
 
 
 # ---------------------------------------------------------------- probes
-def probes(run):
+def probes(run, tag="7b"):
     rows = {(r["split"], r["sample_id"]): r for r in load_features(run) if r["version"] == "original"}
-    d = run / "states_7b"
+    d = run / f"states_{tag}"
     data = {k: np.load(d / f"{k}.npz") for k in ("train_original", "eval_original", "test_original",
                                                    "test_pitch_flat_v1")}
     meta = lambda split, ids: [rows[(split, s)] for s in ids]  # noqa: E731
@@ -272,8 +272,8 @@ def probes(run):
                              [conv[i] for i in ai], labels, baseline="word majority tag (lookup)")
     out = {"best": entry, "per_layer": per_layer, "headline": head, "flattening": flat,
            "ambiguous": amb_res, "n_matched": len(matched)}
-    (run / "probes.json").write_text(json.dumps(out, indent=1))
-    md = ["# Linear probes on Qwen2.5-Omni-7B hidden states (audio_only prompt)", "",
+    (run / f"probes_{tag}.json").write_text(json.dumps(out, indent=1))
+    md = [f"# Linear probes on Qwen2.5-Omni-{tag.upper()} hidden states (audio_only prompt)", "",
           f"Best layer on eval: {entry['kind']} layer {entry['layer']} (C={entry['C']}).", "",
           table(head, "All test clips"), table(amb_res, "Ambiguous words"),
           table(flat, f"Same probe, original vs pitch-flattened audio ({len(matched)} matched clips)"),
@@ -281,7 +281,7 @@ def probes(run):
           "|---|---|---|---|---|---|"]
     md += [f"| {e['kind']} | {e['layer']} | {e['eval_macro_f1']:.3f} | {e['test_macro_f1']:.3f} | "
            f"{e['matched_orig_f1']:.3f} | {e['matched_flat_f1']:.3f} |" for e in per_layer]
-    (run / "probes.md").write_text("\n".join(md) + "\n")
+    (run / f"probes_{tag}.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))
 
 
@@ -295,10 +295,10 @@ def read_scores(path):
     return out
 
 
-def zeroshot(run, counterfactuals=None):
+def zeroshot(run, counterfactuals=None, tag="7b"):
     tags = None
-    ev, orig = read_scores(run / "zs7b_eval"), read_scores(run / "zs7b_test")
-    flat, trans = read_scores(run / "zs7b_test_pitch_flat_v1"), read_scores(run / "zs7b_test_transplant_v1")
+    ev, orig = read_scores(run / f"zs{tag}_eval"), read_scores(run / f"zs{tag}_test")
+    flat, trans = read_scores(run / f"zs{tag}_test_pitch_flat_v1"), read_scores(run / f"zs{tag}_test_transplant_v1")
     feats = {r["sample_id"]: r for r in load_features(run) if r["split"] == "test" and r["version"] == "original"}
     twin = {}
     if counterfactuals:
@@ -307,7 +307,7 @@ def zeroshot(run, counterfactuals=None):
             if r.get("accepted") and r.get("split") == "test":
                 twin[r["sample_id"]] = r["twin_label"]
     out = {}
-    md = ["# Zero-shot Qwen2.5-Omni-7B on original, pitch-flattened and transplanted test audio", "",
+    md = [f"# Zero-shot Qwen2.5-Omni-{tag.upper()} on original, pitch-flattened and transplanted test audio", "",
           "Seven-tag label scoring; meannorm calibration (each tag's probability divided by its mean on eval, "
           "no labels used). Matched clips: both versions scored.", ""]
     for cond in ("audio_only", "audio_context"):
@@ -357,8 +357,8 @@ def zeroshot(run, counterfactuals=None):
                          f"(flattened control {entry.get('flattened_to_twin_control')})"
                          if "moved_to_twin" in entry else "") + "\n")
         out[cond] = res
-    (run / "zeroshot.json").write_text(json.dumps(out, indent=1))
-    (run / "zeroshot.md").write_text("\n".join(md))
+    (run / f"zeroshot_{tag}.json").write_text(json.dumps(out, indent=1))
+    (run / f"zeroshot_{tag}.md").write_text("\n".join(md))
     print("\n".join(md))
 
 
@@ -367,13 +367,14 @@ def main(argv=None):
     parser.add_argument("command", choices=("classifier", "probes", "zeroshot"))
     parser.add_argument("--run", type=Path, required=True)
     parser.add_argument("--counterfactuals", type=Path, help="exports/counterfactuals/transplant_v1.jsonl")
+    parser.add_argument("--model", choices=("3b", "7b"), default="3b", help="probes/zeroshot: which model's outputs")
     args = parser.parse_args(argv)
     if args.command == "classifier":
         classifier(args.run)
     elif args.command == "probes":
-        probes(args.run)
+        probes(args.run, args.model)
     else:
-        zeroshot(args.run, args.counterfactuals)
+        zeroshot(args.run, args.counterfactuals, args.model)
 
 
 if __name__ == "__main__":
