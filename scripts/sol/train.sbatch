@@ -108,10 +108,12 @@ set -e
 
 python -m finetune.score --predictions "$RUN/test/predictions.jsonl" --split test \
     --json "$RUN/test/scores.json"
-python -m finetune.score --predictions "$RUN/test_pitch_flat_v1/predictions.jsonl" --split test \
-    --json "$RUN/test_pitch_flat_v1/scores.json"
-python -m finetune.score --predictions "$RUN/test_transplant_v1/predictions.jsonl" --split test \
-    --truth twin --compare "$RUN/test/predictions.jsonl" --json "$RUN/test_transplant_v1/scores.json"
+if [ -z "${SKIP_VARIANTS:-}" ]; then
+    python -m finetune.score --predictions "$RUN/test_pitch_flat_v1/predictions.jsonl" --split test \
+        --json "$RUN/test_pitch_flat_v1/scores.json"
+    python -m finetune.score --predictions "$RUN/test_transplant_v1/predictions.jsonl" --split test \
+        --truth twin --compare "$RUN/test/predictions.jsonl" --json "$RUN/test_transplant_v1/scores.json"
+fi
 if [ -d "$RUN/test_sft" ]; then
     python -m finetune.score --predictions "$RUN/test_sft/predictions.jsonl" --split test \
         --json "$RUN/test_sft/scores.json" || true
