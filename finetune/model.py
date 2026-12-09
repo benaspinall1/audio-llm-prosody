@@ -295,14 +295,9 @@ def sequence_logps(bundle, inputs, target):
     return sums, mask.sum(dim=1)
 
 
-def score_labels(bundle, request):
-    """{label: log-prob} of each allowed answer, teacher-forced after the prompt.
-
-    The same scoring as ``baselines.qwen_backend.QwenBackend.score_labels``: each
-    candidate is ``{"label": "<label>"}`` followed by ``<|im_end|>`` and its score is
-    the sum of those tokens' log-probs. Here the prompt is run once per candidate in
-    one batch (prosody tokens included); the argmax is the answer.
-    """
+def score_labels_full(bundle, request):
+    """``score_labels`` without the KV cache: the prompt is run once per candidate in one
+    batch. Slower (about 7x); kept as the reference the cached version is checked against."""
     import torch
 
     labels = list(request.allowed_labels)
@@ -310,6 +305,50 @@ def score_labels(bundle, request):
     with torch.no_grad():
         sums, _ = sequence_logps(bundle, inputs, target)
     return {label: round(float(total), 6) for label, total in zip(labels, sums.tolist())}
+
+
+def score_labels(bundle, request):
+    """{label: log-prob} of each allowed answer, teacher-forced after the prompt.
+
+    The same scoring as ``baselines.qwen_backend.QwenBackend.score_labels``: each
+    candidate is ``{"label": "<label>"}`` followed by ``<|im_end|>`` and its score is
+    the sum of those tokens' log-probs; the argmax is the answer. As there, the prompt
+    (audio and prosody tokens included) runs once, its KV cache is repeated for the
+    candidates, and the candidates are scored in one right-padded batch.
+    """
+    import torch
+
+    labels = list(request.allowed_labels)
+    tokenizer = bundle.processor.tokenizer
+    pad = tokenizer.pad_token_id if tokenizer.pad_token_id is not None else \
+        tokenizer.convert_tokens_to_ids("<|im_end|>")
+    inputs, _ = encode(bundle, [request])  # sets the prosody features for this one prompt
+    prompt = inputs["input_ids"]
+    answers = [tokenizer(response_text(label), add_special_tokens=False)["input_ids"] for label in labels]
+    n, p, width = len(labels), prompt.shape[1], max(len(a) for a in answers)
+    ids = torch.full((n, width), pad, dtype=prompt.dtype, device=prompt.device)
+    mask = torch.zeros((n, width), dtype=torch.long, device=prompt.device)
+    for row, answer in enumerate(answers):
+        ids[row, :len(answer)] = torch.tensor(answer, dtype=prompt.dtype, device=prompt.device)
+        mask[row, :len(answer)] = 1
+    model = bundle.model
+    with torch.inference_mode():
+        prefill = model(**inputs, use_cache=True)
+        first = torch.log_softmax(prefill.logits[0, -1].float(), dim=-1)
+        cache = prefill.past_key_values
+        cache.batch_repeat_interleave(n)
+        # Text after the prompt has the same position on all three M-RoPE axes: its index plus
+        # the offset the prefill computed (the audio tokens shift it).
+        thinker = model.get_base_model() if hasattr(model, "get_base_model") else model
+        delta = thinker.rope_deltas.reshape(-1)[0]
+        positions = (torch.arange(p, p + width, device=prompt.device) + delta).view(1, 1, width)
+        positions = positions.expand(3, n, width)
+        attention = torch.cat([torch.ones((n, p), dtype=torch.long, device=prompt.device), mask], dim=1)
+        rest = model(input_ids=ids, attention_mask=attention, position_ids=positions,
+                     past_key_values=cache, use_cache=True).logits.float()
+    logprobs = torch.cat([first.expand(n, 1, -1), torch.log_softmax(rest[:, :-1], dim=-1)], dim=1)
+    picked = logprobs.gather(-1, ids.unsqueeze(-1)).squeeze(-1) * mask
+    return {label: round(float(total), 6) for label, total in zip(labels, picked.sum(dim=1).tolist())}
 
 
 def generate(bundle, request, max_new_tokens=20):
