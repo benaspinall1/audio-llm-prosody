@@ -137,16 +137,50 @@ def load_items(split, config, *, splits_dir=None, twins=True, counterfactual_dir
     return items
 
 
-def make_batches(items, batch_size, *, matched=True, seed=0):
+def group_tag(members):
+    """The tag of a clip group: its original clip's label (a twin carries the partner's label)."""
+    return next((m.label for m in members if m.kind == "original"), members[0].label)
+
+
+def balance_groups(members, rng):
+    """Resample one word's clip groups so each tag is equally frequent.
+
+    The epoch keeps the word's number of groups: each of its k tags gets
+    round(n / k) groups. A tag with more groups is subsampled without
+    replacement (a different subset each epoch); a tag with fewer keeps all of
+    them and repeats randomly chosen ones. A clip and its twin stay together.
+    """
+    by_tag = defaultdict(list)
+    for group in members:
+        by_tag[group_tag(group)].append(group)
+    if len(by_tag) < 2:
+        return list(members)
+    per_tag = max(1, round(len(members) / len(by_tag)))
+    chosen = []
+    for tag in sorted(by_tag):
+        pool = by_tag[tag]
+        if len(pool) >= per_tag:
+            chosen.extend(rng.sample(pool, per_tag))
+        else:
+            chosen.extend(pool + [rng.choice(pool) for _ in range(per_tag - len(pool))])
+    return chosen
+
+
+def make_batches(items, batch_size, *, matched=True, balanced=False, seed=0):
     """Batches for one epoch.
 
     A clip and its twin always share a batch. With ``matched`` every batch
     holds a single word form across intents, so the words cannot tell the
     examples apart (lexically matched batches). Without it, groups are mixed
-    at random. Batch order is shuffled.
+    at random. With ``balanced`` (only together with ``matched``), each word's
+    clip groups are resampled so its tags are equally frequent
+    (``balance_groups``); validation and test are never resampled. Batch order
+    is shuffled.
     """
     if batch_size < 2:
         raise ValueError("batch_size must be at least 2 so a clip and its twin fit together")
+    if balanced and not matched:
+        raise ValueError("label balancing is per word, so it needs matched batches")
     rng = random.Random(seed)
     groups = defaultdict(list)
     for item in items:
@@ -154,6 +188,8 @@ def make_batches(items, batch_size, *, matched=True, seed=0):
     pools = defaultdict(list)
     for (pool, _group), members in sorted(groups.items()):
         pools[pool].append(members)
+    if balanced:
+        pools = {pool: balance_groups(members, rng) for pool, members in sorted(pools.items())}
     batches = []
     for pool in sorted(pools):
         members = pools[pool]
