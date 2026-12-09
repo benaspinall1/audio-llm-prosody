@@ -96,6 +96,55 @@ class BatchTests(unittest.TestCase):
             make_batches(self.items(), 1)
 
 
+class BalancedBatchTests(unittest.TestCase):
+    def items(self):
+        """'okay': 18 acknowledge, 3 align, 3 check groups; 'mm': 5 uncodable only. Every 4th has a twin."""
+        out = []
+        tags = ["acknowledge"] * 18 + ["align"] * 3 + ["check"] * 3
+        for i, tag in enumerate(tags):
+            out.append(item(f"k{i}", "okay", tag))
+            if i % 4 == 0:
+                out.append(item(f"k{i}", "okay", "align" if tag != "align" else "acknowledge", "twin"))
+        out += [item(f"u{i}", "mm", "uncodable") for i in range(5)]
+        return out
+
+    @staticmethod
+    def original_tags(batches, word):
+        from collections import Counter
+        return Counter(i.label for b in batches for i in b if i.word == word and i.kind == "original")
+
+    def test_each_word_has_equal_tags_and_keeps_its_size(self):
+        batches = make_batches(self.items(), 4, balanced=True, seed=7)
+        self.assertEqual(self.original_tags(batches, "okay"), {"acknowledge": 8, "align": 8, "check": 8})
+        # A single-tag word is left as it is.
+        self.assertEqual(self.original_tags(batches, "mm"), {"uncodable": 5})
+
+    def test_balanced_batches_stay_matched_and_keep_twins_with_their_clip(self):
+        batches = make_batches(self.items(), 4, balanced=True, seed=7)
+        for batch in batches:
+            self.assertEqual(len({i.word for i in batch}), 1)
+            self.assertLessEqual(len(batch), 4)
+            originals = {i.group for i in batch if i.kind == "original"}
+            for twin in (i for i in batch if i.kind == "twin"):
+                self.assertIn(twin.group, originals)
+
+    def test_majority_subset_changes_with_the_seed(self):
+        def ack(seed):
+            return sorted(i.group for b in make_batches(self.items(), 4, balanced=True, seed=seed)
+                          for i in b if i.label == "acknowledge" and i.kind == "original")
+        self.assertEqual(ack(1), ack(1))
+        self.assertNotEqual(ack(1), ack(2))
+
+    def test_balancing_needs_matched_batches(self):
+        with self.assertRaises(ValueError):
+            make_batches(self.items(), 4, matched=False, balanced=True)
+
+    def test_unbalanced_default_keeps_every_item_once(self):
+        items = self.items()
+        batches = make_batches(items, 4, seed=7)
+        self.assertEqual(sorted(id(i) for b in batches for i in b), sorted(id(i) for i in items))
+
+
 class IdentifierTests(unittest.TestCase):
     def test_speaker_and_move_keys(self):
         self.assertEqual(speaker_key("q5ec1.f.move.15"), "q5ec1.f")
