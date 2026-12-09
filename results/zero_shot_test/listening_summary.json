@@ -1,0 +1,223 @@
+{
+  "bootstrap": {
+    "resamples": 2000,
+    "seed": 576,
+    "unit": "conversation"
+  },
+  "results": {
+    "pitch_flat_v1/audio_only": {
+      "matched_clips": 2587,
+      "skipped": {
+        "variant_rejected": 192,
+        "no_ok_answer": 0
+      },
+      "accuracy_original": 0.2783,
+      "accuracy_variant": 0.2578,
+      "accuracy_change": -0.0205,
+      "accuracy_change_ci95": [
+        -0.0285,
+        -0.0137
+      ],
+      "macro_f1_original": 0.1181,
+      "macro_f1_variant": 0.1018,
+      "flip_rate": 0.1113,
+      "flip_rate_ci95": [
+        0.0972,
+        0.1252
+      ],
+      "answers_original": {
+        "acknowledge": 1369,
+        "instruct": 732,
+        "query_w": 420,
+        "clarify": 51,
+        "reply_n": 10,
+        "align": 5
+      },
+      "answers_variant": {
+        "acknowledge": 1277,
+        "instruct": 768,
+        "query_w": 485,
+        "clarify": 52,
+        "reply_n": 3,
+        "align": 2
+      },
+      "top_changes": {
+        "acknowledge -> query_w": 109,
+        "query_w -> acknowledge": 47,
+        "acknowledge -> instruct": 43,
+        "clarify -> instruct": 20,
+        "instruct -> acknowledge": 20,
+        "acknowledge -> clarify": 13
+      }
+    },
+    "pitch_flat_v1/audio_context": {
+      "matched_clips": 2587,
+      "skipped": {
+        "variant_rejected": 192,
+        "no_ok_answer": 0
+      },
+      "accuracy_original": 0.1952,
+      "accuracy_variant": 0.1739,
+      "accuracy_change": -0.0213,
+      "accuracy_change_ci95": [
+        -0.0306,
+        -0.0123
+      ],
+      "macro_f1_original": 0.123,
+      "macro_f1_variant": 0.114,
+      "flip_rate": 0.167,
+      "flip_rate_ci95": [
+        0.153,
+        0.1817
+      ],
+      "answers_original": {
+        "clarify": 906,
+        "acknowledge": 767,
+        "align": 474,
+        "instruct": 297,
+        "query_w": 142,
+        "reply_n": 1
+      },
+      "answers_variant": {
+        "clarify": 998,
+        "acknowledge": 673,
+        "align": 449,
+        "instruct": 315,
+        "query_w": 152
+      },
+      "top_changes": {
+        "acknowledge -> clarify": 104,
+        "align -> clarify": 48,
+        "clarify -> acknowledge": 34,
+        "acknowledge -> align": 33,
+        "align -> instruct": 28,
+        "instruct -> clarify": 26
+      }
+    },
+    "transplant_v1/audio_only": {
+      "matched_clips": 2364,
+      "skipped": {
+        "variant_rejected": 270,
+        "no_ok_answer": 0
+      },
+      "accuracy_original": 0.2957,
+      "accuracy_variant": 0.283,
+      "accuracy_change": -0.0127,
+      "accuracy_change_ci95": [
+        -0.0231,
+        -0.0028
+      ],
+      "macro_f1_original": 0.1193,
+      "macro_f1_variant": 0.1071,
+      "flip_rate": 0.1349,
+      "flip_rate_ci95": [
+        0.1184,
+        0.1526
+      ],
+      "answers_original": {
+        "acknowledge": 1312,
+        "instruct": 599,
+        "query_w": 393,
+        "clarify": 45,
+        "reply_n": 10,
+        "align": 5
+      },
+      "answers_variant": {
+        "acknowledge": 1265,
+        "instruct": 628,
+        "query_w": 418,
+        "clarify": 42,
+        "reply_n": 5,
+        "align": 5
+      },
+      "top_changes": {
+        "acknowledge -> query_w": 97,
+        "query_w -> acknowledge": 66,
+        "acknowledge -> instruct": 49,
+        "instruct -> acknowledge": 31,
+        "clarify -> instruct": 18,
+        "query_w -> clarify": 11
+      },
+      "already_twin_label_on_original": 0.2356,
+      "moved_to_twin_label": 0.031,
+      "moved_to_twin_label_ci95": [
+        0.0235,
+        0.0394
+      ],
+      "moved_eligible_clips": 1807,
+      "changed_to_another_tag": 0.1113,
+      "control_flattened": {
+        "clips": 1802,
+        "moved_to_twin_label_transplant": 0.0311,
+        "moved_to_twin_label_flattened": 0.0189,
+        "difference": 0.0122,
+        "difference_ci95": [
+          0.0052,
+          0.0198
+        ]
+      }
+    },
+    "transplant_v1/audio_context": {
+      "matched_clips": 2364,
+      "skipped": {
+        "variant_rejected": 270,
+        "no_ok_answer": 0
+      },
+      "accuracy_original": 0.2077,
+      "accuracy_variant": 0.1942,
+      "accuracy_change": -0.0135,
+      "accuracy_change_ci95": [
+        -0.0234,
+        -0.0046
+      ],
+      "macro_f1_original": 0.1259,
+      "macro_f1_variant": 0.119,
+      "flip_rate": 0.1764,
+      "flip_rate_ci95": [
+        0.157,
+        0.1959
+      ],
+      "answers_original": {
+        "clarify": 818,
+        "acknowledge": 725,
+        "align": 441,
+        "instruct": 241,
+        "query_w": 138,
+        "reply_n": 1
+      },
+      "answers_variant": {
+        "clarify": 878,
+        "acknowledge": 678,
+        "align": 410,
+        "instruct": 254,
+        "query_w": 144
+      },
+      "top_changes": {
+        "acknowledge -> clarify": 78,
+        "clarify -> acknowledge": 40,
+        "align -> clarify": 40,
+        "acknowledge -> align": 33,
+        "align -> acknowledge": 29,
+        "align -> instruct": 27
+      },
+      "already_twin_label_on_original": 0.1637,
+      "moved_to_twin_label": 0.0182,
+      "moved_to_twin_label_ci95": [
+        0.0116,
+        0.0264
+      ],
+      "moved_eligible_clips": 1977,
+      "changed_to_another_tag": 0.1612,
+      "control_flattened": {
+        "clips": 1970,
+        "moved_to_twin_label_transplant": 0.0183,
+        "moved_to_twin_label_flattened": 0.0173,
+        "difference": 0.001,
+        "difference_ci95": [
+          -0.0045,
+          0.0069
+        ]
+      }
+    }
+  }
+}

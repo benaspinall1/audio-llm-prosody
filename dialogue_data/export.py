@@ -227,6 +227,27 @@ def safe_name(identifier):
     return name
 
 
+def partner_overlap(conversation, target):
+    """Return whether another speaker has a word inside the target interval.
+
+    A word overlaps when it starts before the target end and ends after the
+    target start. A word that only meets the boundary does not overlap.
+    The check uses annotation times. It does not read the other audio channel.
+    Return ``None`` when the target has no interval.
+    """
+    if target.start is None or target.end is None:
+        return None
+    for utterance in conversation.utterances:
+        if utterance.speaker == target.speaker:
+            continue
+        for word in utterance.words:
+            if word.start is None or word.end is None:
+                continue
+            if word.start < target.end and word.end > target.start:
+                return True
+    return False
+
+
 def example_record(conversation, example):
     """The only sample record written to disk.
 
@@ -236,6 +257,8 @@ def example_record(conversation, example):
     ``sample_id`` is ``tag/move/direction/width``. ``move`` is the full move path.
     ``conversation_id``, ``speaker_id``, and ``true_label`` are copied from
     the utterance. ``prediction_label`` is null. ``variant_id`` is ``original``.
+    ``partner_overlap`` is true when a partner word falls inside the target
+    interval. It records conversational overlap, not bleed on the other channel.
     """
     if (example.corpus, example.conversation_id) != (conversation.corpus, conversation.id):
         raise ValueError("example belongs to a different conversation")
@@ -250,6 +273,7 @@ def example_record(conversation, example):
         "end": example.clip_end,
         "text": target.text,
         "context_words": 0,
+        "partner_overlap": partner_overlap(conversation, target),
     }
 
 

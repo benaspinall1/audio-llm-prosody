@@ -1,0 +1,39 @@
+{
+  "config_id": "hcrc_native_six_v1",
+  "fixture_only": false,
+  "status": "proposed: the label set and context policy are not final",
+  "prompt_version": "zs_prompt_v2",
+  "task_description": "The following comes from a two-speaker task-oriented conversation: an instruction giver (speaker g) describes a route on a map to an instruction follower (speaker f), who cannot see the giver's map.",
+  "label_policy": {
+    "name": "hcrc-moves-native",
+    "version": "six-1",
+    "status": "proposed",
+    "source": "hcrc/maptask_move_labels.json descriptions (native HCRC move labels, unmapped); restricted to the six tags that occur for the ten target words in the training split (acknowledge, reply_y, ready, align, reply_n, check)",
+    "labels": {
+      "check": "Asks to confirm something the speaker thinks they already know",
+      "align": "Checks that the partner is following or ready",
+      "acknowledge": "Shows the speaker heard and understood",
+      "reply_y": "Yes-type answer",
+      "reply_n": "No-type answer",
+      "ready": "Marks the speaker as ready to start a new exchange"
+    },
+    "uncodable_policy": "uncodable is not an allowed output; uncodable targets should stay out of benchmark splits"
+  },
+  "context_policy": {
+    "name": "preceding_words_v1",
+    "before": 8,
+    "after": 0,
+    "unit": "words before the target's first word, both speakers in time order (the data loader's 'before' window, target words removed)",
+    "speaker_ids": true,
+    "status": "proposed"
+  },
+  "audio_policy": {
+    "name": "target_interval_v1",
+    "scope": "target_only"
+  },
+  "generation": {
+    "max_new_tokens": 20,
+    "do_sample": false,
+    "seed": 0
+  }
+}

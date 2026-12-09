@@ -1,0 +1,167 @@
+{
+  "train": {
+    "rows": 11088,
+    "experiments": [
+      "qwen25omni3b_scored_text_only_zs_prompt_v2",
+      "qwen25omni3b_scored_text_context_zs_prompt_v2",
+      "qwen25omni3b_scored_audio_only_zs_prompt_v2",
+      "qwen25omni3b_scored_audio_context_zs_prompt_v2"
+    ],
+    "status_counts": {
+      "text_only": {
+        "ok": 2772
+      },
+      "text_context": {
+        "ok": 2772
+      },
+      "audio_only": {
+        "ok": 2772
+      },
+      "audio_context": {
+        "ok": 2772
+      }
+    },
+    "audio_variant": null,
+    "split": "train",
+    "model": {
+      "model_id": "Qwen/Qwen2.5-Omni-3B",
+      "revision": "f75b40e3da2003cdd6e1829b1f420ca70797c34e",
+      "decoding": "label likelihood: each allowed answer {\"label\": \"<label>\"}<|im_end|> is teacher-forced after the prompt and scored by its summed token log-probs; the answer is the argmax"
+    },
+    "config_sha256": "cb330fccc6114cf21faefe508ecfd08ebbe963f5bbbf8b58f6d163cf3d556f6e",
+    "prompt_template_sha256": "867685d23a6ae393b156f48695d79bb4ea1f613c4467b51a4d864fcaa6f8ff4f",
+    "started_at": "2026-12-05T08:19:44.222950+00:00",
+    "finished_at": "2026-12-05T08:38:29.151842+00:00",
+    "device": "NVIDIA GeForce RTX 5080"
+  },
+  "eval": {
+    "rows": 11208,
+    "experiments": [
+      "qwen25omni3b_scored_text_only_zs_prompt_v2",
+      "qwen25omni3b_scored_text_context_zs_prompt_v2",
+      "qwen25omni3b_scored_audio_only_zs_prompt_v2",
+      "qwen25omni3b_scored_audio_context_zs_prompt_v2"
+    ],
+    "status_counts": {
+      "text_only": {
+        "ok": 2802
+      },
+      "text_context": {
+        "ok": 2802
+      },
+      "audio_only": {
+        "ok": 2802
+      },
+      "audio_context": {
+        "ok": 2802
+      }
+    },
+    "audio_variant": null,
+    "split": "eval",
+    "model": {
+      "model_id": "Qwen/Qwen2.5-Omni-3B",
+      "revision": "f75b40e3da2003cdd6e1829b1f420ca70797c34e",
+      "decoding": "label likelihood: each allowed answer {\"label\": \"<label>\"}<|im_end|> is teacher-forced after the prompt and scored by its summed token log-probs; the answer is the argmax"
+    },
+    "config_sha256": "cb330fccc6114cf21faefe508ecfd08ebbe963f5bbbf8b58f6d163cf3d556f6e",
+    "prompt_template_sha256": "867685d23a6ae393b156f48695d79bb4ea1f613c4467b51a4d864fcaa6f8ff4f",
+    "started_at": "2026-12-05T08:38:34.646195+00:00",
+    "finished_at": "2026-12-05T08:56:47.462171+00:00",
+    "device": "NVIDIA GeForce RTX 5080"
+  },
+  "test": {
+    "rows": 11116,
+    "experiments": [
+      "qwen25omni3b_scored_text_only_zs_prompt_v2",
+      "qwen25omni3b_scored_text_context_zs_prompt_v2",
+      "qwen25omni3b_scored_audio_only_zs_prompt_v2",
+      "qwen25omni3b_scored_audio_context_zs_prompt_v2"
+    ],
+    "status_counts": {
+      "text_only": {
+        "ok": 2779
+      },
+      "text_context": {
+        "ok": 2779
+      },
+      "audio_only": {
+        "error": 115,
+        "ok": 2664
+      },
+      "audio_context": {
+        "error": 115,
+        "ok": 2664
+      }
+    },
+    "audio_variant": null,
+    "split": "test",
+    "model": {
+      "model_id": "Qwen/Qwen2.5-Omni-3B",
+      "revision": "f75b40e3da2003cdd6e1829b1f420ca70797c34e",
+      "decoding": "label likelihood: each allowed answer {\"label\": \"<label>\"}<|im_end|> is teacher-forced after the prompt and scored by its summed token log-probs; the answer is the argmax"
+    },
+    "config_sha256": "cb330fccc6114cf21faefe508ecfd08ebbe963f5bbbf8b58f6d163cf3d556f6e",
+    "prompt_template_sha256": "867685d23a6ae393b156f48695d79bb4ea1f613c4467b51a4d864fcaa6f8ff4f",
+    "started_at": "2026-12-05T08:56:51.509751+00:00",
+    "finished_at": "2026-12-05T09:13:52.590207+00:00",
+    "device": "NVIDIA GeForce RTX 5080"
+  },
+  "test-pitch_flat_v1": {
+    "rows": 5558,
+    "experiments": [
+      "qwen25omni3b_scored_pitch_flat_v1_audio_only_zs_prompt_v2",
+      "qwen25omni3b_scored_pitch_flat_v1_audio_context_zs_prompt_v2"
+    ],
+    "status_counts": {
+      "audio_only": {
+        "error": 192,
+        "ok": 2587
+      },
+      "audio_context": {
+        "error": 192,
+        "ok": 2587
+      }
+    },
+    "audio_variant": "pitch_flat_v1",
+    "split": "test",
+    "model": {
+      "model_id": "Qwen/Qwen2.5-Omni-3B",
+      "revision": "f75b40e3da2003cdd6e1829b1f420ca70797c34e",
+      "decoding": "label likelihood: each allowed answer {\"label\": \"<label>\"}<|im_end|> is teacher-forced after the prompt and scored by its summed token log-probs; the answer is the argmax"
+    },
+    "config_sha256": "cb330fccc6114cf21faefe508ecfd08ebbe963f5bbbf8b58f6d163cf3d556f6e",
+    "prompt_template_sha256": "867685d23a6ae393b156f48695d79bb4ea1f613c4467b51a4d864fcaa6f8ff4f",
+    "started_at": "2026-12-05T09:13:56.996743+00:00",
+    "finished_at": "2026-12-05T09:24:25.589283+00:00",
+    "device": "NVIDIA GeForce RTX 5080"
+  },
+  "test-transplant_v1": {
+    "rows": 5558,
+    "experiments": [
+      "qwen25omni3b_scored_transplant_v1_audio_only_zs_prompt_v2",
+      "qwen25omni3b_scored_transplant_v1_audio_context_zs_prompt_v2"
+    ],
+    "status_counts": {
+      "audio_only": {
+        "error": 415,
+        "ok": 2364
+      },
+      "audio_context": {
+        "error": 415,
+        "ok": 2364
+      }
+    },
+    "audio_variant": "transplant_v1",
+    "split": "test",
+    "model": {
+      "model_id": "Qwen/Qwen2.5-Omni-3B",
+      "revision": "f75b40e3da2003cdd6e1829b1f420ca70797c34e",
+      "decoding": "label likelihood: each allowed answer {\"label\": \"<label>\"}<|im_end|> is teacher-forced after the prompt and scored by its summed token log-probs; the answer is the argmax"
+    },
+    "config_sha256": "cb330fccc6114cf21faefe508ecfd08ebbe963f5bbbf8b58f6d163cf3d556f6e",
+    "prompt_template_sha256": "867685d23a6ae393b156f48695d79bb4ea1f613c4467b51a4d864fcaa6f8ff4f",
+    "started_at": "2026-12-05T09:24:29.767765+00:00",
+    "finished_at": "2026-12-05T09:33:47.388621+00:00",
+    "device": "NVIDIA GeForce RTX 5080"
+  }
+}
