@@ -68,7 +68,10 @@ TEST_CONDITIONS=${TEST_CONDITIONS:-$DEFAULT_CONDITIONS}
 set +e
 python -m baselines --backend finetuned --checkpoint "$FINAL" --split test --config "$CONFIG" --score-labels \
     --conditions "$TEST_CONDITIONS" --output "$RUN/test" "${SMOKE_EVAL[@]}"
-for VARIANT in pitch_flat_v1 transplant_v1; do
+# SKIP_VARIANTS=1 for a model trained without audio (text-only E6): its pitch variants are meaningless.
+VARIANTS=(pitch_flat_v1 transplant_v1)
+if [ -n "${SKIP_VARIANTS:-}" ]; then VARIANTS=(); fi
+for VARIANT in "${VARIANTS[@]}"; do
     python -m baselines --backend finetuned --checkpoint "$FINAL" --split test --config "$CONFIG" --score-labels \
         --conditions audio_only,audio_context --audio-variant "$VARIANT" \
         --output "$RUN/test_$VARIANT" "${SMOKE_EVAL[@]}"
@@ -86,10 +89,12 @@ set -e
 
 python -m finetune.score --predictions "$RUN/test/predictions.jsonl" --split test \
     --json "$RUN/test/scores.json"
-python -m finetune.score --predictions "$RUN/test_pitch_flat_v1/predictions.jsonl" --split test \
-    --json "$RUN/test_pitch_flat_v1/scores.json"
-python -m finetune.score --predictions "$RUN/test_transplant_v1/predictions.jsonl" --split test \
-    --truth twin --compare "$RUN/test/predictions.jsonl" --json "$RUN/test_transplant_v1/scores.json"
+if [ -z "${SKIP_VARIANTS:-}" ]; then
+    python -m finetune.score --predictions "$RUN/test_pitch_flat_v1/predictions.jsonl" --split test \
+        --json "$RUN/test_pitch_flat_v1/scores.json"
+    python -m finetune.score --predictions "$RUN/test_transplant_v1/predictions.jsonl" --split test \
+        --truth twin --compare "$RUN/test/predictions.jsonl" --json "$RUN/test_transplant_v1/scores.json"
+fi
 if [ -d "$RUN/test_sft" ]; then
     python -m finetune.score --predictions "$RUN/test_sft/predictions.jsonl" --split test \
         --json "$RUN/test_sft/scores.json" || true
