@@ -135,7 +135,7 @@ function render() {
     ? (c.context.length ? c.context.map(u => `<b>${esc(u.speaker)}:</b> ${esc(u.text)}`).join(" &nbsp; ")
                         : "none (start of the conversation)")
     : "not available";
-  const audio = v => DATA.audio ? `<audio controls preload="none" src="api/audio?id=${encodeURIComponent(c.sample_id)}&variant=${v}"></audio>` : "";
+  const audio = v => (DATA.audio ?? DATA.live) ? `<audio controls preload="none" src="api/audio?id=${encodeURIComponent(c.sample_id)}&variant=${v}"></audio>` : "";
   const variants = variantsFor(condition);
   const head = !isAudio(condition)
     ? `<th>Transcript<span class="sub">the model reads "${esc(c.word)}"${condition === "text_context"
