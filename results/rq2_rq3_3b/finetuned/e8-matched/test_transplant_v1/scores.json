@@ -1,0 +1,20 @@
+{
+  "qwen25omni3b_ft_sft_best_scored_transplant_v1_audio_context_zs_prompt_v2": {
+    "n": 2575,
+    "accuracy": 0.30563106796116507,
+    "macro_f1": 0.21631960345450119,
+    "failed": 0,
+    "pairs": 2575,
+    "flip_rate": 0.1429126213592233,
+    "follows_twin_label": 0.30563106796116507
+  },
+  "qwen25omni3b_ft_sft_best_scored_transplant_v1_audio_only_zs_prompt_v2": {
+    "n": 2575,
+    "accuracy": 0.32,
+    "macro_f1": 0.22660945890790993,
+    "failed": 0,
+    "pairs": 2575,
+    "flip_rate": 0.15223300970873788,
+    "follows_twin_label": 0.32
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "qwen25omni3b_ft_sft_best_scored_text_context_zs_prompt_v2": {
+    "n": 2667,
+    "accuracy": 0.7547806524184477,
+    "macro_f1": 0.655737882896487,
+    "failed": 0
+  },
+  "qwen25omni3b_ft_sft_best_scored_text_only_zs_prompt_v2": {
+    "n": 2667,
+    "accuracy": 0.3910761154855643,
+    "macro_f1": 0.41946859128131253,
+    "failed": 0
+  }
+}
