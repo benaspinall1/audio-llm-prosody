@@ -69,8 +69,11 @@
 <main id="main"></main>
 <script>
 const NICE = {original: "Original", pitch_flat_v1: "Pitch flattened", transplant_v1: "Pitch transplanted",
+              text_only: "Text only", text_context: "Text + context",
               audio_only: "Audio only", audio_context: "Audio + context"};
-let DATA, clip, condition = "audio_only", live = {};
+const isAudio = cond => DATA.audio_conditions.includes(cond);
+const variantsFor = cond => isAudio(cond) ? DATA.variants : ["original"];
+let DATA, clip, condition = location.hash.slice(1) || "audio_only", live = {};
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const key = (id, cond) => id + "|" + cond;
@@ -133,12 +136,17 @@ function render() {
                         : "none (start of the conversation)")
     : "shown when connected to Sol";
   const audio = v => DATA.live ? `<audio controls preload="none" src="api/audio?id=${encodeURIComponent(c.sample_id)}&variant=${v}"></audio>` : "";
-  const head = DATA.variants.map(v => `<th>${NICE[v]}${v === "transplant_v1"
+  const variants = variantsFor(condition);
+  const head = !isAudio(condition)
+    ? `<th>Transcript<span class="sub">the model reads "${esc(c.word)}"${condition === "text_context"
+        ? " and the preceding words" : ""}; no audio</span></th>`
+    : variants.map(v => `<th>${NICE[v]}${v === "transplant_v1"
       ? `<span class="sub">contour from a <span class="tag twin">${esc(c.twin_label)}</span> clip of the same word</span>`
       : v === "pitch_flat_v1" ? `<span class="sub">intonation removed, words and timing kept</span>`
       : `<span class="sub">as recorded</span>`}${audio(v)}</th>`).join("");
-  const rows = Object.entries(DATA.models).map(([m, name]) => {
-    const cells = DATA.variants.map(v => cell(liveRes ? liveRes[v]?.[m] ?? liveRes[v] : c.stored[m][v][condition], c, v));
+  const rows = Object.keys(c.stored[condition]).map(m => {
+    const name = DATA.model_names[m];
+    const cells = variants.map(v => cell(liveRes ? liveRes[v]?.[m] ?? liveRes[v] : c.stored[condition][m][v], c, v));
     return `<tr><td class="model">${esc(name)}${m === "zeroshot" ? `<div class="source">calibrated</div>` : ""}</td>${cells.join("")}</tr>`;
   }).join("");
   document.getElementById("main").innerHTML = `
@@ -151,12 +159,13 @@ function render() {
       <button class="run" id="run" ${DATA.live ? "" : "disabled"}>Run live on Sol</button>
       <span class="source" id="src">${liveRes ? "Live scores from Sol" : "Stored scores from the paper's runs"}</span>
     </div>
-    <table><thead><tr><th>Model</th>${head}</tr></thead><tbody>${rows}</tbody></table>
+    <table><thead><tr><th>Model</th>${Array.isArray(head) ? head.join("") : head}</tr></thead><tbody>${rows}</tbody></table>
     <p class="note">Each bar is the model's probability for a tag, from the likelihood of the answer
       <code>{"label": "&lt;tag&gt;"}</code>. Zero-shot scores use the paper's meannorm calibration (each tag's probability
-      divided by its mean on the eval split). A model that listens to pitch should change its answer when the intonation is
-      removed, and should move toward the <span class="tag twin">donor tag</span> when the contour is transplanted.
-      Audio conditions never see the transcript.</p>`;
+      divided by its mean over the training clips). In the text conditions every clip of a word looks the same without
+      context, so only the context can separate them. A model that listens to pitch should change its answer when the
+      intonation is removed, and should move toward the <span class="tag twin">donor tag</span> when the contour is
+      transplanted. Audio conditions never see the transcript.</p>`;
   document.querySelectorAll(".seg button").forEach(b => b.onclick = () => { condition = b.dataset.c; render(); });
   document.getElementById("run").onclick = runLive;
 }
@@ -165,7 +174,7 @@ async function runLive() {
   const c = clip, cond = condition, btn = document.getElementById("run");
   btn.disabled = true; btn.textContent = "Scoring on Sol...";
   const out = {};
-  for (const v of DATA.variants) {
+  for (const v of variantsFor(cond)) {
     try {
       const r = await fetch(`api/score?id=${encodeURIComponent(c.sample_id)}&variant=${v}&condition=${cond}`);
       const j = await r.json();

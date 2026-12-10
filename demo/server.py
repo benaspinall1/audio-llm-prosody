@@ -1,4 +1,7 @@
-"""Demo server: zero-shot 3B, E7 and E8 scoring the demo clips live, behind a small web page.
+"""Demo server: zero-shot 3B, E6, E7 and E8 scoring the demo clips live, behind a small web page.
+
+Audio conditions compare zero-shot 3B, E7 and E8 on original, pitch-flattened and transplanted audio;
+text conditions compare zero-shot 3B and E6 (text-only LoRA) on the transcript.
 
 Runs on a Sol GPU node (scripts/sol/demo.sbatch) and is reached through an SSH tunnel
 (demo/connect.sh). Requests are built exactly as in the paper's runs (baselines.prompts.build_request
@@ -21,7 +24,17 @@ ROOT = Path(__file__).resolve().parents[1]
 HERE = Path(__file__).resolve().parent
 CLIPS = json.loads((HERE / "clips.json").read_text())
 BY_ID = {c["sample_id"]: c for c in CLIPS["clips"]}
-MODEL_NAMES = {"zeroshot": "Zero-shot 3B", "e7": "E7 standard LoRA", "e8": "E8 matched LoRA"}
+MODEL_NAMES = {"zeroshot": "Zero-shot 3B", "e6": "E6 text-only LoRA", "e7": "E7 standard LoRA",
+               "e8": "E8 matched LoRA"}
+AUDIO = set(CLIPS["audio_conditions"])
+
+
+def models_for(condition):
+    return CLIPS["models"]["audio" if condition in AUDIO else "text"]
+
+
+def variants_for(condition):
+    return CLIPS["variants"] if condition in AUDIO else ["original"]
 
 
 def softmax(logps):
@@ -32,7 +45,7 @@ def softmax(logps):
 
 
 def calibrated(logps, condition):
-    """Zero-shot meannorm, as in the paper: each tag's probability over its mean on eval, renormalized."""
+    """Zero-shot meannorm, as in the paper: each tag's probability over its training mean, renormalized."""
     mean = CLIPS["zeroshot_calibration"][condition]
     p = {k: v / mean[k] for k, v in softmax(logps).items()}
     total = sum(p.values())
@@ -45,7 +58,7 @@ def summary(model, logps, condition):
 
 
 class Live:
-    """The three models and the demo clips' examples, loaded once; scoring is serialized."""
+    """The four models and the demo clips' examples, loaded once; scoring is serialized."""
 
     def __init__(self, args):
         from baselines.data import load_examples, split_records
@@ -62,6 +75,7 @@ class Live:
         if missing:
             print(f"warning: {len(missing)} demo clips are not in this split: {sorted(missing)[:3]}")
         self.backends = {"zeroshot": QwenBackend(device=args.device),
+                         "e6": FinetunedBackend(args.e6, device=args.device),
                          "e7": FinetunedBackend(args.e7, device=args.device),
                          "e8": FinetunedBackend(args.e8, device=args.device)}
         self.lock = threading.Lock()
@@ -91,8 +105,8 @@ class Live:
         request = build_request(self.example(sample_id, variant), condition, self.config)
         out = {}
         with self.lock:
-            for name, backend in self.backends.items():
-                started = time.time()
+            for name in models_for(condition):
+                backend, started = self.backends[name], time.time()
                 logps = backend.score_labels(request)
                 out[name] = {**summary(name, logps, condition), "logprobs": logps,
                              "seconds": round(time.time() - started, 2)}
@@ -132,11 +146,11 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(self.live.audio(sample_id, variant), "audio/wav")
             if url.path == "/api/score":
                 condition = query.get("condition", "audio_only")
-                if condition not in CLIPS["conditions"]:
+                if condition not in CLIPS["conditions"] or variant not in variants_for(condition):
                     return self.send({"error": "unknown condition"}, status=HTTPStatus.BAD_REQUEST)
                 if self.live is None:
-                    stored = BY_ID[sample_id]["stored"]
-                    return self.send({m: summary(m, stored[m][variant][condition], condition) for m in stored})
+                    stored = BY_ID[sample_id]["stored"][condition]
+                    return self.send({m: summary(m, stored[m][variant], condition) for m in stored})
                 return self.send(self.live.score(sample_id, variant, condition))
             return self.send({"error": "not found"}, status=HTTPStatus.NOT_FOUND)
         except Exception as error:  # show the reason in the page instead of a dropped connection
@@ -145,13 +159,14 @@ class Handler(BaseHTTPRequestHandler):
     def clips(self):
         out = []
         for clip in CLIPS["clips"]:
-            stored = {m: {v: {c: summary(m, clip["stored"][m][v][c], c) for c in CLIPS["conditions"]}
-                          for v in CLIPS["variants"]} for m in clip["stored"]}
+            stored = {c: {m: {v: summary(m, logps, c) for v, logps in by_variant.items()}
+                          for m, by_variant in by_model.items()} for c, by_model in clip["stored"].items()}
             context = self.live.context(clip["sample_id"]) if self.live else None
             out.append({k: clip[k] for k in ("sample_id", "word", "true_label", "twin_label")}
                        | {"stored": stored, "context": context})
-        return {"live": self.live is not None, "labels": CLIPS["labels"], "models": MODEL_NAMES,
-                "conditions": CLIPS["conditions"], "variants": CLIPS["variants"], "clips": out}
+        return {"live": self.live is not None, "labels": CLIPS["labels"], "model_names": MODEL_NAMES,
+                "conditions": CLIPS["conditions"], "variants": CLIPS["variants"],
+                "audio_conditions": CLIPS["audio_conditions"], "clips": out}
 
 
 def main():
@@ -161,6 +176,7 @@ def main():
     parser.add_argument("--fake", action="store_true", help="serve stored scores only (no GPU, no audio)")
     parser.add_argument("--config", type=Path, default=ROOT / "baselines/configs/hcrc_native_seven_v1.json")
     parser.add_argument("--splits-dir", type=Path, default=None, help="default exports/splits")
+    parser.add_argument("--e6", type=Path, default=ROOT / "runs/e6-textonly-3b-seed0-3431656/sft/best")
     parser.add_argument("--e7", type=Path, default=ROOT / "runs/e7-standard-3b-seed0-3431477/sft/best")
     parser.add_argument("--e8", type=Path, default=ROOT / "runs/e8-matched-3b-seed0-3431475/sft/best")
     parser.add_argument("--device", default="cuda")
