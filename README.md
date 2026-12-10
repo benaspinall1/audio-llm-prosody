@@ -48,6 +48,7 @@ Full tables are in [`results/zero_shot_padded_top10/`](results/zero_shot_padded_
 | `scripts/zero_shot/` | Scoring, calibration and figures for the zero-shot runs (CPU only) |
 | `scripts/sol/` | Slurm jobs for ASU Sol: data download, preparation, training, zero-shot and analysis |
 | `kits/updated-top10-baselines-v1/` | The code that produced the seven-tag zero-shot results |
+| `demo/` | Live web demo: zero-shot 3B, E7 and E8 on Sol, viewed through an SSH tunnel ([demo/README.md](demo/README.md)) |
 | `results/` | Committed scores, reports and figures (each folder has its own README) |
 | `tests/` | Unit tests |
 | `docs/` | Pipeline, baseline, fine-tuning and channel-mapping documentation |

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Prosody-aware intent: live demo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg: #f7f7f5; --panel: #fff; --ink: #1d1d1b; --muted: #6b6b66; --line: #e3e3de;
+    --bar: #b9c2cc; --true: #2f7d4f; --twin: #c0632b; --accent: #2c5d8a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+         color: var(--ink); background: var(--bg); display: grid; grid-template-columns: 250px 1fr; height: 100vh; }
+  aside { border-right: 1px solid var(--line); background: var(--panel); overflow-y: auto; padding: 14px 0; }
+  aside h1 { font-size: 15px; margin: 0 16px 4px; }
+  aside .status { margin: 0 16px 12px; font-size: 12px; color: var(--muted); }
+  aside h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted);
+             margin: 14px 16px 4px; }
+  aside button { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 5px 16px;
+                 font: inherit; color: var(--ink); cursor: pointer; }
+  aside button:hover { background: #f0f0ec; }
+  aside button.on { background: #e6edf4; font-weight: 600; }
+  aside button small { color: var(--muted); font-weight: 400; }
+  main { overflow-y: auto; padding: 22px 28px 40px; }
+  .head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  .head h2 { margin: 0; font-size: 26px; }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 13px; font-weight: 600; }
+  .tag.true { background: #e3f1e8; color: var(--true); }
+  .tag.twin { background: #f8e9df; color: var(--twin); }
+  .context { margin: 10px 0 16px; color: var(--muted); font-size: 14px; }
+  .context b { color: var(--ink); font-weight: 600; }
+  .controls { display: flex; gap: 10px; align-items: center; margin-bottom: 16px; flex-wrap: wrap; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .seg button { border: 0; background: var(--panel); padding: 6px 12px; font: inherit; cursor: pointer; }
+  .seg button.on { background: var(--accent); color: #fff; }
+  .run { border: 1px solid var(--accent); color: var(--accent); background: var(--panel); border-radius: 6px;
+         padding: 6px 14px; font: inherit; cursor: pointer; }
+  .run:disabled { opacity: .5; cursor: default; }
+  .source { font-size: 13px; color: var(--muted); }
+  table { table-layout: fixed; border-collapse: separate; border-spacing: 0; width: 100%; background: var(--panel);
+          border: 1px solid var(--line); border-radius: 8px; }
+  th, td { padding: 10px 12px; vertical-align: top; border-bottom: 1px solid var(--line); }
+  tr:last-child td { border-bottom: 0; }
+  thead th { text-align: left; font-size: 13px; color: var(--muted); font-weight: 600; }
+  thead th .sub { display: block; font-weight: 400; }
+  audio { width: 100%; height: 32px; margin-top: 6px; }
+  td.model { font-weight: 600; }
+  thead th:first-child { width: 150px; }
+  .answer { font-size: 14px; margin-bottom: 6px; }
+  .answer b.ok { color: var(--true); } .answer b.twin { color: var(--twin); } .answer b.bad { color: #a33; }
+  .bars { display: grid; grid-template-columns: 82px 1fr 38px; gap: 2px 6px; font-size: 12px; align-items: center; }
+  .bars .lab { color: var(--muted); white-space: nowrap; }
+  .bars .lab.true { color: var(--true); font-weight: 600; } .bars .lab.twin { color: var(--twin); font-weight: 600; }
+  .bars .track { background: #f0f0ec; height: 10px; border-radius: 2px; }
+  .bars .fill { background: var(--bar); height: 10px; border-radius: 2px; transition: width .3s; }
+  .bars .fill.true { background: var(--true); } .bars .fill.twin { background: var(--twin); }
+  .bars .num { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .note { margin-top: 18px; font-size: 13px; color: var(--muted); max-width: 900px; }
+  .err { color: #a33; font-size: 13px; }
+</style>
+</head>
+<body>
+<aside>
+  <h1>Prosody-aware intent</h1>
+  <div class="status" id="status">connecting...</div>
+  <div id="list"></div>
+</aside>
+<main id="main"></main>
+<script>
+const NICE = {original: "Original", pitch_flat_v1: "Pitch flattened", transplant_v1: "Pitch transplanted",
+              audio_only: "Audio only", audio_context: "Audio + context"};
+let DATA, clip, condition = "audio_only", live = {};
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const key = (id, cond) => id + "|" + cond;
+
+async function init() {
+  try {
+    DATA = await (await fetch("api/clips")).json();
+  } catch (e) {
+    document.getElementById("status").textContent = "server not reachable";
+    return;
+  }
+  document.getElementById("status").textContent = DATA.live
+    ? "Connected to Sol: models loaded" : "Stored scores only (no live models)";
+  const list = document.getElementById("list");
+  const words = [...new Set(DATA.clips.map(c => c.word))];
+  for (const w of words) {
+    list.insertAdjacentHTML("beforeend", `<h2>${esc(w)}</h2>`);
+    DATA.clips.filter(c => c.word === w).forEach(c => {
+      const b = document.createElement("button");
+      b.innerHTML = `${esc(c.true_label)} <small>${esc(c.sample_id.split("/")[1])}</small>`;
+      b.onclick = () => select(c, b);
+      list.appendChild(b);
+    });
+  }
+  select(DATA.clips[0], list.querySelector("button"));
+}
+
+function select(c, button) {
+  clip = c;
+  document.querySelectorAll("aside button").forEach(b => b.classList.toggle("on", b === button));
+  render();
+}
+
+function bars(probs, c, twin) {
+  return `<div class="bars">` + DATA.labels.map(l => {
+    const cls = l === c.true_label ? "true" : (l === twin ? "twin" : "");
+    const p = probs[l] || 0;
+    return `<span class="lab ${cls}">${esc(l)}</span>
+            <span class="track"><span class="fill ${cls}" style="width:${(p * 100).toFixed(1)}%;display:block"></span></span>
+            <span class="num">${(p * 100).toFixed(0)}%</span>`;
+  }).join("") + `</div>`;
+}
+
+function cell(result, c, variant) {
+  if (!result) return `<td></td>`;
+  if (result.error) return `<td class="err">${esc(result.error)}</td>`;
+  const a = result.answer;
+  const cls = a === c.true_label ? "ok" : (variant === "transplant_v1" && a === c.twin_label ? "twin" : "bad");
+  const why = cls === "ok" ? "correct" : cls === "twin" ? "follows the transplanted pitch" : "wrong";
+  const b = bars(result.probs, c, variant === "transplant_v1" ? c.twin_label : null);
+  const t = result.seconds !== undefined ? ` <span class="source">(${result.seconds} s)</span>` : "";
+  return `<td><div class="answer">Answer: <b class="${cls}">${esc(a)}</b> <span class="source">${why}</span>${t}</div>${b}</td>`;
+}
+
+function render() {
+  const c = clip;
+  const liveRes = live[key(c.sample_id, condition)];
+  const ctx = c.context
+    ? (c.context.length ? c.context.map(u => `<b>${esc(u.speaker)}:</b> ${esc(u.text)}`).join(" &nbsp; ")
+                        : "none (start of the conversation)")
+    : "shown when connected to Sol";
+  const audio = v => DATA.live ? `<audio controls preload="none" src="api/audio?id=${encodeURIComponent(c.sample_id)}&variant=${v}"></audio>` : "";
+  const head = DATA.variants.map(v => `<th>${NICE[v]}${v === "transplant_v1"
+      ? `<span class="sub">contour from a <span class="tag twin">${esc(c.twin_label)}</span> clip of the same word</span>`
+      : v === "pitch_flat_v1" ? `<span class="sub">intonation removed, words and timing kept</span>`
+      : `<span class="sub">as recorded</span>`}${audio(v)}</th>`).join("");
+  const rows = Object.entries(DATA.models).map(([m, name]) => {
+    const cells = DATA.variants.map(v => cell(liveRes ? liveRes[v]?.[m] ?? liveRes[v] : c.stored[m][v][condition], c, v));
+    return `<tr><td class="model">${esc(name)}${m === "zeroshot" ? `<div class="source">calibrated</div>` : ""}</td>${cells.join("")}</tr>`;
+  }).join("");
+  document.getElementById("main").innerHTML = `
+    <div class="head"><h2>"${esc(c.word)}"</h2>
+      <span>true tag <span class="tag true">${esc(c.true_label)}</span></span>
+      <span class="source">${esc(c.sample_id)}</span></div>
+    <div class="context">Preceding words: ${ctx}</div>
+    <div class="controls">
+      <div class="seg">${DATA.conditions.map(k => `<button class="${k === condition ? "on" : ""}" data-c="${k}">${NICE[k]}</button>`).join("")}</div>
+      <button class="run" id="run" ${DATA.live ? "" : "disabled"}>Run live on Sol</button>
+      <span class="source" id="src">${liveRes ? "Live scores from Sol" : "Stored scores from the paper's runs"}</span>
+    </div>
+    <table><thead><tr><th>Model</th>${head}</tr></thead><tbody>${rows}</tbody></table>
+    <p class="note">Each bar is the model's probability for a tag, from the likelihood of the answer
+      <code>{"label": "&lt;tag&gt;"}</code>. Zero-shot scores use the paper's meannorm calibration (each tag's probability
+      divided by its mean on the eval split). A model that listens to pitch should change its answer when the intonation is
+      removed, and should move toward the <span class="tag twin">donor tag</span> when the contour is transplanted.
+      Audio conditions never see the transcript.</p>`;
+  document.querySelectorAll(".seg button").forEach(b => b.onclick = () => { condition = b.dataset.c; render(); });
+  document.getElementById("run").onclick = runLive;
+}
+
+async function runLive() {
+  const c = clip, cond = condition, btn = document.getElementById("run");
+  btn.disabled = true; btn.textContent = "Scoring on Sol...";
+  const out = {};
+  for (const v of DATA.variants) {
+    try {
+      const r = await fetch(`api/score?id=${encodeURIComponent(c.sample_id)}&variant=${v}&condition=${cond}`);
+      const j = await r.json();
+      out[v] = r.ok ? j : {error: j.error || r.statusText};
+    } catch (e) { out[v] = {error: String(e)}; }
+  }
+  live[key(c.sample_id, cond)] = out;
+  if (clip === c && condition === cond) render();
+}
+
+init();
+</script>
+</body>
+</html>
