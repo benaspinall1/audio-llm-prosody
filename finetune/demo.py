@@ -44,6 +44,16 @@ VERSIONS = [("original", "Original", "test"),
             ("flat", "Flat pitch", f"test_{FLAT_VARIANT}"),
             ("borrowed", "Borrowed pitch", f"test_{TRANSPLANT_VARIANT}")]
 SPEAKERS = {"g": "Giver", "f": "Follower"}
+# Plain-English versions of the config's label descriptions, for the page's label key.
+MEANINGS = {
+    "acknowledge": "&ldquo;Got it.&rdquo; Shows the speaker heard and understood.",
+    "ready": "&ldquo;OK, next.&rdquo; Marks the speaker as ready to move on to the next step.",
+    "check": "&ldquo;…right?&rdquo; Asks to confirm something the speaker thinks they already know.",
+    "align": "&ldquo;With me?&rdquo; Checks that the partner is following.",
+    "reply_y": "A yes-type answer to a question.",
+    "reply_n": "A no-type answer to a question.",
+    "uncodable": "The annotators couldn&rsquo;t classify it.",
+}
 
 
 def _answers(run):
@@ -161,7 +171,7 @@ def _card(number, record, example, twin, answers):
     gain = _gain(paths.values())
     listen = "".join(f"<td>{_audio(paths[v], gain)}</td>" for v, _t, _f in VERSIONS)
     labels = (f"<td>{record['true_label']}</td><td>{record['true_label']}</td>"
-              f"<td>{other + ' (the other label)' if other else '–'}</td>")
+              f"<td>{other + ' (label of the borrowed tune)' if other else '–'}</td>")
     rows = []
     for name, title in MODELS:
         cells = []
@@ -179,7 +189,7 @@ def _card(number, record, example, twin, answers):
   <table>
     <tr><th></th>{head}</tr>
     <tr><th>Listen</th>{listen}</tr>
-    <tr><th>Annotated label</th>{labels}</tr>
+    <tr><th>Label to match</th>{labels}</tr>
     {''.join(rows)}
   </table>
 </section>"""
@@ -214,9 +224,14 @@ PAGE = """<!doctype html>
 <h1>Does the fine-tuned 3B model follow the pitch?</h1>
 <p>Each clip is played three ways: as recorded, with the pitch held flat at the clip's median,
 and with a pitch pattern borrowed from another recording of the same word that had a different
-label. The table shows each fine-tuned model's answer (audio + context). Bold means the answer
-matches the label for that version: the annotated label for the original and flat pitch, the
-other recording's label for the borrowed pitch.</p>
+label. The table shows each fine-tuned model's answer (audio + context). &ldquo;Label to
+match&rdquo; is the human annotators' label for the original and flat pitch, and the label of
+the recording the tune was borrowed from for the borrowed pitch. Bold means the answer matches
+it.</p>
+<p>The labels say what a short reply is doing in the conversation (HCRC Map Task):</p>
+<ul>
+{legend}
+</ul>
 {cards}
 <p>On all 2,667 test moves (audio + context): with borrowed pitch, SFT + DPO changed its answer
 on 22% of clips and gave the other label on 29% (mean of three seeds); standard LoRA did so on 8%
@@ -259,7 +274,12 @@ def main(argv=None):
     cards = [_card(i, r, by_id[r["sample_id"]], twins.get(r["move"]), answers)
              for i, r in enumerate(chosen, 1)]
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(PAGE.format(cards="".join(cards)))
+    # Key for the labels that appear on the page, in the MEANINGS order.
+    used = {r["true_label"] for r in chosen}
+    used |= {twins[r["move"]]["twin_label"] for r in chosen if r["move"] in twins}
+    used |= {answers[name][v].get(r["move"]) for r in chosen for name, _ in MODELS for v, _t, _f in VERSIONS}
+    legend = "\n".join(f"<li><b>{label}</b>: {meaning}</li>" for label, meaning in MEANINGS.items() if label in used)
+    args.out.write_text(PAGE.format(cards="".join(cards), legend=legend))
     for r in chosen:
         twin = twins.get(r["move"])
         said = ", ".join(f"{title}: " + " / ".join(answers[name][v].get(r["move"]) or "–" for v, _t, _f in VERSIONS)
