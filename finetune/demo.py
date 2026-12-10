@@ -1,9 +1,19 @@
 """Build a one-file demo page from finished test runs: python -m finetune.demo
 
+The picked example is selected, not typical: it is chosen because SFT + DPO follows the
+borrowed pitch, standard LoRA does not, and the tune change is easy to hear. It illustrates
+the effect; it does not measure it. Across the test set (audio + context) SFT + DPO changes
+its answer on 22% of borrowed-pitch clips and standard LoRA on 8%
+(results/finetune_padded_top10/summary.md), so present the example with those rates. The
+slides' clip is shown unselected. Following the borrowed pitch shows the model reacts to the
+tune, not that it is right: no one has checked that the borrowed versions sound like the
+other label.
+
 Shows the fine-tuned models' answers (audio + context) on the slides' clip,
 q1ec3.g.move.37 ("right", acknowledge), plus one more test clip where SFT + DPO
 moves to the other label when it hears the borrowed pitch and standard LoRA does
-not. For each clip the page plays the original, the flat-pitch copy and the
+not, chosen among the clips whose borrowed tune differs most from the original
+(so the change is audible). For each clip the page plays the original, the flat-pitch copy and the
 borrowed-pitch copy. Nothing is run: answers come from the saved
 predictions.jsonl files.
 
@@ -42,8 +52,43 @@ def _answers(run):
             for version, _title, folder in VERSIONS}
 
 
+def _paths(record):
+    from dialogue_data.speaker_clip import padded_clip_path
+    directory = Path(record["directory"])
+    return {"original": padded_clip_path(directory),
+            "flat": directory / "variants" / f"{FLAT_VARIANT}.wav",
+            "borrowed": directory / "variants" / f"{TRANSPLANT_VARIANT}.wav"}
+
+
+def tune_change(record):
+    """Mean |semitones| between the original and borrowed-pitch contours, on frames voiced in both.
+
+    How audible the swap is: a large value means a clearly different tune (e.g. a rise
+    swapped for a fall), a small one means the two versions sound nearly the same.
+    """
+    import numpy as np
+    from .prosody import read_wav, track_pitch
+    if record["move"] in _TUNE_CHANGE:
+        return _TUNE_CHANGE[record["move"]]
+    paths = _paths(record)
+    change = 0.0
+    if paths["original"].is_file() and paths["borrowed"].is_file():
+        _t, before = track_pitch(*read_wav(paths["original"])[:2])
+        _t, after = track_pitch(*read_wav(paths["borrowed"])[:2])
+        n = min(len(before), len(after))
+        both = (before[:n] > 0) & (after[:n] > 0)
+        if both.sum() >= 3:
+            change = float(np.mean(np.abs(12 * np.log2(after[:n][both] / before[:n][both]))))
+    _TUNE_CHANGE[record["move"]] = change
+    return change
+
+
+_TUNE_CHANGE = {}
+
+
 def pick(records, twins, flat_ok, answers, count, seed, skip=()):
-    """Clips where SFT + DPO is right on the original and follows the borrowed pitch, and LoRA does not move."""
+    """Clips where SFT + DPO is right on the original and follows the borrowed pitch, and LoRA does
+    not move; among them, the ones whose borrowed tune differs most from the original."""
     full, b3 = answers["full"], answers["b3"]
     good = [r for r in records
             if r["move"] not in skip and r["move"] in twins and r["move"] in flat_ok
@@ -51,7 +96,10 @@ def pick(records, twins, flat_ok, answers, count, seed, skip=()):
             and full["borrowed"].get(r["move"]) == twins[r["move"]]["twin_label"]
             and b3["original"].get(r["move"]) == r["true_label"]
             and b3["borrowed"].get(r["move"]) == r["true_label"]]
-    print(f"{len(good)} clips qualify", file=sys.stderr)
+    print(f"{len(good)} clips qualify; measuring how much the tune changes", file=sys.stderr)
+    good.sort(key=tune_change, reverse=True)
+    # The 15 most audible swaps, shuffled by --seed so reruns can show different ones.
+    good = good[:15]
     random.Random(seed).shuffle(good)
     chosen, words = [], set()
     for r in good:
@@ -60,29 +108,58 @@ def pick(records, twins, flat_ok, answers, count, seed, skip=()):
             words.add(r["word"].lower())
         if len(chosen) == count:
             break
-    return chosen
+    return sorted(chosen, key=tune_change, reverse=True)
 
 
-def _audio(path):
-    if not Path(path).is_file():
+def _read(path):
+    """(params, 16-bit samples) of a mono or stereo 16-bit WAV."""
+    import array
+    import wave
+    with wave.open(str(path)) as w:
+        params = w.getparams()
+        samples = array.array("h", w.readframes(w.getnframes()))
+    return params, samples
+
+
+def _gain(paths):
+    """One gain for all versions of a clip, so the loudest peak reaches -1 dBFS.
+
+    The Map Task clips peak around -20 dBFS and are hard to hear on laptop
+    speakers; the same gain keeps the three versions comparable.
+    """
+    peaks = [max(map(abs, _read(p)[1]), default=0) for p in paths if p and Path(p).is_file()]
+    peak = max(peaks, default=0)
+    return 29000 / peak if peak else 1.0
+
+
+def _audio(path, gain=1.0):
+    import io
+    import wave
+    if not path or not Path(path).is_file():
         return "not available"
-    data = base64.b64encode(Path(path).read_bytes()).decode()
-    return f'<audio controls preload="none" src="data:audio/wav;base64,{data}"></audio>'
+    params, samples = _read(path)
+    for i, value in enumerate(samples):
+        samples[i] = max(-32768, min(32767, round(value * gain)))
+    buffer = io.BytesIO()
+    with wave.open(buffer, "wb") as w:
+        w.setparams(params)
+        w.writeframes(samples.tobytes())
+    data = base64.b64encode(buffer.getvalue()).decode()
+    return f'<audio controls preload="auto" src="data:audio/wav;base64,{data}"></audio>'
 
 
 def _card(number, record, example, twin, answers):
-    from dialogue_data.speaker_clip import padded_clip_path
-    clip = example.audio.clip_path
-    paths = {"original": padded_clip_path(clip.parent),
-             "flat": clip.parent / "variants" / f"{FLAT_VARIANT}.wav",
-             "borrowed": clip.parent / "variants" / f"{TRANSPLANT_VARIANT}.wav" if twin else None}
+    paths = _paths(record)
+    if not twin:
+        paths["borrowed"] = None
     other = twin["twin_label"] if twin else None
     expected = {"original": record["true_label"], "flat": record["true_label"], "borrowed": other}
     context = " ".join(f"<b>{SPEAKERS.get(c.speaker, c.speaker)}:</b> {html.escape(c.text)}"
                        for c in example.context) or "<i>(start of conversation)</i>"
     word = html.escape(example.target_text)
     speaker = SPEAKERS.get(example.target_speaker, example.target_speaker)
-    listen = "".join(f"<td>{_audio(paths[v]) if paths[v] else 'not available'}</td>" for v, _t, _f in VERSIONS)
+    gain = _gain(paths.values())
+    listen = "".join(f"<td>{_audio(paths[v], gain)}</td>" for v, _t, _f in VERSIONS)
     labels = (f"<td>{record['true_label']}</td><td>{record['true_label']}</td>"
               f"<td>{other + ' (the other label)' if other else '–'}</td>")
     rows = []
@@ -96,7 +173,8 @@ def _card(number, record, example, twin, answers):
     head = "".join(f"<th>{title}</th>" for _v, title, _f in VERSIONS)
     return f"""
 <section>
-  <h2>{number}. &ldquo;{word}&rdquo; <small>({html.escape(record['move'])})</small></h2>
+  <h2>{number}. &ldquo;{word}&rdquo; <small>({html.escape(record['move'])}; borrowed tune differs by
+    {tune_change(record) if twin else 0:.1f} semitones on average)</small></h2>
   <p class="context">{context} <b>{speaker}:</b> <mark>{word}</mark></p>
   <table>
     <tr><th></th>{head}</tr>
@@ -186,7 +264,9 @@ def main(argv=None):
         twin = twins.get(r["move"])
         said = ", ".join(f"{title}: " + " / ".join(answers[name][v].get(r["move"]) or "–" for v, _t, _f in VERSIONS)
                          for name, title in MODELS)
-        print(f"{r['move']:18} {r['word']:7} {r['true_label']} (other: {twin['twin_label'] if twin else '–'})  {said}")
+        change = tune_change(r) if twin else 0.0
+        print(f"{r['move']:18} {r['word']:7} {r['true_label']} (other: {twin['twin_label'] if twin else '–'}, "
+              f"tune change {change:.1f} st)  {said}")
     print(f"wrote {args.out}")
     return 0
 
