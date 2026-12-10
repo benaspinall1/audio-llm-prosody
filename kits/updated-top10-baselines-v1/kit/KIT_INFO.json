@@ -1,0 +1,18 @@
+{
+  "kit": "updated-top10-baselines-v1",
+  "code_commit": "d8becb4ea829b997a3585744babf50609d3a7c5b",
+  "code_tree": "26bb799bd69f13a7eb075c8b608137aa348f2f23",
+  "repo_files_checked_against_commit": 60,
+  "repo_files_differing": [],
+  "repo_files_missing_from_kit": [],
+  "added_by_kit": [
+    "src/padded_kit/",
+    "src/tests/test_padded_kit.py",
+    "sol/",
+    "smoke_ids_eval.txt",
+    "src/hcrcmaptask.nxtformatv2-1/ (moves, timed-units, corpus-resources XML only; no signals/audio)",
+    "README.md"
+  ],
+  "data": "not included: needs the extracted updated-top10-sol-v1 exports/ (exports.tar.gz sha256 375761d7d06fd9c98ba7fc8a1c161e7e2aea20faaee3840d707ad80b832859e9)",
+  "files": 595
+}
