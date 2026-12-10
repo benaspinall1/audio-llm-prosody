@@ -27,14 +27,29 @@ Headline results (audio only unless noted):
 - E8 is less accurate than E7: −0.054 audio only, −0.118 audio + context. This agrees with the multi-seed runs in `results/finetune_padded_top10` on main.
 - Context helps after fine-tuning (E7 +0.048, E6 text +0.236) and hurts zero-shot (−0.046). E7 audio + context beats E6 text + context by +0.030 [+0.005, +0.058].
 
-Regenerate:
+## Data and regeneration
+
+The per-clip label scores behind these tables are committed, gzipped, in the same layout as the Sol run folders, so the classifier, zero-shot and comparison tables can be recomputed on a CPU without the audio:
+
+- `analysis/features.jsonl.gz`: prosody, word and context features for every clip (classifier input).
+- `analysis/zs3b_{eval,test,test_pitch_flat_v1,test_transplant_v1}/diagnostics.jsonl.gz`: zero-shot 3B label log-probabilities.
+- `analysis/transplant_v1.jsonl.gz`: the transplant twins and the donor's tag.
+- `finetuned/<run>/<test folder>/diagnostics.jsonl.gz`: each fine-tuned run's answers.
+
+The scripts read a `.gz` copy when the plain file is absent. These commands reproduce `classifier.md`, `zeroshot_3b.md` and `compare_3b.md` exactly (the first two are written into `analysis/`):
 
 ```
-python scripts/analysis/analyze.py classifier --run runs/analysis-3431655
+pip install numpy scikit-learn scipy
+python scripts/analysis/analyze.py classifier --run results/rq2_rq3_3b/analysis
+python scripts/analysis/analyze.py zeroshot --run results/rq2_rq3_3b/analysis --model 3b \
+    --counterfactuals results/rq2_rq3_3b/analysis/transplant_v1.jsonl
+cd scripts/analysis && python compare_runs.py --analysis ../../results/rq2_rq3_3b/analysis \
+    --e8 ../../results/rq2_rq3_3b/finetuned/e8-matched --e7 ../../results/rq2_rq3_3b/finetuned/e7-standard \
+    --e6 ../../results/rq2_rq3_3b/finetuned/e6-textonly --out compare_3b.md
+```
+
+The probes need the hidden states (`states_3b`, 864 MB), which stay on Sol in `runs/analysis-3431655`:
+
+```
 python scripts/analysis/analyze.py probes --run runs/analysis-3431655 --model 3b
-python scripts/analysis/analyze.py zeroshot --run runs/analysis-3431655 --model 3b \
-    --counterfactuals exports/counterfactuals/transplant_v1.jsonl
-python scripts/analysis/compare_runs.py --analysis runs/analysis-3431655 \
-    --e8 runs/e8-matched-3b-seed0-3431475 --e7 runs/e7-standard-3b-seed0-3431477 \
-    --e6 runs/e6-textonly-3b-seed0-3431656 --out compare_3b.md
 ```

@@ -25,6 +25,7 @@ differences resample the same conversations for both systems.
 """
 
 import argparse
+import gzip
 import json
 import sys
 from collections import Counter, defaultdict
@@ -115,9 +116,17 @@ def table(results, title, extra_cols=()):
     return "\n".join(lines) + "\n"
 
 
+def read_lines(path):
+    """Lines of a text file, or of its gzipped copy (<path>.gz, as committed under results/)."""
+    path = Path(path)
+    if not path.exists() and path.with_name(path.name + ".gz").exists():
+        return gzip.decompress(path.with_name(path.name + ".gz").read_bytes()).decode().splitlines()
+    return path.read_text().splitlines()
+
+
 # ---------------------------------------------------------------- classifier
 def load_features(run):
-    rows = [json.loads(line) for line in (run / "features.jsonl").read_text().splitlines() if line.strip()]
+    rows = [json.loads(line) for line in read_lines(run / "features.jsonl") if line.strip()]
     return rows
 
 
@@ -288,7 +297,7 @@ def probes(run, tag="7b"):
 # ---------------------------------------------------------------- zero-shot listening
 def read_scores(path):
     out = {}
-    for line in (path / "diagnostics.jsonl").read_text().splitlines():
+    for line in read_lines(path / "diagnostics.jsonl"):
         r = json.loads(line)
         if r.get("label_logprobs"):
             out[(r["sample_id"], r["condition"])] = r["label_logprobs"]
@@ -302,7 +311,7 @@ def zeroshot(run, counterfactuals=None, tag="7b"):
     feats = {r["sample_id"]: r for r in load_features(run) if r["split"] == "test" and r["version"] == "original"}
     twin = {}
     if counterfactuals:
-        for line in Path(counterfactuals).read_text().splitlines():
+        for line in read_lines(counterfactuals):
             r = json.loads(line)
             if r.get("accepted") and r.get("split") == "test":
                 twin[r["sample_id"]] = r["twin_label"]
