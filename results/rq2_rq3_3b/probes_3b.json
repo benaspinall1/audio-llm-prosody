@@ -1,0 +1,290 @@
+{
+ "best": {
+  "kind": "audio",
+  "layer": 12,
+  "C": 0.001,
+  "eval_macro_f1": 0.6605,
+  "test_macro_f1": 0.5895,
+  "test_acc": 0.6498,
+  "matched_orig_f1": 0.5893,
+  "matched_flat_f1": 0.5519
+ },
+ "per_layer": [
+  {
+   "kind": "last",
+   "layer": 0,
+   "C": 0.001,
+   "eval_macro_f1": 0.0893,
+   "test_macro_f1": 0.0887,
+   "test_acc": 0.4499,
+   "matched_orig_f1": 0.0888,
+   "matched_flat_f1": 0.0888
+  },
+  {
+   "kind": "last",
+   "layer": 4,
+   "C": 0.1,
+   "eval_macro_f1": 0.5749,
+   "test_macro_f1": 0.5549,
+   "test_acc": 0.6528,
+   "matched_orig_f1": 0.5555,
+   "matched_flat_f1": 0.538
+  },
+  {
+   "kind": "last",
+   "layer": 8,
+   "C": 0.01,
+   "eval_macro_f1": 0.5815,
+   "test_macro_f1": 0.5877,
+   "test_acc": 0.6779,
+   "matched_orig_f1": 0.5884,
+   "matched_flat_f1": 0.5602
+  },
+  {
+   "kind": "last",
+   "layer": 12,
+   "C": 0.01,
+   "eval_macro_f1": 0.5794,
+   "test_macro_f1": 0.583,
+   "test_acc": 0.6753,
+   "matched_orig_f1": 0.5839,
+   "matched_flat_f1": 0.552
+  },
+  {
+   "kind": "last",
+   "layer": 16,
+   "C": 0.01,
+   "eval_macro_f1": 0.5641,
+   "test_macro_f1": 0.591,
+   "test_acc": 0.6824,
+   "matched_orig_f1": 0.5918,
+   "matched_flat_f1": 0.5502
+  },
+  {
+   "kind": "last",
+   "layer": 20,
+   "C": 0.1,
+   "eval_macro_f1": 0.5702,
+   "test_macro_f1": 0.603,
+   "test_acc": 0.673,
+   "matched_orig_f1": 0.6035,
+   "matched_flat_f1": 0.5598
+  },
+  {
+   "kind": "last",
+   "layer": 24,
+   "C": 0.01,
+   "eval_macro_f1": 0.5736,
+   "test_macro_f1": 0.6105,
+   "test_acc": 0.6865,
+   "matched_orig_f1": 0.6103,
+   "matched_flat_f1": 0.5694
+  },
+  {
+   "kind": "last",
+   "layer": 28,
+   "C": 0.01,
+   "eval_macro_f1": 0.5773,
+   "test_macro_f1": 0.5931,
+   "test_acc": 0.6794,
+   "matched_orig_f1": 0.5934,
+   "matched_flat_f1": 0.5643
+  },
+  {
+   "kind": "last",
+   "layer": 32,
+   "C": 0.01,
+   "eval_macro_f1": 0.5881,
+   "test_macro_f1": 0.5943,
+   "test_acc": 0.6824,
+   "matched_orig_f1": 0.5937,
+   "matched_flat_f1": 0.5643
+  },
+  {
+   "kind": "last",
+   "layer": 36,
+   "C": 0.01,
+   "eval_macro_f1": 0.6067,
+   "test_macro_f1": 0.6089,
+   "test_acc": 0.6862,
+   "matched_orig_f1": 0.6081,
+   "matched_flat_f1": 0.5716
+  },
+  {
+   "kind": "audio",
+   "layer": 0,
+   "C": 0.001,
+   "eval_macro_f1": 0.6253,
+   "test_macro_f1": 0.5872,
+   "test_acc": 0.6442,
+   "matched_orig_f1": 0.5875,
+   "matched_flat_f1": 0.5591
+  },
+  {
+   "kind": "audio",
+   "layer": 4,
+   "C": 0.001,
+   "eval_macro_f1": 0.6516,
+   "test_macro_f1": 0.5958,
+   "test_acc": 0.649,
+   "matched_orig_f1": 0.5956,
+   "matched_flat_f1": 0.5604
+  },
+  {
+   "kind": "audio",
+   "layer": 8,
+   "C": 0.001,
+   "eval_macro_f1": 0.6567,
+   "test_macro_f1": 0.5952,
+   "test_acc": 0.646,
+   "matched_orig_f1": 0.5982,
+   "matched_flat_f1": 0.5563
+  },
+  {
+   "kind": "audio",
+   "layer": 12,
+   "C": 0.001,
+   "eval_macro_f1": 0.6605,
+   "test_macro_f1": 0.5895,
+   "test_acc": 0.6498,
+   "matched_orig_f1": 0.5893,
+   "matched_flat_f1": 0.5519
+  },
+  {
+   "kind": "audio",
+   "layer": 16,
+   "C": 0.01,
+   "eval_macro_f1": 0.6016,
+   "test_macro_f1": 0.6141,
+   "test_acc": 0.6509,
+   "matched_orig_f1": 0.6148,
+   "matched_flat_f1": 0.5752
+  },
+  {
+   "kind": "audio",
+   "layer": 20,
+   "C": 0.01,
+   "eval_macro_f1": 0.5966,
+   "test_macro_f1": 0.611,
+   "test_acc": 0.6528,
+   "matched_orig_f1": 0.6116,
+   "matched_flat_f1": 0.562
+  },
+  {
+   "kind": "audio",
+   "layer": 24,
+   "C": 0.001,
+   "eval_macro_f1": 0.6258,
+   "test_macro_f1": 0.5833,
+   "test_acc": 0.643,
+   "matched_orig_f1": 0.5835,
+   "matched_flat_f1": 0.5436
+  },
+  {
+   "kind": "audio",
+   "layer": 28,
+   "C": 0.01,
+   "eval_macro_f1": 0.5911,
+   "test_macro_f1": 0.6184,
+   "test_acc": 0.6562,
+   "matched_orig_f1": 0.6185,
+   "matched_flat_f1": 0.5633
+  },
+  {
+   "kind": "audio",
+   "layer": 32,
+   "C": 0.001,
+   "eval_macro_f1": 0.5973,
+   "test_macro_f1": 0.5731,
+   "test_acc": 0.6325,
+   "matched_orig_f1": 0.5732,
+   "matched_flat_f1": 0.5405
+  },
+  {
+   "kind": "audio",
+   "layer": 36,
+   "C": 0.01,
+   "eval_macro_f1": 0.5872,
+   "test_macro_f1": 0.5963,
+   "test_acc": 0.6517,
+   "matched_orig_f1": 0.5965,
+   "matched_flat_f1": 0.5711
+  }
+ ],
+ "headline": {
+  "word majority tag (lookup)": {
+   "acc": 0.6157,
+   "macro_f1": 0.4458,
+   "ci": [
+    0.4168,
+    0.4659
+   ]
+  },
+  "probe (best eval layer)": {
+   "acc": 0.6498,
+   "macro_f1": 0.5895,
+   "ci": [
+    0.5496,
+    0.6182
+   ],
+   "diff_vs_word majority tag (lookup)": {
+    "macro_f1": 0.1437,
+    "ci": [
+     0.1065,
+     0.1747
+    ]
+   }
+  }
+ },
+ "flattening": {
+  "original": {
+   "acc": 0.6494,
+   "macro_f1": 0.5893,
+   "ci": [
+    0.5494,
+    0.6183
+   ]
+  },
+  "flattened": {
+   "acc": 0.6308,
+   "macro_f1": 0.5519,
+   "ci": [
+    0.5114,
+    0.5895
+   ],
+   "diff_vs_original": {
+    "macro_f1": -0.0374,
+    "ci": [
+     -0.0631,
+     -0.0112
+    ]
+   }
+  }
+ },
+ "ambiguous": {
+  "word majority tag (lookup)": {
+   "acc": 0.6157,
+   "macro_f1": 0.4458,
+   "ci": [
+    0.4168,
+    0.4659
+   ]
+  },
+  "probe (best eval layer)": {
+   "acc": 0.6498,
+   "macro_f1": 0.5895,
+   "ci": [
+    0.5496,
+    0.6182
+   ],
+   "diff_vs_word majority tag (lookup)": {
+    "macro_f1": 0.1437,
+    "ci": [
+     0.1065,
+     0.1747
+    ]
+   }
+  }
+ },
+ "n_matched": 2641
+}

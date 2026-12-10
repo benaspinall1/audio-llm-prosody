@@ -1,0 +1,387 @@
+{
+ "n_test": 2667,
+ "labels": [
+  "acknowledge",
+  "align",
+  "check",
+  "ready",
+  "reply_n",
+  "reply_y",
+  "uncodable"
+ ],
+ "chosen_on_eval": {
+  "word": {
+   "C": 10.0,
+   "class_weight": "balanced",
+   "eval_macro_f1": 0.4589
+  },
+  "prosody": {
+   "C": 10.0,
+   "class_weight": null,
+   "eval_macro_f1": 0.3018
+  },
+  "word+prosody": {
+   "C": 0.1,
+   "class_weight": null,
+   "eval_macro_f1": 0.5506
+  },
+  "word+context": {
+   "C": 1.0,
+   "class_weight": "balanced",
+   "eval_macro_f1": 0.5356
+  },
+  "word+context+prosody": {
+   "C": 1.0,
+   "class_weight": null,
+   "eval_macro_f1": 0.5557
+  }
+ },
+ "missing_audio_test": 0,
+ "all": {
+  "word": {
+   "acc": 0.4698,
+   "macro_f1": 0.4775,
+   "ci": [
+    0.4394,
+    0.5093
+   ]
+  },
+  "prosody": {
+   "acc": 0.5103,
+   "macro_f1": 0.3233,
+   "ci": [
+    0.284,
+    0.3655
+   ],
+   "diff_vs_word": {
+    "macro_f1": -0.1541,
+    "ci": [
+     -0.1999,
+     -0.091
+    ]
+   }
+  },
+  "word+prosody": {
+   "acc": 0.6457,
+   "macro_f1": 0.5558,
+   "ci": [
+    0.5049,
+    0.5931
+   ],
+   "diff_vs_word": {
+    "macro_f1": 0.0783,
+    "ci": [
+     0.0384,
+     0.1186
+    ]
+   }
+  },
+  "word+context": {
+   "acc": 0.5729,
+   "macro_f1": 0.5646,
+   "ci": [
+    0.5158,
+    0.615
+   ],
+   "diff_vs_word": {
+    "macro_f1": 0.0871,
+    "ci": [
+     0.0495,
+     0.1358
+    ]
+   }
+  },
+  "word+context+prosody": {
+   "acc": 0.667,
+   "macro_f1": 0.5725,
+   "ci": [
+    0.5208,
+    0.6064
+   ],
+   "diff_vs_word": {
+    "macro_f1": 0.095,
+    "ci": [
+     0.0636,
+     0.1208
+    ]
+   }
+  },
+  "train majority tag": {
+   "acc": 0.4499,
+   "macro_f1": 0.0887,
+   "ci": [
+    0.0826,
+    0.0945
+   ],
+   "diff_vs_word": {
+    "macro_f1": -0.3888,
+    "ci": [
+     -0.4226,
+     -0.3495
+    ]
+   }
+  },
+  "word majority tag (lookup)": {
+   "acc": 0.6157,
+   "macro_f1": 0.4458,
+   "ci": [
+    0.4168,
+    0.4659
+   ],
+   "diff_vs_word": {
+    "macro_f1": -0.0317,
+    "ci": [
+     -0.0584,
+     -0.0011
+    ]
+   }
+  }
+ },
+ "ambiguous_words": [
+  "aye",
+  "ehm",
+  "mm",
+  "mmhmm",
+  "no",
+  "okay",
+  "right",
+  "uh-huh",
+  "yeah",
+  "yes"
+ ],
+ "ambiguous": {
+  "word": {
+   "acc": 0.4698,
+   "macro_f1": 0.4775,
+   "ci": [
+    0.4394,
+    0.5093
+   ]
+  },
+  "prosody": {
+   "acc": 0.5103,
+   "macro_f1": 0.3233,
+   "ci": [
+    0.284,
+    0.3655
+   ],
+   "diff_vs_word": {
+    "macro_f1": -0.1541,
+    "ci": [
+     -0.1999,
+     -0.091
+    ]
+   }
+  },
+  "word+prosody": {
+   "acc": 0.6457,
+   "macro_f1": 0.5558,
+   "ci": [
+    0.5049,
+    0.5931
+   ],
+   "diff_vs_word": {
+    "macro_f1": 0.0783,
+    "ci": [
+     0.0384,
+     0.1186
+    ]
+   }
+  },
+  "word+context": {
+   "acc": 0.5729,
+   "macro_f1": 0.5646,
+   "ci": [
+    0.5158,
+    0.615
+   ],
+   "diff_vs_word": {
+    "macro_f1": 0.0871,
+    "ci": [
+     0.0495,
+     0.1358
+    ]
+   }
+  },
+  "word+context+prosody": {
+   "acc": 0.667,
+   "macro_f1": 0.5725,
+   "ci": [
+    0.5208,
+    0.6064
+   ],
+   "diff_vs_word": {
+    "macro_f1": 0.095,
+    "ci": [
+     0.0636,
+     0.1208
+    ]
+   }
+  },
+  "train majority tag": {
+   "acc": 0.4499,
+   "macro_f1": 0.0887,
+   "ci": [
+    0.0826,
+    0.0945
+   ],
+   "diff_vs_word": {
+    "macro_f1": -0.3888,
+    "ci": [
+     -0.4226,
+     -0.3495
+    ]
+   }
+  },
+  "word majority tag (lookup)": {
+   "acc": 0.6157,
+   "macro_f1": 0.4458,
+   "ci": [
+    0.4168,
+    0.4659
+   ],
+   "diff_vs_word": {
+    "macro_f1": -0.0317,
+    "ci": [
+     -0.0584,
+     -0.0011
+    ]
+   }
+  }
+ },
+ "context_vs_prosody": {
+  "word": {
+   "acc": 0.4698,
+   "macro_f1": 0.4775,
+   "ci": [
+    0.4394,
+    0.5093
+   ],
+   "diff_vs_word+context": {
+    "macro_f1": -0.0871,
+    "ci": [
+     -0.1358,
+     -0.0495
+    ]
+   }
+  },
+  "word+context": {
+   "acc": 0.5729,
+   "macro_f1": 0.5646,
+   "ci": [
+    0.5158,
+    0.615
+   ]
+  },
+  "word+prosody": {
+   "acc": 0.6457,
+   "macro_f1": 0.5558,
+   "ci": [
+    0.5049,
+    0.5931
+   ],
+   "diff_vs_word+context": {
+    "macro_f1": -0.0088,
+    "ci": [
+     -0.0736,
+     0.0424
+    ]
+   }
+  },
+  "word+context+prosody": {
+   "acc": 0.667,
+   "macro_f1": 0.5725,
+   "ci": [
+    0.5208,
+    0.6064
+   ],
+   "diff_vs_word+context": {
+    "macro_f1": 0.0078,
+    "ci": [
+     -0.0485,
+     0.0472
+    ]
+   }
+  }
+ },
+ "flattening": {
+  "prosody": {
+   "n_matched": 2641,
+   "original": {
+    "acc": 0.5112,
+    "macro_f1": 0.3233,
+    "ci": [
+     0.2833,
+     0.366
+    ]
+   },
+   "flattened": {
+    "acc": 0.4718,
+    "macro_f1": 0.2896,
+    "ci": [
+     0.2574,
+     0.3212
+    ],
+    "diff_vs_original": {
+     "macro_f1": -0.0336,
+     "ci": [
+      -0.0694,
+      -0.0101
+     ]
+    }
+   }
+  },
+  "word+prosody": {
+   "n_matched": 2641,
+   "original": {
+    "acc": 0.6467,
+    "macro_f1": 0.5564,
+    "ci": [
+     0.5062,
+     0.5931
+    ]
+   },
+   "flattened": {
+    "acc": 0.6441,
+    "macro_f1": 0.5634,
+    "ci": [
+     0.5302,
+     0.5905
+    ],
+    "diff_vs_original": {
+     "macro_f1": 0.0071,
+     "ci": [
+      -0.0262,
+      0.0509
+     ]
+    }
+   }
+  },
+  "word+context+prosody": {
+   "n_matched": 2641,
+   "original": {
+    "acc": 0.6687,
+    "macro_f1": 0.5737,
+    "ci": [
+     0.5219,
+     0.6078
+    ]
+   },
+   "flattened": {
+    "acc": 0.6679,
+    "macro_f1": 0.5904,
+    "ci": [
+     0.5551,
+     0.6187
+    ],
+    "diff_vs_original": {
+     "macro_f1": 0.0167,
+     "ci": [
+      -0.0066,
+      0.0574
+     ]
+    }
+   }
+  }
+ }
+}

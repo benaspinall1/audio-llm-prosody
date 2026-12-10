@@ -1,0 +1,14 @@
+{
+  "qwen25omni3b_ft_sft_best_scored_pitch_flat_v1_audio_context_zs_prompt_v2": {
+    "n": 2667,
+    "accuracy": 0.7457817772778402,
+    "macro_f1": 0.6660907321446599,
+    "failed": 26
+  },
+  "qwen25omni3b_ft_sft_best_scored_pitch_flat_v1_audio_only_zs_prompt_v2": {
+    "n": 2667,
+    "accuracy": 0.672665916760405,
+    "macro_f1": 0.6043439758505915,
+    "failed": 26
+  }
+}

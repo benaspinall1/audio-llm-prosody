@@ -1,7 +1,8 @@
 """Fine-tune Qwen2.5-Omni-3B: python -m finetune.train {sft,dpo} --help
 
 Stage 1, SFT: real clips plus their pitch-transplant twins, in lexically
-matched batches, with a clip and its twin in the same batch. The target is
+matched, label-balanced batches (each word's tags resampled to equal
+frequency every epoch), with a clip and its twin in the same batch. The target is
 ``{"label": "<label>"}``, the same answer format the baselines parse.
 
 Stage 2, flip-consistency DPO, starting from the best SFT checkpoint. For each
@@ -23,6 +24,7 @@ import random
 import subprocess
 import sys
 import time
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -161,14 +163,18 @@ def sft(args):
     optimizer = torch.optim.AdamW(groups, weight_decay=0.0)
     items = [item for item, _ in train]
     request_of = {id(item): request for item, request in train}
-    per_epoch = math.ceil(len(make_batches(items, args.batch_size, matched=not args.no_matched, seed=0))
-                          / args.grad_accum)
+    balanced = not args.no_matched and not args.no_balanced
+    per_epoch = math.ceil(len(make_batches(items, args.batch_size, matched=not args.no_matched,
+                                           balanced=balanced, seed=0)) / args.grad_accum)
     total = per_epoch * args.epochs
     scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda(int(0.03 * total), total))
     best, step = None, 0
     for epoch in range(args.epochs):
-        batches = make_batches(items, args.batch_size, matched=not args.no_matched,
+        batches = make_batches(items, args.batch_size, matched=not args.no_matched, balanced=balanced,
                                seed=args.seed * 1000 + epoch)
+        log(args.output, event="epoch_data", epoch=epoch, balanced=balanced,
+            items=sum(len(b) for b in batches), batches=len(batches),
+            tags=dict(sorted(Counter(i.label for b in batches for i in b if i.kind == "original").items())))
         running, started = [], time.time()
         for index, batch in enumerate(batches):
             inputs, target = encode(bundle, [request_of[id(i)] for i in batch], [i.label for i in batch])
@@ -318,6 +324,8 @@ def main(argv=None):
                    "combined with --no-twins --no-matched)")
     s.add_argument("--no-twins", action="store_true", help="ablation: original clips only")
     s.add_argument("--no-matched", action="store_true", help="ablation: random instead of lexically matched batches")
+    s.add_argument("--no-balanced", action="store_true", help="ablation: matched batches with natural tag "
+                   "frequencies (by default each word's tags are resampled to equal frequency)")
 
     d = stages.add_parser("dpo", parents=[common], help="stage 2")
     d.add_argument("--init", type=Path, required=True, help="SFT checkpoint directory (runs/<sft>/best)")

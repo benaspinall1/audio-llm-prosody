@@ -53,7 +53,8 @@ Override a resource on the command line, e.g. `sbatch --gres=gpu:h100:1 scripts/
    attention and MLP projections, plus the prosody adapter (~1M parameters: 1-D convolutions
    and an MLP over speaker-normalized log-F0, voicing, energy, delta-F0 and duration, pooled to
    8 soft tokens placed right after the audio tokens). The audio encoder stays frozen.
-   Batches are lexically matched (one word form per batch), and a clip and its twin share a
+   Batches are lexically matched (one word form per batch) and label-balanced (each epoch,
+   a word's clips are resampled so its tags are equally frequent; `--no-balanced` turns this off), and a clip and its twin share a
    batch. The settings are lr 1e-4 (adapter 1e-3), 2 epochs, batch 8 x 2 accumulation and
    condition `audio_context`.
 3. **DPO** (`python -m finetune.train dpo --init <sft>/best`). For each clip with a twin, in both
@@ -98,6 +99,7 @@ Set these as environment variables when submitting `train.sbatch`:
 | no prosody adapter | `NAME=noadapter SFT_ARGS="--no-prosody"` |
 | no twins | `NAME=notwins SFT_ARGS="--no-twins" SKIP_DPO=1` (DPO needs twins) |
 | no lexical matching | `NAME=nomatch SFT_ARGS="--no-matched"` |
+| matched, natural tag frequencies | `NAME=nobalance SFT_ARGS="--no-balanced"` |
 | SFT only | `NAME=sftonly SKIP_DPO=1` |
 
 ## Differences from the proposal

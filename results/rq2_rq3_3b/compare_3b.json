@@ -1,0 +1,509 @@
+[
+ {
+  "title": "Systems on original audio, audio_only (E6 uses text_only)",
+  "macro_f1": {
+   "ZS": 0.3457,
+   "E7": 0.6376,
+   "E8": 0.584,
+   "E6-text": 0.4195
+  },
+  "rows": [
+   {
+    "comparison": "E7 \u2212 ZS",
+    "n": 2667,
+    "delta": 0.2919,
+    "ci": [
+     0.2633,
+     0.3142
+    ],
+    "p": 0.0005,
+    "significant": true
+   },
+   {
+    "comparison": "E8 \u2212 ZS",
+    "n": 2667,
+    "delta": 0.2383,
+    "ci": [
+     0.2015,
+     0.2686
+    ],
+    "p": 0.0005,
+    "significant": true
+   },
+   {
+    "comparison": "E8 \u2212 E7",
+    "n": 2667,
+    "delta": -0.0536,
+    "ci": [
+     -0.0856,
+     -0.019
+    ],
+    "p": 0.004,
+    "significant": true
+   },
+   {
+    "comparison": "E7 \u2212 E6-text",
+    "n": 2667,
+    "delta": 0.2181,
+    "ci": [
+     0.1805,
+     0.2508
+    ],
+    "p": 0.0005,
+    "significant": true
+   },
+   {
+    "comparison": "E8 \u2212 E6-text",
+    "n": 2667,
+    "delta": 0.1645,
+    "ci": [
+     0.1326,
+     0.1959
+    ],
+    "p": 0.0005,
+    "significant": true
+   }
+  ]
+ },
+ {
+  "title": "Drop from pitch-flattened audio, audio_only (original \u2212 flat; clips with both versions)",
+  "macro_f1": {
+   "ZS": 0.3457,
+   "ZS-flat": 0.319,
+   "E7": 0.6374,
+   "E7-flat": 0.6063,
+   "E8": 0.5839,
+   "E8-flat": 0.5371
+  },
+  "rows": [
+   {
+    "comparison": "ZS \u2212 ZS-flat",
+    "n": 2641,
+    "delta": 0.0267,
+    "ci": [
+     0.0164,
+     0.0379
+    ],
+    "p": 0.0005,
+    "significant": true
+   },
+   {
+    "comparison": "E7 \u2212 E7-flat",
+    "n": 2641,
+    "delta": 0.0312,
+    "ci": [
+     0.017,
+     0.0477
+    ],
+    "p": 0.0005,
+    "significant": true
+   },
+   {
+    "comparison": "E8 \u2212 E8-flat",
+    "n": 2641,
+    "delta": 0.0468,
+    "ci": [
+     0.034,
+     0.0608
+    ],
+    "p": 0.0005,
+    "significant": true
+   },
+   {
+    "comparison": "(E8 \u2212 E8-flat) \u2212 (E7 \u2212 E7-flat)",
+    "n": 2641,
+    "delta": 0.0157,
+    "ci": [
+     -0.0053,
+     0.0354
+    ],
+    "p": 0.138,
+    "significant": false
+   },
+   {
+    "comparison": "(E7 \u2212 E7-flat) \u2212 (ZS \u2212 ZS-flat)",
+    "n": 2641,
+    "delta": 0.0045,
+    "ci": [
+     -0.0151,
+     0.0257
+    ],
+    "p": 0.648,
+    "significant": false
+   },
+   {
+    "comparison": "(E8 \u2212 E8-flat) \u2212 (ZS \u2212 ZS-flat)",
+    "n": 2641,
+    "delta": 0.0201,
+    "ci": [
+     0.0027,
+     0.0372
+    ],
+    "p": 0.025,
+    "significant": true
+   }
+  ]
+ },
+ {
+  "title": "Drop from transplanted audio, audio_only (original \u2212 trans; clips with both versions)",
+  "macro_f1": {
+   "ZS": 0.3846,
+   "ZS-trans": 0.3374,
+   "E7": 0.6111,
+   "E7-trans": 0.5562,
+   "E8": 0.5446,
+   "E8-trans": 0.4639
+  },
+  "rows": [
+   {
+    "comparison": "ZS \u2212 ZS-trans",
+    "n": 2575,
+    "delta": 0.0471,
+    "ci": [
+     0.0301,
+     0.0679
+    ],
+    "p": 0.0005,
+    "significant": true
+   },
+   {
+    "comparison": "E7 \u2212 E7-trans",
+    "n": 2575,
+    "delta": 0.0549,
+    "ci": [
+     0.0384,
+     0.0718
+    ],
+    "p": 0.0005,
+    "significant": true
+   },
+   {
+    "comparison": "E8 \u2212 E8-trans",
+    "n": 2575,
+    "delta": 0.0807,
+    "ci": [
+     0.063,
+     0.1004
+    ],
+    "p": 0.0005,
+    "significant": true
+   },
+   {
+    "comparison": "(E8 \u2212 E8-trans) \u2212 (E7 \u2212 E7-trans)",
+    "n": 2575,
+    "delta": 0.0258,
+    "ci": [
+     0.0026,
+     0.0495
+    ],
+    "p": 0.034,
+    "significant": true
+   },
+   {
+    "comparison": "(E7 \u2212 E7-trans) \u2212 (ZS \u2212 ZS-trans)",
+    "n": 2575,
+    "delta": 0.0077,
+    "ci": [
+     -0.0152,
+     0.0285
+    ],
+    "p": 0.473,
+    "significant": false
+   },
+   {
+    "comparison": "(E8 \u2212 E8-trans) \u2212 (ZS \u2212 ZS-trans)",
+    "n": 2575,
+    "delta": 0.0336,
+    "ci": [
+     0.0133,
+     0.0519
+    ],
+    "p": 0.002,
+    "significant": true
+   }
+  ]
+ },
+ {
+  "title": "Systems on original audio, audio_context (E6 uses text_context)",
+  "macro_f1": {
+   "ZS": 0.2992,
+   "E7": 0.6857,
+   "E8": 0.568,
+   "E6-text": 0.6557
+  },
+  "rows": [
+   {
+    "comparison": "E7 \u2212 ZS",
+    "n": 2667,
+    "delta": 0.3865,
+    "ci": [
+     0.3536,
+     0.412
+    ],
+    "p": 0.0005,
+    "significant": true
+   },
+   {
+    "comparison": "E8 \u2212 ZS",
+    "n": 2667,
+    "delta": 0.2688,
+    "ci": [
+     0.2126,
+     0.3071
+    ],
+    "p": 0.0005,
+    "significant": true
+   },
+   {
+    "comparison": "E8 \u2212 E7",
+    "n": 2667,
+    "delta": -0.1177,
+    "ci": [
+     -0.1586,
+     -0.0878
+    ],
+    "p": 0.0005,
+    "significant": true
+   },
+   {
+    "comparison": "E7 \u2212 E6-text",
+    "n": 2667,
+    "delta": 0.03,
+    "ci": [
+     0.0055,
+     0.0579
+    ],
+    "p": 0.017,
+    "significant": true
+   },
+   {
+    "comparison": "E8 \u2212 E6-text",
+    "n": 2667,
+    "delta": -0.0878,
+    "ci": [
+     -0.1276,
+     -0.0543
+    ],
+    "p": 0.0005,
+    "significant": true
+   }
+  ]
+ },
+ {
+  "title": "Drop from pitch-flattened audio, audio_context (original \u2212 flat; clips with both versions)",
+  "macro_f1": {
+   "ZS": 0.2985,
+   "ZS-flat": 0.2924,
+   "E7": 0.6855,
+   "E7-flat": 0.6683,
+   "E8": 0.5674,
+   "E8-flat": 0.5364
+  },
+  "rows": [
+   {
+    "comparison": "ZS \u2212 ZS-flat",
+    "n": 2641,
+    "delta": 0.0061,
+    "ci": [
+     -0.0031,
+     0.0154
+    ],
+    "p": 0.19,
+    "significant": false
+   },
+   {
+    "comparison": "E7 \u2212 E7-flat",
+    "n": 2641,
+    "delta": 0.0172,
+    "ci": [
+     0.0019,
+     0.0317
+    ],
+    "p": 0.03,
+    "significant": true
+   },
+   {
+    "comparison": "E8 \u2212 E8-flat",
+    "n": 2641,
+    "delta": 0.031,
+    "ci": [
+     0.0049,
+     0.0482
+    ],
+    "p": 0.034,
+    "significant": true
+   },
+   {
+    "comparison": "(E8 \u2212 E8-flat) \u2212 (E7 \u2212 E7-flat)",
+    "n": 2641,
+    "delta": 0.0138,
+    "ci": [
+     -0.0134,
+     0.0355
+    ],
+    "p": 0.259,
+    "significant": false
+   },
+   {
+    "comparison": "(E7 \u2212 E7-flat) \u2212 (ZS \u2212 ZS-flat)",
+    "n": 2641,
+    "delta": 0.0111,
+    "ci": [
+     -0.0072,
+     0.0289
+    ],
+    "p": 0.247,
+    "significant": false
+   },
+   {
+    "comparison": "(E8 \u2212 E8-flat) \u2212 (ZS \u2212 ZS-flat)",
+    "n": 2641,
+    "delta": 0.0249,
+    "ci": [
+     -0.0018,
+     0.0435
+    ],
+    "p": 0.065,
+    "significant": false
+   }
+  ]
+ },
+ {
+  "title": "Drop from transplanted audio, audio_context (original \u2212 trans; clips with both versions)",
+  "macro_f1": {
+   "ZS": 0.3389,
+   "ZS-trans": 0.3081,
+   "E7": 0.6544,
+   "E7-trans": 0.6254,
+   "E8": 0.5406,
+   "E8-trans": 0.4689
+  },
+  "rows": [
+   {
+    "comparison": "ZS \u2212 ZS-trans",
+    "n": 2575,
+    "delta": 0.0307,
+    "ci": [
+     0.017,
+     0.0466
+    ],
+    "p": 0.0005,
+    "significant": true
+   },
+   {
+    "comparison": "E7 \u2212 E7-trans",
+    "n": 2575,
+    "delta": 0.029,
+    "ci": [
+     0.0165,
+     0.0443
+    ],
+    "p": 0.0005,
+    "significant": true
+   },
+   {
+    "comparison": "E8 \u2212 E8-trans",
+    "n": 2575,
+    "delta": 0.0717,
+    "ci": [
+     0.0523,
+     0.0934
+    ],
+    "p": 0.0005,
+    "significant": true
+   },
+   {
+    "comparison": "(E8 \u2212 E8-trans) \u2212 (E7 \u2212 E7-trans)",
+    "n": 2575,
+    "delta": 0.0427,
+    "ci": [
+     0.0225,
+     0.0619
+    ],
+    "p": 0.0005,
+    "significant": true
+   },
+   {
+    "comparison": "(E7 \u2212 E7-trans) \u2212 (ZS \u2212 ZS-trans)",
+    "n": 2575,
+    "delta": -0.0018,
+    "ci": [
+     -0.0179,
+     0.0159
+    ],
+    "p": 0.892,
+    "significant": false
+   },
+   {
+    "comparison": "(E8 \u2212 E8-trans) \u2212 (ZS \u2212 ZS-trans)",
+    "n": 2575,
+    "delta": 0.0409,
+    "ci": [
+     0.0188,
+     0.0642
+    ],
+    "p": 0.0005,
+    "significant": true
+   }
+  ]
+ },
+ {
+  "title": "Context effect (with context \u2212 without), original audio",
+  "macro_f1": {
+   "E7+ctx": 0.6857,
+   "E7": 0.6376,
+   "E8+ctx": 0.568,
+   "E8": 0.584,
+   "ZS+ctx": 0.2992,
+   "ZS": 0.3457,
+   "E6+ctx": 0.6557,
+   "E6": 0.4195
+  },
+  "rows": [
+   {
+    "comparison": "E7+ctx \u2212 E7",
+    "n": 2667,
+    "delta": 0.0481,
+    "ci": [
+     0.0338,
+     0.0638
+    ],
+    "p": 0.0005,
+    "significant": true
+   },
+   {
+    "comparison": "E8+ctx \u2212 E8",
+    "n": 2667,
+    "delta": -0.016,
+    "ci": [
+     -0.0484,
+     0.0019
+    ],
+    "p": 0.085,
+    "significant": false
+   },
+   {
+    "comparison": "ZS+ctx \u2212 ZS",
+    "n": 2667,
+    "delta": -0.0465,
+    "ci": [
+     -0.066,
+     -0.0264
+    ],
+    "p": 0.0005,
+    "significant": true
+   },
+   {
+    "comparison": "E6+ctx \u2212 E6",
+    "n": 2667,
+    "delta": 0.2363,
+    "ci": [
+     0.2113,
+     0.2575
+    ],
+    "p": 0.0005,
+    "significant": true
+   }
+  ]
+ }
+]
