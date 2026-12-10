@@ -68,7 +68,9 @@ class Live:
 
         self.config = load_config(args.config)
         wanted = set(BY_ID)
-        records = [r for r in split_records("test", args.splits_dir) if r["sample_id"] in wanted]
+        root = args.data_root or ROOT
+        splits = args.splits_dir or (root / "exports" / "splits" if args.data_root else None)
+        records = [r for r in split_records("test", splits, repo_root=root) if r["sample_id"] in wanted]
         examples, _ = load_examples(records, context_words=self.config["context_policy"]["before"])
         self.examples = {e.sample_id: e for e in examples}
         missing = wanted - set(self.examples)
@@ -175,7 +177,9 @@ def main():
     parser.add_argument("--host", default="0.0.0.0")
     parser.add_argument("--fake", action="store_true", help="serve stored scores only (no GPU, no audio)")
     parser.add_argument("--config", type=Path, default=ROOT / "baselines/configs/hcrc_native_seven_v1.json")
-    parser.add_argument("--splits-dir", type=Path, default=None, help="default exports/splits")
+    parser.add_argument("--splits-dir", type=Path, default=None, help="default <data root>/exports/splits")
+    parser.add_argument("--data-root", type=Path, default=None,
+                        help="folder holding exports/ (a demo kit); default the repository root")
     parser.add_argument("--e6", type=Path, default=ROOT / "runs/e6-textonly-3b-seed0-3431656/sft/best")
     parser.add_argument("--e7", type=Path, default=ROOT / "runs/e7-standard-3b-seed0-3431477/sft/best")
     parser.add_argument("--e8", type=Path, default=ROOT / "runs/e8-matched-3b-seed0-3431475/sft/best")

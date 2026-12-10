@@ -3,6 +3,7 @@
 # and open the page. Connect to the ASU VPN first; SSH asks for one Duo push for the whole session.
 #   ASURITE=<asurite> bash demo/connect.sh            # submits the job if none is running
 #   ASURITE=<asurite> SOL_REPO=/scratch/<asurite>/audio-llm-prosody bash demo/connect.sh
+#   ASURITE=<asurite> DEMO_KIT=/scratch/vprathyu/prosody-demo-kit bash demo/connect.sh   # shared kit
 # Ctrl-C closes the tunnel; the job keeps running until its time limit (scancel it when done).
 set -euo pipefail
 : "${ASURITE:?set ASURITE to your ASU user name}"
@@ -18,7 +19,7 @@ sol() { ssh -S "$SOCK" "$HOST" "$@"; }
 JOB=$(sol "squeue -u $ASURITE -n prosody-demo -h -o %i | head -1")
 if [ -z "$JOB" ]; then
     echo "submitting the demo job in $REPO"
-    JOB=$(sol "cd $REPO && git pull -q && mkdir -p logs && PORT=$PORT sbatch --parsable scripts/sol/demo.sbatch")
+    JOB=$(sol "cd $REPO && git pull -q && mkdir -p logs && PORT=$PORT DEMO_KIT=${DEMO_KIT:-} sbatch --parsable scripts/sol/demo.sbatch")
 fi
 echo "job $JOB; waiting for the models to load (log: $REPO/logs/prosody-demo-$JOB.out)"
 until sol "grep -q 'demo server ready' $REPO/logs/prosody-demo-$JOB.out 2>/dev/null"; do

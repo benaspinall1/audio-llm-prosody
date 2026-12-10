@@ -3,6 +3,8 @@
 # variants (speaker stats, pitch-flattened and pitch-transplanted clips).
 # Needs the data from scripts/sol/download_data.sbatch; it stops if the clips are not there.
 # Normally submitted by scripts/sol/submit.sh. Every step skips work already done.
+# DEMO_ONLY=1 installs only the packages and weights, for running the live demo from a demo kit
+# without the full data:  sbatch --export=ALL,DEMO_ONLY=1 scripts/sol/prepare.sbatch
 #SBATCH --job-name=prosody-prepare
 #SBATCH --partition=htc
 #SBATCH --qos=class
@@ -20,7 +22,7 @@ REVISION=f75b40e3da2003cdd6e1829b1f420ca70797c34e   # same pin as baselines/qwen
 TORCH_INDEX=${TORCH_INDEX:-https://download.pytorch.org/whl/cu126}
 
 echo "== data check"
-python - <<'EOF'
+[ -n "${DEMO_ONLY:-}" ] && echo "skipped (DEMO_ONLY)" || python - <<'EOF'
 import sys
 from data_loader import load_splits
 counts = {k: len(v) for k, v in load_splits().items()}
@@ -45,6 +47,7 @@ python -c "import torch, transformers, peft, parselmouth; print('torch', torch._
 echo "== model weights ($HF_HOME)"
 python -c "from huggingface_hub import snapshot_download; print(snapshot_download('$MODEL_ID', revision='$REVISION'))"
 
+if [ -n "${DEMO_ONLY:-}" ]; then echo "Demo setup done."; exit 0; fi
 echo "== prosody: speaker stats, pitch-flattened and pitch-transplanted variants"
 python -m finetune.prepare --workers "${SLURM_CPUS_PER_TASK:-8}"
 echo "Prepare done."
