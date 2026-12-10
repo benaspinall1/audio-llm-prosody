@@ -28,7 +28,6 @@ from pathlib import Path
 
 from baselines.audio_input import AudioInputError
 from baselines.prompts import build_request, load_config
-from baselines.runner import parse_prediction
 from . import TRANSPLANT_VARIANT
 from .data import REPO, load_items, load_speaker_stats, make_batches
 from .score import macro_f1
@@ -63,8 +62,10 @@ def with_requests(items, condition, config):
 
 
 def evaluate(bundle, pairs, max_new_tokens):
-    """Greedy answers on validation pairs. Macro-F1 on originals; on twins, how often the twin label wins."""
-    from .model import generate
+    """Label-scored answers on validation pairs (the argmax of each allowed answer's log-prob,
+    as the zero-shot --score-labels runs and the test evaluation do). Macro-F1 on originals;
+    on twins, how often the twin label wins. ``max_new_tokens`` is unused (kept for the CLI)."""
+    from .model import score_labels
 
     was_training = bundle.model.training
     bundle.model.eval()
@@ -72,9 +73,8 @@ def evaluate(bundle, pairs, max_new_tokens):
         bundle.adapter.eval()
     answers = {}
     for item, request in pairs:
-        label, _status, _detail = parse_prediction(generate(bundle, request, max_new_tokens),
-                                                   request.allowed_labels)
-        answers[(item.group, item.kind)] = (item, label)
+        scores = score_labels(bundle, request)
+        answers[(item.group, item.kind)] = (item, max(scores, key=scores.get))
     originals = [(i, p) for (_, kind), (i, p) in answers.items() if kind == "original"]
     twins = [(i, p) for (_, kind), (i, p) in answers.items() if kind == "twin"]
     flips = [(p, answers[(i.group, "original")][1]) for i, p in twins if (i.group, "original") in answers]
@@ -236,9 +236,12 @@ def dpo(args):
             reference.extend(zip(sums[:n].tolist(), sums[n:].tolist()))
     log(args.output, event="reference", pairs=len(pairs), seconds=round(time.time() - started, 1))
 
+    # The starting point (the SFT checkpoint) is evaluated for reference only. It is not a DPO
+    # candidate: DPO targets flip consistency, not macro-F1, so letting the start win would make
+    # dpo/best a copy of the SFT model whenever DPO leaves macro-F1 flat.
     scores = evaluate(bundle, val, args.max_new_tokens)
     log(args.output, event="eval", epoch=-1, step=0, **scores)
-    best = _save_if_best(args, bundle, config, "dpo", None, scores, epoch=-1, step=0, init=str(args.init))
+    best = None
 
     groups = [{"params": lora, "lr": args.lr}] + ([{"params": adapter, "lr": args.lr}] if adapter else [])
     optimizer = torch.optim.AdamW(groups, weight_decay=0.0)

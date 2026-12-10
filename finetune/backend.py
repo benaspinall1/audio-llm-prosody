@@ -25,12 +25,17 @@ class FinetunedBackend:
         run = re.sub(r"[^a-z0-9]+", "", self.meta.get("run_name", "run").lower())
         self.experiment_prefix = f"qwen25omni3b_ft_{run}_{self.checkpoint.name}"
         self._bundle = None
+        # When True the runner calls score_labels() instead of generate() (--score-labels).
+        self.label_scoring = False
 
     def describe(self):
         return {"backend": self.name, "real_model": self.real_model, "model_id": self.meta["model_id"],
                 "revision": self.meta["revision"], "model_class": self.model_class,
                 "checkpoint": str(self.checkpoint), "finetune": self.meta, "dtype": self.dtype,
-                "device": self.device, "decoding": "greedy (do_sample=False); stop at <|im_end|>"}
+                "device": self.device,
+                "decoding": ("label scoring: the sum of each allowed answer's teacher-forced token "
+                             "log-probs; the answer is the argmax") if self.label_scoring else
+                            "greedy (do_sample=False); stop at <|im_end|>"}
 
     def runtime_info(self):
         try:
@@ -42,8 +47,17 @@ class FinetunedBackend:
             pass
         return {}
 
-    def generate(self, request):
-        from .model import generate, load
+    def _loaded(self):
+        from .model import load
         if self._bundle is None:
             self._bundle = load(checkpoint=self.checkpoint, trainable=False, device=self.device, dtype=self.dtype)
-        return generate(self._bundle, request, request.generation.get("max_new_tokens", 20))
+        return self._bundle
+
+    def generate(self, request):
+        from .model import generate
+        return generate(self._loaded(), request, request.generation.get("max_new_tokens", 20))
+
+    def score_labels(self, request):
+        """{label: log-prob} for ``--score-labels``, scored like the zero-shot QwenBackend."""
+        from .model import score_labels
+        return score_labels(self._loaded(), request)

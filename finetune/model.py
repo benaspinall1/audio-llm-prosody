@@ -71,15 +71,19 @@ def _make_adapter_class():
                 nn.Conv1d(width, width, kernel_size=5, padding=2), nn.GELU())
             self.mlp = nn.Sequential(nn.Linear(width, width), nn.GELU(), nn.Linear(width, hidden_size))
             self.norm = nn.LayerNorm(hidden_size, elementwise_affine=False)
-            # Start at the scale of the text embeddings the language model expects.
-            self.scale = nn.Parameter(torch.tensor(float(embedding_rms)))
+            # Output at the scale of the text embeddings, behind a gate that starts closed: at
+            # step 0 the model sees only the neutral placeholder embedding (ProsodyInjector), so
+            # the untrained adapter cannot push it off its normal answers. Random full-scale
+            # vectors did exactly that in the first smoke run (garbled audio-condition answers).
+            self.register_buffer("rms", torch.tensor(float(embedding_rms)))
+            self.gate = nn.Parameter(torch.zeros(()))
 
         def forward(self, frames, lengths):
             hidden = self.conv(frames.transpose(1, 2))  # (B, width, T)
             pooled = torch.stack([nn.functional.adaptive_avg_pool1d(hidden[i:i + 1, :, :int(n)],
                                                                     self.n_tokens)[0]
                                   for i, n in enumerate(lengths)])  # (B, width, N)
-            return self.norm(self.mlp(pooled.transpose(1, 2))) * self.scale
+            return self.norm(self.mlp(pooled.transpose(1, 2))) * self.rms * torch.tanh(self.gate)
 
     return ProsodyAdapter
 
@@ -94,6 +98,11 @@ class ProsodyInjector:
 
     def __init__(self, embedding, adapter, token_id):
         self.adapter, self.token_id, self.pending = adapter, token_id, None
+        # Neutral base for the placeholders: the mean of the trained vocabulary's embeddings. The
+        # placeholder's own row was never trained, and the row is left untouched because the
+        # input and output embeddings can be tied.
+        with_rows = min(token_id, embedding.num_embeddings)
+        self.base = embedding.weight.detach()[:with_rows].float().mean(dim=0)
         self.handle = embedding.register_forward_hook(self._hook)
 
     def _hook(self, _module, args, output):
@@ -107,9 +116,9 @@ class ProsodyInjector:
         if bool((counts != N_PROSODY_TOKENS).any()):
             raise RuntimeError(f"each row needs {N_PROSODY_TOKENS} prosody placeholders, got {counts.tolist()}")
         frames, lengths = self.pending
-        tokens = self.adapter(frames, lengths).to(output.dtype)
+        tokens = self.adapter(frames, lengths) + self.base.to(frames.device)
         output = output.clone()
-        output[mask] = tokens.reshape(-1, output.shape[-1])
+        output[mask] = tokens.to(output.dtype).reshape(-1, output.shape[-1])
         return output
 
 
@@ -221,7 +230,8 @@ def _frames(bundle, requests):
     tables = []
     for request in requests:
         samples, rate, _ = read_wav(request.audio.wav_bytes)
-        stats = stats_for(bundle.speaker_stats, speaker_key(move_from_sample_id(request.sample_id)))
+        # request.key is the label-free move key, corpus:conversation:move (baselines/prompts.py).
+        stats = stats_for(bundle.speaker_stats, speaker_key(move_from_sample_id(request.key)))
         tables.append(prosody_features(samples, rate, stats))
     lengths = [len(t) for t in tables]
     padded = np.zeros((len(tables), max(lengths), FEATURE_DIM), dtype=np.float32)
@@ -283,6 +293,62 @@ def sequence_logps(bundle, inputs, target):
     rows = mask.nonzero()[:, 0]
     sums = torch.zeros(mask.shape[0], device=picked.device).index_add(0, rows, picked)
     return sums, mask.sum(dim=1)
+
+
+def score_labels_full(bundle, request):
+    """``score_labels`` without the KV cache: the prompt is run once per candidate in one
+    batch. Slower (about 7x); kept as the reference the cached version is checked against."""
+    import torch
+
+    labels = list(request.allowed_labels)
+    inputs, target = encode(bundle, [request] * len(labels), labels)
+    with torch.no_grad():
+        sums, _ = sequence_logps(bundle, inputs, target)
+    return {label: round(float(total), 6) for label, total in zip(labels, sums.tolist())}
+
+
+def score_labels(bundle, request):
+    """{label: log-prob} of each allowed answer, teacher-forced after the prompt.
+
+    The same scoring as ``baselines.qwen_backend.QwenBackend.score_labels``: each
+    candidate is ``{"label": "<label>"}`` followed by ``<|im_end|>`` and its score is
+    the sum of those tokens' log-probs; the argmax is the answer. As there, the prompt
+    (audio and prosody tokens included) runs once, its KV cache is repeated for the
+    candidates, and the candidates are scored in one right-padded batch.
+    """
+    import torch
+
+    labels = list(request.allowed_labels)
+    tokenizer = bundle.processor.tokenizer
+    pad = tokenizer.pad_token_id if tokenizer.pad_token_id is not None else \
+        tokenizer.convert_tokens_to_ids("<|im_end|>")
+    inputs, _ = encode(bundle, [request])  # sets the prosody features for this one prompt
+    prompt = inputs["input_ids"]
+    answers = [tokenizer(response_text(label), add_special_tokens=False)["input_ids"] for label in labels]
+    n, p, width = len(labels), prompt.shape[1], max(len(a) for a in answers)
+    ids = torch.full((n, width), pad, dtype=prompt.dtype, device=prompt.device)
+    mask = torch.zeros((n, width), dtype=torch.long, device=prompt.device)
+    for row, answer in enumerate(answers):
+        ids[row, :len(answer)] = torch.tensor(answer, dtype=prompt.dtype, device=prompt.device)
+        mask[row, :len(answer)] = 1
+    model = bundle.model
+    with torch.inference_mode():
+        prefill = model(**inputs, use_cache=True)
+        first = torch.log_softmax(prefill.logits[0, -1].float(), dim=-1)
+        cache = prefill.past_key_values
+        cache.batch_repeat_interleave(n)
+        # Text after the prompt has the same position on all three M-RoPE axes: its index plus
+        # the offset the prefill computed (the audio tokens shift it).
+        thinker = model.get_base_model() if hasattr(model, "get_base_model") else model
+        delta = thinker.rope_deltas.reshape(-1)[0]
+        positions = (torch.arange(p, p + width, device=prompt.device) + delta).view(1, 1, width)
+        positions = positions.expand(3, n, width)
+        attention = torch.cat([torch.ones((n, p), dtype=torch.long, device=prompt.device), mask], dim=1)
+        rest = model(input_ids=ids, attention_mask=attention, position_ids=positions,
+                     past_key_values=cache, use_cache=True).logits.float()
+    logprobs = torch.cat([first.expand(n, 1, -1), torch.log_softmax(rest[:, :-1], dim=-1)], dim=1)
+    picked = logprobs.gather(-1, ids.unsqueeze(-1)).squeeze(-1) * mask
+    return {label: round(float(total), 6) for label, total in zip(labels, picked.sum(dim=1).tolist())}
 
 
 def generate(bundle, request, max_new_tokens=20):

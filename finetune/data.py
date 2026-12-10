@@ -107,8 +107,10 @@ class TrainItem:
 def load_items(split, config, *, splits_dir=None, twins=True, counterfactual_dir=None,
                limit=None, conversations=None, repo_root=None):
     """TrainItems for one split: every original clip, plus its accepted twin when ``twins``."""
-    records = [r for r in split_records(split, splits_dir) if r.get("true_label") not in EXCLUDED_LABELS]
     allowed = set(config["label_policy"]["labels"])
+    # uncodable is dropped unless the config allows it (hcrc_native_seven_v1 does).
+    records = [r for r in split_records(split, splits_dir)
+               if r.get("true_label") in allowed or r.get("true_label") not in EXCLUDED_LABELS]
     unknown = sorted({r["true_label"] for r in records} - allowed)
     if unknown:
         raise ValueError(f"split labels not in the config's label set: {unknown}")
