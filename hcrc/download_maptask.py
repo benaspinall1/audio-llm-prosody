@@ -19,10 +19,6 @@ import urllib.request
 from pathlib import Path
 
 BASE_URL = "https://groups.inf.ed.ac.uk/maptask/signals/dialogues/"
-PAUSE = 3.0  # seconds between downloads
-RETRIES = 6
-BACKOFF = 15.0  # seconds before the first retry; doubles each time (15s .. 8 min)
-RETRY_CODES = {403, 429, 500, 502, 503, 504}
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUT = ROOT / "hcrcmaptask.nxtformatv2-1/maptaskv2-1/Data/signals"
 PAUSE = 5          # seconds between files

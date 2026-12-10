@@ -1,7 +1,7 @@
 """Fine-tune Qwen2.5-Omni-3B: python -m finetune.train {sft,dpo} --help
 
 Stage 1, SFT: real clips plus their pitch-transplant twins, in lexically
-matched, label-balanced batches (each word's tags resampled to equal
+matched batches (``--balanced`` also resamples each word's tags to equal
 frequency every epoch), with a clip and its twin in the same batch. The target is
 ``{"label": "<label>"}``, the same answer format the baselines parse.
 
@@ -163,7 +163,7 @@ def sft(args):
     optimizer = torch.optim.AdamW(groups, weight_decay=0.0)
     items = [item for item, _ in train]
     request_of = {id(item): request for item, request in train}
-    balanced = not args.no_matched and not args.no_balanced
+    balanced = args.balanced and not args.no_matched
     per_epoch = math.ceil(len(make_batches(items, args.batch_size, matched=not args.no_matched,
                                            balanced=balanced, seed=0)) / args.grad_accum)
     total = per_epoch * args.epochs
@@ -324,8 +324,8 @@ def main(argv=None):
                    "combined with --no-twins --no-matched)")
     s.add_argument("--no-twins", action="store_true", help="ablation: original clips only")
     s.add_argument("--no-matched", action="store_true", help="ablation: random instead of lexically matched batches")
-    s.add_argument("--no-balanced", action="store_true", help="ablation: matched batches with natural tag "
-                   "frequencies (by default each word's tags are resampled to equal frequency)")
+    s.add_argument("--balanced", action="store_true", help="resample each word's tags to equal frequency "
+                   "every epoch in matched batches (the E8 runs; off by default)")
 
     d = stages.add_parser("dpo", parents=[common], help="stage 2")
     d.add_argument("--init", type=Path, required=True, help="SFT checkpoint directory (runs/<sft>/best)")
