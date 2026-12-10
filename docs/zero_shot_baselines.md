@@ -4,9 +4,15 @@ The baselines run on the clips and split files from `data_loader.py`. They ask
 Qwen2.5-Omni-3B for the dialogue-act label of each clip under four conditions.
 First results are in `results/initial_zero_shot/`.
 
+The commands below use the earlier configs (`hcrc_native_proposed_v1`, `hcrc_native_six_v1`),
+which produced the six-tag results in `results/zero_shot_test/`, `results/zero_shot_scored/` and
+`results/zero_shot_scored_7b/`. The final results use the seven-tag padded split
+(`hcrc_native_seven_v1.json`) and were produced with
+[`kits/updated-top10-baselines-v1/`](../kits/updated-top10-baselines-v1/README.md); they are in
+`results/zero_shot_padded_top10/`.
+
 Sample IDs, true labels, class indices, and the prediction row are the shared
-ones from `data_loader.py` and `data_writer.py`. The label set and context
-length are proposals until the team agrees on them.
+ones from `data_loader.py` and `data_writer.py`.
 
 ## Commands
 

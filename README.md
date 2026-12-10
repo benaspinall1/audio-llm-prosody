@@ -34,7 +34,7 @@ All scores are macro-F1 on the test split. Confidence intervals come from a conv
 - **RQ3.** Context hurts zero-shot 3B on audio (-0.046) and helps after fine-tuning (E7 +0.048).
 - **RQ4.** The full method does not exceed standard LoRA. The matched run E8 relies on pitch more than zero-shot 3B and E7 (transplant drop 0.081 vs. 0.047 and 0.055) but is less accurate than E7. Most of the gain over zero-shot comes from learning the task from words and context: the text-only LoRA E6 reaches 0.656 on text + context, and the audio model adds 0.030 [0.005, 0.058]. Flattening the pitch costs every model less than 0.05.
 
-Full tables are in [`results/zero_shot_padded_top10/`](results/zero_shot_padded_top10/README.md) (zero-shot), [`results/finetune_padded_top10/summary.md`](results/finetune_padded_top10/summary.md) (B3, the full method and its ablations) and [`results/rq2_rq3_3b/`](results/rq2_rq3_3b/README.md) (classifier, probes, zero-shot pitch tests, and the E6/E7/E8 comparison).
+Full tables are in [`results/zero_shot_padded_top10/`](results/zero_shot_padded_top10/README.md) (zero-shot), [`results/finetune_padded_top10/summary.md`](results/finetune_padded_top10/summary.md) (B3, the full method and its ablations) and [`results/rq2_rq3_3b/`](results/rq2_rq3_3b/README.md) (classifier, probes, zero-shot pitch tests, and the E6/E7/E8 comparison). The per-clip scores behind the last folder are committed, so its tables can be recomputed on a CPU. `results/initial_zero_shot/`, `results/zero_shot_test/`, `results/zero_shot_scored/` and `results/zero_shot_scored_7b/` hold earlier runs on the six-tag midterm cohort, which included *well* and *now*; they are kept for reference and are not comparable with the final split.
 
 ## Repository layout
 
