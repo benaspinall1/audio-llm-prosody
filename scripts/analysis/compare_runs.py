@@ -14,7 +14,7 @@ from pathlib import Path
 
 import numpy as np
 
-from analyze import B, SEED, boot_index, macro_f1, read_scores
+from analyze import B, SEED, boot_index, macro_f1, read_lines, read_scores
 
 
 def conv_of(sample_id):
@@ -29,9 +29,9 @@ def finetuned(run, sub):
     """{(sample_id, condition): predicted label} for clips scored ok."""
     out = {}
     path = Path(run) / sub / "diagnostics.jsonl"
-    if not path.exists():
+    if not path.exists() and not path.with_name(path.name + ".gz").exists():
         return out
-    for line in path.read_text().splitlines():
+    for line in read_lines(path):
         r = json.loads(line)
         if r.get("status") == "ok" and r.get("predicted_label"):
             out[(r["sample_id"], r["condition"])] = r["predicted_label"]

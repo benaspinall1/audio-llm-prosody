@@ -12,7 +12,7 @@ Connect to the ASU Cisco VPN first; SSH asks for a Duo push.
 ```bash
 ssh <asurite>@sol.asu.edu
 cd /scratch/$USER
-git clone -b fine-tuning git@github.com:benaspinall1/audio-llm-prosody.git
+git clone git@github.com:benaspinall1/audio-llm-prosody.git
 cd audio-llm-prosody
 mkdir -p logs && sbatch scripts/sol/download_data.sbatch   # once: the data (~40 GB), separate job
 bash scripts/sol/submit.sh --smoke     # after the download finishes: prepare + a short training run
@@ -104,7 +104,9 @@ Set these as environment variables when submitting `train.sbatch`:
 
 ## Differences from the proposal
 
-- Data is HCRC Map Task with its native move labels (`hcrc_native_proposed_v1.json`), not SwDA.
+- Data is HCRC Map Task with its native move labels, not SwDA. `train.sbatch` uses the seven-tag
+  padded split (`hcrc_native_seven_v1.json`); `python -m finetune.train` on its own still defaults to
+  `hcrc_native_proposed_v1.json`, so pass `--config` when running it directly.
 - The training loop is written directly in PyTorch + PEFT rather than LLaMA-Factory, because
   the prosody tokens are written into the input embeddings by a forward hook.
 - Not built yet: the projector-only LoRA comparison, LibriSpeech WER retention, the B1/B2/B4
