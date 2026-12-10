@@ -54,6 +54,20 @@ http://localhost:8765. Loading takes 3 to 12 minutes, depending on how busy the 
 system is. Ctrl-C closes the tunnel. The job stops at its 2-hour limit; stop it earlier with
 `scancel <job id>` (the script prints the command) so it does not use your GPU minutes.
 
+### Outside the CSE 576 course
+
+`scripts/sol/demo.sbatch` charges the GPU job to the course account (`class_cse57669240fall2026`,
+QOS `class`). Reviewers outside the course can use their own Sol allocation instead; Slurm's
+environment variables take priority over the script's settings:
+
+```bash
+ASURITE=<asurite> DEMO_KIT=/scratch/vprathyu/prosody-demo-kit \
+  SBATCH_ACCOUNT=<account> SBATCH_QOS=<qos> bash demo/connect.sh
+```
+
+`sacctmgr show assoc user=$USER format=account,qos` on Sol lists the accounts and QOS you can use.
+Read access to the kit works for any Sol user it is granted to, in this course or not.
+
 ## Option C: live on Sol from your own runs
 
 If your checkout has `exports/` (with the `variants/` from `prepare.sbatch`) and the E6/E7/E8 runs
