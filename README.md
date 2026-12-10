@@ -48,6 +48,7 @@ Full tables are in [`results/zero_shot_padded_top10/`](results/zero_shot_padded_
 | `scripts/zero_shot/` | Scoring, calibration and figures for the zero-shot runs (CPU only) |
 | `scripts/sol/` | Slurm jobs for ASU Sol: data download, preparation, training, zero-shot and analysis |
 | `kits/updated-top10-baselines-v1/` | The code that produced the seven-tag zero-shot results |
+| `demo/` | Live web demo: zero-shot 3B, E7 and E8 on Sol, viewed through an SSH tunnel ([demo/README.md](demo/README.md)) |
 | `results/` | Committed scores, reports and figures (each folder has its own README) |
 | `tests/` | Unit tests |
 | `docs/` | Pipeline, baseline, fine-tuning and channel-mapping documentation |
@@ -80,6 +81,16 @@ sbatch scripts/sol/analysis.sbatch                          # RQ2/RQ3 analyses o
 ```
 
 [docs/finetuning.md](docs/finetuning.md) lists every training run and ablation, and [`results/rq2_rq3_3b/README.md`](results/rq2_rq3_3b/README.md) gives the commands that regenerate the analysis tables.
+
+## Live demo
+
+[`demo/`](demo/README.md) is a web page that plays 32 test clips and shows how zero-shot 3B, E6, E7 and E8 answer on the transcript, the original audio, and the pitch-flattened and pitch-transplanted audio. It runs on any laptop with Python 3.9 or newer and nothing else installed:
+
+```bash
+python3 -m demo.server --stored --port 8766     # then open http://localhost:8766
+```
+
+This mode shows the audio, the preceding words and the paper's stored scores for every model and condition. To recompute the scores live on a Sol A100 (ASU VPN and a Sol account needed), see [demo/README.md](demo/README.md).
 
 ## Limitations
 

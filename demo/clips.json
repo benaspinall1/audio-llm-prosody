@@ -1,0 +1,7597 @@
+{
+ "labels": [
+  "check",
+  "align",
+  "acknowledge",
+  "reply_y",
+  "reply_n",
+  "ready",
+  "uncodable"
+ ],
+ "conditions": [
+  "text_only",
+  "text_context",
+  "audio_only",
+  "audio_context"
+ ],
+ "variants": [
+  "original",
+  "pitch_flat_v1",
+  "transplant_v1"
+ ],
+ "audio_conditions": [
+  "audio_only",
+  "audio_context"
+ ],
+ "models": {
+  "audio": [
+   "zeroshot",
+   "e7",
+   "e8"
+  ],
+  "text": [
+   "zeroshot",
+   "e6"
+  ]
+ },
+ "zeroshot_calibration": {
+  "text_only": {
+   "check": 0.169598,
+   "align": 0.355476,
+   "acknowledge": 0.212163,
+   "reply_y": 0.017451,
+   "reply_n": 0.064196,
+   "ready": 0.180956,
+   "uncodable": 0.000161
+  },
+  "text_context": {
+   "check": 0.162098,
+   "align": 0.322065,
+   "acknowledge": 0.323437,
+   "reply_y": 0.044687,
+   "reply_n": 0.078286,
+   "ready": 0.069382,
+   "uncodable": 4.5e-05
+  },
+  "audio_only": {
+   "check": 0.300271,
+   "align": 0.247008,
+   "acknowledge": 0.240741,
+   "reply_y": 0.00751,
+   "reply_n": 0.038772,
+   "ready": 0.165375,
+   "uncodable": 0.000323
+  },
+  "audio_context": {
+   "check": 0.282291,
+   "align": 0.335516,
+   "acknowledge": 0.206516,
+   "reply_y": 0.009821,
+   "reply_n": 0.041067,
+   "ready": 0.124617,
+   "uncodable": 0.000172
+  }
+ },
+ "clips": [
+  {
+   "sample_id": "acknowledge/q1ec3.g.move.155/target/0",
+   "word": "right",
+   "true_label": "acknowledge",
+   "twin_label": "ready",
+   "twin_source": "ready/q1ec3.g.move.213/target/0",
+   "stored": {
+    "text_only": {
+     "zeroshot": {
+      "original": {
+       "check": -1.770675,
+       "align": -0.770675,
+       "acknowledge": -3.270723,
+       "reply_y": -4.210123,
+       "reply_n": -3.210131,
+       "ready": -2.020699,
+       "uncodable": -8.790839
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -8.987741,
+       "align": -3.67523,
+       "acknowledge": -4.047958,
+       "reply_y": -6.925233,
+       "reply_n": -13.050282,
+       "ready": -0.05023,
+       "uncodable": -9.174001
+      }
+     }
+    },
+    "text_context": {
+     "zeroshot": {
+      "original": {
+       "check": -2.035099,
+       "align": -1.035103,
+       "acknowledge": -1.785136,
+       "reply_y": -4.384665,
+       "reply_n": -3.509688,
+       "ready": -1.78512,
+       "uncodable": -9.795613
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -7.951474,
+       "align": -3.888971,
+       "acknowledge": -0.464326,
+       "reply_y": -4.589904,
+       "reply_n": -12.089919,
+       "ready": -1.013974,
+       "uncodable": -9.027646
+      }
+     }
+    },
+    "audio_only": {
+     "zeroshot": {
+      "original": {
+       "check": -1.471431,
+       "align": -1.346449,
+       "acknowledge": -2.221483,
+       "reply_y": -4.974672,
+       "reply_n": -3.724709,
+       "ready": -1.596484,
+       "uncodable": -8.243945
+      },
+      "pitch_flat_v1": {
+       "check": -1.283912,
+       "align": -1.40893,
+       "acknowledge": -2.283957,
+       "reply_y": -5.135656,
+       "reply_n": -3.760681,
+       "ready": -1.658956,
+       "uncodable": -8.306078
+      },
+      "transplant_v1": {
+       "check": -1.191725,
+       "align": -1.31674,
+       "acknowledge": -2.441773,
+       "reply_y": -5.293378,
+       "reply_n": -3.918419,
+       "ready": -1.816791,
+       "uncodable": -8.337949
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -8.732066,
+       "align": -1.982058,
+       "acknowledge": -2.732178,
+       "reply_y": -7.373607,
+       "reply_n": -11.498748,
+       "ready": -0.232057,
+       "uncodable": -9.734039
+      },
+      "pitch_flat_v1": {
+       "check": -7.802209,
+       "align": -0.302204,
+       "acknowledge": -3.839158,
+       "reply_y": -7.853714,
+       "reply_n": -12.103839,
+       "ready": -1.427213,
+       "uncodable": -9.528741
+      },
+      "transplant_v1": {
+       "check": -8.206388,
+       "align": -0.331377,
+       "acknowledge": -4.241292,
+       "reply_y": -8.375276,
+       "reply_n": -13.125463,
+       "ready": -1.331387,
+       "uncodable": -9.868396
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -7.675977,
+       "align": -2.675972,
+       "acknowledge": -0.928382,
+       "reply_y": -1.678595,
+       "reply_n": -9.928648,
+       "ready": -1.175971,
+       "uncodable": -8.931032
+      },
+      "pitch_flat_v1": {
+       "check": -6.904565,
+       "align": -2.154561,
+       "acknowledge": -0.904921,
+       "reply_y": -1.655138,
+       "reply_n": -9.905187,
+       "ready": -1.279567,
+       "uncodable": -8.844948
+      },
+      "transplant_v1": {
+       "check": -6.378186,
+       "align": -1.628179,
+       "acknowledge": -1.252516,
+       "reply_y": -2.377927,
+       "reply_n": -10.127968,
+       "ready": -0.878189,
+       "uncodable": -8.942648
+      }
+     }
+    },
+    "audio_context": {
+     "zeroshot": {
+      "original": {
+       "check": -1.444932,
+       "align": -1.194943,
+       "acknowledge": -2.069965,
+       "reply_y": -4.823424,
+       "reply_n": -3.573427,
+       "ready": -1.819978,
+       "uncodable": -8.911212
+      },
+      "pitch_flat_v1": {
+       "check": -1.340443,
+       "align": -1.215457,
+       "acknowledge": -2.090486,
+       "reply_y": -4.968739,
+       "reply_n": -3.71875,
+       "ready": -1.840493,
+       "uncodable": -8.929934
+      },
+      "transplant_v1": {
+       "check": -1.348679,
+       "align": -1.22369,
+       "acknowledge": -2.098717,
+       "reply_y": -4.85215,
+       "reply_n": -3.602153,
+       "ready": -1.848729,
+       "uncodable": -9.002752
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -10.432826,
+       "align": -5.245319,
+       "acknowledge": -0.135334,
+       "reply_y": -4.389495,
+       "reply_n": -9.88958,
+       "ready": -2.370319,
+       "uncodable": -10.511695
+      },
+      "pitch_flat_v1": {
+       "check": -8.809126,
+       "align": -3.184121,
+       "acknowledge": -0.164903,
+       "reply_y": -3.918184,
+       "reply_n": -9.668289,
+       "ready": -2.309124,
+       "uncodable": -10.166393
+      },
+      "transplant_v1": {
+       "check": -8.899537,
+       "align": -3.212029,
+       "acknowledge": -0.221195,
+       "reply_y": -3.973446,
+       "reply_n": -10.098546,
+       "ready": -2.087032,
+       "uncodable": -10.47302
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -8.141573,
+       "align": -3.641565,
+       "acknowledge": -0.891781,
+       "reply_y": -1.017318,
+       "reply_n": -8.517341,
+       "ready": -1.641567,
+       "uncodable": -8.83123
+      },
+      "pitch_flat_v1": {
+       "check": -7.406049,
+       "align": -2.968544,
+       "acknowledge": -0.892971,
+       "reply_y": -1.018526,
+       "reply_n": -8.518547,
+       "ready": -1.718547,
+       "uncodable": -8.76978
+      },
+      "transplant_v1": {
+       "check": -6.644805,
+       "align": -2.3948,
+       "acknowledge": -1.019736,
+       "reply_y": -1.52149,
+       "reply_n": -7.896504,
+       "ready": -1.144806,
+       "uncodable": -8.583878
+      }
+     }
+    }
+   }
+  },
+  {
+   "sample_id": "acknowledge/q3ec1.g.move.133/target/0",
+   "word": "right",
+   "true_label": "acknowledge",
+   "twin_label": "ready",
+   "twin_source": "ready/q3ec1.g.move.220/target/0",
+   "stored": {
+    "text_only": {
+     "zeroshot": {
+      "original": {
+       "check": -1.770675,
+       "align": -0.770675,
+       "acknowledge": -3.270723,
+       "reply_y": -4.210123,
+       "reply_n": -3.210131,
+       "ready": -2.020699,
+       "uncodable": -8.790839
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -8.987741,
+       "align": -3.67523,
+       "acknowledge": -4.047958,
+       "reply_y": -6.925233,
+       "reply_n": -13.050282,
+       "ready": -0.05023,
+       "uncodable": -9.174001
+      }
+     }
+    },
+    "text_context": {
+     "zeroshot": {
+      "original": {
+       "check": -1.877989,
+       "align": -1.127987,
+       "acknowledge": -1.878028,
+       "reply_y": -3.727602,
+       "reply_n": -2.852632,
+       "ready": -1.878006,
+       "uncodable": -9.889113
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -7.490676,
+       "align": -3.678168,
+       "acknowledge": -0.681626,
+       "reply_y": -4.43287,
+       "reply_n": -11.182883,
+       "ready": -0.803171,
+       "uncodable": -8.182322
+      }
+     }
+    },
+    "audio_only": {
+     "zeroshot": {
+      "original": {
+       "check": -1.394927,
+       "align": -1.519939,
+       "acknowledge": -1.519966,
+       "reply_y": -5.177364,
+       "reply_n": -4.052398,
+       "ready": -2.019977,
+       "uncodable": -9.166217
+      },
+      "pitch_flat_v1": {
+       "check": -1.442503,
+       "align": -1.442526,
+       "acknowledge": -1.567546,
+       "reply_y": -5.195671,
+       "reply_n": -3.945685,
+       "ready": -1.942569,
+       "uncodable": -9.130378
+      },
+      "transplant_v1": {
+       "check": -1.392826,
+       "align": -1.392837,
+       "acknowledge": -1.642872,
+       "reply_y": -5.175304,
+       "reply_n": -4.050336,
+       "ready": -2.017873,
+       "uncodable": -9.002039
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -10.614154,
+       "align": -4.614133,
+       "acknowledge": -1.611737,
+       "reply_y": -7.001183,
+       "reply_n": -11.251292,
+       "ready": -0.239129,
+       "uncodable": -10.550878
+      },
+      "pitch_flat_v1": {
+       "check": -10.125498,
+       "align": -3.875477,
+       "acknowledge": -1.526741,
+       "reply_y": -6.789496,
+       "reply_n": -11.164621,
+       "ready": -0.250475,
+       "uncodable": -10.215877
+      },
+      "transplant_v1": {
+       "check": -9.99417,
+       "align": -4.24414,
+       "acknowledge": -1.62153,
+       "reply_y": -6.759249,
+       "reply_n": -11.134359,
+       "ready": -0.244137,
+       "uncodable": -10.123091
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -8.287226,
+       "align": -2.724713,
+       "acknowledge": -0.914457,
+       "reply_y": -2.039698,
+       "reply_n": -10.289749,
+       "ready": -0.974714,
+       "uncodable": -9.541526
+      },
+      "pitch_flat_v1": {
+       "check": -8.303345,
+       "align": -2.740831,
+       "acknowledge": -0.87473,
+       "reply_y": -1.999908,
+       "reply_n": -10.499958,
+       "ready": -0.990836,
+       "uncodable": -9.564544
+      },
+      "transplant_v1": {
+       "check": -8.239353,
+       "align": -2.426837,
+       "acknowledge": -1.155869,
+       "reply_y": -2.531102,
+       "reply_n": -10.781161,
+       "ready": -0.676842,
+       "uncodable": -9.283447
+      }
+     }
+    },
+    "audio_context": {
+     "zeroshot": {
+      "original": {
+       "check": -1.287252,
+       "align": -1.287265,
+       "acknowledge": -1.912282,
+       "reply_y": -4.740095,
+       "reply_n": -3.240094,
+       "ready": -2.162297,
+       "uncodable": -8.755134
+      },
+      "pitch_flat_v1": {
+       "check": -1.342719,
+       "align": -1.217729,
+       "acknowledge": -1.967746,
+       "reply_y": -4.795489,
+       "reply_n": -3.295494,
+       "ready": -2.092758,
+       "uncodable": -8.745086
+      },
+      "transplant_v1": {
+       "check": -1.326336,
+       "align": -1.201346,
+       "acknowledge": -1.951369,
+       "reply_y": -4.803267,
+       "reply_n": -3.428274,
+       "ready": -2.201386,
+       "uncodable": -8.79242
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -11.653295,
+       "align": -6.715771,
+       "acknowledge": -0.101327,
+       "reply_y": -4.857322,
+       "reply_n": -9.982377,
+       "ready": -2.590772,
+       "uncodable": -11.102574
+      },
+      "pitch_flat_v1": {
+       "check": -11.528861,
+       "align": -6.46634,
+       "acknowledge": -0.104139,
+       "reply_y": -4.610133,
+       "reply_n": -9.735189,
+       "ready": -2.591338,
+       "uncodable": -11.105531
+      },
+      "transplant_v1": {
+       "check": -11.403636,
+       "align": -6.591108,
+       "acknowledge": -0.0915,
+       "reply_y": -4.846182,
+       "reply_n": -10.22123,
+       "ready": -2.591109,
+       "uncodable": -11.342721
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -8.49002,
+       "align": -3.615011,
+       "acknowledge": -0.712786,
+       "reply_y": -1.213609,
+       "reply_n": -8.338623,
+       "ready": -1.615012,
+       "uncodable": -9.276669
+      },
+      "pitch_flat_v1": {
+       "check": -8.432107,
+       "align": -3.557092,
+       "acknowledge": -0.810916,
+       "reply_y": -1.186556,
+       "reply_n": -8.561576,
+       "ready": -1.557092,
+       "uncodable": -9.250013
+      },
+      "transplant_v1": {
+       "check": -8.37816,
+       "align": -3.503145,
+       "acknowledge": -0.811782,
+       "reply_y": -1.563147,
+       "reply_n": -8.18816,
+       "ready": -1.128144,
+       "uncodable": -8.813479
+      }
+     }
+    }
+   }
+  },
+  {
+   "sample_id": "align/q2ec7.g.move.109/target/0",
+   "word": "right",
+   "true_label": "align",
+   "twin_label": "ready",
+   "twin_source": "ready/q2ec7.g.move.162/target/0",
+   "stored": {
+    "text_only": {
+     "zeroshot": {
+      "original": {
+       "check": -1.770675,
+       "align": -0.770675,
+       "acknowledge": -3.270723,
+       "reply_y": -4.210123,
+       "reply_n": -3.210131,
+       "ready": -2.020699,
+       "uncodable": -8.790839
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -8.987741,
+       "align": -3.67523,
+       "acknowledge": -4.047958,
+       "reply_y": -6.925233,
+       "reply_n": -13.050282,
+       "ready": -0.05023,
+       "uncodable": -9.174001
+      }
+     }
+    },
+    "text_context": {
+     "zeroshot": {
+      "original": {
+       "check": -2.113947,
+       "align": -0.98895,
+       "acknowledge": -1.738986,
+       "reply_y": -4.638107,
+       "reply_n": -4.263128,
+       "ready": -1.613965,
+       "uncodable": -10.498734
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -7.093562,
+       "align": -1.218558,
+       "acknowledge": -1.344071,
+       "reply_y": -5.470118,
+       "reply_n": -12.345137,
+       "ready": -0.84356,
+       "uncodable": -9.469817
+      }
+     }
+    },
+    "audio_only": {
+     "zeroshot": {
+      "original": {
+       "check": -1.173496,
+       "align": -1.29852,
+       "acknowledge": -1.548546,
+       "reply_y": -5.801628,
+       "reply_n": -4.551665,
+       "ready": -2.548556,
+       "uncodable": -9.570663
+      },
+      "pitch_flat_v1": {
+       "check": -1.613214,
+       "align": -1.738234,
+       "acknowledge": -1.238257,
+       "reply_y": -5.44097,
+       "reply_n": -3.941005,
+       "ready": -1.863281,
+       "uncodable": -8.971431
+      },
+      "transplant_v1": {
+       "check": -1.604451,
+       "align": -1.604469,
+       "acknowledge": -1.104502,
+       "reply_y": -5.482697,
+       "reply_n": -4.232733,
+       "ready": -2.229507,
+       "uncodable": -9.400175
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -8.894388,
+       "align": -0.019378,
+       "acknowledge": -6.271359,
+       "reply_y": -9.277694,
+       "reply_n": -14.402875,
+       "ready": -4.144409,
+       "uncodable": -10.648232
+      },
+      "pitch_flat_v1": {
+       "check": -10.167994,
+       "align": -3.105464,
+       "acknowledge": -1.855568,
+       "reply_y": -6.616888,
+       "reply_n": -11.117038,
+       "ready": -0.230462,
+       "uncodable": -10.169785
+      },
+      "transplant_v1": {
+       "check": -10.450981,
+       "align": -3.325952,
+       "acknowledge": -1.840629,
+       "reply_y": -6.978418,
+       "reply_n": -11.35358,
+       "ready": -0.20095,
+       "uncodable": -10.592527
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -6.494632,
+       "align": -0.619625,
+       "acknowledge": -2.028197,
+       "reply_y": -2.778678,
+       "reply_n": -10.40372,
+       "ready": -1.36964,
+       "uncodable": -9.155437
+      },
+      "pitch_flat_v1": {
+       "check": -8.455889,
+       "align": -2.580875,
+       "acknowledge": -0.955866,
+       "reply_y": -2.331022,
+       "reply_n": -10.956086,
+       "ready": -0.830877,
+       "uncodable": -9.395541
+      },
+      "transplant_v1": {
+       "check": -8.670147,
+       "align": -2.73263,
+       "acknowledge": -0.982834,
+       "reply_y": -2.608037,
+       "reply_n": -10.9831,
+       "ready": -0.732632,
+       "uncodable": -9.359898
+      }
+     }
+    },
+    "audio_context": {
+     "zeroshot": {
+      "original": {
+       "check": -1.331334,
+       "align": -1.08135,
+       "acknowledge": -1.581362,
+       "reply_y": -5.395835,
+       "reply_n": -4.395861,
+       "ready": -2.581376,
+       "uncodable": -10.097487
+      },
+      "pitch_flat_v1": {
+       "check": -1.646947,
+       "align": -1.271961,
+       "acknowledge": -1.271979,
+       "reply_y": -4.961556,
+       "reply_n": -3.961573,
+       "ready": -2.27199,
+       "uncodable": -9.885313
+      },
+      "transplant_v1": {
+       "check": -1.630249,
+       "align": -1.255266,
+       "acknowledge": -1.255284,
+       "reply_y": -4.980085,
+       "reply_n": -4.105113,
+       "ready": -2.380299,
+       "uncodable": -9.949943
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -7.76173,
+       "align": -0.011725,
+       "acknowledge": -5.512364,
+       "reply_y": -9.265711,
+       "reply_n": -15.015832,
+       "ready": -5.011744,
+       "uncodable": -11.264368
+      },
+      "pitch_flat_v1": {
+       "check": -9.056533,
+       "align": -1.619012,
+       "acknowledge": -1.439228,
+       "reply_y": -5.568937,
+       "reply_n": -10.944047,
+       "ready": -0.619016,
+       "uncodable": -9.753529
+      },
+      "transplant_v1": {
+       "check": -9.180872,
+       "align": -1.618357,
+       "acknowledge": -1.34452,
+       "reply_y": -5.851348,
+       "reply_n": -10.851437,
+       "ready": -0.61836,
+       "uncodable": -10.15877
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -6.709919,
+       "align": -0.709915,
+       "acknowledge": -2.103389,
+       "reply_y": -2.354017,
+       "reply_n": -9.729043,
+       "ready": -1.334922,
+       "uncodable": -8.980164
+      },
+      "pitch_flat_v1": {
+       "check": -8.869203,
+       "align": -2.806696,
+       "acknowledge": -1.009262,
+       "reply_y": -1.88454,
+       "reply_n": -10.009567,
+       "ready": -0.931695,
+       "uncodable": -9.136143
+      },
+      "transplant_v1": {
+       "check": -8.841809,
+       "align": -2.8418,
+       "acknowledge": -0.959924,
+       "reply_y": -2.085232,
+       "reply_n": -10.085262,
+       "ready": -0.8418,
+       "uncodable": -9.023979
+      }
+     }
+    }
+   }
+  },
+  {
+   "sample_id": "align/q2ec7.g.move.113/target/0",
+   "word": "right",
+   "true_label": "align",
+   "twin_label": "ready",
+   "twin_source": "ready/q2ec7.g.move.162/target/0",
+   "stored": {
+    "text_only": {
+     "zeroshot": {
+      "original": {
+       "check": -1.770675,
+       "align": -0.770675,
+       "acknowledge": -3.270723,
+       "reply_y": -4.210123,
+       "reply_n": -3.210131,
+       "ready": -2.020699,
+       "uncodable": -8.790839
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -8.987741,
+       "align": -3.67523,
+       "acknowledge": -4.047958,
+       "reply_y": -6.925233,
+       "reply_n": -13.050282,
+       "ready": -0.05023,
+       "uncodable": -9.174001
+      }
+     }
+    },
+    "text_context": {
+     "zeroshot": {
+      "original": {
+       "check": -2.011603,
+       "align": -0.886605,
+       "acknowledge": -1.38664,
+       "reply_y": -3.986706,
+       "reply_n": -3.486727,
+       "ready": -3.011621,
+       "uncodable": -10.523233
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -8.113611,
+       "align": -0.551101,
+       "acknowledge": -2.801787,
+       "reply_y": -5.426952,
+       "reply_n": -14.051982,
+       "ready": -1.051101,
+       "uncodable": -9.427641
+      }
+     }
+    },
+    "audio_only": {
+     "zeroshot": {
+      "original": {
+       "check": -1.126941,
+       "align": -1.376959,
+       "acknowledge": -2.001987,
+       "reply_y": -5.72871,
+       "reply_n": -4.353727,
+       "ready": -2.002003,
+       "uncodable": -8.737385
+      },
+      "pitch_flat_v1": {
+       "check": -1.238923,
+       "align": -1.488947,
+       "acknowledge": -1.988974,
+       "reply_y": -5.46571,
+       "reply_n": -4.09075,
+       "ready": -1.738998,
+       "uncodable": -8.564662
+      },
+      "transplant_v1": {
+       "check": -1.435231,
+       "align": -1.685248,
+       "acknowledge": -1.685282,
+       "reply_y": -5.411876,
+       "reply_n": -4.036898,
+       "ready": -1.560296,
+       "uncodable": -8.706272
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -8.65008,
+       "align": -0.025068,
+       "acknowledge": -5.648217,
+       "reply_y": -9.157331,
+       "reply_n": -13.907532,
+       "ready": -3.90009,
+       "uncodable": -10.212589
+      },
+      "pitch_flat_v1": {
+       "check": -8.384497,
+       "align": -0.259479,
+       "acknowledge": -3.509737,
+       "reply_y": -7.64778,
+       "reply_n": -12.022926,
+       "ready": -1.63449,
+       "uncodable": -9.38686
+      },
+      "transplant_v1": {
+       "check": -9.367138,
+       "align": -1.929617,
+       "acknowledge": -2.199405,
+       "reply_y": -7.215849,
+       "reply_n": -11.341002,
+       "ready": -0.304621,
+       "uncodable": -9.638626
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -6.689348,
+       "align": -0.814343,
+       "acknowledge": -1.697792,
+       "reply_y": -2.698498,
+       "reply_n": -9.948542,
+       "ready": -1.189354,
+       "uncodable": -8.700397
+      },
+      "pitch_flat_v1": {
+       "check": -7.551938,
+       "align": -1.551932,
+       "acknowledge": -1.403089,
+       "reply_y": -2.653479,
+       "reply_n": -10.40353,
+       "ready": -0.801936,
+       "uncodable": -9.218039
+      },
+      "transplant_v1": {
+       "check": -8.541293,
+       "align": -1.978784,
+       "acknowledge": -1.353959,
+       "reply_y": -2.979175,
+       "reply_n": -11.229235,
+       "ready": -0.603786,
+       "uncodable": -9.606446
+      }
+     }
+    },
+    "audio_context": {
+     "zeroshot": {
+      "original": {
+       "check": -1.488186,
+       "align": -0.863197,
+       "acknowledge": -1.738219,
+       "reply_y": -5.052625,
+       "reply_n": -4.052664,
+       "ready": -2.988224,
+       "uncodable": -10.04389
+      },
+      "pitch_flat_v1": {
+       "check": -1.483439,
+       "align": -0.98345,
+       "acknowledge": -1.608475,
+       "reply_y": -5.015789,
+       "reply_n": -3.890814,
+       "ready": -2.733476,
+       "uncodable": -9.890487
+      },
+      "transplant_v1": {
+       "check": -1.615956,
+       "align": -0.990963,
+       "acknowledge": -1.490988,
+       "reply_y": -4.805369,
+       "reply_n": -3.805397,
+       "ready": -2.740999,
+       "uncodable": -10.072852
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -8.017034,
+       "align": -0.017024,
+       "acknowledge": -5.517181,
+       "reply_y": -8.146478,
+       "reply_n": -13.646599,
+       "ready": -4.517044,
+       "uncodable": -10.331561
+      },
+      "pitch_flat_v1": {
+       "check": -8.343423,
+       "align": -0.093412,
+       "acknowledge": -3.960939,
+       "reply_y": -6.59136,
+       "reply_n": -11.841502,
+       "ready": -2.718425,
+       "uncodable": -9.650313
+      },
+      "transplant_v1": {
+       "check": -9.00514,
+       "align": -0.380127,
+       "acknowledge": -2.715639,
+       "reply_y": -5.597516,
+       "reply_n": -10.597647,
+       "ready": -1.380133,
+       "uncodable": -8.904908
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -7.636301,
+       "align": -0.761297,
+       "acknowledge": -1.85278,
+       "reply_y": -2.35309,
+       "reply_n": -10.353116,
+       "ready": -1.386301,
+       "uncodable": -9.104992
+      },
+      "pitch_flat_v1": {
+       "check": -8.438159,
+       "align": -1.438152,
+       "acknowledge": -1.391133,
+       "reply_y": -2.016294,
+       "reply_n": -10.516321,
+       "ready": -0.938156,
+       "uncodable": -9.268187
+      },
+      "transplant_v1": {
+       "check": -9.02842,
+       "align": -1.840911,
+       "acknowledge": -1.415237,
+       "reply_y": -2.41535,
+       "reply_n": -11.29038,
+       "ready": -0.715913,
+       "uncodable": -9.60443
+      }
+     }
+    }
+   }
+  },
+  {
+   "sample_id": "ready/q2ec4.f.move.149/target/0",
+   "word": "right",
+   "true_label": "ready",
+   "twin_label": "acknowledge",
+   "twin_source": "acknowledge/q2ec4.f.move.184/target/0",
+   "stored": {
+    "text_only": {
+     "zeroshot": {
+      "original": {
+       "check": -1.567272,
+       "align": -0.817273,
+       "acknowledge": -3.692321,
+       "reply_y": -3.756589,
+       "reply_n": -2.756598,
+       "ready": -2.192301,
+       "uncodable": -8.65143
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -8.00608,
+       "align": -6.193579,
+       "acknowledge": -1.068524,
+       "reply_y": -4.944257,
+       "reply_n": -12.194299,
+       "ready": -0.443579,
+       "uncodable": -8.007047
+      }
+     }
+    },
+    "text_context": {
+     "zeroshot": {
+      "original": {
+       "check": -2.045619,
+       "align": -1.045624,
+       "acknowledge": -1.045662,
+       "reply_y": -3.475044,
+       "reply_n": -4.100085,
+       "ready": -3.545639,
+       "uncodable": -11.367643
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -7.772372,
+       "align": -4.64737,
+       "acknowledge": -0.965895,
+       "reply_y": -3.091272,
+       "reply_n": -10.966289,
+       "ready": -0.647369,
+       "uncodable": -7.529152
+      }
+     }
+    },
+    "audio_only": {
+     "zeroshot": {
+      "original": {
+       "check": -1.648314,
+       "align": -1.648339,
+       "acknowledge": -3.02336,
+       "reply_y": -4.851108,
+       "reply_n": -3.351101,
+       "ready": -1.023364,
+       "uncodable": -7.819053
+      },
+      "pitch_flat_v1": {
+       "check": -1.598736,
+       "align": -1.598764,
+       "acknowledge": -3.098787,
+       "reply_y": -4.801555,
+       "reply_n": -3.301564,
+       "ready": -1.098786,
+       "uncodable": -7.673041
+      },
+      "transplant_v1": {
+       "check": -1.584046,
+       "align": -1.709069,
+       "acknowledge": -2.584094,
+       "reply_y": -4.935827,
+       "reply_n": -3.560855,
+       "ready": -1.084102,
+       "uncodable": -8.170048
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -10.296395,
+       "align": -7.608869,
+       "acknowledge": -0.234778,
+       "reply_y": -5.119701,
+       "reply_n": -9.744802,
+       "ready": -1.608871,
+       "uncodable": -10.612036
+      },
+      "pitch_flat_v1": {
+       "check": -9.698413,
+       "align": -7.073399,
+       "acknowledge": -0.322821,
+       "reply_y": -5.210542,
+       "reply_n": -9.585634,
+       "ready": -1.323404,
+       "uncodable": -10.199719
+      },
+      "transplant_v1": {
+       "check": -10.731564,
+       "align": -7.981535,
+       "acknowledge": -0.120591,
+       "reply_y": -5.383317,
+       "reply_n": -9.758405,
+       "ready": -2.356539,
+       "uncodable": -10.747499
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -6.659875,
+       "align": -4.034872,
+       "acknowledge": -1.037265,
+       "reply_y": -1.539835,
+       "reply_n": -7.539873,
+       "ready": -0.909873,
+       "uncodable": -8.539594
+      },
+      "pitch_flat_v1": {
+       "check": -6.651603,
+       "align": -3.776603,
+       "acknowledge": -1.155547,
+       "reply_y": -1.659767,
+       "reply_n": -7.1598,
+       "ready": -0.776606,
+       "uncodable": -8.157735
+      },
+      "transplant_v1": {
+       "check": -6.912188,
+       "align": -3.912184,
+       "acknowledge": -0.955735,
+       "reply_y": -1.581961,
+       "reply_n": -8.332002,
+       "ready": -1.037186,
+       "uncodable": -8.895556
+      }
+     }
+    },
+    "audio_context": {
+     "zeroshot": {
+      "original": {
+       "check": -1.631618,
+       "align": -1.381643,
+       "acknowledge": -1.256656,
+       "reply_y": -4.481524,
+       "reply_n": -3.606548,
+       "ready": -2.381659,
+       "uncodable": -9.710567
+      },
+      "pitch_flat_v1": {
+       "check": -1.663965,
+       "align": -1.288986,
+       "acknowledge": -1.289007,
+       "reply_y": -4.60372,
+       "reply_n": -3.603751,
+       "ready": -2.414014,
+       "uncodable": -9.630492
+      },
+      "transplant_v1": {
+       "check": -1.701619,
+       "align": -1.326638,
+       "acknowledge": -1.201659,
+       "reply_y": -4.67654,
+       "reply_n": -3.801563,
+       "ready": -2.451663,
+       "uncodable": -9.719616
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -9.158703,
+       "align": -5.096187,
+       "acknowledge": -0.220543,
+       "reply_y": -3.604377,
+       "reply_n": -8.354478,
+       "ready": -1.846187,
+       "uncodable": -10.284939
+      },
+      "pitch_flat_v1": {
+       "check": -9.093578,
+       "align": -4.96856,
+       "acknowledge": -0.222242,
+       "reply_y": -3.606075,
+       "reply_n": -8.35617,
+       "ready": -1.843561,
+       "uncodable": -10.223934
+      },
+      "transplant_v1": {
+       "check": -9.481592,
+       "align": -5.41907,
+       "acknowledge": -0.169226,
+       "reply_y": -4.179231,
+       "reply_n": -8.804345,
+       "ready": -2.044072,
+       "uncodable": -10.420791
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -7.968469,
+       "align": -4.093468,
+       "acknowledge": -1.128124,
+       "reply_y": -1.003982,
+       "reply_n": -8.129024,
+       "ready": -1.343463,
+       "uncodable": -9.192434
+      },
+      "pitch_flat_v1": {
+       "check": -7.920406,
+       "align": -3.9204,
+       "acknowledge": -1.08927,
+       "reply_y": -1.090676,
+       "reply_n": -7.715709,
+       "ready": -1.1704,
+       "uncodable": -8.965992
+      },
+      "transplant_v1": {
+       "check": -8.074613,
+       "align": -4.137107,
+       "acknowledge": -1.012094,
+       "reply_y": -1.012546,
+       "reply_n": -8.762594,
+       "ready": -1.387104,
+       "uncodable": -9.51388
+      }
+     }
+    }
+   }
+  },
+  {
+   "sample_id": "ready/q2nc1.g.move.64/target/0",
+   "word": "right",
+   "true_label": "ready",
+   "twin_label": "acknowledge",
+   "twin_source": "acknowledge/q2nc1.g.move.27/target/0",
+   "stored": {
+    "text_only": {
+     "zeroshot": {
+      "original": {
+       "check": -1.770675,
+       "align": -0.770675,
+       "acknowledge": -3.270723,
+       "reply_y": -4.210123,
+       "reply_n": -3.210131,
+       "ready": -2.020699,
+       "uncodable": -8.790839
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -8.987741,
+       "align": -3.67523,
+       "acknowledge": -4.047958,
+       "reply_y": -6.925233,
+       "reply_n": -13.050282,
+       "ready": -0.05023,
+       "uncodable": -9.174001
+      }
+     }
+    },
+    "text_context": {
+     "zeroshot": {
+      "original": {
+       "check": -1.906703,
+       "align": -0.78171,
+       "acknowledge": -2.031745,
+       "reply_y": -4.055892,
+       "reply_n": -3.680912,
+       "ready": -2.156727,
+       "uncodable": -10.291864
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -8.63483,
+       "align": -0.50982,
+       "acknowledge": -3.393418,
+       "reply_y": -5.768914,
+       "reply_n": -13.518956,
+       "ready": -1.009822,
+       "uncodable": -9.206611
+      }
+     }
+    },
+    "audio_only": {
+     "zeroshot": {
+      "original": {
+       "check": -1.459291,
+       "align": -1.209319,
+       "acknowledge": -2.209346,
+       "reply_y": -5.648973,
+       "reply_n": -4.648999,
+       "ready": -1.584353,
+       "uncodable": -9.209562
+      },
+      "pitch_flat_v1": {
+       "check": -1.475306,
+       "align": -1.10032,
+       "acknowledge": -2.475345,
+       "reply_y": -5.757832,
+       "reply_n": -4.632862,
+       "ready": -1.600352,
+       "uncodable": -9.225725
+      },
+      "transplant_v1": {
+       "check": -1.094894,
+       "align": -1.469919,
+       "acknowledge": -2.59495,
+       "reply_y": -5.238839,
+       "reply_n": -3.363859,
+       "ready": -1.96996,
+       "uncodable": -7.303301
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -10.039138,
+       "align": -4.601614,
+       "acknowledge": -2.593404,
+       "reply_y": -7.352258,
+       "reply_n": -12.102396,
+       "ready": -0.101612,
+       "uncodable": -10.407659
+      },
+      "pitch_flat_v1": {
+       "check": -9.666458,
+       "align": -3.47894,
+       "acknowledge": -2.729499,
+       "reply_y": -7.495929,
+       "reply_n": -11.621073,
+       "ready": -0.103943,
+       "uncodable": -10.168859
+      },
+      "transplant_v1": {
+       "check": -6.260653,
+       "align": -3.760649,
+       "acknowledge": -0.876594,
+       "reply_y": -4.014308,
+       "reply_n": -8.389366,
+       "ready": -0.635653,
+       "uncodable": -7.128327
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -8.267449,
+       "align": -1.829928,
+       "acknowledge": -1.4502,
+       "reply_y": -3.325489,
+       "reply_n": -11.450556,
+       "ready": -0.579933,
+       "uncodable": -9.515296
+      },
+      "pitch_flat_v1": {
+       "check": -7.890361,
+       "align": -1.515344,
+       "acknowledge": -1.922755,
+       "reply_y": -3.548235,
+       "reply_n": -11.173301,
+       "ready": -0.515349,
+       "uncodable": -9.362576
+      },
+      "transplant_v1": {
+       "check": -5.769641,
+       "align": -4.269649,
+       "acknowledge": -0.946066,
+       "reply_y": -0.972758,
+       "reply_n": -4.597769,
+       "ready": -1.644649,
+       "uncodable": -5.698261
+      }
+     }
+    },
+    "audio_context": {
+     "zeroshot": {
+      "original": {
+       "check": -1.550455,
+       "align": -0.925471,
+       "acknowledge": -2.050497,
+       "reply_y": -4.650236,
+       "reply_n": -3.77526,
+       "ready": -2.175505,
+       "uncodable": -10.095267
+      },
+      "pitch_flat_v1": {
+       "check": -1.563498,
+       "align": -0.813503,
+       "acknowledge": -2.188532,
+       "reply_y": -4.878072,
+       "reply_n": -3.8781,
+       "ready": -2.313544,
+       "uncodable": -10.170958
+      },
+      "transplant_v1": {
+       "check": -1.32249,
+       "align": -1.072508,
+       "acknowledge": -2.197527,
+       "reply_y": -4.450631,
+       "reply_n": -3.200663,
+       "ready": -2.197538,
+       "uncodable": -9.248307
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -9.097862,
+       "align": -2.347836,
+       "acknowledge": -2.138246,
+       "reply_y": -5.518555,
+       "reply_n": -10.768655,
+       "ready": -0.222841,
+       "uncodable": -9.139729
+      },
+      "pitch_flat_v1": {
+       "check": -8.751216,
+       "align": -1.688692,
+       "acknowledge": -2.679604,
+       "reply_y": -5.93954,
+       "reply_n": -10.564651,
+       "ready": -0.3137,
+       "uncodable": -9.056115
+      },
+      "transplant_v1": {
+       "check": -5.703997,
+       "align": -2.078986,
+       "acknowledge": -1.317507,
+       "reply_y": -2.451269,
+       "reply_n": -7.201353,
+       "ready": -0.703993,
+       "uncodable": -6.818902
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -8.282553,
+       "align": -2.095039,
+       "acknowledge": -1.345243,
+       "reply_y": -2.845679,
+       "reply_n": -10.595722,
+       "ready": -0.595042,
+       "uncodable": -9.222067
+      },
+      "pitch_flat_v1": {
+       "check": -7.955973,
+       "align": -1.705962,
+       "acknowledge": -1.610786,
+       "reply_y": -2.986593,
+       "reply_n": -10.111633,
+       "ready": -0.580966,
+       "uncodable": -9.049961
+      },
+      "transplant_v1": {
+       "check": -5.655607,
+       "align": -4.655612,
+       "acknowledge": -0.950978,
+       "reply_y": -0.849599,
+       "reply_n": -4.599607,
+       "ready": -1.905612,
+       "uncodable": -5.702637
+      }
+     }
+    }
+   }
+  },
+  {
+   "sample_id": "acknowledge/q2nc2.g.move.53/target/0",
+   "word": "okay",
+   "true_label": "acknowledge",
+   "twin_label": "ready",
+   "twin_source": "ready/q2nc2.g.move.9/target/0",
+   "stored": {
+    "text_only": {
+     "zeroshot": {
+      "original": {
+       "check": -2.467741,
+       "align": -1.717748,
+       "acknowledge": -1.467791,
+       "reply_y": -5.230674,
+       "reply_n": -4.480696,
+       "ready": -0.967755,
+       "uncodable": -10.293651
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -7.815236,
+       "align": -1.940223,
+       "acknowledge": -3.690617,
+       "reply_y": -7.198482,
+       "reply_n": -12.07355,
+       "ready": -0.190225,
+       "uncodable": -9.816566
+      }
+     }
+    },
+    "text_context": {
+     "zeroshot": {
+      "original": {
+       "check": -2.050965,
+       "align": -1.425965,
+       "acknowledge": -1.176015,
+       "reply_y": -3.901006,
+       "reply_n": -3.401038,
+       "ready": -1.92598,
+       "uncodable": -10.561699
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -6.768697,
+       "align": -0.893689,
+       "acknowledge": -1.978743,
+       "reply_y": -6.299035,
+       "reply_n": -8.924053,
+       "ready": -0.768694,
+       "uncodable": -9.229485
+      }
+     }
+    },
+    "audio_only": {
+     "zeroshot": {
+      "original": {
+       "check": -1.446753,
+       "align": -1.571769,
+       "acknowledge": -1.446797,
+       "reply_y": -5.449981,
+       "reply_n": -4.200024,
+       "ready": -1.946813,
+       "uncodable": -8.89586
+      },
+      "pitch_flat_v1": {
+       "check": -1.527895,
+       "align": -1.65291,
+       "acknowledge": -1.277939,
+       "reply_y": -5.281029,
+       "reply_n": -4.031055,
+       "ready": -2.027948,
+       "uncodable": -9.013075
+      },
+      "transplant_v1": {
+       "check": -1.550168,
+       "align": -1.675183,
+       "acknowledge": -1.300209,
+       "reply_y": -5.332585,
+       "reply_n": -4.207611,
+       "ready": -1.925222,
+       "uncodable": -9.053717
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -8.522166,
+       "align": -1.209652,
+       "acknowledge": -1.48713,
+       "reply_y": -7.380832,
+       "reply_n": -11.381024,
+       "ready": -0.709659,
+       "uncodable": -9.114345
+      },
+      "pitch_flat_v1": {
+       "check": -8.123267,
+       "align": -0.748258,
+       "acknowledge": -2.042445,
+       "reply_y": -7.691352,
+       "reply_n": -11.441538,
+       "ready": -0.998265,
+       "uncodable": -9.16949
+      },
+      "transplant_v1": {
+       "check": -8.497182,
+       "align": -1.684669,
+       "acknowledge": -1.319466,
+       "reply_y": -7.590611,
+       "reply_n": -11.465814,
+       "ready": -0.559672,
+       "uncodable": -9.259475
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -7.734629,
+       "align": -2.234619,
+       "acknowledge": -0.85945,
+       "reply_y": -3.235028,
+       "reply_n": -10.735094,
+       "ready": -0.859625,
+       "uncodable": -9.29954
+      },
+      "pitch_flat_v1": {
+       "check": -7.395451,
+       "align": -2.020441,
+       "acknowledge": -0.954456,
+       "reply_y": -3.080105,
+       "reply_n": -10.455166,
+       "ready": -0.895446,
+       "uncodable": -9.144691
+      },
+      "transplant_v1": {
+       "check": -7.74596,
+       "align": -2.183451,
+       "acknowledge": -0.859604,
+       "reply_y": -3.235181,
+       "reply_n": -10.73525,
+       "ready": -0.808455,
+       "uncodable": -9.299493
+      }
+     }
+    },
+    "audio_context": {
+     "zeroshot": {
+      "original": {
+       "check": -1.351357,
+       "align": -1.226362,
+       "acknowledge": -1.851394,
+       "reply_y": -5.157359,
+       "reply_n": -3.532399,
+       "ready": -2.101388,
+       "uncodable": -9.065824
+      },
+      "pitch_flat_v1": {
+       "check": -1.405423,
+       "align": -1.280434,
+       "acknowledge": -1.780459,
+       "reply_y": -4.983107,
+       "reply_n": -3.483149,
+       "ready": -2.030458,
+       "uncodable": -9.056046
+      },
+      "transplant_v1": {
+       "check": -1.358047,
+       "align": -1.233061,
+       "acknowledge": -1.858077,
+       "reply_y": -5.038989,
+       "reply_n": -3.414022,
+       "ready": -2.108091,
+       "uncodable": -9.032325
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -7.210744,
+       "align": -1.835737,
+       "acknowledge": -0.755262,
+       "reply_y": -5.907031,
+       "reply_n": -9.532063,
+       "ready": -1.085742,
+       "uncodable": -8.694834
+      },
+      "pitch_flat_v1": {
+       "check": -6.751077,
+       "align": -1.25107,
+       "acknowledge": -0.805229,
+       "reply_y": -6.081995,
+       "reply_n": -9.707028,
+       "ready": -1.251078,
+       "uncodable": -8.682256
+      },
+      "transplant_v1": {
+       "check": -7.24067,
+       "align": -2.115664,
+       "acknowledge": -0.67434,
+       "reply_y": -5.951089,
+       "reply_n": -9.576121,
+       "ready": -1.115671,
+       "uncodable": -8.738878
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -7.739184,
+       "align": -2.30168,
+       "acknowledge": -0.859796,
+       "reply_y": -2.99763,
+       "reply_n": -7.372647,
+       "ready": -0.926681,
+       "uncodable": -8.736642
+      },
+      "pitch_flat_v1": {
+       "check": -7.310866,
+       "align": -2.248362,
+       "acknowledge": -0.768575,
+       "reply_y": -3.0331,
+       "reply_n": -7.283116,
+       "ready": -0.873364,
+       "uncodable": -8.645397
+      },
+      "transplant_v1": {
+       "check": -7.61489,
+       "align": -2.302386,
+       "acknowledge": -0.80248,
+       "reply_y": -3.0653,
+       "reply_n": -7.440318,
+       "ready": -0.927386,
+       "uncodable": -8.616879
+      }
+     }
+    }
+   }
+  },
+  {
+   "sample_id": "acknowledge/q3nc4.f.move.134/target/0",
+   "word": "okay",
+   "true_label": "acknowledge",
+   "twin_label": "ready",
+   "twin_source": "ready/q3nc4.f.move.52/target/0",
+   "stored": {
+    "text_only": {
+     "zeroshot": {
+      "original": {
+       "check": -2.087202,
+       "align": -1.587206,
+       "acknowledge": -1.087253,
+       "reply_y": -4.164048,
+       "reply_n": -3.914074,
+       "ready": -1.587225,
+       "uncodable": -10.786501
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -6.960156,
+       "align": -5.085152,
+       "acknowledge": -0.774815,
+       "reply_y": -5.40186,
+       "reply_n": -11.651908,
+       "ready": -0.710155,
+       "uncodable": -9.213417
+      }
+     }
+    },
+    "text_context": {
+     "zeroshot": {
+      "original": {
+       "check": -2.001235,
+       "align": -1.376241,
+       "acknowledge": -0.876282,
+       "reply_y": -3.077971,
+       "reply_n": -3.327994,
+       "ready": -3.376259,
+       "uncodable": -11.451246
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -8.152188,
+       "align": -6.652187,
+       "acknowledge": -0.028411,
+       "reply_y": -5.153603,
+       "reply_n": -13.903636,
+       "ready": -4.027189,
+       "uncodable": -12.15436
+      }
+     }
+    },
+    "audio_only": {
+     "zeroshot": {
+      "original": {
+       "check": -1.2402,
+       "align": -1.615227,
+       "acknowledge": -1.365244,
+       "reply_y": -5.967022,
+       "reply_n": -4.592055,
+       "ready": -2.240254,
+       "uncodable": -9.262489
+      },
+      "pitch_flat_v1": {
+       "check": -1.410751,
+       "align": -1.785784,
+       "acknowledge": -1.535812,
+       "reply_y": -5.387601,
+       "reply_n": -4.012616,
+       "ready": -1.660815,
+       "uncodable": -8.672537
+      },
+      "transplant_v1": {
+       "check": -1.117797,
+       "align": -1.617831,
+       "acknowledge": -1.742855,
+       "reply_y": -5.695514,
+       "reply_n": -4.19556,
+       "ready": -1.992858,
+       "uncodable": -8.789269
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -8.320188,
+       "align": -4.945182,
+       "acknowledge": -0.070591,
+       "reply_y": -5.339013,
+       "reply_n": -9.339115,
+       "ready": -2.945194,
+       "uncodable": -10.07263
+      },
+      "pitch_flat_v1": {
+       "check": -9.797669,
+       "align": -6.672659,
+       "acknowledge": -0.041634,
+       "reply_y": -5.435104,
+       "reply_n": -9.435218,
+       "ready": -3.297667,
+       "uncodable": -10.356573
+      },
+      "transplant_v1": {
+       "check": -7.941471,
+       "align": -4.691464,
+       "acknowledge": -0.054922,
+       "reply_y": -5.321218,
+       "reply_n": -9.446305,
+       "ready": -3.066475,
+       "uncodable": -10.244689
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -6.924325,
+       "align": -2.674316,
+       "acknowledge": -0.851116,
+       "reply_y": -2.101736,
+       "reply_n": -9.476789,
+       "ready": -0.924316,
+       "uncodable": -9.041111
+      },
+      "pitch_flat_v1": {
+       "check": -7.315063,
+       "align": -3.315052,
+       "acknowledge": -0.882124,
+       "reply_y": -1.507325,
+       "reply_n": -9.882394,
+       "ready": -1.190055,
+       "uncodable": -9.446568
+      },
+      "transplant_v1": {
+       "check": -6.636446,
+       "align": -2.761441,
+       "acknowledge": -1.011538,
+       "reply_y": -1.887166,
+       "reply_n": -9.262223,
+       "ready": -1.011443,
+       "uncodable": -9.013841
+      }
+     }
+    },
+    "audio_context": {
+     "zeroshot": {
+      "original": {
+       "check": -1.278635,
+       "align": -1.153658,
+       "acknowledge": -1.778683,
+       "reply_y": -5.436425,
+       "reply_n": -4.311461,
+       "ready": -2.403697,
+       "uncodable": -9.494945
+      },
+      "pitch_flat_v1": {
+       "check": -1.283328,
+       "align": -1.283344,
+       "acknowledge": -1.783367,
+       "reply_y": -5.191112,
+       "reply_n": -4.066134,
+       "ready": -2.158383,
+       "uncodable": -9.148702
+      },
+      "transplant_v1": {
+       "check": -1.194489,
+       "align": -1.194507,
+       "acknowledge": -1.944537,
+       "reply_y": -5.323118,
+       "reply_n": -4.073136,
+       "ready": -2.319545,
+       "uncodable": -9.117318
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -11.067173,
+       "align": -8.879667,
+       "acknowledge": -0.004988,
+       "reply_y": -6.267846,
+       "reply_n": -10.642928,
+       "ready": -6.629675,
+       "uncodable": -12.569304
+      },
+      "pitch_flat_v1": {
+       "check": -11.880485,
+       "align": -9.255473,
+       "acknowledge": -0.005255,
+       "reply_y": -6.141568,
+       "reply_n": -10.641653,
+       "ready": -6.25548,
+       "uncodable": -12.444663
+      },
+      "transplant_v1": {
+       "check": -10.817698,
+       "align": -8.880193,
+       "acknowledge": -0.005351,
+       "reply_y": -6.141648,
+       "reply_n": -10.641726,
+       "ready": -6.505201,
+       "uncodable": -12.382146
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -7.284199,
+       "align": -2.596693,
+       "acknowledge": -0.846688,
+       "reply_y": -2.223283,
+       "reply_n": -8.723319,
+       "ready": -0.971693,
+       "uncodable": -8.598507
+      },
+      "pitch_flat_v1": {
+       "check": -7.530656,
+       "align": -3.093151,
+       "acknowledge": -0.816318,
+       "reply_y": -1.81684,
+       "reply_n": -9.441882,
+       "ready": -1.093151,
+       "uncodable": -8.69317
+      },
+      "transplant_v1": {
+       "check": -7.111798,
+       "align": -2.611792,
+       "acknowledge": -0.862124,
+       "reply_y": -2.113709,
+       "reply_n": -8.61375,
+       "ready": -0.986795,
+       "uncodable": -8.488819
+      }
+     }
+    }
+   }
+  },
+  {
+   "sample_id": "align/q2ec3.g.move.18/target/0",
+   "word": "okay",
+   "true_label": "align",
+   "twin_label": "ready",
+   "twin_source": "ready/q2ec3.g.move.26/target/0",
+   "stored": {
+    "text_only": {
+     "zeroshot": {
+      "original": {
+       "check": -2.467741,
+       "align": -1.717748,
+       "acknowledge": -1.467791,
+       "reply_y": -5.230674,
+       "reply_n": -4.480696,
+       "ready": -0.967755,
+       "uncodable": -10.293651
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -7.815236,
+       "align": -1.940223,
+       "acknowledge": -3.690617,
+       "reply_y": -7.198482,
+       "reply_n": -12.07355,
+       "ready": -0.190225,
+       "uncodable": -9.816566
+      }
+     }
+    },
+    "text_context": {
+     "zeroshot": {
+      "original": {
+       "check": -1.971972,
+       "align": -1.47197,
+       "acknowledge": -1.472011,
+       "reply_y": -3.776749,
+       "reply_n": -3.151785,
+       "ready": -1.596993,
+       "uncodable": -9.98254
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -7.108271,
+       "align": -0.358261,
+       "acknowledge": -2.272219,
+       "reply_y": -6.656002,
+       "reply_n": -11.406026,
+       "ready": -1.608266,
+       "uncodable": -10.023051
+      }
+     }
+    },
+    "audio_only": {
+     "zeroshot": {
+      "original": {
+       "check": -1.333543,
+       "align": -1.208561,
+       "acknowledge": -1.83359,
+       "reply_y": -5.711719,
+       "reply_n": -4.46173,
+       "ready": -2.083596,
+       "uncodable": -9.096416
+      },
+      "pitch_flat_v1": {
+       "check": -1.322138,
+       "align": -1.197152,
+       "acknowledge": -1.822182,
+       "reply_y": -5.72964,
+       "reply_n": -4.604659,
+       "ready": -2.072188,
+       "uncodable": -9.11884
+      },
+      "transplant_v1": {
+       "check": -1.496274,
+       "align": -1.496291,
+       "acknowledge": -1.746317,
+       "reply_y": -5.278727,
+       "reply_n": -4.153755,
+       "ready": -1.62132,
+       "uncodable": -8.730598
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -8.503471,
+       "align": -0.003445,
+       "acknowledge": -6.62895,
+       "reply_y": -10.765589,
+       "reply_n": -15.265859,
+       "ready": -6.503494,
+       "uncodable": -11.568562
+      },
+      "pitch_flat_v1": {
+       "check": -8.629253,
+       "align": -0.004228,
+       "acknowledge": -6.628991,
+       "reply_y": -10.514268,
+       "reply_n": -15.13952,
+       "ready": -6.254271,
+       "uncodable": -11.318439
+      },
+      "transplant_v1": {
+       "check": -8.151039,
+       "align": -0.401015,
+       "acknowledge": -2.611586,
+       "reply_y": -7.868567,
+       "reply_n": -12.86876,
+       "ready": -1.401025,
+       "uncodable": -9.613591
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -6.09945,
+       "align": -0.474444,
+       "acknowledge": -1.724564,
+       "reply_y": -3.349937,
+       "reply_n": -11.225008,
+       "ready": -1.849457,
+       "uncodable": -9.351983
+      },
+      "pitch_flat_v1": {
+       "check": -6.374572,
+       "align": -0.499565,
+       "acknowledge": -1.675122,
+       "reply_y": -3.17544,
+       "reply_n": -11.175505,
+       "ready": -1.749576,
+       "uncodable": -9.302521
+      },
+      "transplant_v1": {
+       "check": -7.611276,
+       "align": -1.736263,
+       "acknowledge": -1.110992,
+       "reply_y": -2.736202,
+       "reply_n": -11.111265,
+       "ready": -0.861268,
+       "uncodable": -9.425959
+      }
+     }
+    },
+    "audio_context": {
+     "zeroshot": {
+      "original": {
+       "check": -1.113684,
+       "align": -1.113696,
+       "acknowledge": -2.488726,
+       "reply_y": -5.742148,
+       "reply_n": -3.742176,
+       "ready": -2.238733,
+       "uncodable": -8.247671
+      },
+      "pitch_flat_v1": {
+       "check": -1.107293,
+       "align": -1.107303,
+       "acknowledge": -2.607336,
+       "reply_y": -5.610733,
+       "reply_n": -3.610734,
+       "ready": -2.232335,
+       "uncodable": -8.112847
+      },
+      "transplant_v1": {
+       "check": -1.309454,
+       "align": -1.184464,
+       "acknowledge": -2.559497,
+       "reply_y": -5.312961,
+       "reply_n": -3.312975,
+       "ready": -1.809495,
+       "uncodable": -7.964834
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -7.386026,
+       "align": -0.011016,
+       "acknowledge": -5.011848,
+       "reply_y": -9.276376,
+       "reply_n": -13.526553,
+       "ready": -5.636043,
+       "uncodable": -11.013651
+      },
+      "pitch_flat_v1": {
+       "check": -7.387369,
+       "align": -0.01236,
+       "acknowledge": -5.136249,
+       "reply_y": -9.277634,
+       "reply_n": -13.40281,
+       "ready": -5.512383,
+       "uncodable": -10.763109
+      },
+      "transplant_v1": {
+       "check": -7.568883,
+       "align": -0.443867,
+       "acknowledge": -1.569134,
+       "reply_y": -6.076021,
+       "reply_n": -11.076165,
+       "ready": -1.943876,
+       "uncodable": -9.633633
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -5.435917,
+       "align": -0.810913,
+       "acknowledge": -1.407135,
+       "reply_y": -2.66498,
+       "reply_n": -7.540012,
+       "ready": -1.435922,
+       "uncodable": -8.409033
+      },
+      "pitch_flat_v1": {
+       "check": -5.849721,
+       "align": -0.849718,
+       "acknowledge": -1.434717,
+       "reply_y": -2.690827,
+       "reply_n": -7.815858,
+       "ready": -1.349723,
+       "uncodable": -8.49911
+      },
+      "transplant_v1": {
+       "check": -7.200868,
+       "align": -2.075861,
+       "acknowledge": -1.011332,
+       "reply_y": -2.513337,
+       "reply_n": -8.763365,
+       "ready": -0.825864,
+       "uncodable": -8.763229
+      }
+     }
+    }
+   }
+  },
+  {
+   "sample_id": "align/q2nc2.g.move.242/target/0",
+   "word": "okay",
+   "true_label": "align",
+   "twin_label": "ready",
+   "twin_source": "ready/q2nc2.g.move.259/target/0",
+   "stored": {
+    "text_only": {
+     "zeroshot": {
+      "original": {
+       "check": -2.467741,
+       "align": -1.717748,
+       "acknowledge": -1.467791,
+       "reply_y": -5.230674,
+       "reply_n": -4.480696,
+       "ready": -0.967755,
+       "uncodable": -10.293651
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -7.815236,
+       "align": -1.940223,
+       "acknowledge": -3.690617,
+       "reply_y": -7.198482,
+       "reply_n": -12.07355,
+       "ready": -0.190225,
+       "uncodable": -9.816566
+      }
+     }
+    },
+    "text_context": {
+     "zeroshot": {
+      "original": {
+       "check": -2.084438,
+       "align": -1.334444,
+       "acknowledge": -1.084486,
+       "reply_y": -3.661322,
+       "reply_n": -3.411363,
+       "ready": -2.334455,
+       "uncodable": -10.719975
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -8.497091,
+       "align": -0.122087,
+       "acknowledge": -3.127479,
+       "reply_y": -8.127922,
+       "reply_n": -15.87796,
+       "ready": -2.622092,
+       "uncodable": -11.628332
+      }
+     }
+    },
+    "audio_only": {
+     "zeroshot": {
+      "original": {
+       "check": -1.346805,
+       "align": -1.471821,
+       "acknowledge": -1.346847,
+       "reply_y": -5.948428,
+       "reply_n": -4.573461,
+       "ready": -2.221859,
+       "uncodable": -9.297317
+      },
+      "pitch_flat_v1": {
+       "check": -1.331932,
+       "align": -1.456948,
+       "acknowledge": -1.456977,
+       "reply_y": -5.835181,
+       "reply_n": -4.585206,
+       "ready": -2.081981,
+       "uncodable": -9.294272
+      },
+      "transplant_v1": {
+       "check": -1.527834,
+       "align": -1.652851,
+       "acknowledge": -1.277878,
+       "reply_y": -5.531078,
+       "reply_n": -4.281099,
+       "ready": -1.902885,
+       "uncodable": -9.136934
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -8.508003,
+       "align": -0.007988,
+       "acknowledge": -6.008111,
+       "reply_y": -10.274885,
+       "reply_n": -14.40008,
+       "ready": -5.383018,
+       "uncodable": -11.260127
+      },
+      "pitch_flat_v1": {
+       "check": -8.507435,
+       "align": -0.00742,
+       "acknowledge": -6.008115,
+       "reply_y": -10.279495,
+       "reply_n": -14.154687,
+       "ready": -5.507451,
+       "uncodable": -11.322708
+      },
+      "transplant_v1": {
+       "check": -9.021486,
+       "align": -1.208967,
+       "acknowledge": -1.524398,
+       "reply_y": -7.79097,
+       "reply_n": -11.91614,
+       "ready": -0.708974,
+       "uncodable": -9.651299
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -6.457909,
+       "align": -0.582901,
+       "acknowledge": -1.814121,
+       "reply_y": -3.68951,
+       "reply_n": -11.564578,
+       "ready": -1.457913,
+       "uncodable": -9.441432
+      },
+      "pitch_flat_v1": {
+       "check": -6.433051,
+       "align": -0.558047,
+       "acknowledge": -1.857876,
+       "reply_y": -3.858375,
+       "reply_n": -11.483444,
+       "ready": -1.558058,
+       "uncodable": -9.54795
+      },
+      "transplant_v1": {
+       "check": -7.958424,
+       "align": -1.708413,
+       "acknowledge": -1.145725,
+       "reply_y": -3.896678,
+       "reply_n": -10.896742,
+       "ready": -0.708419,
+       "uncodable": -9.398167
+      }
+     }
+    },
+    "audio_context": {
+     "zeroshot": {
+      "original": {
+       "check": -1.409549,
+       "align": -1.03456,
+       "acknowledge": -1.784584,
+       "reply_y": -5.162741,
+       "reply_n": -3.912777,
+       "ready": -2.409592,
+       "uncodable": -9.691996
+      },
+      "pitch_flat_v1": {
+       "check": -1.49716,
+       "align": -0.997171,
+       "acknowledge": -1.74719,
+       "reply_y": -5.029695,
+       "reply_n": -3.904704,
+       "ready": -2.372214,
+       "uncodable": -9.740596
+      },
+      "transplant_v1": {
+       "check": -1.560895,
+       "align": -1.060906,
+       "acknowledge": -1.685934,
+       "reply_y": -4.843422,
+       "reply_n": -3.718455,
+       "ready": -2.310938,
+       "uncodable": -9.641303
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -6.893344,
+       "align": -0.018336,
+       "acknowledge": -4.395948,
+       "reply_y": -8.912419,
+       "reply_n": -13.037571,
+       "ready": -5.268357,
+       "uncodable": -11.085424
+      },
+      "pitch_flat_v1": {
+       "check": -6.89554,
+       "align": -0.020534,
+       "acknowledge": -4.518332,
+       "reply_y": -9.15982,
+       "reply_n": -13.284945,
+       "ready": -5.145555,
+       "uncodable": -11.145067
+      },
+      "transplant_v1": {
+       "check": -7.819138,
+       "align": -0.944129,
+       "acknowledge": -0.851477,
+       "reply_y": -6.115881,
+       "reply_n": -10.365967,
+       "ready": -1.819138,
+       "uncodable": -9.665773
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -6.250309,
+       "align": -0.750304,
+       "acknowledge": -1.598725,
+       "reply_y": -3.100972,
+       "reply_n": -9.225995,
+       "ready": -1.375313,
+       "uncodable": -8.913231
+      },
+      "pitch_flat_v1": {
+       "check": -6.192626,
+       "align": -0.692621,
+       "acknowledge": -1.567615,
+       "reply_y": -3.069587,
+       "reply_n": -9.319619,
+       "ready": -1.442628,
+       "uncodable": -8.944504
+      },
+      "transplant_v1": {
+       "check": -7.847822,
+       "align": -1.910317,
+       "acknowledge": -1.017608,
+       "reply_y": -3.396308,
+       "reply_n": -9.021334,
+       "ready": -0.785318,
+       "uncodable": -8.706783
+      }
+     }
+    }
+   }
+  },
+  {
+   "sample_id": "ready/q2ec3.g.move.123/target/0",
+   "word": "okay",
+   "true_label": "ready",
+   "twin_label": "align",
+   "twin_source": "align/q2ec3.g.move.152/target/0",
+   "stored": {
+    "text_only": {
+     "zeroshot": {
+      "original": {
+       "check": -2.467741,
+       "align": -1.717748,
+       "acknowledge": -1.467791,
+       "reply_y": -5.230674,
+       "reply_n": -4.480696,
+       "ready": -0.967755,
+       "uncodable": -10.293651
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -7.815236,
+       "align": -1.940223,
+       "acknowledge": -3.690617,
+       "reply_y": -7.198482,
+       "reply_n": -12.07355,
+       "ready": -0.190225,
+       "uncodable": -9.816566
+      }
+     }
+    },
+    "text_context": {
+     "zeroshot": {
+      "original": {
+       "check": -2.41708,
+       "align": -1.417084,
+       "acknowledge": -1.042121,
+       "reply_y": -3.611173,
+       "reply_n": -3.611204,
+       "ready": -1.917098,
+       "uncodable": -10.926695
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -7.068267,
+       "align": -1.193262,
+       "acknowledge": -0.633197,
+       "reply_y": -5.383389,
+       "reply_n": -13.758413,
+       "ready": -1.693267,
+       "uncodable": -10.946688
+      }
+     }
+    },
+    "audio_only": {
+     "zeroshot": {
+      "original": {
+       "check": -1.609241,
+       "align": -1.359253,
+       "acknowledge": -2.10928,
+       "reply_y": -5.237607,
+       "reply_n": -3.987625,
+       "ready": -1.484297,
+       "uncodable": -8.217477
+      },
+      "pitch_flat_v1": {
+       "check": -1.506675,
+       "align": -1.381693,
+       "acknowledge": -1.881717,
+       "reply_y": -5.608398,
+       "reply_n": -4.233421,
+       "ready": -1.631722,
+       "uncodable": -8.553398
+      },
+      "transplant_v1": {
+       "check": -1.342181,
+       "align": -1.467201,
+       "acknowledge": -1.592223,
+       "reply_y": -5.595301,
+       "reply_n": -4.34532,
+       "ready": -1.967229,
+       "uncodable": -8.864435
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -8.632607,
+       "align": -1.945089,
+       "acknowledge": -2.089267,
+       "reply_y": -7.732933,
+       "reply_n": -11.733106,
+       "ready": -0.320094,
+       "uncodable": -9.3413
+      },
+      "pitch_flat_v1": {
+       "check": -8.304107,
+       "align": -0.054093,
+       "acknowledge": -4.550613,
+       "reply_y": -9.317246,
+       "reply_n": -13.442442,
+       "ready": -3.17911,
+       "uncodable": -10.177482
+      },
+      "transplant_v1": {
+       "check": -8.263348,
+       "align": -0.013334,
+       "acknowledge": -5.638525,
+       "reply_y": -10.09731,
+       "reply_n": -13.972493,
+       "ready": -4.763359,
+       "uncodable": -10.828122
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -7.479512,
+       "align": -1.854503,
+       "acknowledge": -0.923169,
+       "reply_y": -3.423542,
+       "reply_n": -11.298609,
+       "ready": -0.854507,
+       "uncodable": -9.425809
+      },
+      "pitch_flat_v1": {
+       "check": -6.765659,
+       "align": -1.140654,
+       "acknowledge": -1.182789,
+       "reply_y": -3.433162,
+       "reply_n": -11.308228,
+       "ready": -1.140659,
+       "uncodable": -9.310535
+      },
+      "transplant_v1": {
+       "check": -6.209825,
+       "align": -0.834822,
+       "acknowledge": -1.298846,
+       "reply_y": -3.549339,
+       "reply_n": -11.174396,
+       "ready": -1.334832,
+       "uncodable": -9.301407
+      }
+     }
+    },
+    "audio_context": {
+     "zeroshot": {
+      "original": {
+       "check": -1.821433,
+       "align": -1.071444,
+       "acknowledge": -1.321463,
+       "reply_y": -4.334463,
+       "reply_n": -3.584502,
+       "ready": -2.696467,
+       "uncodable": -9.972302
+      },
+      "pitch_flat_v1": {
+       "check": -1.722081,
+       "align": -1.097086,
+       "acknowledge": -1.347113,
+       "reply_y": -4.485147,
+       "reply_n": -3.735181,
+       "ready": -2.597114,
+       "uncodable": -10.06368
+      },
+      "transplant_v1": {
+       "check": -1.560599,
+       "align": -1.185607,
+       "acknowledge": -1.310631,
+       "reply_y": -4.490511,
+       "reply_n": -3.865538,
+       "ready": -2.685644,
+       "uncodable": -10.113201
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -7.463905,
+       "align": -2.338894,
+       "acknowledge": -0.576977,
+       "reply_y": -5.728507,
+       "reply_n": -9.353573,
+       "ready": -1.088897,
+       "uncodable": -8.766141
+      },
+      "pitch_flat_v1": {
+       "check": -6.442341,
+       "align": -0.442331,
+       "acknowledge": -1.36353,
+       "reply_y": -6.131923,
+       "reply_n": -10.132029,
+       "ready": -2.192339,
+       "uncodable": -8.927851
+      },
+      "transplant_v1": {
+       "check": -6.072693,
+       "align": -0.197688,
+       "acknowledge": -2.288436,
+       "reply_y": -6.809229,
+       "reply_n": -10.684361,
+       "ready": -3.072694,
+       "uncodable": -9.47758
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -7.76742,
+       "align": -2.079911,
+       "acknowledge": -0.885887,
+       "reply_y": -3.01145,
+       "reply_n": -10.511485,
+       "ready": -0.829913,
+       "uncodable": -9.262789
+      },
+      "pitch_flat_v1": {
+       "check": -6.885172,
+       "align": -1.385167,
+       "acknowledge": -1.052472,
+       "reply_y": -2.927853,
+       "reply_n": -10.802883,
+       "ready": -1.01017,
+       "uncodable": -9.241879
+      },
+      "transplant_v1": {
+       "check": -6.462126,
+       "align": -1.087123,
+       "acknowledge": -1.126006,
+       "reply_y": -2.876482,
+       "reply_n": -10.501512,
+       "ready": -1.212127,
+       "uncodable": -9.252892
+      }
+     }
+    }
+   }
+  },
+  {
+   "sample_id": "ready/q2nc2.g.move.9/target/0",
+   "word": "okay",
+   "true_label": "ready",
+   "twin_label": "align",
+   "twin_source": "align/q2nc2.g.move.279/target/0",
+   "stored": {
+    "text_only": {
+     "zeroshot": {
+      "original": {
+       "check": -2.467741,
+       "align": -1.717748,
+       "acknowledge": -1.467791,
+       "reply_y": -5.230674,
+       "reply_n": -4.480696,
+       "ready": -0.967755,
+       "uncodable": -10.293651
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -7.815236,
+       "align": -1.940223,
+       "acknowledge": -3.690617,
+       "reply_y": -7.198482,
+       "reply_n": -12.07355,
+       "ready": -0.190225,
+       "uncodable": -9.816566
+      }
+     }
+    },
+    "text_context": {
+     "zeroshot": {
+      "original": {
+       "check": -2.347115,
+       "align": -1.347116,
+       "acknowledge": -1.097152,
+       "reply_y": -3.980718,
+       "reply_n": -3.85574,
+       "ready": -1.847134,
+       "uncodable": -10.856899
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -7.635138,
+       "align": -0.385135,
+       "acknowledge": -2.135329,
+       "reply_y": -6.885685,
+       "reply_n": -14.76071,
+       "ready": -1.635139,
+       "uncodable": -10.761096
+      }
+     }
+    },
+    "audio_only": {
+     "zeroshot": {
+      "original": {
+       "check": -1.390897,
+       "align": -1.51591,
+       "acknowledge": -1.640933,
+       "reply_y": -5.269156,
+       "reply_n": -4.019187,
+       "ready": -1.890962,
+       "uncodable": -8.815132
+      },
+      "pitch_flat_v1": {
+       "check": -1.417537,
+       "align": -1.417554,
+       "acknowledge": -1.667581,
+       "reply_y": -5.295787,
+       "reply_n": -4.045818,
+       "ready": -1.917588,
+       "uncodable": -8.778016
+      },
+      "transplant_v1": {
+       "check": -1.102808,
+       "align": -1.352823,
+       "acknowledge": -1.852848,
+       "reply_y": -5.542409,
+       "reply_n": -4.542429,
+       "ready": -2.227865,
+       "uncodable": -9.115739
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -9.004719,
+       "align": -1.629705,
+       "acknowledge": -1.531089,
+       "reply_y": -7.808124,
+       "reply_n": -11.433339,
+       "ready": -0.504709,
+       "uncodable": -9.283153
+      },
+      "pitch_flat_v1": {
+       "check": -8.594642,
+       "align": -0.344625,
+       "acknowledge": -2.727405,
+       "reply_y": -8.498618,
+       "reply_n": -12.373883,
+       "ready": -1.469633,
+       "uncodable": -9.729565
+      },
+      "transplant_v1": {
+       "check": -8.629283,
+       "align": -0.004268,
+       "acknowledge": -7.003937,
+       "reply_y": -11.022767,
+       "reply_n": -15.022975,
+       "ready": -6.00431,
+       "uncodable": -11.568323
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -7.659712,
+       "align": -1.909702,
+       "acknowledge": -1.034874,
+       "reply_y": -3.410845,
+       "reply_n": -10.410896,
+       "ready": -0.784708,
+       "uncodable": -9.162194
+      },
+      "pitch_flat_v1": {
+       "check": -7.13099,
+       "align": -1.505987,
+       "acknowledge": -1.130993,
+       "reply_y": -3.381712,
+       "reply_n": -10.631779,
+       "ready": -0.880992,
+       "uncodable": -9.320985
+      },
+      "transplant_v1": {
+       "check": -5.797786,
+       "align": -0.422783,
+       "acknowledge": -2.030739,
+       "reply_y": -3.656812,
+       "reply_n": -10.531879,
+       "ready": -1.797796,
+       "uncodable": -9.220942
+      }
+     }
+    },
+    "audio_context": {
+     "zeroshot": {
+      "original": {
+       "check": -1.56837,
+       "align": -1.068385,
+       "acknowledge": -1.443404,
+       "reply_y": -4.793143,
+       "reply_n": -3.918159,
+       "ready": -2.693414,
+       "uncodable": -9.786376
+      },
+      "pitch_flat_v1": {
+       "check": -1.569902,
+       "align": -1.069912,
+       "acknowledge": -1.444925,
+       "reply_y": -4.70805,
+       "reply_n": -3.958064,
+       "ready": -2.694942,
+       "uncodable": -9.775616
+      },
+      "transplant_v1": {
+       "check": -1.335713,
+       "align": -1.085725,
+       "acknowledge": -1.585749,
+       "reply_y": -5.060401,
+       "reply_n": -4.185425,
+       "ready": -2.710758,
+       "uncodable": -9.866161
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -7.870862,
+       "align": -2.370856,
+       "acknowledge": -0.449801,
+       "reply_y": -5.970624,
+       "reply_n": -9.845707,
+       "ready": -1.24586,
+       "uncodable": -8.826505
+      },
+      "pitch_flat_v1": {
+       "check": -7.016541,
+       "align": -1.016537,
+       "acknowledge": -0.920755,
+       "reply_y": -6.319336,
+       "reply_n": -10.069448,
+       "ready": -1.516541,
+       "uncodable": -8.984947
+      },
+      "transplant_v1": {
+       "check": -6.648891,
+       "align": -0.023887,
+       "acknowledge": -4.521327,
+       "reply_y": -9.167313,
+       "reply_n": -13.042445,
+       "ready": -4.773905,
+       "uncodable": -10.523199
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -7.849119,
+       "align": -1.974113,
+       "acknowledge": -1.099249,
+       "reply_y": -3.350467,
+       "reply_n": -10.100492,
+       "ready": -0.724116,
+       "uncodable": -8.788786
+      },
+      "pitch_flat_v1": {
+       "check": -7.415149,
+       "align": -1.665144,
+       "acknowledge": -1.165206,
+       "reply_y": -3.291037,
+       "reply_n": -10.41606,
+       "ready": -0.790147,
+       "uncodable": -8.979606
+      },
+      "transplant_v1": {
+       "check": -5.785721,
+       "align": -0.535718,
+       "acknowledge": -1.805235,
+       "reply_y": -3.18144,
+       "reply_n": -9.931468,
+       "ready": -1.535727,
+       "uncodable": -8.994853
+      }
+     }
+    }
+   }
+  },
+  {
+   "sample_id": "acknowledge/q3ec7.f.move.15/target/0",
+   "word": "yeah",
+   "true_label": "acknowledge",
+   "twin_label": "reply_y",
+   "twin_source": "reply_y/q3ec7.f.move.35/target/0",
+   "stored": {
+    "text_only": {
+     "zeroshot": {
+      "original": {
+       "check": -1.817902,
+       "align": -1.567911,
+       "acknowledge": -1.067956,
+       "reply_y": -3.644702,
+       "reply_n": -3.394722,
+       "ready": -2.192924,
+       "uncodable": -9.831354
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -7.657023,
+       "align": -8.656988,
+       "acknowledge": -0.898582,
+       "reply_y": -0.64847,
+       "reply_n": -12.398504,
+       "ready": -2.656993,
+       "uncodable": -8.274546
+      }
+     }
+    },
+    "text_context": {
+     "zeroshot": {
+      "original": {
+       "check": -1.738136,
+       "align": -1.613139,
+       "acknowledge": -0.988172,
+       "reply_y": -2.462903,
+       "reply_n": -2.962923,
+       "ready": -3.613155,
+       "uncodable": -10.811272
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -9.33361,
+       "align": -9.458508,
+       "acknowledge": -1.063676,
+       "reply_y": -0.438579,
+       "reply_n": -12.438616,
+       "ready": -5.146032,
+       "uncodable": -11.939547
+      }
+     }
+    },
+    "audio_only": {
+     "zeroshot": {
+      "original": {
+       "check": -1.314663,
+       "align": -1.439687,
+       "acknowledge": -2.814716,
+       "reply_y": -4.995785,
+       "reply_n": -3.370823,
+       "ready": -1.564726,
+       "uncodable": -7.641553
+      },
+      "pitch_flat_v1": {
+       "check": -1.309356,
+       "align": -1.434377,
+       "acknowledge": -2.434409,
+       "reply_y": -5.012242,
+       "reply_n": -3.512275,
+       "ready": -1.684406,
+       "uncodable": -7.884969
+      },
+      "transplant_v1": {
+       "check": -1.36807,
+       "align": -1.493091,
+       "acknowledge": -2.118124,
+       "reply_y": -4.496438,
+       "reply_n": -3.246472,
+       "ready": -1.868126,
+       "uncodable": -7.819856
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -6.470561,
+       "align": -6.345548,
+       "acknowledge": -0.470233,
+       "reply_y": -2.973089,
+       "reply_n": -4.97312,
+       "ready": -1.220555,
+       "uncodable": -5.221925
+      },
+      "pitch_flat_v1": {
+       "check": -7.885333,
+       "align": -6.947821,
+       "acknowledge": -0.205813,
+       "reply_y": -2.226693,
+       "reply_n": -6.101729,
+       "ready": -2.822824,
+       "uncodable": -7.832407
+      },
+      "transplant_v1": {
+       "check": -9.022681,
+       "align": -8.647676,
+       "acknowledge": -0.210139,
+       "reply_y": -1.722858,
+       "reply_n": -6.097897,
+       "ready": -6.085184,
+       "uncodable": -8.086909
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -5.073147,
+       "align": -3.823146,
+       "acknowledge": -0.913026,
+       "reply_y": -1.193334,
+       "reply_n": -4.69335,
+       "ready": -1.323154,
+       "uncodable": -6.290209
+      },
+      "pitch_flat_v1": {
+       "check": -6.289794,
+       "align": -5.414793,
+       "acknowledge": -0.990338,
+       "reply_y": -0.617372,
+       "reply_n": -6.867397,
+       "ready": -2.664795,
+       "uncodable": -8.179888
+      },
+      "transplant_v1": {
+       "check": -7.735083,
+       "align": -7.235101,
+       "acknowledge": -1.064875,
+       "reply_y": -0.440254,
+       "reply_n": -8.315288,
+       "ready": -5.485085,
+       "uncodable": -8.379514
+      }
+     }
+    },
+    "audio_context": {
+     "zeroshot": {
+      "original": {
+       "check": -1.372171,
+       "align": -1.247192,
+       "acknowledge": -2.997214,
+       "reply_y": -4.928638,
+       "reply_n": -3.303666,
+       "ready": -1.622235,
+       "uncodable": -7.471526
+      },
+      "pitch_flat_v1": {
+       "check": -1.37784,
+       "align": -1.252851,
+       "acknowledge": -2.877879,
+       "reply_y": -4.956167,
+       "reply_n": -3.456168,
+       "ready": -1.627885,
+       "uncodable": -7.522294
+      },
+      "transplant_v1": {
+       "check": -1.474105,
+       "align": -1.224121,
+       "acknowledge": -2.474144,
+       "reply_y": -4.826362,
+       "reply_n": -3.451371,
+       "ready": -1.724163,
+       "uncodable": -7.618287
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -7.976419,
+       "align": -7.601401,
+       "acknowledge": -0.2036,
+       "reply_y": -2.554747,
+       "reply_n": -4.804759,
+       "ready": -2.351408,
+       "uncodable": -6.579793
+      },
+      "pitch_flat_v1": {
+       "check": -8.789331,
+       "align": -7.789318,
+       "acknowledge": -0.226945,
+       "reply_y": -1.739708,
+       "reply_n": -6.114736,
+       "ready": -3.976826,
+       "uncodable": -9.415805
+      },
+      "transplant_v1": {
+       "check": -9.168555,
+       "align": -8.606042,
+       "acknowledge": -0.168671,
+       "reply_y": -1.928649,
+       "reply_n": -6.553691,
+       "ready": -6.168555,
+       "uncodable": -8.732534
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -5.903276,
+       "align": -4.278275,
+       "acknowledge": -0.834457,
+       "reply_y": -1.239916,
+       "reply_n": -4.73993,
+       "ready": -1.403278,
+       "uncodable": -6.210785
+      },
+      "pitch_flat_v1": {
+       "check": -6.799735,
+       "align": -5.299733,
+       "acknowledge": -0.850809,
+       "reply_y": -0.729146,
+       "reply_n": -6.479167,
+       "ready": -2.549732,
+       "uncodable": -7.914629
+      },
+      "transplant_v1": {
+       "check": -7.914729,
+       "align": -6.91474,
+       "acknowledge": -0.913417,
+       "reply_y": -0.539085,
+       "reply_n": -7.914116,
+       "ready": -4.789726,
+       "uncodable": -8.102394
+      }
+     }
+    }
+   }
+  },
+  {
+   "sample_id": "acknowledge/q8ec1.g.move.274/target/0",
+   "word": "yeah",
+   "true_label": "acknowledge",
+   "twin_label": "reply_y",
+   "twin_source": "reply_y/q8ec1.g.move.132/target/0",
+   "stored": {
+    "text_only": {
+     "zeroshot": {
+      "original": {
+       "check": -2.137455,
+       "align": -1.512463,
+       "acknowledge": -1.512501,
+       "reply_y": -4.275329,
+       "reply_n": -3.525339,
+       "ready": -1.387476,
+       "uncodable": -8.899873
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -6.772826,
+       "align": -5.460318,
+       "acknowledge": -1.869734,
+       "reply_y": -1.244663,
+       "reply_n": -11.119684,
+       "ready": -0.585319,
+       "uncodable": -6.370573
+      }
+     }
+    },
+    "text_context": {
+     "zeroshot": {
+      "original": {
+       "check": -2.708245,
+       "align": -1.458249,
+       "acknowledge": -0.708291,
+       "reply_y": -3.910082,
+       "reply_n": -3.660101,
+       "ready": -3.083256,
+       "uncodable": -10.592357
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -4.597932,
+       "align": -2.22293,
+       "acknowledge": -1.362067,
+       "reply_y": -2.238598,
+       "reply_n": -8.738617,
+       "ready": -0.722934,
+       "uncodable": -3.612617
+      }
+     }
+    },
+    "audio_only": {
+     "zeroshot": {
+      "original": {
+       "check": -1.533746,
+       "align": -1.283753,
+       "acknowledge": -2.408786,
+       "reply_y": -5.010544,
+       "reply_n": -3.635556,
+       "ready": -1.53379,
+       "uncodable": -7.78618
+      },
+      "pitch_flat_v1": {
+       "check": -1.594033,
+       "align": -1.344046,
+       "acknowledge": -2.344073,
+       "reply_y": -4.847473,
+       "reply_n": -3.597476,
+       "ready": -1.469074,
+       "uncodable": -7.802817
+      },
+      "transplant_v1": {
+       "check": -1.607837,
+       "align": -1.357849,
+       "acknowledge": -2.232873,
+       "reply_y": -4.765421,
+       "reply_n": -3.640438,
+       "ready": -1.482888,
+       "uncodable": -8.068824
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -6.758475,
+       "align": -2.758459,
+       "acknowledge": -0.633484,
+       "reply_y": -3.511483,
+       "reply_n": -9.386591,
+       "ready": -1.008461,
+       "uncodable": -7.385305
+      },
+      "pitch_flat_v1": {
+       "check": -6.014591,
+       "align": -1.764586,
+       "acknowledge": -0.786775,
+       "reply_y": -3.540143,
+       "reply_n": -9.290245,
+       "ready": -1.139587,
+       "uncodable": -7.288585
+      },
+      "transplant_v1": {
+       "check": -7.021046,
+       "align": -1.771026,
+       "acknowledge": -0.662756,
+       "reply_y": -3.163617,
+       "reply_n": -10.288727,
+       "ready": -1.396032,
+       "uncodable": -8.664737
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -7.879058,
+       "align": -4.254033,
+       "acknowledge": -0.81034,
+       "reply_y": -0.810603,
+       "reply_n": -9.060651,
+       "ready": -2.379031,
+       "uncodable": -8.937812
+      },
+      "pitch_flat_v1": {
+       "check": -7.269553,
+       "align": -4.082037,
+       "acknowledge": -0.720219,
+       "reply_y": -0.970558,
+       "reply_n": -8.970598,
+       "ready": -2.332036,
+       "uncodable": -8.597597
+      },
+      "transplant_v1": {
+       "check": -7.969369,
+       "align": -4.65684,
+       "acknowledge": -0.918537,
+       "reply_y": -0.668598,
+       "reply_n": -10.168654,
+       "ready": -2.78184,
+       "uncodable": -9.483306
+      }
+     }
+    },
+    "audio_context": {
+     "zeroshot": {
+      "original": {
+       "check": -1.607064,
+       "align": -1.232069,
+       "acknowledge": -1.357096,
+       "reply_y": -4.639537,
+       "reply_n": -3.514561,
+       "ready": -2.357093,
+       "uncodable": -9.434154
+      },
+      "pitch_flat_v1": {
+       "check": -1.635554,
+       "align": -1.260558,
+       "acknowledge": -1.260583,
+       "reply_y": -4.793017,
+       "reply_n": -3.668046,
+       "ready": -2.385586,
+       "uncodable": -9.525518
+      },
+      "transplant_v1": {
+       "check": -1.630981,
+       "align": -1.255989,
+       "acknowledge": -1.256019,
+       "reply_y": -4.480821,
+       "reply_n": -3.605839,
+       "ready": -2.506016,
+       "uncodable": -9.645768
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -6.931975,
+       "align": -1.181966,
+       "acknowledge": -0.610246,
+       "reply_y": -2.989559,
+       "reply_n": -8.489688,
+       "ready": -2.056976,
+       "uncodable": -8.049613
+      },
+      "pitch_flat_v1": {
+       "check": -6.673215,
+       "align": -1.173201,
+       "acknowledge": -0.65987,
+       "reply_y": -2.91325,
+       "reply_n": -8.66339,
+       "ready": -2.173212,
+       "uncodable": -8.098999
+      },
+      "transplant_v1": {
+       "check": -7.280849,
+       "align": -1.218335,
+       "acknowledge": -0.549378,
+       "reply_y": -2.800827,
+       "reply_n": -9.426001,
+       "ready": -2.593342,
+       "uncodable": -8.926239
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -9.091806,
+       "align": -5.341776,
+       "acknowledge": -1.176419,
+       "reply_y": -0.426479,
+       "reply_n": -9.926514,
+       "ready": -3.591773,
+       "uncodable": -9.740621
+      },
+      "pitch_flat_v1": {
+       "check": -8.642411,
+       "align": -5.017395,
+       "acknowledge": -1.096439,
+       "reply_y": -0.471503,
+       "reply_n": -9.971537,
+       "ready": -3.517392,
+       "uncodable": -9.660939
+      },
+      "transplant_v1": {
+       "check": -9.222728,
+       "align": -5.785183,
+       "acknowledge": -1.159989,
+       "reply_y": -0.409978,
+       "reply_n": -11.160024,
+       "ready": -4.160182,
+       "uncodable": -10.474673
+      }
+     }
+    }
+   }
+  },
+  {
+   "sample_id": "align/q6ec5.g.move.44/target/0",
+   "word": "yeah",
+   "true_label": "align",
+   "twin_label": "reply_y",
+   "twin_source": "reply_y/q6ec5.g.move.19/target/0",
+   "stored": {
+    "text_only": {
+     "zeroshot": {
+      "original": {
+       "check": -2.137455,
+       "align": -1.512463,
+       "acknowledge": -1.512501,
+       "reply_y": -4.275329,
+       "reply_n": -3.525339,
+       "ready": -1.387476,
+       "uncodable": -8.899873
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -6.772826,
+       "align": -5.460318,
+       "acknowledge": -1.869734,
+       "reply_y": -1.244663,
+       "reply_n": -11.119684,
+       "ready": -0.585319,
+       "uncodable": -6.370573
+      }
+     }
+    },
+    "text_context": {
+     "zeroshot": {
+      "original": {
+       "check": -2.015702,
+       "align": -1.390702,
+       "acknowledge": -1.015743,
+       "reply_y": -3.084816,
+       "reply_n": -3.084836,
+       "ready": -3.015715,
+       "uncodable": -10.213253
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -5.899722,
+       "align": -4.899697,
+       "acknowledge": -2.136065,
+       "reply_y": -0.261055,
+       "reply_n": -9.886084,
+       "ready": -2.274707,
+       "uncodable": -7.574158
+      }
+     }
+    },
+    "audio_only": {
+     "zeroshot": {
+      "original": {
+       "check": -1.167668,
+       "align": -1.667681,
+       "acknowledge": -1.292715,
+       "reply_y": -5.075153,
+       "reply_n": -3.950191,
+       "ready": -2.667721,
+       "uncodable": -9.293938
+      },
+      "pitch_flat_v1": {
+       "check": -1.45934,
+       "align": -1.959365,
+       "acknowledge": -0.959386,
+       "reply_y": -5.087493,
+       "reply_n": -3.837522,
+       "ready": -2.709398,
+       "uncodable": -9.398089
+      },
+      "transplant_v1": {
+       "check": -1.509025,
+       "align": -2.009047,
+       "acknowledge": -0.88407,
+       "reply_y": -5.012185,
+       "reply_n": -3.76222,
+       "ready": -2.884079,
+       "uncodable": -9.405136
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -5.002662,
+       "align": -0.127655,
+       "acknowledge": -2.994291,
+       "reply_y": -3.620019,
+       "reply_n": -10.870142,
+       "ready": -3.877677,
+       "uncodable": -8.496009
+      },
+      "pitch_flat_v1": {
+       "check": -5.089657,
+       "align": -0.96464,
+       "acknowledge": -1.167674,
+       "reply_y": -1.293123,
+       "reply_n": -8.918228,
+       "ready": -3.214662,
+       "uncodable": -8.544293
+      },
+      "transplant_v1": {
+       "check": -7.80405,
+       "align": -4.991533,
+       "acknowledge": -1.240858,
+       "reply_y": -0.365976,
+       "reply_n": -8.866099,
+       "ready": -5.741547,
+       "uncodable": -11.117649
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -3.286145,
+       "align": -0.911149,
+       "acknowledge": -1.322936,
+       "reply_y": -1.573393,
+       "reply_n": -9.323435,
+       "ready": -2.411161,
+       "uncodable": -7.950159
+      },
+      "pitch_flat_v1": {
+       "check": -5.685843,
+       "align": -2.810849,
+       "acknowledge": -1.109869,
+       "reply_y": -0.609912,
+       "reply_n": -9.984965,
+       "ready": -2.560855,
+       "uncodable": -9.174752
+      },
+      "transplant_v1": {
+       "check": -9.419424,
+       "align": -7.231911,
+       "acknowledge": -1.146684,
+       "reply_y": -0.39664,
+       "reply_n": -11.146727,
+       "ready": -5.356885,
+       "uncodable": -10.961564
+      }
+     }
+    },
+    "audio_context": {
+     "zeroshot": {
+      "original": {
+       "check": -1.345908,
+       "align": -1.095927,
+       "acknowledge": -1.720945,
+       "reply_y": -4.660458,
+       "reply_n": -3.660485,
+       "ready": -2.595961,
+       "uncodable": -9.749227
+      },
+      "pitch_flat_v1": {
+       "check": -1.55947,
+       "align": -1.059485,
+       "acknowledge": -1.559501,
+       "reply_y": -4.624107,
+       "reply_n": -3.624134,
+       "ready": -2.684513,
+       "uncodable": -9.675637
+      },
+      "transplant_v1": {
+       "check": -1.592337,
+       "align": -1.092345,
+       "acknowledge": -1.467369,
+       "reply_y": -4.531941,
+       "reply_n": -3.531972,
+       "ready": -2.717379,
+       "uncodable": -9.705638
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -4.325894,
+       "align": -1.575884,
+       "acknowledge": -3.075921,
+       "reply_y": -0.325908,
+       "reply_n": -9.576025,
+       "ready": -5.825943,
+       "uncodable": -10.702821
+      },
+      "pitch_flat_v1": {
+       "check": -6.330256,
+       "align": -3.58024,
+       "acknowledge": -3.086002,
+       "reply_y": -0.085963,
+       "reply_n": -9.711107,
+       "ready": -6.455294,
+       "uncodable": -11.775033
+      },
+      "transplant_v1": {
+       "check": -8.486917,
+       "align": -6.049383,
+       "acknowledge": -3.17455,
+       "reply_y": -0.049507,
+       "reply_n": -10.049671,
+       "ready": -7.424437,
+       "uncodable": -12.67617
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -3.557719,
+       "align": -1.432721,
+       "acknowledge": -1.437258,
+       "reply_y": -0.937915,
+       "reply_n": -8.312945,
+       "ready": -2.432728,
+       "uncodable": -8.12657
+      },
+      "pitch_flat_v1": {
+       "check": -6.310755,
+       "align": -3.435754,
+       "acknowledge": -1.394167,
+       "reply_y": -0.394224,
+       "reply_n": -9.769268,
+       "ready": -3.185759,
+       "uncodable": -9.520989
+      },
+      "transplant_v1": {
+       "check": -9.605494,
+       "align": -6.917989,
+       "acknowledge": -1.419228,
+       "reply_y": -0.294199,
+       "reply_n": -11.169251,
+       "ready": -4.917975,
+       "uncodable": -10.545929
+      }
+     }
+    }
+   }
+  },
+  {
+   "sample_id": "align/q7ec8.g.move.150.9/target/0",
+   "word": "yeah",
+   "true_label": "align",
+   "twin_label": "reply_y",
+   "twin_source": "reply_y/q7ec8.g.move.50/target/0",
+   "stored": {
+    "text_only": {
+     "zeroshot": {
+      "original": {
+       "check": -2.137455,
+       "align": -1.512463,
+       "acknowledge": -1.512501,
+       "reply_y": -4.275329,
+       "reply_n": -3.525339,
+       "ready": -1.387476,
+       "uncodable": -8.899873
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -6.772826,
+       "align": -5.460318,
+       "acknowledge": -1.869734,
+       "reply_y": -1.244663,
+       "reply_n": -11.119684,
+       "ready": -0.585319,
+       "uncodable": -6.370573
+      }
+     }
+    },
+    "text_context": {
+     "zeroshot": {
+      "original": {
+       "check": -2.39659,
+       "align": -1.396591,
+       "acknowledge": -0.896628,
+       "reply_y": -3.3407,
+       "reply_n": -3.340712,
+       "ready": -2.771604,
+       "uncodable": -10.530974
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -7.142148,
+       "align": -2.642115,
+       "acknowledge": -1.674321,
+       "reply_y": -0.674267,
+       "reply_n": -11.5493,
+       "ready": -1.51712,
+       "uncodable": -9.112369
+      }
+     }
+    },
+    "audio_only": {
+     "zeroshot": {
+      "original": {
+       "check": -1.065022,
+       "align": -1.440034,
+       "acknowledge": -2.19007,
+       "reply_y": -5.19322,
+       "reply_n": -3.943244,
+       "ready": -1.940068,
+       "uncodable": -8.399678
+      },
+      "pitch_flat_v1": {
+       "check": -1.33833,
+       "align": -1.713343,
+       "acknowledge": -1.713377,
+       "reply_y": -4.84152,
+       "reply_n": -3.591545,
+       "ready": -1.713385,
+       "uncodable": -8.653007
+      },
+      "transplant_v1": {
+       "check": -1.488062,
+       "align": -1.863079,
+       "acknowledge": -1.48811,
+       "reply_y": -4.866263,
+       "reply_n": -3.616299,
+       "ready": -1.738103,
+       "uncodable": -8.573842
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -6.757882,
+       "align": -0.007877,
+       "acknowledge": -5.759196,
+       "reply_y": -7.135112,
+       "reply_n": -14.260242,
+       "ready": -6.132924,
+       "uncodable": -9.886324
+      },
+      "pitch_flat_v1": {
+       "check": -6.745258,
+       "align": -0.74525,
+       "acknowledge": -1.784886,
+       "reply_y": -2.785205,
+       "reply_n": -10.785325,
+       "ready": -1.370266,
+       "uncodable": -7.78668
+      },
+      "transplant_v1": {
+       "check": -8.137939,
+       "align": -3.637919,
+       "acknowledge": -0.729806,
+       "reply_y": -1.354919,
+       "reply_n": -9.980042,
+       "ready": -1.387928,
+       "uncodable": -8.66911
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -4.33331,
+       "align": -0.45831,
+       "acknowledge": -1.972852,
+       "reply_y": -2.349457,
+       "reply_n": -8.849502,
+       "ready": -2.208329,
+       "uncodable": -8.287799
+      },
+      "pitch_flat_v1": {
+       "check": -7.951408,
+       "align": -3.451388,
+       "acknowledge": -0.99573,
+       "reply_y": -0.87074,
+       "reply_n": -11.120814,
+       "ready": -1.701387,
+       "uncodable": -9.060406
+      },
+      "transplant_v1": {
+       "check": -8.467563,
+       "align": -4.155038,
+       "acknowledge": -0.925398,
+       "reply_y": -0.925387,
+       "reply_n": -11.175453,
+       "ready": -1.780033,
+       "uncodable": -9.11524
+      }
+     }
+    },
+    "audio_context": {
+     "zeroshot": {
+      "original": {
+       "check": -1.540584,
+       "align": -1.290599,
+       "acknowledge": -1.165632,
+       "reply_y": -4.595766,
+       "reply_n": -3.970793,
+       "ready": -2.91562,
+       "uncodable": -9.992782
+      },
+      "pitch_flat_v1": {
+       "check": -1.832901,
+       "align": -1.332911,
+       "acknowledge": -0.957939,
+       "reply_y": -4.55847,
+       "reply_n": -4.058503,
+       "ready": -3.082938,
+       "uncodable": -10.196368
+      },
+      "transplant_v1": {
+       "check": -1.966635,
+       "align": -1.466642,
+       "acknowledge": -0.841673,
+       "reply_y": -4.646719,
+       "reply_n": -4.02174,
+       "ready": -2.966671,
+       "uncodable": -10.234135
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -6.283216,
+       "align": -0.408193,
+       "acknowledge": -3.039068,
+       "reply_y": -1.289083,
+       "reply_n": -10.289237,
+       "ready": -4.908229,
+       "uncodable": -10.72811
+      },
+      "pitch_flat_v1": {
+       "check": -8.148272,
+       "align": -4.210704,
+       "acknowledge": -2.835849,
+       "reply_y": -0.085816,
+       "reply_n": -9.585958,
+       "ready": -5.710741,
+       "uncodable": -12.087302
+      },
+      "transplant_v1": {
+       "check": -9.266726,
+       "align": -5.954144,
+       "acknowledge": -2.588177,
+       "reply_y": -0.08813,
+       "reply_n": -9.838281,
+       "ready": -5.954177,
+       "uncodable": -12.464807
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -4.832081,
+       "align": -0.582083,
+       "acknowledge": -1.814415,
+       "reply_y": -2.065833,
+       "reply_n": -8.690869,
+       "ready": -1.957091,
+       "uncodable": -8.503865
+      },
+      "pitch_flat_v1": {
+       "check": -8.782261,
+       "align": -4.657233,
+       "acknowledge": -1.1211,
+       "reply_y": -0.496095,
+       "reply_n": -11.12115,
+       "ready": -3.15723,
+       "uncodable": -10.060412
+      },
+      "transplant_v1": {
+       "check": -9.116789,
+       "align": -5.116755,
+       "acknowledge": -1.201489,
+       "reply_y": -0.451461,
+       "reply_n": -11.326521,
+       "ready": -2.991748,
+       "uncodable": -10.140524
+      }
+     }
+    }
+   }
+  },
+  {
+   "sample_id": "reply_y/q6nc6.f.move.74/target/0",
+   "word": "yeah",
+   "true_label": "reply_y",
+   "twin_label": "acknowledge",
+   "twin_source": "acknowledge/q1ec3.f.move.201/target/0",
+   "stored": {
+    "text_only": {
+     "zeroshot": {
+      "original": {
+       "check": -1.817902,
+       "align": -1.567911,
+       "acknowledge": -1.067956,
+       "reply_y": -3.644702,
+       "reply_n": -3.394722,
+       "ready": -2.192924,
+       "uncodable": -9.831354
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -7.657023,
+       "align": -8.656988,
+       "acknowledge": -0.898582,
+       "reply_y": -0.64847,
+       "reply_n": -12.398504,
+       "ready": -2.656993,
+       "uncodable": -8.274546
+      }
+     }
+    },
+    "text_context": {
+     "zeroshot": {
+      "original": {
+       "check": -1.883095,
+       "align": -1.758096,
+       "acknowledge": -1.383141,
+       "reply_y": -1.293673,
+       "reply_n": -3.043697,
+       "ready": -4.133116,
+       "uncodable": -10.393358
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -9.146023,
+       "align": -10.895836,
+       "acknowledge": -4.020973,
+       "reply_y": -0.020816,
+       "reply_n": -11.645911,
+       "ready": -7.020914,
+       "uncodable": -13.209368
+      }
+     }
+    },
+    "audio_only": {
+     "zeroshot": {
+      "original": {
+       "check": -1.369031,
+       "align": -1.869049,
+       "acknowledge": -1.994076,
+       "reply_y": -4.372325,
+       "reply_n": -3.122355,
+       "ready": -1.494078,
+       "uncodable": -8.128651
+      },
+      "pitch_flat_v1": {
+       "check": -1.338208,
+       "align": -1.713223,
+       "acknowledge": -2.213248,
+       "reply_y": -4.690009,
+       "reply_n": -3.31504,
+       "ready": -1.463255,
+       "uncodable": -7.946446
+      },
+      "transplant_v1": {
+       "check": -0.921995,
+       "align": -1.422012,
+       "acknowledge": -2.92204,
+       "reply_y": -5.523819,
+       "reply_n": -4.14882,
+       "ready": -1.922049,
+       "uncodable": -7.90733
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -9.785957,
+       "align": -8.410918,
+       "acknowledge": -1.50648,
+       "reply_y": -0.256394,
+       "reply_n": -10.256561,
+       "ready": -6.160937,
+       "uncodable": -12.44558
+      },
+      "pitch_flat_v1": {
+       "check": -9.355611,
+       "align": -7.980589,
+       "acknowledge": -1.605422,
+       "reply_y": -0.230303,
+       "reply_n": -10.230456,
+       "ready": -6.105607,
+       "uncodable": -12.231988
+      },
+      "transplant_v1": {
+       "check": -7.419547,
+       "align": -6.794526,
+       "acknowledge": -1.919799,
+       "reply_y": -0.169889,
+       "reply_n": -8.419992,
+       "ready": -5.669564,
+       "uncodable": -11.546326
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -8.38615,
+       "align": -6.13614,
+       "acknowledge": -1.015314,
+       "reply_y": -0.515285,
+       "reply_n": -11.140369,
+       "ready": -3.511138,
+       "uncodable": -10.080086
+      },
+      "pitch_flat_v1": {
+       "check": -7.778259,
+       "align": -5.403255,
+       "acknowledge": -1.027726,
+       "reply_y": -0.527727,
+       "reply_n": -10.652805,
+       "ready": -3.153257,
+       "uncodable": -9.904937
+      },
+      "transplant_v1": {
+       "check": -3.767896,
+       "align": -2.392897,
+       "acknowledge": -1.050501,
+       "reply_y": -1.052832,
+       "reply_n": -7.177862,
+       "ready": -1.892909,
+       "uncodable": -7.552785
+      }
+     }
+    },
+    "audio_context": {
+     "zeroshot": {
+      "original": {
+       "check": -1.455423,
+       "align": -1.455436,
+       "acknowledge": -1.705453,
+       "reply_y": -4.305356,
+       "reply_n": -3.430378,
+       "ready": -1.83047,
+       "uncodable": -8.587682
+      },
+      "pitch_flat_v1": {
+       "check": -1.346087,
+       "align": -1.471103,
+       "acknowledge": -1.846118,
+       "reply_y": -4.321118,
+       "reply_n": -3.446151,
+       "ready": -1.846134,
+       "uncodable": -8.562237
+      },
+      "transplant_v1": {
+       "check": -1.149149,
+       "align": -1.274159,
+       "acknowledge": -2.27418,
+       "reply_y": -4.62412,
+       "reply_n": -3.749147,
+       "ready": -2.024193,
+       "uncodable": -8.427879
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -11.390375,
+       "align": -10.390237,
+       "acknowledge": -4.142279,
+       "reply_y": -0.017171,
+       "reply_n": -10.892379,
+       "ready": -8.515337,
+       "uncodable": -14.331188
+      },
+      "pitch_flat_v1": {
+       "check": -10.828035,
+       "align": -9.890441,
+       "acknowledge": -4.26563,
+       "reply_y": -0.015502,
+       "reply_n": -10.890747,
+       "ready": -8.390549,
+       "uncodable": -14.26706
+      },
+      "transplant_v1": {
+       "check": -7.910003,
+       "align": -6.909928,
+       "acknowledge": -3.65643,
+       "reply_y": -0.031491,
+       "reply_n": -8.406626,
+       "ready": -6.785051,
+       "uncodable": -12.532723
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -8.668676,
+       "align": -6.41866,
+       "acknowledge": -1.16854,
+       "reply_y": -0.418575,
+       "reply_n": -10.168617,
+       "ready": -3.668654,
+       "uncodable": -9.857665
+      },
+      "pitch_flat_v1": {
+       "check": -8.284582,
+       "align": -6.097073,
+       "acknowledge": -1.097529,
+       "reply_y": -0.472593,
+       "reply_n": -9.972634,
+       "ready": -3.347069,
+       "uncodable": -9.661724
+      },
+      "transplant_v1": {
+       "check": -4.946612,
+       "align": -3.571609,
+       "acknowledge": -1.083175,
+       "reply_y": -0.717187,
+       "reply_n": -5.467213,
+       "ready": -2.196618,
+       "uncodable": -7.272443
+      }
+     }
+    }
+   }
+  },
+  {
+   "sample_id": "reply_y/q1ec3.g.move.179/target/0",
+   "word": "yeah",
+   "true_label": "reply_y",
+   "twin_label": "acknowledge",
+   "twin_source": "acknowledge/q1ec3.f.move.201/target/0",
+   "stored": {
+    "text_only": {
+     "zeroshot": {
+      "original": {
+       "check": -2.137455,
+       "align": -1.512463,
+       "acknowledge": -1.512501,
+       "reply_y": -4.275329,
+       "reply_n": -3.525339,
+       "ready": -1.387476,
+       "uncodable": -8.899873
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -6.772826,
+       "align": -5.460318,
+       "acknowledge": -1.869734,
+       "reply_y": -1.244663,
+       "reply_n": -11.119684,
+       "ready": -0.585319,
+       "uncodable": -6.370573
+      }
+     }
+    },
+    "text_context": {
+     "zeroshot": {
+      "original": {
+       "check": -2.203096,
+       "align": -1.328099,
+       "acknowledge": -1.07813,
+       "reply_y": -3.553289,
+       "reply_n": -3.053309,
+       "ready": -2.453112,
+       "uncodable": -10.153238
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -9.599569,
+       "align": -9.099415,
+       "acknowledge": -2.47452,
+       "reply_y": -0.099393,
+       "reply_n": -12.474437,
+       "ready": -4.849432,
+       "uncodable": -12.537649
+      }
+     }
+    },
+    "audio_only": {
+     "zeroshot": {
+      "original": {
+       "check": -1.386409,
+       "align": -1.261432,
+       "acknowledge": -1.88646,
+       "reply_y": -4.701095,
+       "reply_n": -3.701107,
+       "ready": -2.261479,
+       "uncodable": -9.18001
+      },
+      "pitch_flat_v1": {
+       "check": -1.364765,
+       "align": -1.364783,
+       "acknowledge": -1.989806,
+       "reply_y": -4.378155,
+       "reply_n": -3.628163,
+       "ready": -1.989838,
+       "uncodable": -9.159882
+      },
+      "transplant_v1": {
+       "check": -1.055657,
+       "align": -1.430667,
+       "acknowledge": -1.805698,
+       "reply_y": -4.588214,
+       "reply_n": -3.463226,
+       "ready": -2.680711,
+       "uncodable": -8.852242
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -9.734603,
+       "align": -8.297065,
+       "acknowledge": -3.172055,
+       "reply_y": -0.046983,
+       "reply_n": -9.297121,
+       "ready": -6.672075,
+       "uncodable": -12.548483
+      },
+      "pitch_flat_v1": {
+       "check": -8.703863,
+       "align": -6.141309,
+       "acknowledge": -2.158862,
+       "reply_y": -0.158887,
+       "reply_n": -9.034007,
+       "ready": -3.891315,
+       "uncodable": -11.222564
+      },
+      "transplant_v1": {
+       "check": -6.043415,
+       "align": -4.918385,
+       "acknowledge": -2.274148,
+       "reply_y": -0.149498,
+       "reply_n": -7.774607,
+       "ready": -3.793399,
+       "uncodable": -10.21336
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -8.854468,
+       "align": -5.791944,
+       "acknowledge": -1.537928,
+       "reply_y": -0.287822,
+       "reply_n": -11.287897,
+       "ready": -3.416941,
+       "uncodable": -10.789931
+      },
+      "pitch_flat_v1": {
+       "check": -8.784878,
+       "align": -5.847362,
+       "acknowledge": -1.351206,
+       "reply_y": -0.351111,
+       "reply_n": -11.601205,
+       "ready": -3.597359,
+       "uncodable": -11.040731
+      },
+      "transplant_v1": {
+       "check": -6.860197,
+       "align": -5.4852,
+       "acknowledge": -1.269329,
+       "reply_y": -0.394421,
+       "reply_n": -9.269465,
+       "ready": -3.360202,
+       "uncodable": -10.271469
+      }
+     }
+    },
+    "audio_context": {
+     "zeroshot": {
+      "original": {
+       "check": -1.361095,
+       "align": -1.111102,
+       "acknowledge": -1.986134,
+       "reply_y": -4.300942,
+       "reply_n": -3.30096,
+       "ready": -2.361138,
+       "uncodable": -9.227713
+      },
+      "pitch_flat_v1": {
+       "check": -1.398751,
+       "align": -1.14877,
+       "acknowledge": -2.023787,
+       "reply_y": -4.123854,
+       "reply_n": -3.248875,
+       "ready": -2.273808,
+       "uncodable": -8.996296
+      },
+      "transplant_v1": {
+       "check": -1.12403,
+       "align": -1.24904,
+       "acknowledge": -1.999064,
+       "reply_y": -4.281909,
+       "reply_n": -3.156904,
+       "ready": -2.624068,
+       "uncodable": -8.945299
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -11.482203,
+       "align": -9.732134,
+       "acknowledge": -3.289787,
+       "reply_y": -0.039617,
+       "reply_n": -10.539762,
+       "ready": -8.169665,
+       "uncodable": -13.540868
+      },
+      "pitch_flat_v1": {
+       "check": -11.182728,
+       "align": -8.932646,
+       "acknowledge": -2.933247,
+       "reply_y": -0.0581,
+       "reply_n": -10.18324,
+       "ready": -6.807654,
+       "uncodable": -13.246876
+      },
+      "transplant_v1": {
+       "check": -10.285968,
+       "align": -9.098436,
+       "acknowledge": -3.411177,
+       "reply_y": -0.036045,
+       "reply_n": -9.411358,
+       "ready": -7.660973,
+       "uncodable": -13.412266
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -9.314179,
+       "align": -6.251648,
+       "acknowledge": -1.624233,
+       "reply_y": -0.24913,
+       "reply_n": -10.999193,
+       "ready": -3.876647,
+       "uncodable": -10.812892
+      },
+      "pitch_flat_v1": {
+       "check": -9.215304,
+       "align": -6.215287,
+       "acknowledge": -1.43107,
+       "reply_y": -0.305985,
+       "reply_n": -11.556057,
+       "ready": -3.840283,
+       "uncodable": -10.994987
+      },
+      "transplant_v1": {
+       "check": -7.593235,
+       "align": -5.96824,
+       "acknowledge": -1.3433,
+       "reply_y": -0.343387,
+       "reply_n": -9.343442,
+       "ready": -3.843238,
+       "uncodable": -10.532351
+      }
+     }
+    }
+   }
+  },
+  {
+   "sample_id": "acknowledge/q3nc2.f.move.105/target/0",
+   "word": "mmhmm",
+   "true_label": "acknowledge",
+   "twin_label": "reply_y",
+   "twin_source": "reply_y/q3nc2.f.move.33/target/0",
+   "stored": {
+    "text_only": {
+     "zeroshot": {
+      "original": {
+       "check": -2.132823,
+       "align": -1.257835,
+       "acknowledge": -0.757879,
+       "reply_y": -4.85786,
+       "reply_n": -4.357883,
+       "ready": -3.88285,
+       "uncodable": -10.72328
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -7.726793,
+       "align": -8.539268,
+       "acknowledge": -0.227098,
+       "reply_y": -1.727018,
+       "reply_n": -13.227049,
+       "ready": -3.976771,
+       "uncodable": -8.41569
+      }
+     }
+    },
+    "text_context": {
+     "zeroshot": {
+      "original": {
+       "check": -2.26467,
+       "align": -1.389675,
+       "acknowledge": -0.639717,
+       "reply_y": -4.466551,
+       "reply_n": -4.216573,
+       "ready": -4.139694,
+       "uncodable": -11.40157
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -9.229487,
+       "align": -9.354423,
+       "acknowledge": -0.434325,
+       "reply_y": -1.059239,
+       "reply_n": -13.684265,
+       "ready": -6.104438,
+       "uncodable": -12.247725
+      }
+     }
+    },
+    "audio_only": {
+     "zeroshot": {
+      "original": {
+       "check": -0.519801,
+       "align": -2.019817,
+       "acknowledge": -2.769849,
+       "reply_y": -6.371305,
+       "reply_n": -4.121313,
+       "ready": -3.51985,
+       "uncodable": -6.317556
+      },
+      "pitch_flat_v1": {
+       "check": -1.428708,
+       "align": -1.803723,
+       "acknowledge": -1.17876,
+       "reply_y": -5.006513,
+       "reply_n": -3.506531,
+       "ready": -2.678755,
+       "uncodable": -7.939434
+      },
+      "transplant_v1": {
+       "check": -0.656271,
+       "align": -1.906284,
+       "acknowledge": -2.531317,
+       "reply_y": -6.02041,
+       "reply_n": -3.89542,
+       "ready": -3.031328,
+       "uncodable": -6.303557
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -3.384457,
+       "align": -6.321959,
+       "acknowledge": -0.275975,
+       "reply_y": -2.665113,
+       "reply_n": -3.415154,
+       "ready": -5.134473,
+       "uncodable": -2.652961
+      },
+      "pitch_flat_v1": {
+       "check": -10.343203,
+       "align": -9.030699,
+       "acknowledge": -0.093402,
+       "reply_y": -2.49205,
+       "reply_n": -6.242114,
+       "ready": -8.03071,
+       "uncodable": -8.845442
+      },
+      "transplant_v1": {
+       "check": -5.12635,
+       "align": -6.876354,
+       "acknowledge": -0.124283,
+       "reply_y": -2.464333,
+       "reply_n": -4.839386,
+       "ready": -5.626369,
+       "uncodable": -5.376436
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -2.75835,
+       "align": -5.508356,
+       "acknowledge": -0.759916,
+       "reply_y": -0.975132,
+       "reply_n": -3.350154,
+       "ready": -4.008364,
+       "uncodable": -4.387377
+      },
+      "pitch_flat_v1": {
+       "check": -8.965227,
+       "align": -7.90274,
+       "acknowledge": -0.902699,
+       "reply_y": -0.527876,
+       "reply_n": -9.152939,
+       "ready": -7.527713,
+       "uncodable": -9.842645
+      },
+      "transplant_v1": {
+       "check": -6.089106,
+       "align": -6.839119,
+       "acknowledge": -0.838835,
+       "reply_y": -0.590113,
+       "reply_n": -7.340159,
+       "ready": -5.839121,
+       "uncodable": -8.529126
+      }
+     }
+    },
+    "audio_context": {
+     "zeroshot": {
+      "original": {
+       "check": -0.725815,
+       "align": -1.475835,
+       "acknowledge": -2.725854,
+       "reply_y": -5.870229,
+       "reply_n": -3.995249,
+       "ready": -2.72588,
+       "uncodable": -7.344549
+      },
+      "pitch_flat_v1": {
+       "check": -1.393534,
+       "align": -1.393555,
+       "acknowledge": -1.643571,
+       "reply_y": -5.022267,
+       "reply_n": -3.772283,
+       "ready": -2.143584,
+       "uncodable": -8.274481
+      },
+      "transplant_v1": {
+       "check": -0.925492,
+       "align": -1.425515,
+       "acknowledge": -2.425533,
+       "reply_y": -5.587406,
+       "reply_n": -3.837425,
+       "ready": -2.425551,
+       "uncodable": -7.266924
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -4.466171,
+       "align": -7.466169,
+       "acknowledge": -0.0783,
+       "reply_y": -3.531733,
+       "reply_n": -5.031769,
+       "ready": -6.403685,
+       "uncodable": -4.080061
+      },
+      "pitch_flat_v1": {
+       "check": -10.333379,
+       "align": -8.583369,
+       "acknowledge": -0.074248,
+       "reply_y": -2.709303,
+       "reply_n": -7.334356,
+       "ready": -7.895881,
+       "uncodable": -9.263749
+      },
+      "transplant_v1": {
+       "check": -6.677555,
+       "align": -7.927556,
+       "acknowledge": -0.047559,
+       "reply_y": -3.332056,
+       "reply_n": -6.70711,
+       "ready": -7.052571,
+       "uncodable": -7.049321
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -3.068807,
+       "align": -5.06881,
+       "acknowledge": -0.693212,
+       "reply_y": -1.006378,
+       "reply_n": -3.756397,
+       "ready": -3.568812,
+       "uncodable": -4.445125
+      },
+      "pitch_flat_v1": {
+       "check": -9.1537,
+       "align": -7.6537,
+       "acknowledge": -0.903844,
+       "reply_y": -0.528951,
+       "reply_n": -9.529006,
+       "ready": -6.903662,
+       "uncodable": -9.53063
+      },
+      "transplant_v1": {
+       "check": -6.209909,
+       "align": -6.334919,
+       "acknowledge": -0.708792,
+       "reply_y": -0.710083,
+       "reply_n": -7.460123,
+       "ready": -5.334922,
+       "uncodable": -8.210564
+      }
+     }
+    }
+   }
+  },
+  {
+   "sample_id": "acknowledge/q3nc3.f.move.108/target/0",
+   "word": "mmhmm",
+   "true_label": "acknowledge",
+   "twin_label": "reply_y",
+   "twin_source": "reply_y/q3nc3.f.move.80/target/0",
+   "stored": {
+    "text_only": {
+     "zeroshot": {
+      "original": {
+       "check": -2.132823,
+       "align": -1.257835,
+       "acknowledge": -0.757879,
+       "reply_y": -4.85786,
+       "reply_n": -4.357883,
+       "ready": -3.88285,
+       "uncodable": -10.72328
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -7.726793,
+       "align": -8.539268,
+       "acknowledge": -0.227098,
+       "reply_y": -1.727018,
+       "reply_n": -13.227049,
+       "ready": -3.976771,
+       "uncodable": -8.41569
+      }
+     }
+    },
+    "text_context": {
+     "zeroshot": {
+      "original": {
+       "check": -1.959198,
+       "align": -1.209204,
+       "acknowledge": -0.834244,
+       "reply_y": -4.217893,
+       "reply_n": -4.092907,
+       "ready": -4.209219,
+       "uncodable": -10.9697
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -9.336334,
+       "align": -9.586313,
+       "acknowledge": -0.132976,
+       "reply_y": -2.132927,
+       "reply_n": -14.132955,
+       "ready": -5.773821,
+       "uncodable": -11.696342
+      }
+     }
+    },
+    "audio_only": {
+     "zeroshot": {
+      "original": {
+       "check": -1.400541,
+       "align": -1.525558,
+       "acknowledge": -1.52559,
+       "reply_y": -5.331682,
+       "reply_n": -3.706719,
+       "ready": -2.525594,
+       "uncodable": -7.536256
+      },
+      "pitch_flat_v1": {
+       "check": -1.457855,
+       "align": -1.582867,
+       "acknowledge": -1.957901,
+       "reply_y": -5.119441,
+       "reply_n": -3.369473,
+       "ready": -1.832899,
+       "uncodable": -7.345086
+      },
+      "transplant_v1": {
+       "check": -0.954407,
+       "align": -1.57942,
+       "acknowledge": -2.079461,
+       "reply_y": -5.61616,
+       "reply_n": -3.866195,
+       "ready": -2.454465,
+       "uncodable": -7.46634
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -9.532608,
+       "align": -8.657594,
+       "acknowledge": -0.094646,
+       "reply_y": -2.476565,
+       "reply_n": -7.476625,
+       "ready": -8.470108,
+       "uncodable": -8.471797
+      },
+      "pitch_flat_v1": {
+       "check": -9.299903,
+       "align": -9.36239,
+       "acknowledge": -0.111903,
+       "reply_y": -2.451727,
+       "reply_n": -4.826781,
+       "ready": -7.299902,
+       "uncodable": -6.488914
+      },
+      "transplant_v1": {
+       "check": -6.825862,
+       "align": -6.075858,
+       "acknowledge": -0.294245,
+       "reply_y": -1.42216,
+       "reply_n": -7.297223,
+       "ready": -6.200878,
+       "uncodable": -9.171153
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -8.825253,
+       "align": -7.950261,
+       "acknowledge": -0.698679,
+       "reply_y": -0.698814,
+       "reply_n": -9.573883,
+       "ready": -7.887729,
+       "uncodable": -9.138677
+      },
+      "pitch_flat_v1": {
+       "check": -8.208733,
+       "align": -7.646245,
+       "acknowledge": -0.833509,
+       "reply_y": -0.583912,
+       "reply_n": -8.458962,
+       "ready": -6.458724,
+       "uncodable": -8.648451
+      },
+      "transplant_v1": {
+       "check": -7.404475,
+       "align": -7.02951,
+       "acknowledge": -0.904364,
+       "reply_y": -0.529429,
+       "reply_n": -9.779503,
+       "ready": -6.904494,
+       "uncodable": -9.469178
+      }
+     }
+    },
+    "audio_context": {
+     "zeroshot": {
+      "original": {
+       "check": -1.423934,
+       "align": -1.173959,
+       "acknowledge": -2.048982,
+       "reply_y": -5.230447,
+       "reply_n": -3.605447,
+       "ready": -2.048989,
+       "uncodable": -7.830448
+      },
+      "pitch_flat_v1": {
+       "check": -1.411651,
+       "align": -1.286671,
+       "acknowledge": -2.536694,
+       "reply_y": -4.968281,
+       "reply_n": -3.343276,
+       "ready": -1.661702,
+       "uncodable": -7.710695
+      },
+      "transplant_v1": {
+       "check": -1.090364,
+       "align": -1.215393,
+       "acknowledge": -2.590405,
+       "reply_y": -5.293604,
+       "reply_n": -3.793621,
+       "ready": -2.090419,
+       "uncodable": -7.828408
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -10.316088,
+       "align": -8.94107,
+       "acknowledge": -0.066249,
+       "reply_y": -2.819544,
+       "reply_n": -8.5696,
+       "ready": -8.628586,
+       "uncodable": -9.505082
+      },
+      "pitch_flat_v1": {
+       "check": -9.991986,
+       "align": -9.429471,
+       "acknowledge": -0.061624,
+       "reply_y": -2.966853,
+       "reply_n": -6.466908,
+       "ready": -7.429482,
+       "uncodable": -7.938152
+      },
+      "transplant_v1": {
+       "check": -8.506951,
+       "align": -7.381945,
+       "acknowledge": -0.148387,
+       "reply_y": -2.024796,
+       "reply_n": -8.649871,
+       "ready": -7.631969,
+       "uncodable": -10.83744
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -9.075553,
+       "align": -7.763056,
+       "acknowledge": -0.763651,
+       "reply_y": -0.638756,
+       "reply_n": -9.763811,
+       "ready": -7.388029,
+       "uncodable": -9.077736
+      },
+      "pitch_flat_v1": {
+       "check": -8.335844,
+       "align": -7.210848,
+       "acknowledge": -0.836282,
+       "reply_y": -0.586874,
+       "reply_n": -8.086904,
+       "ready": -5.835826,
+       "uncodable": -8.52525
+      },
+      "transplant_v1": {
+       "check": -7.531042,
+       "align": -6.906092,
+       "acknowledge": -0.905295,
+       "reply_y": -0.53039,
+       "reply_n": -9.655462,
+       "ready": -6.281055,
+       "uncodable": -9.531865
+      }
+     }
+    }
+   }
+  },
+  {
+   "sample_id": "reply_y/q5nc6.f.move.32/target/0",
+   "word": "mmhmm",
+   "true_label": "reply_y",
+   "twin_label": "acknowledge",
+   "twin_source": "acknowledge/q4ec3.f.move.53/target/0",
+   "stored": {
+    "text_only": {
+     "zeroshot": {
+      "original": {
+       "check": -2.132823,
+       "align": -1.257835,
+       "acknowledge": -0.757879,
+       "reply_y": -4.85786,
+       "reply_n": -4.357883,
+       "ready": -3.88285,
+       "uncodable": -10.72328
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -7.726793,
+       "align": -8.539268,
+       "acknowledge": -0.227098,
+       "reply_y": -1.727018,
+       "reply_n": -13.227049,
+       "ready": -3.976771,
+       "uncodable": -8.41569
+      }
+     }
+    },
+    "text_context": {
+     "zeroshot": {
+      "original": {
+       "check": -2.10989,
+       "align": -1.609895,
+       "acknowledge": -0.60994,
+       "reply_y": -4.053917,
+       "reply_n": -4.05394,
+       "ready": -4.109908,
+       "uncodable": -10.872301
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -8.455089,
+       "align": -9.767521,
+       "acknowledge": -1.229184,
+       "reply_y": -0.354069,
+       "reply_n": -11.854111,
+       "ready": -6.267559,
+       "uncodable": -10.60504
+      }
+     }
+    },
+    "audio_only": {
+     "zeroshot": {
+      "original": {
+       "check": -1.264105,
+       "align": -1.639128,
+       "acknowledge": -1.389159,
+       "reply_y": -5.115857,
+       "reply_n": -3.740897,
+       "ready": -2.889157,
+       "uncodable": -8.224083
+      },
+      "pitch_flat_v1": {
+       "check": -1.30872,
+       "align": -1.433735,
+       "acknowledge": -2.058773,
+       "reply_y": -4.989756,
+       "reply_n": -3.3648,
+       "ready": -2.05878,
+       "uncodable": -7.481642
+      },
+      "transplant_v1": {
+       "check": -1.459533,
+       "align": -1.33455,
+       "acknowledge": -2.084584,
+       "reply_y": -4.787375,
+       "reply_n": -3.287418,
+       "ready": -2.08459,
+       "uncodable": -7.380208
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -10.146226,
+       "align": -8.70872,
+       "acknowledge": -0.146675,
+       "reply_y": -2.02326,
+       "reply_n": -8.523345,
+       "ready": -9.271233,
+       "uncodable": -10.461084
+      },
+      "pitch_flat_v1": {
+       "check": -9.847114,
+       "align": -9.034607,
+       "acknowledge": -0.097147,
+       "reply_y": -2.48841,
+       "reply_n": -6.613479,
+       "ready": -7.909618,
+       "uncodable": -8.099417
+      },
+      "transplant_v1": {
+       "check": -9.673171,
+       "align": -8.923161,
+       "acknowledge": -0.111391,
+       "reply_y": -2.382207,
+       "reply_n": -6.257252,
+       "ready": -7.23567,
+       "uncodable": -7.551111
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -9.454398,
+       "align": -8.579442,
+       "acknowledge": -0.829431,
+       "reply_y": -0.579462,
+       "reply_n": -10.454563,
+       "ready": -8.454384,
+       "uncodable": -10.081886
+      },
+      "pitch_flat_v1": {
+       "check": -8.765651,
+       "align": -7.703156,
+       "acknowledge": -0.701204,
+       "reply_y": -0.701554,
+       "reply_n": -8.701613,
+       "ready": -6.890645,
+       "uncodable": -8.203513
+      },
+      "transplant_v1": {
+       "check": -8.453136,
+       "align": -7.265636,
+       "acknowledge": -0.702831,
+       "reply_y": -0.703291,
+       "reply_n": -8.453343,
+       "ready": -6.203133,
+       "uncodable": -8.267684
+      }
+     }
+    },
+    "audio_context": {
+     "zeroshot": {
+      "original": {
+       "check": -1.689208,
+       "align": -0.939222,
+       "acknowledge": -1.689242,
+       "reply_y": -4.289075,
+       "reply_n": -3.414111,
+       "ready": -2.689253,
+       "uncodable": -9.571276
+      },
+      "pitch_flat_v1": {
+       "check": -1.620667,
+       "align": -0.995682,
+       "acknowledge": -1.870708,
+       "reply_y": -4.095577,
+       "reply_n": -3.220612,
+       "ready": -2.370707,
+       "uncodable": -9.467478
+      },
+      "transplant_v1": {
+       "check": -1.682912,
+       "align": -0.93293,
+       "acknowledge": -1.932947,
+       "reply_y": -3.946278,
+       "reply_n": -3.19632,
+       "ready": -2.432957,
+       "uncodable": -9.485455
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -9.392125,
+       "align": -7.767125,
+       "acknowledge": -0.392189,
+       "reply_y": -1.143129,
+       "reply_n": -8.143207,
+       "ready": -8.329634,
+       "uncodable": -10.3317
+      },
+      "pitch_flat_v1": {
+       "check": -8.731995,
+       "align": -7.919485,
+       "acknowledge": -0.264494,
+       "reply_y": -1.519197,
+       "reply_n": -6.894244,
+       "ready": -6.794489,
+       "uncodable": -7.766274
+      },
+      "transplant_v1": {
+       "check": -8.305943,
+       "align": -7.680934,
+       "acknowledge": -0.368393,
+       "reply_y": -1.251096,
+       "reply_n": -6.126131,
+       "ready": -6.055942,
+       "uncodable": -6.932679
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -9.464288,
+       "align": -8.464327,
+       "acknowledge": -0.829907,
+       "reply_y": -0.579929,
+       "reply_n": -10.83,
+       "ready": -7.776783,
+       "uncodable": -9.831943
+      },
+      "pitch_flat_v1": {
+       "check": -8.578695,
+       "align": -7.891203,
+       "acknowledge": -0.702376,
+       "reply_y": -0.702624,
+       "reply_n": -9.077662,
+       "ready": -6.51619,
+       "uncodable": -8.07929
+      },
+      "transplant_v1": {
+       "check": -8.393407,
+       "align": -7.51841,
+       "acknowledge": -0.768698,
+       "reply_y": -0.644015,
+       "reply_n": -8.769047,
+       "ready": -5.893397,
+       "uncodable": -8.208411
+      }
+     }
+    }
+   }
+  },
+  {
+   "sample_id": "reply_y/q2ec4.f.move.245/target/0",
+   "word": "mmhmm",
+   "true_label": "reply_y",
+   "twin_label": "acknowledge",
+   "twin_source": "acknowledge/q4nc3.f.move.416/target/0",
+   "stored": {
+    "text_only": {
+     "zeroshot": {
+      "original": {
+       "check": -2.132823,
+       "align": -1.257835,
+       "acknowledge": -0.757879,
+       "reply_y": -4.85786,
+       "reply_n": -4.357883,
+       "ready": -3.88285,
+       "uncodable": -10.72328
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -7.726793,
+       "align": -8.539268,
+       "acknowledge": -0.227098,
+       "reply_y": -1.727018,
+       "reply_n": -13.227049,
+       "ready": -3.976771,
+       "uncodable": -8.41569
+      }
+     }
+    },
+    "text_context": {
+     "zeroshot": {
+      "original": {
+       "check": -2.178915,
+       "align": -1.42892,
+       "acknowledge": -0.67895,
+       "reply_y": -4.328011,
+       "reply_n": -3.953025,
+       "ready": -3.803936,
+       "uncodable": -10.941298
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -8.888206,
+       "align": -9.575626,
+       "acknowledge": -0.763299,
+       "reply_y": -0.638223,
+       "reply_n": -12.638249,
+       "ready": -6.263152,
+       "uncodable": -12.20169
+      }
+     }
+    },
+    "audio_only": {
+     "zeroshot": {
+      "original": {
+       "check": -1.685195,
+       "align": -2.185216,
+       "acknowledge": -0.560239,
+       "reply_y": -5.813251,
+       "reply_n": -4.563292,
+       "ready": -4.685252,
+       "uncodable": -10.060551
+      },
+      "pitch_flat_v1": {
+       "check": -1.564926,
+       "align": -2.064942,
+       "acknowledge": -0.689972,
+       "reply_y": -5.56797,
+       "reply_n": -4.318012,
+       "ready": -4.189977,
+       "uncodable": -9.565383
+      },
+      "transplant_v1": {
+       "check": -1.203002,
+       "align": -1.703021,
+       "acknowledge": -1.578058,
+       "reply_y": -5.155775,
+       "reply_n": -3.655799,
+       "ready": -2.453057,
+       "uncodable": -7.664033
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -9.666096,
+       "align": -7.603595,
+       "acknowledge": -0.255236,
+       "reply_y": -1.505403,
+       "reply_n": -10.005545,
+       "ready": -9.228628,
+       "uncodable": -12.194652
+      },
+      "pitch_flat_v1": {
+       "check": -10.283887,
+       "align": -8.033881,
+       "acknowledge": -0.254777,
+       "reply_y": -1.504976,
+       "reply_n": -9.88012,
+       "ready": -9.408909,
+       "uncodable": -12.194193
+      },
+      "transplant_v1": {
+       "check": -9.580065,
+       "align": -8.517555,
+       "acknowledge": -0.637116,
+       "reply_y": -0.762712,
+       "reply_n": -8.137788,
+       "ready": -8.080077,
+       "uncodable": -10.514119
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -9.805722,
+       "align": -8.80587,
+       "acknowledge": -1.055897,
+       "reply_y": -0.430848,
+       "reply_n": -11.681088,
+       "ready": -8.930729,
+       "uncodable": -11.245988
+      },
+      "pitch_flat_v1": {
+       "check": -9.85064,
+       "align": -8.850744,
+       "acknowledge": -1.139071,
+       "reply_y": -0.389015,
+       "reply_n": -11.139219,
+       "ready": -8.913133,
+       "uncodable": -11.079206
+      },
+      "transplant_v1": {
+       "check": -9.039555,
+       "align": -8.227119,
+       "acknowledge": -1.226993,
+       "reply_y": -0.351967,
+       "reply_n": -10.852065,
+       "ready": -7.477057,
+       "uncodable": -10.167019
+      }
+     }
+    },
+    "audio_context": {
+     "zeroshot": {
+      "original": {
+       "check": -1.425672,
+       "align": -1.550687,
+       "acknowledge": -1.05071,
+       "reply_y": -5.083242,
+       "reply_n": -3.958254,
+       "ready": -3.175721,
+       "uncodable": -9.103443
+      },
+      "pitch_flat_v1": {
+       "check": -1.452686,
+       "align": -1.452701,
+       "acknowledge": -1.202723,
+       "reply_y": -4.985312,
+       "reply_n": -3.860319,
+       "ready": -2.827734,
+       "uncodable": -8.792756
+      },
+      "transplant_v1": {
+       "check": -1.314169,
+       "align": -1.439175,
+       "acknowledge": -1.8142,
+       "reply_y": -5.017072,
+       "reply_n": -3.517085,
+       "ready": -2.064214,
+       "uncodable": -7.779394
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -10.353073,
+       "align": -7.978071,
+       "acknowledge": -0.228156,
+       "reply_y": -1.603222,
+       "reply_n": -10.728412,
+       "ready": -9.665626,
+       "uncodable": -12.854733
+      },
+      "pitch_flat_v1": {
+       "check": -10.754342,
+       "align": -8.379326,
+       "acknowledge": -0.254443,
+       "reply_y": -1.504537,
+       "reply_n": -10.3797,
+       "ready": -9.629374,
+       "uncodable": -12.756045
+      },
+      "transplant_v1": {
+       "check": -9.954554,
+       "align": -8.579537,
+       "acknowledge": -0.579782,
+       "reply_y": -0.829963,
+       "reply_n": -9.20507,
+       "ready": -8.392074,
+       "uncodable": -11.143614
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -9.93112,
+       "align": -8.431218,
+       "acknowledge": -1.056092,
+       "reply_y": -0.431056,
+       "reply_n": -11.681401,
+       "ready": -8.431121,
+       "uncodable": -11.120512
+      },
+      "pitch_flat_v1": {
+       "check": -10.0143,
+       "align": -8.639405,
+       "acknowledge": -1.139125,
+       "reply_y": -0.389093,
+       "reply_n": -11.389463,
+       "ready": -8.514298,
+       "uncodable": -10.95346
+      },
+      "transplant_v1": {
+       "check": -9.16484,
+       "align": -8.102393,
+       "acknowledge": -1.317245,
+       "reply_y": -0.317213,
+       "reply_n": -10.94235,
+       "ready": -7.227345,
+       "uncodable": -10.006406
+      }
+     }
+    }
+   }
+  },
+  {
+   "sample_id": "acknowledge/q2ec4.g.move.194/target/0",
+   "word": "no",
+   "true_label": "acknowledge",
+   "twin_label": "reply_n",
+   "twin_source": "reply_n/q2ec4.g.move.167/target/0",
+   "stored": {
+    "text_only": {
+     "zeroshot": {
+      "original": {
+       "check": -2.32036,
+       "align": -1.695363,
+       "acknowledge": -4.195409,
+       "reply_y": -4.869548,
+       "reply_n": -1.869515,
+       "ready": -1.070382,
+       "uncodable": -7.588719
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -3.437289,
+       "align": -6.562284,
+       "acknowledge": -2.79269,
+       "reply_y": -9.292727,
+       "reply_n": -0.167697,
+       "ready": -3.062311,
+       "uncodable": -6.418722
+      }
+     }
+    },
+    "text_context": {
+     "zeroshot": {
+      "original": {
+       "check": -1.693398,
+       "align": -1.818399,
+       "acknowledge": -1.94345,
+       "reply_y": -3.086836,
+       "reply_n": -1.211849,
+       "ready": -3.193418,
+       "uncodable": -9.20354
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -3.738499,
+       "align": -5.863466,
+       "acknowledge": -0.100954,
+       "reply_y": -5.913266,
+       "reply_n": -3.163232,
+       "ready": -3.738477,
+       "uncodable": -9.164258
+      }
+     }
+    },
+    "audio_only": {
+     "zeroshot": {
+      "original": {
+       "check": -1.756582,
+       "align": -1.381604,
+       "acknowledge": -1.631628,
+       "reply_y": -5.259715,
+       "reply_n": -3.259745,
+       "ready": -2.006657,
+       "uncodable": -7.67407
+      },
+      "pitch_flat_v1": {
+       "check": -1.64338,
+       "align": -1.393398,
+       "acknowledge": -1.893422,
+       "reply_y": -5.11978,
+       "reply_n": -2.8698,
+       "ready": -2.018435,
+       "uncodable": -7.594552
+      },
+      "transplant_v1": {
+       "check": -1.647667,
+       "align": -1.397688,
+       "acknowledge": -1.647709,
+       "reply_y": -5.249015,
+       "reply_n": -2.999065,
+       "ready": -2.147719,
+       "uncodable": -7.816435
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -4.641875,
+       "align": -2.266861,
+       "acknowledge": -0.3423,
+       "reply_y": -3.022879,
+       "reply_n": -2.397887,
+       "ready": -3.266879,
+       "uncodable": -5.469058
+      },
+      "pitch_flat_v1": {
+       "check": -4.674659,
+       "align": -3.549639,
+       "acknowledge": -0.409065,
+       "reply_y": -2.787709,
+       "reply_n": -1.537715,
+       "ready": -4.174654,
+       "uncodable": -6.285831
+      },
+      "transplant_v1": {
+       "check": -5.603939,
+       "align": -4.603921,
+       "acknowledge": -0.361724,
+       "reply_y": -2.963952,
+       "reply_n": -1.588956,
+       "ready": -4.728934,
+       "uncodable": -5.988292
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -7.105619,
+       "align": -8.855649,
+       "acknowledge": -1.230995,
+       "reply_y": -4.991207,
+       "reply_n": -0.366209,
+       "ready": -7.855631,
+       "uncodable": -8.857831
+      },
+      "pitch_flat_v1": {
+       "check": -6.73083,
+       "align": -8.668356,
+       "acknowledge": -1.231133,
+       "reply_y": -5.239126,
+       "reply_n": -0.36413,
+       "ready": -7.355844,
+       "uncodable": -9.232963
+      },
+      "transplant_v1": {
+       "check": -7.019108,
+       "align": -8.581638,
+       "acknowledge": -1.230145,
+       "reply_y": -4.866656,
+       "reply_n": -0.366659,
+       "ready": -7.519117,
+       "uncodable": -9.169493
+      }
+     }
+    },
+    "audio_context": {
+     "zeroshot": {
+      "original": {
+       "check": -1.440745,
+       "align": -1.190753,
+       "acknowledge": -1.940786,
+       "reply_y": -5.042111,
+       "reply_n": -2.792137,
+       "ready": -2.190783,
+       "uncodable": -8.241092
+      },
+      "pitch_flat_v1": {
+       "check": -1.380513,
+       "align": -1.255521,
+       "acknowledge": -2.130553,
+       "reply_y": -4.960491,
+       "reply_n": -2.460516,
+       "ready": -2.255554,
+       "uncodable": -8.121876
+      },
+      "transplant_v1": {
+       "check": -1.431788,
+       "align": -1.181794,
+       "acknowledge": -1.931822,
+       "reply_y": -5.021827,
+       "reply_n": -2.646861,
+       "ready": -2.43182,
+       "uncodable": -8.1541
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -6.956699,
+       "align": -4.519189,
+       "acknowledge": -0.14446,
+       "reply_y": -3.408307,
+       "reply_n": -2.658304,
+       "ready": -4.8942,
+       "uncodable": -7.645822
+      },
+      "pitch_flat_v1": {
+       "check": -6.979172,
+       "align": -4.04166,
+       "acknowledge": -0.185803,
+       "reply_y": -3.036982,
+       "reply_n": -2.536974,
+       "ready": -4.791674,
+       "uncodable": -7.812257
+      },
+      "transplant_v1": {
+       "check": -7.161375,
+       "align": -4.536356,
+       "acknowledge": -0.177127,
+       "reply_y": -3.108052,
+       "reply_n": -2.483047,
+       "ready": -4.661372,
+       "uncodable": -7.553574
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -6.85549,
+       "align": -8.980502,
+       "acknowledge": -1.230344,
+       "reply_y": -6.358072,
+       "reply_n": -0.358072,
+       "ready": -7.605495,
+       "uncodable": -8.419221
+      },
+      "pitch_flat_v1": {
+       "check": -6.606055,
+       "align": -8.79357,
+       "acknowledge": -1.144883,
+       "reply_y": -6.023747,
+       "reply_n": -0.39875,
+       "ready": -6.98106,
+       "uncodable": -8.708694
+      },
+      "transplant_v1": {
+       "check": -7.018876,
+       "align": -8.831385,
+       "acknowledge": -1.143557,
+       "reply_y": -6.022417,
+       "reply_n": -0.397419,
+       "ready": -7.143881,
+       "uncodable": -8.769931
+      }
+     }
+    }
+   }
+  },
+  {
+   "sample_id": "acknowledge/q2ec7.f.move.37/target/0",
+   "word": "no",
+   "true_label": "acknowledge",
+   "twin_label": "reply_n",
+   "twin_source": "reply_n/q2ec7.f.move.77/target/0",
+   "stored": {
+    "text_only": {
+     "zeroshot": {
+      "original": {
+       "check": -2.06442,
+       "align": -1.93942,
+       "acknowledge": -4.81447,
+       "reply_y": -4.466109,
+       "reply_n": -0.841092,
+       "ready": -2.189455,
+       "uncodable": -7.953238
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -5.398683,
+       "align": -10.461169,
+       "acknowledge": -4.399569,
+       "reply_y": -11.399477,
+       "reply_n": -0.024402,
+       "ready": -6.648772,
+       "uncodable": -9.463108
+      }
+     }
+    },
+    "text_context": {
+     "zeroshot": {
+      "original": {
+       "check": -1.908857,
+       "align": -1.408859,
+       "acknowledge": -2.65891,
+       "reply_y": -3.38467,
+       "reply_n": -1.134673,
+       "ready": -3.033876,
+       "uncodable": -9.231435
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -1.428119,
+       "align": -3.803118,
+       "acknowledge": -0.797375,
+       "reply_y": -5.077359,
+       "reply_n": -1.577339,
+       "ready": -2.928132,
+       "uncodable": -5.923212
+      }
+     }
+    },
+    "audio_only": {
+     "zeroshot": {
+      "original": {
+       "check": -2.020059,
+       "align": -1.895074,
+       "acknowledge": -3.145119,
+       "reply_y": -4.797056,
+       "reply_n": -1.172075,
+       "ready": -2.39511,
+       "uncodable": -7.102762
+      },
+      "pitch_flat_v1": {
+       "check": -2.203986,
+       "align": -1.829003,
+       "acknowledge": -3.329036,
+       "reply_y": -4.731056,
+       "reply_n": -1.106063,
+       "ready": -2.329033,
+       "uncodable": -7.026222
+      },
+      "transplant_v1": {
+       "check": -2.146653,
+       "align": -1.771659,
+       "acknowledge": -3.271711,
+       "reply_y": -4.798728,
+       "reply_n": -1.173728,
+       "ready": -2.271702,
+       "uncodable": -6.816279
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -7.742575,
+       "align": -9.42997,
+       "acknowledge": -2.242774,
+       "reply_y": -8.867931,
+       "reply_n": -0.117779,
+       "ready": -9.492493,
+       "uncodable": -10.931858
+      },
+      "pitch_flat_v1": {
+       "check": -8.006528,
+       "align": -9.381448,
+       "acknowledge": -2.131586,
+       "reply_y": -8.881742,
+       "reply_n": -0.131591,
+       "ready": -9.56898,
+       "uncodable": -11.008223
+      },
+      "transplant_v1": {
+       "check": -7.63171,
+       "align": -9.381618,
+       "acknowledge": -2.242728,
+       "reply_y": -8.992921,
+       "reply_n": -0.117754,
+       "ready": -9.63164,
+       "uncodable": -11.119498
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -2.955998,
+       "align": -7.206035,
+       "acknowledge": -1.128744,
+       "reply_y": -7.130345,
+       "reply_n": -0.50531,
+       "ready": -6.581037,
+       "uncodable": -8.005836
+      },
+      "pitch_flat_v1": {
+       "check": -2.955796,
+       "align": -7.330844,
+       "acknowledge": -1.205442,
+       "reply_y": -7.206899,
+       "reply_n": -0.456863,
+       "ready": -6.580835,
+       "uncodable": -8.207821
+      },
+      "transplant_v1": {
+       "check": -3.036774,
+       "align": -7.411815,
+       "acknowledge": -1.119918,
+       "reply_y": -7.246373,
+       "reply_n": -0.496328,
+       "ready": -7.036822,
+       "uncodable": -8.309807
+      }
+     }
+    },
+    "audio_context": {
+     "zeroshot": {
+      "original": {
+       "check": -2.042879,
+       "align": -1.417891,
+       "acknowledge": -2.792927,
+       "reply_y": -4.452262,
+       "reply_n": -1.077259,
+       "ready": -3.167912,
+       "uncodable": -8.319792
+      },
+      "pitch_flat_v1": {
+       "check": -1.916337,
+       "align": -1.416339,
+       "acknowledge": -2.91637,
+       "reply_y": -4.571853,
+       "reply_n": -1.071851,
+       "ready": -3.166368,
+       "uncodable": -8.380882
+      },
+      "transplant_v1": {
+       "check": -1.953047,
+       "align": -1.328052,
+       "acknowledge": -2.953083,
+       "reply_y": -4.487421,
+       "reply_n": -1.112423,
+       "ready": -3.203078,
+       "uncodable": -8.317769
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -5.38121,
+       "align": -3.256166,
+       "acknowledge": -0.389549,
+       "reply_y": -4.564754,
+       "reply_n": -1.564671,
+       "ready": -3.506169,
+       "uncodable": -6.640936
+      },
+      "pitch_flat_v1": {
+       "check": -5.267418,
+       "align": -3.017376,
+       "acknowledge": -0.427512,
+       "reply_y": -4.597113,
+       "reply_n": -1.472031,
+       "ready": -3.51738,
+       "uncodable": -6.491418
+      },
+      "transplant_v1": {
+       "check": -5.146028,
+       "align": -3.145983,
+       "acknowledge": -0.390276,
+       "reply_y": -4.565448,
+       "reply_n": -1.56537,
+       "ready": -3.270979,
+       "uncodable": -6.579286
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -2.36541,
+       "align": -7.115438,
+       "acknowledge": -1.614148,
+       "reply_y": -7.989854,
+       "reply_n": -0.364814,
+       "ready": -7.240433,
+       "uncodable": -8.115846
+      },
+      "pitch_flat_v1": {
+       "check": -2.279682,
+       "align": -7.02971,
+       "acknowledge": -1.529397,
+       "reply_y": -7.905205,
+       "reply_n": -0.405167,
+       "ready": -7.279702,
+       "uncodable": -8.09347
+      },
+      "transplant_v1": {
+       "check": -2.307038,
+       "align": -7.307072,
+       "acknowledge": -1.515325,
+       "reply_y": -8.140941,
+       "reply_n": -0.390905,
+       "ready": -7.557062,
+       "uncodable": -8.204604
+      }
+     }
+    }
+   }
+  },
+  {
+   "sample_id": "check/q6ec3.g.move.80/target/0",
+   "word": "no",
+   "true_label": "check",
+   "twin_label": "reply_n",
+   "twin_source": "reply_n/q6ec3.f.move.79/target/0",
+   "stored": {
+    "text_only": {
+     "zeroshot": {
+      "original": {
+       "check": -2.32036,
+       "align": -1.695363,
+       "acknowledge": -4.195409,
+       "reply_y": -4.869548,
+       "reply_n": -1.869515,
+       "ready": -1.070382,
+       "uncodable": -7.588719
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -3.437289,
+       "align": -6.562284,
+       "acknowledge": -2.79269,
+       "reply_y": -9.292727,
+       "reply_n": -0.167697,
+       "ready": -3.062311,
+       "uncodable": -6.418722
+      }
+     }
+    },
+    "text_context": {
+     "zeroshot": {
+      "original": {
+       "check": -2.322773,
+       "align": -1.697769,
+       "acknowledge": -2.197817,
+       "reply_y": -3.402246,
+       "reply_n": -0.902257,
+       "ready": -3.447788,
+       "uncodable": -9.083958
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -2.069533,
+       "align": -3.694533,
+       "acknowledge": -0.428886,
+       "reply_y": -5.109041,
+       "reply_n": -2.234029,
+       "ready": -2.819547,
+       "uncodable": -6.179565
+      }
+     }
+    },
+    "audio_only": {
+     "zeroshot": {
+      "original": {
+       "check": -2.212533,
+       "align": -1.337541,
+       "acknowledge": -2.962579,
+       "reply_y": -4.756359,
+       "reply_n": -1.631385,
+       "ready": -1.962581,
+       "uncodable": -6.984823
+      },
+      "pitch_flat_v1": {
+       "check": -1.847764,
+       "align": -1.34778,
+       "acknowledge": -2.97281,
+       "reply_y": -4.766644,
+       "reply_n": -1.641653,
+       "ready": -2.347811,
+       "uncodable": -6.893462
+      },
+      "transplant_v1": {
+       "check": -2.21291,
+       "align": -1.337918,
+       "acknowledge": -2.96295,
+       "reply_y": -4.876711,
+       "reply_n": -1.626714,
+       "ready": -1.962958,
+       "uncodable": -6.880267
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -2.986297,
+       "align": -2.486255,
+       "acknowledge": -0.632446,
+       "reply_y": -5.891798,
+       "reply_n": -1.14169,
+       "ready": -4.861279,
+       "uncodable": -6.384264
+      },
+      "pitch_flat_v1": {
+       "check": -3.041289,
+       "align": -0.166281,
+       "acknowledge": -2.770993,
+       "reply_y": -7.795465,
+       "reply_n": -4.045326,
+       "ready": -5.291322,
+       "uncodable": -7.022799
+      },
+      "transplant_v1": {
+       "check": -3.88991,
+       "align": -4.139851,
+       "acknowledge": -0.693537,
+       "reply_y": -6.323217,
+       "reply_n": -0.8231,
+       "ready": -5.639879,
+       "uncodable": -6.88274
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -3.935639,
+       "align": -7.935679,
+       "acknowledge": -1.342626,
+       "reply_y": -7.34374,
+       "reply_n": -0.343707,
+       "ready": -7.185666,
+       "uncodable": -8.469664
+      },
+      "pitch_flat_v1": {
+       "check": -2.72077,
+       "align": -7.408298,
+       "acknowledge": -1.229711,
+       "reply_y": -6.981584,
+       "reply_n": -0.481546,
+       "ready": -6.845809,
+       "uncodable": -7.606688
+      },
+      "transplant_v1": {
+       "check": -4.212673,
+       "align": -8.025202,
+       "acknowledge": -1.339706,
+       "reply_y": -7.215971,
+       "reply_n": -0.340935,
+       "ready": -6.962704,
+       "uncodable": -8.404447
+      }
+     }
+    },
+    "audio_context": {
+     "zeroshot": {
+      "original": {
+       "check": -2.030217,
+       "align": -1.280229,
+       "acknowledge": -2.530253,
+       "reply_y": -4.198924,
+       "reply_n": -1.073943,
+       "ready": -3.905263,
+       "uncodable": -8.558661
+      },
+      "pitch_flat_v1": {
+       "check": -1.860612,
+       "align": -1.235621,
+       "acknowledge": -2.610653,
+       "reply_y": -4.2793,
+       "reply_n": -1.154332,
+       "ready": -3.985657,
+       "uncodable": -8.490961
+      },
+      "transplant_v1": {
+       "check": -2.050646,
+       "align": -1.300655,
+       "acknowledge": -2.550677,
+       "reply_y": -4.339336,
+       "reply_n": -1.089358,
+       "ready": -3.675682,
+       "uncodable": -8.458535
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -5.930788,
+       "align": -3.555765,
+       "acknowledge": -0.167092,
+       "reply_y": -4.872617,
+       "reply_n": -2.37257,
+       "ready": -4.930788,
+       "uncodable": -7.731076
+      },
+      "pitch_flat_v1": {
+       "check": -4.467658,
+       "align": -2.717638,
+       "acknowledge": -0.21692,
+       "reply_y": -4.581793,
+       "reply_n": -2.456755,
+       "ready": -4.967664,
+       "uncodable": -7.281003
+      },
+      "transplant_v1": {
+       "check": -6.4086,
+       "align": -3.908564,
+       "acknowledge": -0.160265,
+       "reply_y": -4.981915,
+       "reply_n": -2.356866,
+       "ready": -4.658582,
+       "uncodable": -7.786738
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -3.719266,
+       "align": -8.281797,
+       "acknowledge": -1.344321,
+       "reply_y": -8.094859,
+       "reply_n": -0.344825,
+       "ready": -8.219292,
+       "uncodable": -9.096128
+      },
+      "pitch_flat_v1": {
+       "check": -2.416693,
+       "align": -7.791723,
+       "acknowledge": -1.417077,
+       "reply_y": -8.042775,
+       "reply_n": -0.417748,
+       "ready": -8.291722,
+       "uncodable": -8.481432
+      },
+      "transplant_v1": {
+       "check": -3.963778,
+       "align": -8.338811,
+       "acknowledge": -1.336656,
+       "reply_y": -8.0872,
+       "reply_n": -0.337169,
+       "ready": -7.963806,
+       "uncodable": -8.963482
+      }
+     }
+    }
+   }
+  },
+  {
+   "sample_id": "check/q8ec5.f.move.73/target/0",
+   "word": "no",
+   "true_label": "check",
+   "twin_label": "reply_n",
+   "twin_source": "reply_n/q8ec5.f.move.171/target/0",
+   "stored": {
+    "text_only": {
+     "zeroshot": {
+      "original": {
+       "check": -2.06442,
+       "align": -1.93942,
+       "acknowledge": -4.81447,
+       "reply_y": -4.466109,
+       "reply_n": -0.841092,
+       "ready": -2.189455,
+       "uncodable": -7.953238
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -5.398683,
+       "align": -10.461169,
+       "acknowledge": -4.399569,
+       "reply_y": -11.399477,
+       "reply_n": -0.024402,
+       "ready": -6.648772,
+       "uncodable": -9.463108
+      }
+     }
+    },
+    "text_context": {
+     "zeroshot": {
+      "original": {
+       "check": -1.882306,
+       "align": -1.382306,
+       "acknowledge": -2.507357,
+       "reply_y": -3.370811,
+       "reply_n": -1.245812,
+       "ready": -2.882319,
+       "uncodable": -8.956576
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -1.438619,
+       "align": -3.813616,
+       "acknowledge": -0.972326,
+       "reply_y": -4.635623,
+       "reply_n": -1.385604,
+       "ready": -2.938635,
+       "uncodable": -5.848032
+      }
+     }
+    },
+    "audio_only": {
+     "zeroshot": {
+      "original": {
+       "check": -1.193707,
+       "align": -1.318722,
+       "acknowledge": -2.943763,
+       "reply_y": -5.362614,
+       "reply_n": -2.237633,
+       "ready": -2.818764,
+       "uncodable": -7.047548
+      },
+      "pitch_flat_v1": {
+       "check": -1.577587,
+       "align": -1.327603,
+       "acknowledge": -2.702628,
+       "reply_y": -5.241471,
+       "reply_n": -1.991481,
+       "ready": -2.452644,
+       "uncodable": -7.253593
+      },
+      "transplant_v1": {
+       "check": -1.592018,
+       "align": -1.342034,
+       "acknowledge": -2.717058,
+       "reply_y": -5.135852,
+       "reply_n": -2.010876,
+       "ready": -2.342073,
+       "uncodable": -7.448289
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -5.436025,
+       "align": -8.373507,
+       "acknowledge": -3.060966,
+       "reply_y": -6.312973,
+       "reply_n": -0.062901,
+       "ready": -8.811073,
+       "uncodable": -9.562378
+      },
+      "pitch_flat_v1": {
+       "check": -5.499468,
+       "align": -8.436925,
+       "acknowledge": -2.140075,
+       "reply_y": -7.265985,
+       "reply_n": -0.140884,
+       "ready": -9.186983,
+       "uncodable": -9.829104
+      },
+      "transplant_v1": {
+       "check": -6.121166,
+       "align": -8.871117,
+       "acknowledge": -2.246946,
+       "reply_y": -7.622596,
+       "reply_n": -0.122487,
+       "ready": -9.433666,
+       "uncodable": -10.248326
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -1.577314,
+       "align": -8.202353,
+       "acknowledge": -1.952875,
+       "reply_y": -6.9547,
+       "reply_n": -0.454672,
+       "ready": -8.077377,
+       "uncodable": -7.079893
+      },
+      "pitch_flat_v1": {
+       "check": -3.478795,
+       "align": -8.541327,
+       "acknowledge": -1.358036,
+       "reply_y": -7.733815,
+       "reply_n": -0.358786,
+       "ready": -8.103836,
+       "uncodable": -8.859828
+      },
+      "transplant_v1": {
+       "check": -3.689393,
+       "align": -8.626925,
+       "acknowledge": -1.536473,
+       "reply_y": -7.787161,
+       "reply_n": -0.287132,
+       "ready": -8.06443,
+       "uncodable": -8.913293
+      }
+     }
+    },
+    "audio_context": {
+     "zeroshot": {
+      "original": {
+       "check": -1.381024,
+       "align": -1.131034,
+       "acknowledge": -2.631064,
+       "reply_y": -4.56192,
+       "reply_n": -1.686925,
+       "ready": -3.756063,
+       "uncodable": -8.431385
+      },
+      "pitch_flat_v1": {
+       "check": -1.716934,
+       "align": -1.091938,
+       "acknowledge": -2.341964,
+       "reply_y": -4.522761,
+       "reply_n": -1.647753,
+       "ready": -3.466967,
+       "uncodable": -8.443258
+      },
+      "transplant_v1": {
+       "check": -1.612624,
+       "align": -1.112628,
+       "acknowledge": -2.362646,
+       "reply_y": -4.662107,
+       "reply_n": -1.662099,
+       "ready": -3.487653,
+       "uncodable": -8.52417
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -2.795462,
+       "align": -2.295456,
+       "acknowledge": -0.442016,
+       "reply_y": -3.961676,
+       "reply_n": -2.086648,
+       "ready": -4.420471,
+       "uncodable": -6.318295
+      },
+      "pitch_flat_v1": {
+       "check": -4.233422,
+       "align": -3.233409,
+       "acknowledge": -0.2465,
+       "reply_y": -4.348719,
+       "reply_n": -2.098668,
+       "ready": -4.23342,
+       "uncodable": -6.872827
+      },
+      "transplant_v1": {
+       "check": -4.377744,
+       "align": -3.627723,
+       "acknowledge": -0.258181,
+       "reply_y": -4.235375,
+       "reply_n": -1.985322,
+       "ready": -4.377734,
+       "uncodable": -6.946937
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -0.857531,
+       "align": -7.920058,
+       "acknowledge": -2.369356,
+       "reply_y": -7.371078,
+       "reply_n": -0.746053,
+       "ready": -8.295085,
+       "uncodable": -7.245855
+      },
+      "pitch_flat_v1": {
+       "check": -2.732646,
+       "align": -8.420177,
+       "acknowledge": -1.482747,
+       "reply_y": -8.108356,
+       "reply_n": -0.358334,
+       "ready": -8.357674,
+       "uncodable": -8.796501
+      },
+      "transplant_v1": {
+       "check": -3.05797,
+       "align": -8.558,
+       "acknowledge": -1.466887,
+       "reply_y": -8.092473,
+       "reply_n": -0.342446,
+       "ready": -8.308,
+       "uncodable": -8.843218
+      }
+     }
+    }
+   }
+  },
+  {
+   "sample_id": "reply_n/q3nc3.g.move.14/target/0",
+   "word": "no",
+   "true_label": "reply_n",
+   "twin_label": "acknowledge",
+   "twin_source": "acknowledge/q3nc2.g.move.115/target/0",
+   "stored": {
+    "text_only": {
+     "zeroshot": {
+      "original": {
+       "check": -2.32036,
+       "align": -1.695363,
+       "acknowledge": -4.195409,
+       "reply_y": -4.869548,
+       "reply_n": -1.869515,
+       "ready": -1.070382,
+       "uncodable": -7.588719
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -3.437289,
+       "align": -6.562284,
+       "acknowledge": -2.79269,
+       "reply_y": -9.292727,
+       "reply_n": -0.167697,
+       "ready": -3.062311,
+       "uncodable": -6.418722
+      }
+     }
+    },
+    "text_context": {
+     "zeroshot": {
+      "original": {
+       "check": -1.823056,
+       "align": -1.323057,
+       "acknowledge": -2.948097,
+       "reply_y": -3.423877,
+       "reply_n": -1.173877,
+       "ready": -3.073074,
+       "uncodable": -8.895966
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -4.03972,
+       "align": -8.039722,
+       "acknowledge": -4.039789,
+       "reply_y": -11.914796,
+       "reply_n": -0.039655,
+       "ready": -8.664813,
+       "uncodable": -9.915578
+      }
+     }
+    },
+    "audio_only": {
+     "zeroshot": {
+      "original": {
+       "check": -1.49183,
+       "align": -1.366847,
+       "acknowledge": -2.866872,
+       "reply_y": -5.093179,
+       "reply_n": -2.843209,
+       "ready": -1.741885,
+       "uncodable": -6.69536
+      },
+      "pitch_flat_v1": {
+       "check": -1.605485,
+       "align": -1.230507,
+       "acknowledge": -2.980526,
+       "reply_y": -5.530064,
+       "reply_n": -2.530093,
+       "ready": -1.980551,
+       "uncodable": -6.807472
+      },
+      "transplant_v1": {
+       "check": -1.344252,
+       "align": -1.219265,
+       "acknowledge": -2.844296,
+       "reply_y": -5.36328,
+       "reply_n": -3.488316,
+       "ready": -1.844299,
+       "uncodable": -6.985425
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -3.920391,
+       "align": -3.420346,
+       "acknowledge": -0.903563,
+       "reply_y": -3.474539,
+       "reply_n": -0.849523,
+       "ready": -2.795368,
+       "uncodable": -5.280456
+      },
+      "pitch_flat_v1": {
+       "check": -2.96929,
+       "align": -2.719234,
+       "acknowledge": -1.125673,
+       "reply_y": -6.005905,
+       "reply_n": -0.630832,
+       "ready": -4.219258,
+       "uncodable": -5.252384
+      },
+      "transplant_v1": {
+       "check": -3.1362,
+       "align": -0.511184,
+       "acknowledge": -1.643787,
+       "reply_y": -4.244212,
+       "reply_n": -3.369224,
+       "ready": -2.511203,
+       "uncodable": -4.14578
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -3.703144,
+       "align": -5.703148,
+       "acknowledge": -0.998138,
+       "reply_y": -4.153915,
+       "reply_n": -0.653919,
+       "ready": -3.078156,
+       "uncodable": -6.000295
+      },
+      "pitch_flat_v1": {
+       "check": -2.615478,
+       "align": -6.990489,
+       "acknowledge": -1.321815,
+       "reply_y": -6.325057,
+       "reply_n": -0.450045,
+       "ready": -5.490497,
+       "uncodable": -6.823907
+      },
+      "transplant_v1": {
+       "check": -2.888446,
+       "align": -3.388443,
+       "acknowledge": -1.053745,
+       "reply_y": -2.841127,
+       "reply_n": -1.091136,
+       "ready": -2.263448,
+       "uncodable": -4.931037
+      }
+     }
+    },
+    "audio_context": {
+     "zeroshot": {
+      "original": {
+       "check": -1.332819,
+       "align": -1.082831,
+       "acknowledge": -2.58286,
+       "reply_y": -4.836196,
+       "reply_n": -2.836218,
+       "ready": -2.207866,
+       "uncodable": -8.095736
+      },
+      "pitch_flat_v1": {
+       "check": -1.280703,
+       "align": -1.030717,
+       "acknowledge": -2.780745,
+       "reply_y": -5.22697,
+       "reply_n": -2.602001,
+       "ready": -2.405745,
+       "uncodable": -8.039412
+      },
+      "transplant_v1": {
+       "check": -1.288746,
+       "align": -1.038763,
+       "acknowledge": -2.663783,
+       "reply_y": -4.82555,
+       "reply_n": -3.075564,
+       "ready": -2.163783,
+       "uncodable": -8.112302
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -5.969568,
+       "align": -6.344514,
+       "acknowledge": -2.595695,
+       "reply_y": -3.747528,
+       "reply_n": -0.122532,
+       "ready": -6.344542,
+       "uncodable": -7.722052
+      },
+      "pitch_flat_v1": {
+       "check": -5.314723,
+       "align": -6.189669,
+       "acknowledge": -3.18369,
+       "reply_y": -6.685174,
+       "reply_n": -0.060133,
+       "ready": -8.002205,
+       "uncodable": -7.872496
+      },
+      "transplant_v1": {
+       "check": -2.792943,
+       "align": -2.417918,
+       "acknowledge": -1.197146,
+       "reply_y": -2.734101,
+       "reply_n": -0.984116,
+       "ready": -3.667929,
+       "uncodable": -3.698832
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -3.101221,
+       "align": -6.91372,
+       "acknowledge": -1.226086,
+       "reply_y": -5.111603,
+       "reply_n": -0.486604,
+       "ready": -4.101224,
+       "uncodable": -5.727567
+      },
+      "pitch_flat_v1": {
+       "check": -2.285784,
+       "align": -7.660792,
+       "acknowledge": -1.347579,
+       "reply_y": -7.224079,
+       "reply_n": -0.474074,
+       "ready": -5.785798,
+       "uncodable": -6.974273
+      },
+      "transplant_v1": {
+       "check": -2.474346,
+       "align": -4.474346,
+       "acknowledge": -1.018086,
+       "reply_y": -3.581856,
+       "reply_n": -0.831858,
+       "ready": -2.974349,
+       "uncodable": -4.519866
+      }
+     }
+    }
+   }
+  },
+  {
+   "sample_id": "reply_n/q8ec4.f.move.205/target/0",
+   "word": "no",
+   "true_label": "reply_n",
+   "twin_label": "acknowledge",
+   "twin_source": "acknowledge/q8ec4.f.move.259/target/0",
+   "stored": {
+    "text_only": {
+     "zeroshot": {
+      "original": {
+       "check": -2.06442,
+       "align": -1.93942,
+       "acknowledge": -4.81447,
+       "reply_y": -4.466109,
+       "reply_n": -0.841092,
+       "ready": -2.189455,
+       "uncodable": -7.953238
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -5.398683,
+       "align": -10.461169,
+       "acknowledge": -4.399569,
+       "reply_y": -11.399477,
+       "reply_n": -0.024402,
+       "ready": -6.648772,
+       "uncodable": -9.463108
+      }
+     }
+    },
+    "text_context": {
+     "zeroshot": {
+      "original": {
+       "check": -2.160087,
+       "align": -2.160085,
+       "acknowledge": -3.41015,
+       "reply_y": -3.340301,
+       "reply_n": -0.465292,
+       "ready": -4.910119,
+       "uncodable": -10.233073
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -8.508306,
+       "align": -12.258038,
+       "acknowledge": -5.008308,
+       "reply_y": -11.88323,
+       "reply_n": -0.008064,
+       "ready": -9.508171,
+       "uncodable": -13.259248
+      }
+     }
+    },
+    "audio_only": {
+     "zeroshot": {
+      "original": {
+       "check": -1.962391,
+       "align": -1.712411,
+       "acknowledge": -2.83743,
+       "reply_y": -4.98632,
+       "reply_n": -1.23635,
+       "ready": -2.712445,
+       "uncodable": -7.449146
+      },
+      "pitch_flat_v1": {
+       "check": -2.000017,
+       "align": -1.875036,
+       "acknowledge": -2.750062,
+       "reply_y": -4.8989,
+       "reply_n": -1.148928,
+       "ready": -2.875074,
+       "uncodable": -7.611722
+      },
+      "transplant_v1": {
+       "check": -1.402138,
+       "align": -1.527151,
+       "acknowledge": -2.152183,
+       "reply_y": -5.42123,
+       "reply_n": -3.546253,
+       "ready": -1.652197,
+       "uncodable": -7.111038
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -7.729856,
+       "align": -9.667277,
+       "acknowledge": -2.354816,
+       "reply_y": -8.605095,
+       "reply_n": -0.104951,
+       "ready": -9.917325,
+       "uncodable": -11.106321
+      },
+      "pitch_flat_v1": {
+       "check": -7.854426,
+       "align": -9.791864,
+       "acknowledge": -2.468071,
+       "reply_y": -8.843305,
+       "reply_n": -0.093177,
+       "ready": -10.041894,
+       "uncodable": -11.282095
+      },
+      "transplant_v1": {
+       "check": -9.246881,
+       "align": -8.246884,
+       "acknowledge": -0.238918,
+       "reply_y": -3.647083,
+       "reply_n": -2.522094,
+       "ready": -2.746887,
+       "uncodable": -3.491069
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -4.492478,
+       "align": -8.867535,
+       "acknowledge": -1.520716,
+       "reply_y": -8.021297,
+       "reply_n": -0.271256,
+       "ready": -7.867527,
+       "uncodable": -9.147763
+      },
+      "pitch_flat_v1": {
+       "check": -4.368675,
+       "align": -8.931234,
+       "acknowledge": -1.6187,
+       "reply_y": -8.119179,
+       "reply_n": -0.244138,
+       "ready": -8.118725,
+       "uncodable": -9.433002
+      },
+      "transplant_v1": {
+       "check": -6.940517,
+       "align": -5.753026,
+       "acknowledge": -0.703374,
+       "reply_y": -1.780938,
+       "reply_n": -1.530951,
+       "ready": -2.378029,
+       "uncodable": -5.705642
+      }
+     }
+    },
+    "audio_context": {
+     "zeroshot": {
+      "original": {
+       "check": -1.738763,
+       "align": -1.488769,
+       "acknowledge": -2.738798,
+       "reply_y": -4.294692,
+       "reply_n": -1.419713,
+       "ready": -2.488808,
+       "uncodable": -7.822334
+      },
+      "pitch_flat_v1": {
+       "check": -1.773529,
+       "align": -1.523535,
+       "acknowledge": -2.773559,
+       "reply_y": -4.204453,
+       "reply_n": -1.329476,
+       "ready": -2.648571,
+       "uncodable": -7.806337
+      },
+      "transplant_v1": {
+       "check": -1.358224,
+       "align": -1.358233,
+       "acknowledge": -2.108259,
+       "reply_y": -4.914712,
+       "reply_n": -3.289701,
+       "ready": -1.858266,
+       "uncodable": -7.715987
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -8.903065,
+       "align": -10.465457,
+       "acknowledge": -3.89717,
+       "reply_y": -9.397274,
+       "reply_n": -0.022161,
+       "ready": -11.215607,
+       "uncodable": -12.71093
+      },
+      "pitch_flat_v1": {
+       "check": -9.272236,
+       "align": -10.709569,
+       "acknowledge": -4.019643,
+       "reply_y": -9.644697,
+       "reply_n": -0.019573,
+       "ready": -11.334697,
+       "uncodable": -12.833314
+      },
+      "transplant_v1": {
+       "check": -9.720203,
+       "align": -9.157695,
+       "acknowledge": -0.544009,
+       "reply_y": -1.61364,
+       "reply_n": -1.613651,
+       "ready": -5.0952,
+       "uncodable": -6.045914
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -4.615798,
+       "align": -8.928343,
+       "acknowledge": -1.6145,
+       "reply_y": -8.11497,
+       "reply_n": -0.239947,
+       "ready": -7.740833,
+       "uncodable": -9.115894
+      },
+      "pitch_flat_v1": {
+       "check": -4.715086,
+       "align": -9.027637,
+       "acknowledge": -1.716605,
+       "reply_y": -8.217016,
+       "reply_n": -0.216991,
+       "ready": -7.840123,
+       "uncodable": -9.155476
+      },
+      "transplant_v1": {
+       "check": -7.819547,
+       "align": -5.819551,
+       "acknowledge": -0.819601,
+       "reply_y": -1.208024,
+       "reply_n": -1.958033,
+       "ready": -2.319547,
+       "uncodable": -5.696277
+      }
+     }
+    }
+   }
+  },
+  {
+   "sample_id": "acknowledge/q4nc7.g.move.189/target/0",
+   "word": "uh-huh",
+   "true_label": "acknowledge",
+   "twin_label": "reply_y",
+   "twin_source": "reply_y/q4nc7.g.move.201/target/0",
+   "stored": {
+    "text_only": {
+     "zeroshot": {
+      "original": {
+       "check": -2.09557,
+       "align": -1.220577,
+       "acknowledge": -1.09562,
+       "reply_y": -4.945023,
+       "reply_n": -4.070026,
+       "ready": -2.220588,
+       "uncodable": -9.551477
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -6.266799,
+       "align": -5.141788,
+       "acknowledge": -1.195236,
+       "reply_y": -0.82012,
+       "reply_n": -11.070138,
+       "ready": -1.39179,
+       "uncodable": -7.133561
+      }
+     }
+    },
+    "text_context": {
+     "zeroshot": {
+      "original": {
+       "check": -2.224393,
+       "align": -1.224398,
+       "acknowledge": -0.849437,
+       "reply_y": -4.074487,
+       "reply_n": -3.574514,
+       "ready": -3.349405,
+       "uncodable": -10.549195
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -9.30177,
+       "align": -9.238881,
+       "acknowledge": -3.051651,
+       "reply_y": -0.051484,
+       "reply_n": -12.30152,
+       "ready": -7.051406,
+       "uncodable": -13.364944
+      }
+     }
+    },
+    "audio_only": {
+     "zeroshot": {
+      "original": {
+       "check": -1.418277,
+       "align": -1.043291,
+       "acknowledge": -2.793326,
+       "reply_y": -5.22439,
+       "reply_n": -3.59942,
+       "ready": -1.918331,
+       "uncodable": -8.002961
+      },
+      "pitch_flat_v1": {
+       "check": -1.308399,
+       "align": -1.183417,
+       "acknowledge": -2.68345,
+       "reply_y": -4.989629,
+       "reply_n": -3.364661,
+       "ready": -1.933459,
+       "uncodable": -7.917394
+      },
+      "transplant_v1": {
+       "check": -1.263031,
+       "align": -1.138037,
+       "acknowledge": -2.638079,
+       "reply_y": -5.090941,
+       "reply_n": -3.590966,
+       "ready": -2.13808,
+       "uncodable": -8.096353
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -6.408017,
+       "align": -6.032993,
+       "acknowledge": -1.480103,
+       "reply_y": -0.968876,
+       "reply_n": -3.093912,
+       "ready": -1.470498,
+       "uncodable": -2.606441
+      },
+      "pitch_flat_v1": {
+       "check": -6.585026,
+       "align": -6.397491,
+       "acknowledge": -1.334448,
+       "reply_y": -0.627898,
+       "reply_n": -3.752956,
+       "ready": -1.960001,
+       "uncodable": -4.71063
+      },
+      "transplant_v1": {
+       "check": -7.127932,
+       "align": -7.127892,
+       "acknowledge": -1.127402,
+       "reply_y": -0.516748,
+       "reply_n": -4.766817,
+       "ready": -3.002897,
+       "uncodable": -6.128737
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -4.501145,
+       "align": -3.501145,
+       "acknowledge": -0.928264,
+       "reply_y": -1.181528,
+       "reply_n": -3.181543,
+       "ready": -1.626155,
+       "uncodable": -5.055312
+      },
+      "pitch_flat_v1": {
+       "check": -4.665358,
+       "align": -4.415359,
+       "acknowledge": -0.899878,
+       "reply_y": -0.87615,
+       "reply_n": -3.126162,
+       "ready": -2.290369,
+       "uncodable": -5.901935
+      },
+      "transplant_v1": {
+       "check": -7.528378,
+       "align": -6.77838,
+       "acknowledge": -0.846979,
+       "reply_y": -0.598554,
+       "reply_n": -7.098583,
+       "ready": -4.403382,
+       "uncodable": -9.224438
+      }
+     }
+    },
+    "audio_context": {
+     "zeroshot": {
+      "original": {
+       "check": -1.33239,
+       "align": -0.957396,
+       "acknowledge": -2.707427,
+       "reply_y": -4.888649,
+       "reply_n": -3.263677,
+       "ready": -2.207435,
+       "uncodable": -8.444424
+      },
+      "pitch_flat_v1": {
+       "check": -1.266819,
+       "align": -1.016828,
+       "acknowledge": -2.641855,
+       "reply_y": -4.928554,
+       "reply_n": -3.178581,
+       "ready": -2.26686,
+       "uncodable": -8.354843
+      },
+      "transplant_v1": {
+       "check": -1.243942,
+       "align": -0.99395,
+       "acknowledge": -2.618985,
+       "reply_y": -4.925175,
+       "reply_n": -3.300191,
+       "ready": -2.368988,
+       "uncodable": -8.418192
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -5.803834,
+       "align": -4.678814,
+       "acknowledge": -1.805411,
+       "reply_y": -0.473987,
+       "reply_n": -3.599036,
+       "ready": -1.928823,
+       "uncodable": -5.306789
+      },
+      "pitch_flat_v1": {
+       "check": -6.427989,
+       "align": -5.61547,
+       "acknowledge": -2.115275,
+       "reply_y": -0.256591,
+       "reply_n": -4.381666,
+       "ready": -2.61548,
+       "uncodable": -6.86648
+      },
+      "transplant_v1": {
+       "check": -7.351955,
+       "align": -6.851933,
+       "acknowledge": -2.169326,
+       "reply_y": -0.17616,
+       "reply_n": -5.176252,
+       "ready": -3.664443,
+       "uncodable": -7.920701
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -3.87645,
+       "align": -3.251449,
+       "acknowledge": -1.006779,
+       "reply_y": -1.357323,
+       "reply_n": -2.232328,
+       "ready": -1.75145,
+       "uncodable": -4.758493
+      },
+      "pitch_flat_v1": {
+       "check": -4.024458,
+       "align": -3.649456,
+       "acknowledge": -0.918668,
+       "reply_y": -1.201832,
+       "reply_n": -2.326838,
+       "ready": -2.149457,
+       "uncodable": -5.295176
+      },
+      "transplant_v1": {
+       "check": -7.298827,
+       "align": -6.173827,
+       "acknowledge": -0.731598,
+       "reply_y": -0.735331,
+       "reply_n": -6.360349,
+       "ready": -3.548825,
+       "uncodable": -8.795717
+      }
+     }
+    }
+   }
+  },
+  {
+   "sample_id": "acknowledge/q6nc8.f.move.117/target/0",
+   "word": "uh-huh",
+   "true_label": "acknowledge",
+   "twin_label": "reply_y",
+   "twin_source": "reply_y/q6nc8.f.move.181.9/target/0",
+   "stored": {
+    "text_only": {
+     "zeroshot": {
+      "original": {
+       "check": -1.932508,
+       "align": -1.182516,
+       "acknowledge": -0.932555,
+       "reply_y": -4.316017,
+       "reply_n": -4.191036,
+       "ready": -3.057534,
+       "uncodable": -10.38857
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -8.144003,
+       "align": -8.581452,
+       "acknowledge": -0.4565,
+       "reply_y": -1.081388,
+       "reply_n": -13.331419,
+       "ready": -3.831455,
+       "uncodable": -9.457565
+      }
+     }
+    },
+    "text_context": {
+     "zeroshot": {
+      "original": {
+       "check": -2.058666,
+       "align": -1.433671,
+       "acknowledge": -0.683712,
+       "reply_y": -3.707554,
+       "reply_n": -4.082573,
+       "ready": -4.05869,
+       "uncodable": -11.318794
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -9.517482,
+       "align": -10.204947,
+       "acknowledge": -0.205381,
+       "reply_y": -1.705294,
+       "reply_n": -14.330333,
+       "ready": -6.704953,
+       "uncodable": -12.331295
+      }
+     }
+    },
+    "audio_only": {
+     "zeroshot": {
+      "original": {
+       "check": -1.174492,
+       "align": -1.674513,
+       "acknowledge": -1.549533,
+       "reply_y": -4.901277,
+       "reply_n": -3.52631,
+       "ready": -2.549541,
+       "uncodable": -8.533568
+      },
+      "pitch_flat_v1": {
+       "check": -1.247233,
+       "align": -1.747247,
+       "acknowledge": -1.37229,
+       "reply_y": -4.750497,
+       "reply_n": -3.500531,
+       "ready": -2.622289,
+       "uncodable": -8.731654
+      },
+      "transplant_v1": {
+       "check": -1.22009,
+       "align": -1.595109,
+       "acknowledge": -1.470145,
+       "reply_y": -4.848478,
+       "reply_n": -3.59851,
+       "ready": -2.720145,
+       "uncodable": -8.742258
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -9.042822,
+       "align": -8.292803,
+       "acknowledge": -0.319702,
+       "reply_y": -1.323912,
+       "reply_n": -6.823967,
+       "ready": -7.542814,
+       "uncodable": -10.071548
+      },
+      "pitch_flat_v1": {
+       "check": -8.872711,
+       "align": -7.685188,
+       "acknowledge": -0.393454,
+       "reply_y": -1.14572,
+       "reply_n": -7.270782,
+       "ready": -7.060197,
+       "uncodable": -10.395329
+      },
+      "transplant_v1": {
+       "check": -9.443404,
+       "align": -8.38089,
+       "acknowledge": -0.353621,
+       "reply_y": -1.230608,
+       "reply_n": -7.48067,
+       "ready": -7.6309,
+       "uncodable": -10.667823
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -7.891698,
+       "align": -6.954195,
+       "acknowledge": -0.703825,
+       "reply_y": -0.70418,
+       "reply_n": -8.704221,
+       "ready": -5.829193,
+       "uncodable": -8.956285
+      },
+      "pitch_flat_v1": {
+       "check": -8.084987,
+       "align": -6.959989,
+       "acknowledge": -0.834813,
+       "reply_y": -0.58492,
+       "reply_n": -9.584973,
+       "ready": -5.959986,
+       "uncodable": -9.4623
+      },
+      "transplant_v1": {
+       "check": -8.080223,
+       "align": -6.767722,
+       "acknowledge": -0.768194,
+       "reply_y": -0.6434,
+       "reply_n": -9.143456,
+       "ready": -5.892717,
+       "uncodable": -9.083142
+      }
+     }
+    },
+    "audio_context": {
+     "zeroshot": {
+      "original": {
+       "check": -1.253231,
+       "align": -1.253246,
+       "acknowledge": -1.878268,
+       "reply_y": -4.756967,
+       "reply_n": -3.506965,
+       "ready": -2.378282,
+       "uncodable": -8.764118
+      },
+      "pitch_flat_v1": {
+       "check": -1.253353,
+       "align": -1.253367,
+       "acknowledge": -1.878388,
+       "reply_y": -4.661255,
+       "reply_n": -3.53627,
+       "ready": -2.378406,
+       "uncodable": -8.88992
+      },
+      "transplant_v1": {
+       "check": -1.229492,
+       "align": -1.229503,
+       "acknowledge": -1.854525,
+       "reply_y": -4.762343,
+       "reply_n": -3.637367,
+       "ready": -2.479545,
+       "uncodable": -8.971198
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -9.541576,
+       "align": -8.354058,
+       "acknowledge": -0.166942,
+       "reply_y": -1.920718,
+       "reply_n": -7.545769,
+       "ready": -7.85407,
+       "uncodable": -10.105863
+      },
+      "pitch_flat_v1": {
+       "check": -9.644624,
+       "align": -7.894605,
+       "acknowledge": -0.231541,
+       "reply_y": -1.608583,
+       "reply_n": -7.858654,
+       "ready": -7.519617,
+       "uncodable": -10.48326
+      },
+      "transplant_v1": {
+       "check": -10.164779,
+       "align": -8.539762,
+       "acknowledge": -0.184752,
+       "reply_y": -1.811539,
+       "reply_n": -8.186603,
+       "ready": -8.227272,
+       "uncodable": -10.623739
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -8.208257,
+       "align": -6.770753,
+       "acknowledge": -0.770248,
+       "reply_y": -0.645611,
+       "reply_n": -8.645649,
+       "ready": -5.395747,
+       "uncodable": -8.83442
+      },
+      "pitch_flat_v1": {
+       "check": -8.399745,
+       "align": -6.837247,
+       "acknowledge": -0.837174,
+       "reply_y": -0.587324,
+       "reply_n": -9.462369,
+       "ready": -5.462238,
+       "uncodable": -9.213694
+      },
+      "transplant_v1": {
+       "check": -8.275542,
+       "align": -6.713041,
+       "acknowledge": -0.839512,
+       "reply_y": -0.589767,
+       "reply_n": -8.964805,
+       "ready": -5.463031,
+       "uncodable": -8.778604
+      }
+     }
+    }
+   }
+  },
+  {
+   "sample_id": "reply_y/q4ec3.g.move.128/target/0",
+   "word": "uh-huh",
+   "true_label": "reply_y",
+   "twin_label": "acknowledge",
+   "twin_source": "acknowledge/q4ec3.f.move.62/target/0",
+   "stored": {
+    "text_only": {
+     "zeroshot": {
+      "original": {
+       "check": -2.09557,
+       "align": -1.220577,
+       "acknowledge": -1.09562,
+       "reply_y": -4.945023,
+       "reply_n": -4.070026,
+       "ready": -2.220588,
+       "uncodable": -9.551477
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -6.266799,
+       "align": -5.141788,
+       "acknowledge": -1.195236,
+       "reply_y": -0.82012,
+       "reply_n": -11.070138,
+       "ready": -1.39179,
+       "uncodable": -7.133561
+      }
+     }
+    },
+    "text_context": {
+     "zeroshot": {
+      "original": {
+       "check": -2.34636,
+       "align": -1.34636,
+       "acknowledge": -0.721403,
+       "reply_y": -4.526129,
+       "reply_n": -3.901145,
+       "ready": -3.346377,
+       "uncodable": -10.671147
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -9.477903,
+       "align": -9.102674,
+       "acknowledge": -1.810245,
+       "reply_y": -0.18514,
+       "reply_n": -12.810177,
+       "ready": -6.040183,
+       "uncodable": -12.936112
+      }
+     }
+    },
+    "audio_only": {
+     "zeroshot": {
+      "original": {
+       "check": -1.686297,
+       "align": -1.31132,
+       "acknowledge": -2.186354,
+       "reply_y": -5.367413,
+       "reply_n": -3.74243,
+       "ready": -1.561354,
+       "uncodable": -7.707724
+      },
+      "pitch_flat_v1": {
+       "check": -1.657101,
+       "align": -1.28212,
+       "acknowledge": -2.28214,
+       "reply_y": -5.3599,
+       "reply_n": -3.859929,
+       "ready": -1.532151,
+       "uncodable": -7.909581
+      },
+      "transplant_v1": {
+       "check": -1.69797,
+       "align": -1.197986,
+       "acknowledge": -2.573017,
+       "reply_y": -5.254072,
+       "reply_n": -3.629089,
+       "ready": -1.573022,
+       "uncodable": -7.386744
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -7.604306,
+       "align": -5.229291,
+       "acknowledge": -0.390485,
+       "reply_y": -1.395235,
+       "reply_n": -6.770298,
+       "ready": -2.979296,
+       "uncodable": -6.517316
+      },
+      "pitch_flat_v1": {
+       "check": -8.603816,
+       "align": -4.791297,
+       "acknowledge": -0.794039,
+       "reply_y": -4.048242,
+       "reply_n": -9.548332,
+       "ready": -0.6663,
+       "uncodable": -7.483154
+      },
+      "transplant_v1": {
+       "check": -7.677095,
+       "align": -5.677091,
+       "acknowledge": -0.615194,
+       "reply_y": -2.08007,
+       "reply_n": -4.455109,
+       "ready": -1.989593,
+       "uncodable": -1.867295
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -8.91794,
+       "align": -8.230411,
+       "acknowledge": -0.980637,
+       "reply_y": -0.480804,
+       "reply_n": -9.105854,
+       "ready": -6.605384,
+       "uncodable": -9.170875
+      },
+      "pitch_flat_v1": {
+       "check": -8.009848,
+       "align": -5.009811,
+       "acknowledge": -0.759851,
+       "reply_y": -1.010238,
+       "reply_n": -8.88528,
+       "ready": -1.8848,
+       "uncodable": -8.137284
+      },
+      "transplant_v1": {
+       "check": -7.732018,
+       "align": -6.482017,
+       "acknowledge": -0.729366,
+       "reply_y": -0.735482,
+       "reply_n": -5.860506,
+       "ready": -3.73201,
+       "uncodable": -6.794044
+      }
+     }
+    },
+    "audio_context": {
+     "zeroshot": {
+      "original": {
+       "check": -1.529308,
+       "align": -1.154314,
+       "acknowledge": -2.029335,
+       "reply_y": -4.532842,
+       "reply_n": -3.282852,
+       "ready": -2.029352,
+       "uncodable": -8.480328
+      },
+      "pitch_flat_v1": {
+       "check": -1.544508,
+       "align": -1.169526,
+       "acknowledge": -2.169548,
+       "reply_y": -4.423025,
+       "reply_n": -3.173033,
+       "ready": -1.919559,
+       "uncodable": -8.473785
+      },
+      "transplant_v1": {
+       "check": -1.500363,
+       "align": -1.125374,
+       "acknowledge": -2.250393,
+       "reply_y": -4.503813,
+       "reply_n": -3.253792,
+       "ready": -2.000401,
+       "uncodable": -8.327863
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -9.210961,
+       "align": -8.273445,
+       "acknowledge": -0.440619,
+       "reply_y": -1.067844,
+       "reply_n": -7.1929,
+       "ready": -5.398452,
+       "uncodable": -9.067393
+      },
+      "pitch_flat_v1": {
+       "check": -9.589622,
+       "align": -7.839598,
+       "acknowledge": -0.220592,
+       "reply_y": -1.972799,
+       "reply_n": -8.097853,
+       "ready": -3.089599,
+       "uncodable": -9.034467
+      },
+      "transplant_v1": {
+       "check": -8.667074,
+       "align": -8.417065,
+       "acknowledge": -0.296974,
+       "reply_y": -1.602651,
+       "reply_n": -4.477671,
+       "ready": -4.042066,
+       "uncodable": -4.798657
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -8.959567,
+       "align": -8.08454,
+       "acknowledge": -0.834722,
+       "reply_y": -0.58487,
+       "reply_n": -9.334913,
+       "ready": -5.834522,
+       "uncodable": -9.086794
+      },
+      "pitch_flat_v1": {
+       "check": -8.076357,
+       "align": -5.576321,
+       "acknowledge": -0.771925,
+       "reply_y": -0.897426,
+       "reply_n": -8.522461,
+       "ready": -2.201309,
+       "uncodable": -8.086383
+      },
+      "transplant_v1": {
+       "check": -7.860474,
+       "align": -6.547971,
+       "acknowledge": -0.73585,
+       "reply_y": -0.74128,
+       "reply_n": -5.991302,
+       "ready": -3.672964,
+       "uncodable": -6.987823
+      }
+     }
+    }
+   }
+  },
+  {
+   "sample_id": "reply_y/q4ec3.g.move.68/target/0",
+   "word": "uh-huh",
+   "true_label": "reply_y",
+   "twin_label": "acknowledge",
+   "twin_source": "acknowledge/q4ec3.f.move.219/target/0",
+   "stored": {
+    "text_only": {
+     "zeroshot": {
+      "original": {
+       "check": -2.09557,
+       "align": -1.220577,
+       "acknowledge": -1.09562,
+       "reply_y": -4.945023,
+       "reply_n": -4.070026,
+       "ready": -2.220588,
+       "uncodable": -9.551477
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -6.266799,
+       "align": -5.141788,
+       "acknowledge": -1.195236,
+       "reply_y": -0.82012,
+       "reply_n": -11.070138,
+       "ready": -1.39179,
+       "uncodable": -7.133561
+      }
+     }
+    },
+    "text_context": {
+     "zeroshot": {
+      "original": {
+       "check": -2.4843,
+       "align": -1.484303,
+       "acknowledge": -0.609344,
+       "reply_y": -4.584435,
+       "reply_n": -4.084452,
+       "ready": -3.484318,
+       "uncodable": -10.806516
+      }
+     },
+     "e6": {
+      "original": {
+       "check": -10.102694,
+       "align": -10.727467,
+       "acknowledge": -3.050848,
+       "reply_y": -0.050728,
+       "reply_n": -12.300756,
+       "ready": -7.665002,
+       "uncodable": -13.739298
+      }
+     }
+    },
+    "audio_only": {
+     "zeroshot": {
+      "original": {
+       "check": -1.417226,
+       "align": -1.792249,
+       "acknowledge": -1.917276,
+       "reply_y": -5.18611,
+       "reply_n": -3.31113,
+       "ready": -1.667288,
+       "uncodable": -7.463899
+      },
+      "pitch_flat_v1": {
+       "check": -1.416717,
+       "align": -1.916733,
+       "acknowledge": -1.666763,
+       "reply_y": -5.185572,
+       "reply_n": -3.310603,
+       "ready": -1.791783,
+       "uncodable": -7.652263
+      },
+      "transplant_v1": {
+       "check": -1.437135,
+       "align": -1.68715,
+       "acknowledge": -2.06218,
+       "reply_y": -5.331101,
+       "reply_n": -3.456113,
+       "ready": -1.562182,
+       "uncodable": -7.261242
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -7.129266,
+       "align": -5.879258,
+       "acknowledge": -0.502635,
+       "reply_y": -1.015414,
+       "reply_n": -5.39046,
+       "ready": -4.379263,
+       "uncodable": -6.81699
+      },
+      "pitch_flat_v1": {
+       "check": -7.092562,
+       "align": -4.967537,
+       "acknowledge": -0.511675,
+       "reply_y": -1.017075,
+       "reply_n": -6.267131,
+       "ready": -3.967546,
+       "uncodable": -7.950938
+      },
+      "transplant_v1": {
+       "check": -6.9665,
+       "align": -5.966493,
+       "acknowledge": -0.346579,
+       "reply_y": -1.510179,
+       "reply_n": -4.760208,
+       "ready": -3.466497,
+       "uncodable": -5.223579
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -7.774998,
+       "align": -7.775005,
+       "acknowledge": -0.76853,
+       "reply_y": -0.653564,
+       "reply_n": -5.278588,
+       "ready": -6.462493,
+       "uncodable": -7.770803
+      },
+      "pitch_flat_v1": {
+       "check": -8.203187,
+       "align": -7.703176,
+       "acknowledge": -0.703066,
+       "reply_y": -0.704663,
+       "reply_n": -7.204694,
+       "ready": -5.953169,
+       "uncodable": -8.393177
+      },
+      "transplant_v1": {
+       "check": -7.528574,
+       "align": -7.278575,
+       "acknowledge": -0.599081,
+       "reply_y": -0.857971,
+       "reply_n": -5.607998,
+       "ready": -5.028567,
+       "uncodable": -6.851222
+      }
+     }
+    },
+    "audio_context": {
+     "zeroshot": {
+      "original": {
+       "check": -1.385667,
+       "align": -1.260682,
+       "acknowledge": -1.760705,
+       "reply_y": -4.963569,
+       "reply_n": -3.463592,
+       "ready": -2.135711,
+       "uncodable": -8.689823
+      },
+      "pitch_flat_v1": {
+       "check": -1.407734,
+       "align": -1.40775,
+       "acknowledge": -1.532766,
+       "reply_y": -4.884619,
+       "reply_n": -3.509646,
+       "ready": -2.157776,
+       "uncodable": -8.837329
+      },
+      "transplant_v1": {
+       "check": -1.423069,
+       "align": -1.298092,
+       "acknowledge": -1.673107,
+       "reply_y": -5.000982,
+       "reply_n": -3.501004,
+       "ready": -2.048113,
+       "uncodable": -8.578467
+      }
+     },
+     "e7": {
+      "original": {
+       "check": -9.413452,
+       "align": -9.350934,
+       "acknowledge": -2.020952,
+       "reply_y": -0.147245,
+       "reply_n": -6.772329,
+       "ready": -8.288444,
+       "uncodable": -11.585119
+      },
+      "pitch_flat_v1": {
+       "check": -9.583113,
+       "align": -9.083072,
+       "acknowledge": -1.808218,
+       "reply_y": -0.183725,
+       "reply_n": -7.683845,
+       "ready": -7.895586,
+       "uncodable": -11.934854
+      },
+      "transplant_v1": {
+       "check": -8.604818,
+       "align": -8.792299,
+       "acknowledge": -1.229541,
+       "reply_y": -0.361352,
+       "reply_n": -5.36142,
+       "ready": -7.292306,
+       "uncodable": -9.793721
+      }
+     },
+     "e8": {
+      "original": {
+       "check": -7.835488,
+       "align": -8.14799,
+       "acknowledge": -0.766743,
+       "reply_y": -0.653031,
+       "reply_n": -5.153046,
+       "ready": -6.710484,
+       "uncodable": -7.956208
+      },
+      "pitch_flat_v1": {
+       "check": -8.334705,
+       "align": -8.084697,
+       "acknowledge": -0.765981,
+       "reply_y": -0.642223,
+       "reply_n": -7.392247,
+       "ready": -6.209682,
+       "uncodable": -8.642738
+      },
+      "transplant_v1": {
+       "check": -7.588594,
+       "align": -7.401093,
+       "acknowledge": -0.65179,
+       "reply_y": -0.785631,
+       "reply_n": -5.535646,
+       "ready": -5.276089,
+       "uncodable": -7.028544
+      }
+     }
+    }
+   }
+  }
+ ]
+}
