@@ -82,6 +82,16 @@ sbatch scripts/sol/analysis.sbatch                          # RQ2/RQ3 analyses o
 
 [docs/finetuning.md](docs/finetuning.md) lists every training run and ablation, and [`results/rq2_rq3_3b/README.md`](results/rq2_rq3_3b/README.md) gives the commands that regenerate the analysis tables.
 
+## Live demo
+
+[`demo/`](demo/README.md) is a web page that plays 32 test clips and shows how zero-shot 3B, E6, E7 and E8 answer on the transcript, the original audio, and the pitch-flattened and pitch-transplanted audio. It runs on any laptop with Python 3.9 or newer and nothing else installed:
+
+```bash
+python3 -m demo.server --stored --port 8766     # then open http://localhost:8766
+```
+
+This mode shows the audio, the preceding words and the paper's stored scores for every model and condition. To recompute the scores live on a Sol A100 (ASU VPN and a Sol account needed), see [demo/README.md](demo/README.md).
+
 ## Limitations
 
 All clips are a single word, so the benchmark cannot show how accuracy changes with utterance length. The speakers are mostly Glasgow English speakers, who often end statements with a rise, so the pitch patterns may not transfer to other varieties. Two tags are very rare in test (`check`, 3 moves; `uncodable`, 16), and macro-F1 is sensitive to them. The E6, E7 and E8 runs use one seed each. The 7B model was evaluated zero-shot only, and fine-tuning it is left to future work.

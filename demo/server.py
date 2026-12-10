@@ -8,11 +8,12 @@ Runs on a Sol GPU node (scripts/sol/demo.sbatch) and is reached through an SSH t
 with the seven-tag config), so a live score matches the stored one up to GPU nondeterminism.
 
     python -m demo.server --port 8765                 # on Sol, from the repository root
-    python -m demo.server --fake --port 8765          # page only: stored scores, no GPU or audio
+    python3 -m demo.server --stored --port 8766        # any laptop: stored scores and bundled audio
 """
 import argparse
 import json
 import math
+import re
 import threading
 import time
 from http import HTTPStatus
@@ -24,6 +25,15 @@ ROOT = Path(__file__).resolve().parents[1]
 HERE = Path(__file__).resolve().parent
 CLIPS = json.loads((HERE / "clips.json").read_text())
 BY_ID = {c["sample_id"]: c for c in CLIPS["clips"]}
+# Stored mode: the exact wavs the models receive and the preceding words, fetched once from the live
+# server (demo/audio/<move>/<variant>.wav, demo/contexts.json). Map Task audio, CC BY-NC-SA 2.5.
+AUDIO_DIR = HERE / "audio"
+CONTEXTS = json.loads((HERE / "contexts.json").read_text()) if (HERE / "contexts.json").exists() else {}
+
+
+def stored_audio(sample_id, variant):
+    path = AUDIO_DIR / re.sub(r"[^A-Za-z0-9.]+", "_", sample_id.split("/")[1]) / f"{variant}.wav"
+    return path.read_bytes() if path.exists() else None
 MODEL_NAMES = {"zeroshot": "Zero-shot 3B", "e6": "E6 text-only LoRA", "e7": "E7 standard LoRA",
                "e8": "E8 matched LoRA"}
 AUDIO = set(CLIPS["audio_conditions"])
@@ -143,9 +153,10 @@ class Handler(BaseHTTPRequestHandler):
             if sample_id not in BY_ID or variant not in CLIPS["variants"]:
                 return self.send({"error": "unknown clip or variant"}, status=HTTPStatus.NOT_FOUND)
             if url.path == "/api/audio":
-                if self.live is None:
-                    return self.send({"error": "no audio in --fake mode"}, status=HTTPStatus.NOT_FOUND)
-                return self.send(self.live.audio(sample_id, variant), "audio/wav")
+                audio = self.live.audio(sample_id, variant) if self.live else stored_audio(sample_id, variant)
+                if audio is None:
+                    return self.send({"error": "no bundled audio for this clip"}, status=HTTPStatus.NOT_FOUND)
+                return self.send(audio, "audio/wav")
             if url.path == "/api/score":
                 condition = query.get("condition", "audio_only")
                 if condition not in CLIPS["conditions"] or variant not in variants_for(condition):
@@ -163,10 +174,11 @@ class Handler(BaseHTTPRequestHandler):
         for clip in CLIPS["clips"]:
             stored = {c: {m: {v: summary(m, logps, c) for v, logps in by_variant.items()}
                           for m, by_variant in by_model.items()} for c, by_model in clip["stored"].items()}
-            context = self.live.context(clip["sample_id"]) if self.live else None
+            context = self.live.context(clip["sample_id"]) if self.live else CONTEXTS.get(clip["sample_id"])
             out.append({k: clip[k] for k in ("sample_id", "word", "true_label", "twin_label")}
                        | {"stored": stored, "context": context})
-        return {"live": self.live is not None, "labels": CLIPS["labels"], "model_names": MODEL_NAMES,
+        has_audio = self.live is not None or stored_audio(CLIPS["clips"][0]["sample_id"], "original") is not None
+        return {"live": self.live is not None, "audio": has_audio, "labels": CLIPS["labels"], "model_names": MODEL_NAMES,
                 "conditions": CLIPS["conditions"], "variants": CLIPS["variants"],
                 "audio_conditions": CLIPS["audio_conditions"], "clips": out}
 
@@ -175,7 +187,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--host", default="0.0.0.0")
-    parser.add_argument("--fake", action="store_true", help="serve stored scores only (no GPU, no audio)")
+    parser.add_argument("--stored", "--fake", dest="fake", action="store_true",
+                        help="no models: the paper's stored scores with the bundled audio (runs anywhere)")
     parser.add_argument("--config", type=Path, default=ROOT / "baselines/configs/hcrc_native_seven_v1.json")
     parser.add_argument("--splits-dir", type=Path, default=None, help="default <data root>/exports/splits")
     parser.add_argument("--data-root", type=Path, default=None,

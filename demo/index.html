@@ -86,7 +86,7 @@ async function init() {
     return;
   }
   document.getElementById("status").textContent = DATA.live
-    ? "Connected to Sol: models loaded" : "Stored scores only (no live models)";
+    ? "Connected to Sol: models loaded" : "Stored scores from the paper's runs (no live models)";
   const list = document.getElementById("list");
   const words = [...new Set(DATA.clips.map(c => c.word))];
   for (const w of words) {
@@ -134,8 +134,8 @@ function render() {
   const ctx = c.context
     ? (c.context.length ? c.context.map(u => `<b>${esc(u.speaker)}:</b> ${esc(u.text)}`).join(" &nbsp; ")
                         : "none (start of the conversation)")
-    : "shown when connected to Sol";
-  const audio = v => DATA.live ? `<audio controls preload="none" src="api/audio?id=${encodeURIComponent(c.sample_id)}&variant=${v}"></audio>` : "";
+    : "not available";
+  const audio = v => DATA.audio ? `<audio controls preload="none" src="api/audio?id=${encodeURIComponent(c.sample_id)}&variant=${v}"></audio>` : "";
   const variants = variantsFor(condition);
   const head = !isAudio(condition)
     ? `<th>Transcript<span class="sub">the model reads "${esc(c.word)}"${condition === "text_context"
@@ -156,7 +156,7 @@ function render() {
     <div class="context">Preceding words: ${ctx}</div>
     <div class="controls">
       <div class="seg">${DATA.conditions.map(k => `<button class="${k === condition ? "on" : ""}" data-c="${k}">${NICE[k]}</button>`).join("")}</div>
-      <button class="run" id="run" ${DATA.live ? "" : "disabled"}>Run live on Sol</button>
+      <button class="run" id="run" ${DATA.live ? "" : "disabled"}>${DATA.live ? "Run live on Sol" : "Live scoring needs Sol"}</button>
       <span class="source" id="src">${liveRes ? "Live scores from Sol" : "Stored scores from the paper's runs"}</span>
     </div>
     <table><thead><tr><th>Model</th>${Array.isArray(head) ? head.join("") : head}</tr></thead><tbody>${rows}</tbody></table>
