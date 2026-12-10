@@ -1,110 +1,86 @@
-# Audio dialogue-act dataset pipeline
+# When Words Aren't Enough: Prosody-Aware Intent Understanding in AudioLLMs
 
-This project prepares HCRC Map Task dialogue-act clips for experiments on
-conversational context and prosody. Teammates should use these files:
+Short responses such as "right", "okay" or "mmhmm" can acknowledge, answer, or signal readiness, and often only the voice separates these functions. This repository tests whether audio language models (AudioLLMs) use that prosody. We classify the dialogue act of one-word responses from the HCRC Map Task corpus with Qwen2.5-Omni (3B and 7B), measure how much the audio and the preceding dialogue contribute, and fine-tune the 3B model to rely more on pitch.
 
-- `data_loader.py` is the read API. Import `DataLoader`. It loads clips, finds a word,
-  and downloads instances.
-- `data_writer.py` is the write API. Import `DataWriter`. It writes a variant
-  and the train, eval, and test lists.
-- `data_pipeline_demo.py` walks through both. It loads the word `aye`, and the
-  writer steps are there to look at, including a fake training loop.
+CSE 576 course project, Arizona State University: Tyler Sheets, Prathyush Vasa, Benjamin Aspinall, Juan Koshy Roshan and Baaz Jhaj.
 
-## The demo
+## Research questions
 
-`data_pipeline_demo.py` is just a demo. It walks through an example of loading
-the word `aye` and downloading it, so the shape of the calls is easy to see.
-It also goes through a fake training loop, the one in section 9. There is
-no model.
+- **RQ1 (Failure).** As an utterance shrinks from a full sentence to a single word, how much does intent accuracy drop for AudioLLMs, and do they outperform text-only LLMs given the same transcript?
+- **RQ2 (Prosody use).** Do AudioLLMs actually use prosody to infer intent? We test this with pitch-flattened audio, same-word pairs with different intents, and linear probes of internal representations.
+- **RQ3 (Context).** How much does the preceding dialogue recover intent, and does it complement or override prosody?
+- **RQ4 (Fix).** Does lexically matched LoRA fine-tuning plus DPO increase prosody use in this ~3B model, and do ablations attribute any gains to audio rather than to text or context?
 
-## Calling the loader yourself
+## Benchmark
 
-`loader = DataLoader()` holds `exports`. `loader.min_conversations` is 8.
-After `load_splits`, the records are `loader.train`,
-`loader.eval`, and `loader.test`. `eval` is the validation split.
+The benchmark contains 8,122 one-word responses from the HCRC Map Task. A word is kept for a tag when moves of that word with that tag occur in at least ten conversations, and only if it clears that bar under more than one tag. This leaves ten words: *right, okay, uh-huh, yeah, mmhmm, no, yes, aye, ehm* and *mm*. The moves carry seven native dialogue-act tags, `uncodable` included. Conversations are split 80/10/10 so that a conversation never appears in two splits, and the test split holds 2,667 moves. Each clip is cut from the speaker's own channel and padded by up to 0.15 s (`baselines/configs/hcrc_native_seven_v1.json`). Every model is evaluated under four input conditions: text only, text + context, audio only, and audio + context. The context is the eight preceding words as text, with speaker labels. Audio conditions never receive the target transcript.
 
-| Method | Parameters | Explanation |
-| --- | --- | --- |
-| `load_sample` | `sample` | `sample` is a `tag/move/direction/width` id. The dialogue-act tag is the first part, and the clip is read from `exports/<tag>`. Returns the clip; `context` maps `before`, `after`, and `surrounding` to word windows 1 through 8. |
-| `find_instances` | `word`, `export_root` | One `WordInstance` (`sample_id`, `directory`, `move`) per exported target whose whole text is `word`. `export_root` limits the scan and defaults to `loader.exports`. |
-| `top_short_phrases` | `top_n=10`, `max_tokens=1` | Ranks short forms across every dialogue-act tag. A form is kept only when it occurs in at least `loader.min_conversations` conversations. `max_tokens` is the longest phrase, in tokens. The default is 1. Returns the top `top_n` forms and their counts. |
-| `select_short` | `dialogue_act`, `max_tokens=1` | Short forms kept for one tag, using `loader.min_conversations`. |
-| `assign_splits` | `conversation_ids`, `ratios`, `seed=576` | Assigns conversations to train, validation, and test. The default shares are 80/10/10. |
-| `load_splits` | `split_dir` | Reads the split files and stores them on `loader.train`, `loader.eval`, and `loader.test`. Each record has `word`, `sample_id`, `move`, and a `directory` relative to the repository root. `split_dir` defaults to `exports/splits`. |
-| `download_instances` | `word`, `dialogue_act` | Exports that short form under that tag, using `loader.min_conversations`. |
-| `download_all` | `top_n=10` | Downloads the top short phrases, using `loader.min_conversations`. It is meant to be run on ASU Sol. |
-| `load_label_descriptions` | `path` | Reads the dialogue-act tag names. `path` defaults to the corpus label file. |
-| `show_act_tags` | `word` | Looks up `word` and returns a tuple of `(label, conversations)` for every dialogue-act label it occurs under, highest conversation count first. |
+Two audio controls are derived from each clip with Praat. A pitch-flattened copy (`pitch_flat_v1`) removes the F0 contour. A pitch-transplanted twin (`transplant_v1`) gives the clip the contour of the same word spoken with a different tag. A model that uses pitch should lose accuracy on the flattened copy and move toward the donor's tag on the twin.
 
-## Calling the writer
+## Main results
 
-`writer = DataWriter()`.
+All scores are macro-F1 on the test split. Confidence intervals come from a conversation-level bootstrap.
 
-| Method | Parameters | Explanation |
-| --- | --- | --- |
-| `write_instance_splits` | `output_dir` | Reads every exported clip under `exports` and writes train, eval, and test. A conversation's clips stay together. `output_dir` defaults to `exports/splits`. Call `loader.load_splits` to read them back. |
-| `write_variant` | `sample`, `audio`, `variant_id` | Saves an altered wav next to the original clip. |
+| Model | Text + context | Audio only | Audio + context |
+|---|---:|---:|---:|
+| Per-word training majority | 0.446 | 0.446 | 0.446 |
+| Zero-shot 3B (calibrated) | 0.350 | 0.342 | 0.298 |
+| Zero-shot 7B (calibrated) | 0.420 | 0.335 | 0.330 |
+| Standard LoRA, 3B (B3) | 0.412 | 0.659 | 0.691 |
+| Full method, 3B (matched LoRA + twins + DPO, 3 seeds) | 0.434 | 0.608 | 0.618 |
 
-## Where the clips live
+- **RQ1.** Zero-shot, neither model exceeds the per-word majority baseline, and audio does not reliably outperform the transcript. All clips are one word long, so the answer covers only the single-word end of the length range.
+- **RQ2.** The signal carries intent beyond the word: a classifier on word + prosody features gains 0.078 [0.038, 0.119] over the word alone. The 3B model encodes it, as a linear probe on its audio layer 12 beats the word lookup by 0.144. However, the zero-shot answer does not act on it. Flattening costs 0.027, and transplanted contours move the answer to the donor's tag no more often than flattening does (7.0% vs. 7.5%).
+- **RQ3.** Context hurts zero-shot 3B on audio (-0.046) and helps after fine-tuning (E7 +0.048).
+- **RQ4.** The full method does not exceed standard LoRA. The matched run E8 relies on pitch more than zero-shot 3B and E7 (transplant drop 0.081 vs. 0.047 and 0.055) but is less accurate than E7. Most of the gain over zero-shot comes from learning the task from words and context: the text-only LoRA E6 reaches 0.656 on text + context, and the audio model adds 0.030 [0.005, 0.058]. Flattening the pitch costs every model less than 0.05.
 
-Checked-in audio for the demo is `mmhmm` tagged `acknowledge`:
+Full tables are in [`results/zero_shot_padded_top10/`](results/zero_shot_padded_top10/README.md) (zero-shot), [`results/finetune_padded_top10/summary.md`](results/finetune_padded_top10/summary.md) (B3, the full method and its ablations) and [`results/rq2_rq3_3b/`](results/rq2_rq3_3b/README.md) (classifier, probes, zero-shot pitch tests, and the E6/E7/E8 comparison).
 
-`exports/acknowledge/conversations/<eye_contact|no_eye_contact>/<familiar|unfamiliar>/<conversation>/instance_N/`
+## Repository layout
 
-The `e` or `n` in a conversation ID such as `q1ec3` is eye contact. Familiarity
-comes from the corpus index, not from the ID.
+| Path | Contents |
+|---|---|
+| `hcrc/`, `dialogue_data/` | Map Task download, move labels and alignment, speaker-channel clip extraction |
+| `data_loader.py`, `data_writer.py` | Read and write API for clips, splits and audio variants ([docs/data_pipeline.md](docs/data_pipeline.md)) |
+| `baselines/` | Zero-shot runner: prompts, the four conditions, the Qwen backend, label scoring ([docs/zero_shot_baselines.md](docs/zero_shot_baselines.md)) |
+| `finetune/` | Prosody features, pitch variants, LoRA SFT and DPO, scoring and plots ([docs/finetuning.md](docs/finetuning.md)) |
+| `scripts/analysis/` | RQ2/RQ3 analyses: feature extraction, hidden states, classifier, probes, run comparison |
+| `scripts/zero_shot/` | Scoring, calibration and figures for the zero-shot runs (CPU only) |
+| `scripts/sol/` | Slurm jobs for ASU Sol: data download, preparation, training, zero-shot and analysis |
+| `kits/updated-top10-baselines-v1/` | The code that produced the seven-tag zero-shot results |
+| `results/` | Committed scores, reports and figures (each folder has its own README) |
+| `tests/` | Unit tests |
+| `docs/` | Pipeline, baseline, fine-tuning and channel-mapping documentation |
 
-Inside each instance folder:
+The clips (`exports/`), Sol logs (`logs/`) and run folders (`runs/`) are not committed.
 
-- `instance_N.json` is the target. `sample_id` is `tag/move/direction/width`,
-  for example `acknowledge/q1ec3.f.move.10/target/0`. `move` is the move path.
-  `audio` is `instance_N.wav`.
-- `instance_N.txt` is the transcript.
-- `instance_N.wav` is the target clip.
-- `before/`, `after/`, and `surrounding/` each hold `instance_N.json`, a list
-  of eight windows, plus `<width>.wav` for each window.
+## Getting started
 
-`exports/splits/train.json`, `eval.json`, and `test.json` are the split lists.
-The demo rewrites them for `mmhmm` under `acknowledge`.
+Use Python 3.10 or newer from the repository root. The unit tests need only the standard library and the corpus files in the checkout:
 
-## Setup
+```bash
+python -m unittest discover -s tests
+python -m baselines --backend fake --fixture --conditions all --output <new-dir>   # pipeline check, no model
+```
 
-Use Python 3.10 or newer from the repository root. The loader uses the
-standard library plus the corpus files already in the checkout. Mix
-recordings are read from `hcrcmaptask.nxtformatv2-1/maptaskv2-1/Data/signals`
-under that root.
-
-Each mix file is stereo. The pipeline uses channel 0 for the giver and
-channel 1 for the follower. `docs/hcrc_channels.md` describes the check
-that reads a mix file before it reports agreement.
-
-## Zero-shot baselines and listening test
-
-`python -m baselines` runs Qwen2.5-Omni-3B on the exported clips under four input
-conditions (text only, text + context, audio only, audio + context). Usage, the
-prompt, and the prediction format are in `docs/zero_shot_baselines.md`; the model's
-Python dependencies are in `baselines/requirements-qwen.txt`.
-
-The greedy 3B scores and figures are in `results/zero_shot_test/`. They can be
-recomputed from the committed prediction files without audio or a GPU:
+The committed zero-shot scores can be recomputed on a CPU from the prediction files:
 
 ```bash
 pip install numpy scikit-learn matplotlib
 python scripts/zero_shot/score_test_split.py
-python scripts/zero_shot/score_listening.py
-python scripts/zero_shot/plot_figures.py
 ```
 
-`results/zero_shot_test/README.md` describes each file, the split, and how the
-pitch-flattened and pitch-transplanted clips were made.
+The model runs need a GPU. The model's dependencies are in `baselines/requirements-qwen.txt` and `finetune/requirements-sol.txt`. On ASU Sol, the full pipeline is:
 
-`results/zero_shot_scored/` reruns the same model with `--score-labels`: it scores the
-six tags that occur for these words by likelihood instead of generating, and divides out
-the model's mean preference over the training clips (rule chosen on the eval split).
-Macro-F1 on test rises from 0.12-0.26 to 0.32-0.40. Its README lists the commands;
-`scripts/zero_shot/export_logprobs.py` copies the scores out of the run folders and
-`scripts/zero_shot/calibrate.py` does the rest without a GPU.
+```bash
+mkdir -p logs && sbatch scripts/sol/download_data.sbatch   # once: recordings and clips (~40 GB)
+bash scripts/sol/submit.sh --smoke                          # preparation and a short training run
+NAME=b3 SFT_ARGS="--no-prosody --no-twins --no-matched" SKIP_DPO=1 sbatch scripts/sol/train.sbatch
+sbatch scripts/sol/analysis.sbatch                          # RQ2/RQ3 analyses on 3B
+```
 
-For the [7B results and paired comparison with 3B](results/zero_shot_scored_7b/README.md),
-both models used the frozen 8,353-clip cohort from `results/initial_zero_shot/`.
-A fresh top-10 export uses a different word-selection rule and is not a substitute for this split.
+[docs/finetuning.md](docs/finetuning.md) lists every training run and ablation, and [`results/rq2_rq3_3b/README.md`](results/rq2_rq3_3b/README.md) gives the commands that regenerate the analysis tables.
+
+## Limitations
+
+All clips are a single word, so the benchmark cannot show how accuracy changes with utterance length. The speakers are mostly Glasgow English speakers, who often end statements with a rise, so the pitch patterns may not transfer to other varieties. Two tags are very rare in test (`check`, 3 moves; `uncodable`, 16), and macro-F1 is sensitive to them. The E6, E7 and E8 runs use one seed each. The 7B model was evaluated zero-shot only, and fine-tuning it is left to future work.
