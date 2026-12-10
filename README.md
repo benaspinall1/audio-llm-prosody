@@ -84,3 +84,15 @@ sbatch scripts/sol/analysis.sbatch                          # RQ2/RQ3 analyses o
 ## Limitations
 
 All clips are a single word, so the benchmark cannot show how accuracy changes with utterance length. The speakers are mostly Glasgow English speakers, who often end statements with a rise, so the pitch patterns may not transfer to other varieties. Two tags are very rare in test (`check`, 3 moves; `uncodable`, 16), and macro-F1 is sensitive to them. The E6, E7 and E8 runs use one seed each. The 7B model was evaluated zero-shot only, and fine-tuning it is left to future work.
+
+## License
+
+The code in this repository is released under the MIT License; see [LICENSE](LICENSE). The license covers the team's own code, documentation and result files. It does not cover third-party material, which keeps its own terms:
+
+- The HCRC Map Task Corpus annotations in `hcrcmaptask.nxtformatv2-1/` are released under the Creative Commons Attribution-NonCommercial-ShareAlike 2.5 License; see [`00LICENSE.html`](hcrcmaptask.nxtformatv2-1/maptaskv2-1/00LICENSE.html) and [`00README.txt`](hcrcmaptask.nxtformatv2-1/maptaskv2-1/00README.txt). The corpus audio is not included in this repository.
+- Qwen2.5-Omni-3B and Qwen2.5-Omni-7B are downloaded from Hugging Face at run time and are used under the license on each model's page.
+
+© 2026 Tyler Sheets, Prathyush Vasa, Benjamin Aspinall, Juan Koshy Roshan and Baaz Jhaj
+
+Developed as a course project for **CSE 576: Topics in NLP, Fall 2026**, at **Arizona State University**.
+Course instructor: **Dr. Vivek Gupta**.
