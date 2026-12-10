@@ -316,7 +316,7 @@ class SaveTests(unittest.TestCase):
             {item["status"] for item in result["skipped"]}, {"missing", "unreadable"})
         broken_before = next(
             item for item in result["skipped"]
-            if item["path"].endswith("instance_3/before/instance_3.json"))
+            if Path(item["path"]) == broken / "before" / "instance_3.json")
         self.assertEqual(broken_before["status"], "unreadable")
         self.assertEqual((broken / "before" / "instance_3.json").read_text(), "{")
         updated = json.loads(record_path.read_text())
